@@ -1,5 +1,5 @@
-/* Onlyworld blue remains the agency's primary color. Pink appears only in
-   small decorative details; layout, typography and controls stay shared. */
+/* Onlyworld blue remains primary. Pink gives section labels and decorative
+   details a visible accent; typography and controls stay shared. */
 .onlyworld-agency {
   --primary: oklch(0.710789 0.149191 234.220658);
   --primary-hover: oklch(0.66 0.149191 234.220658);
@@ -63,10 +63,12 @@
 .onlyworld-agency h1 .text-primary,
 .onlyworld-agency .stat.text-primary,
 .onlyworld-agency .text-primary .stat,
-.onlyworld-agency .h2.text-primary,
+.onlyworld-agency .h2.text-primary {
+  color: var(--agency-readable-primary);
+}
 .onlyworld-agency .microlabel.text-primary,
 .onlyworld-agency .eyebrow.text-primary {
-  color: var(--agency-readable-primary);
+  color: var(--agency-readable-pink);
 }
 @media (prefers-color-scheme: dark) {
   :root:not(.light) .onlyworld-agency {

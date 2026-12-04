@@ -16,7 +16,7 @@ The agency site needs no Supabase credentials and no `DEMO_FIXTURES` flag. That 
 
 | Route                | Purpose                                                     |
 | -------------------- | ----------------------------------------------------------- |
-| `/`                  | Compact agency homepage, services, markets and application CTA |
+| `/`                  | Photographic agency homepage, services, markets and application CTA |
 | `/services`          | Service overview                                            |
 | `/services/$service` | Four service detail pages                                   |
 | `/approach`          | Partnership and process                                     |
