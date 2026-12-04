@@ -25,6 +25,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DmcaRouteImport } from './routes/dmca'
 import { Route as DirectoryRouteImport } from './routes/directory'
 import { Route as DesignLanguageRouteImport } from './routes/design-language'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as CreatorsRouteImport } from './routes/creators'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CitiesRouteImport } from './routes/cities'
@@ -43,6 +44,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ServicesServiceRouteImport } from './routes/services.$service'
 import { Route as MarketsMarketRouteImport } from './routes/markets.$market'
 import { Route as DirectoryMarketRouteImport } from './routes/directory.$market'
+import { Route as DemoApplyRouteImport } from './routes/demo_.apply'
 import { Route as CityCityRouteImport } from './routes/city.$city'
 import { Route as CategoryCatRouteImport } from './routes/category.$cat'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
@@ -140,6 +142,11 @@ const DesignLanguageRoute = DesignLanguageRouteImport.update({
   path: '/design-language',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CreatorsRoute = CreatorsRouteImport.update({
   id: '/creators',
   path: '/creators',
@@ -229,6 +236,11 @@ const DirectoryMarketRoute = DirectoryMarketRouteImport.update({
   id: '/$market',
   path: '/$market',
   getParentRoute: () => DirectoryRoute,
+} as any)
+const DemoApplyRoute = DemoApplyRouteImport.update({
+  id: '/demo_/apply',
+  path: '/demo/apply',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CityCityRoute = CityCityRouteImport.update({
   id: '/city/$city',
@@ -324,6 +336,7 @@ export interface FileRoutesByFullPath {
   '/cities': typeof CitiesRoute
   '/contact': typeof ContactRoute
   '/creators': typeof CreatorsRoute
+  '/demo': typeof DemoRoute
   '/design-language': typeof DesignLanguageRoute
   '/directory': typeof DirectoryRouteWithChildren
   '/dmca': typeof DmcaRoute
@@ -354,6 +367,7 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$cat': typeof CategoryCatRoute
   '/city/$city': typeof CityCityRoute
+  '/demo/apply': typeof DemoApplyRoute
   '/directory/$market': typeof DirectoryMarketRoute
   '/markets/$market': typeof MarketsMarketRoute
   '/services/$service': typeof ServicesServiceRoute
@@ -375,6 +389,7 @@ export interface FileRoutesByTo {
   '/cities': typeof CitiesRoute
   '/contact': typeof ContactRoute
   '/creators': typeof CreatorsRoute
+  '/demo': typeof DemoRoute
   '/design-language': typeof DesignLanguageRoute
   '/dmca': typeof DmcaRoute
   '/faq': typeof FaqRoute
@@ -402,6 +417,7 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$cat': typeof CategoryCatRoute
   '/city/$city': typeof CityCityRoute
+  '/demo/apply': typeof DemoApplyRoute
   '/directory/$market': typeof DirectoryMarketRoute
   '/markets/$market': typeof MarketsMarketRoute
   '/services/$service': typeof ServicesServiceRoute
@@ -425,6 +441,7 @@ export interface FileRoutesById {
   '/cities': typeof CitiesRoute
   '/contact': typeof ContactRoute
   '/creators': typeof CreatorsRoute
+  '/demo': typeof DemoRoute
   '/design-language': typeof DesignLanguageRoute
   '/directory': typeof DirectoryRouteWithChildren
   '/dmca': typeof DmcaRoute
@@ -455,6 +472,7 @@ export interface FileRoutesById {
   '/blog_/$slug': typeof BlogSlugRoute
   '/category/$cat': typeof CategoryCatRoute
   '/city/$city': typeof CityCityRoute
+  '/demo_/apply': typeof DemoApplyRoute
   '/directory/$market': typeof DirectoryMarketRoute
   '/markets/$market': typeof MarketsMarketRoute
   '/services/$service': typeof ServicesServiceRoute
@@ -479,6 +497,7 @@ export interface FileRouteTypes {
     | '/cities'
     | '/contact'
     | '/creators'
+    | '/demo'
     | '/design-language'
     | '/directory'
     | '/dmca'
@@ -509,6 +528,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/category/$cat'
     | '/city/$city'
+    | '/demo/apply'
     | '/directory/$market'
     | '/markets/$market'
     | '/services/$service'
@@ -530,6 +550,7 @@ export interface FileRouteTypes {
     | '/cities'
     | '/contact'
     | '/creators'
+    | '/demo'
     | '/design-language'
     | '/dmca'
     | '/faq'
@@ -557,6 +578,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/category/$cat'
     | '/city/$city'
+    | '/demo/apply'
     | '/directory/$market'
     | '/markets/$market'
     | '/services/$service'
@@ -579,6 +601,7 @@ export interface FileRouteTypes {
     | '/cities'
     | '/contact'
     | '/creators'
+    | '/demo'
     | '/design-language'
     | '/directory'
     | '/dmca'
@@ -609,6 +632,7 @@ export interface FileRouteTypes {
     | '/blog_/$slug'
     | '/category/$cat'
     | '/city/$city'
+    | '/demo_/apply'
     | '/directory/$market'
     | '/markets/$market'
     | '/services/$service'
@@ -632,6 +656,7 @@ export interface RootRouteChildren {
   CitiesRoute: typeof CitiesRoute
   ContactRoute: typeof ContactRoute
   CreatorsRoute: typeof CreatorsRoute
+  DemoRoute: typeof DemoRoute
   DesignLanguageRoute: typeof DesignLanguageRoute
   DirectoryRoute: typeof DirectoryRouteWithChildren
   DmcaRoute: typeof DmcaRoute
@@ -652,6 +677,7 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   CategoryCatRoute: typeof CategoryCatRoute
   CityCityRoute: typeof CityCityRoute
+  DemoApplyRoute: typeof DemoApplyRoute
   CreatorSlugChar123SrcChar125Route: typeof CreatorSlugChar123SrcChar125Route
 }
 
@@ -767,6 +793,13 @@ declare module '@tanstack/react-router' {
       path: '/design-language'
       fullPath: '/design-language'
       preLoaderRoute: typeof DesignLanguageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/creators': {
@@ -894,6 +927,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/directory/$market'
       preLoaderRoute: typeof DirectoryMarketRouteImport
       parentRoute: typeof DirectoryRoute
+    }
+    '/demo_/apply': {
+      id: '/demo_/apply'
+      path: '/demo/apply'
+      fullPath: '/demo/apply'
+      preLoaderRoute: typeof DemoApplyRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/city/$city': {
       id: '/city/$city'
@@ -1095,6 +1135,7 @@ const rootRouteChildren: RootRouteChildren = {
   CitiesRoute: CitiesRoute,
   ContactRoute: ContactRoute,
   CreatorsRoute: CreatorsRoute,
+  DemoRoute: DemoRoute,
   DesignLanguageRoute: DesignLanguageRoute,
   DirectoryRoute: DirectoryRouteWithChildren,
   DmcaRoute: DmcaRoute,
@@ -1115,6 +1156,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   CategoryCatRoute: CategoryCatRoute,
   CityCityRoute: CityCityRoute,
+  DemoApplyRoute: DemoApplyRoute,
   CreatorSlugChar123SrcChar125Route: CreatorSlugChar123SrcChar125Route,
 }
 export const routeTree = rootRouteImport
