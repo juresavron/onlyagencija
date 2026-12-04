@@ -1,13 +1,6 @@
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  ChevronDown,
-} from "lucide-react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { Section, SectionHeader } from "@/components/Section";
 import { AgencyFrame } from "./AgencyFrame";
-import ScopeSample from "./ScopeSample";
 import { faqs, services } from "./content";
 import { agencyMarkets } from "./markets";
 import "./agency.css";
@@ -21,6 +14,29 @@ const serviceOutputs: Record<string, string> = {
   operations:
     "A responsibility map, access checklist and review notes with next steps.",
 };
+
+const servicePhotos = [
+  {
+    src: "/agency/photos/portrait-blue.webp",
+    alt: "Illustrative portrait of a woman wearing a blue sweater",
+    position: "center 35%",
+  },
+  {
+    src: "/agency/photos/creator-studio.webp",
+    alt: "Illustrative portrait of a creator with blue hair through a ring light",
+    position: "center",
+  },
+  {
+    src: "/agency/photos/portrait-sunlight.webp",
+    alt: "Illustrative portrait of a woman wearing sunglasses against a yellow wall",
+    position: "center",
+  },
+  {
+    src: "/agency/photos/creative-workspace.webp",
+    alt: "Illustrative working scene of a person at a laptop",
+    position: "center",
+  },
+];
 
 const commitments = [
   {
@@ -61,125 +77,120 @@ export default function AgencyHome() {
       <section className="agency-home-hero" aria-labelledby="agency-home-title">
         <div className="agency-home-container agency-hero-layout">
           <div className="agency-hero-copy">
-            <p className="eyebrow agency-hero-eyebrow">
-              Creator management, your way
+            <p className="eyebrow text-primary">
+              Creator management · On your terms
             </p>
             <h1 className="display" id="agency-home-title">
-              You create.
-              <span>We take it</span>
-              <span className="agency-hero-highlight">further.</span>
+              Your talent.
+              <span className="text-primary">Our full focus.</span>
             </h1>
             <p className="lead agency-hero-lead">
-              Brand strategy, content planning and subscriber support for
-              paid-content creators. Built around your ambitions, your
-              boundaries and your voice.
+              Management for paid-content creators who want a clearer direction
+              and a more considered way of working.
+            </p>
+            <p className="copy agency-hero-support">
+              Keep your voice. Get practical support with strategy, content,
+              audience and the everyday business around it.
             </p>
             <div className="agency-home-actions">
               <a href="/apply" className="btn btn-primary btn-lg">
-                Let’s talk{" "}
+                Apply now{" "}
                 <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden />
               </a>
-              <a href="#services" className="btn btn-secondary btn-lg">
-                Explore services <ArrowDown className="h-4 w-4" aria-hidden />
+              <a href="/services" className="btn btn-secondary btn-lg">
+                Our services{" "}
+                <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden />
               </a>
             </div>
-            <p className="caption agency-hero-note">
-              Your creativity. Your accounts. Your call.
-            </p>
           </div>
           <figure className="agency-home-hero-photo">
             <div className="agency-hero-image img-frame">
               <img
                 src="/agency/photos/creator-studio.webp"
-                alt="Illustrative creative portrait framed by a ring light"
+                alt="Illustrative portrait of a creator with blue hair through a ring light"
                 width="1200"
                 height="864"
                 fetchPriority="high"
               />
             </div>
-            <figcaption>
-              <span>For the way you create.</span>
-              <span className="caption">
-                Illustrative photography · not a client
+            <figcaption className="agency-hero-caption">
+              <span className="microlabel">
+                Creator first. In every detail.
               </span>
+              <span>Editorial photography · not client endorsements</span>
             </figcaption>
           </figure>
         </div>
-        <div className="agency-home-container">
-          <div className="agency-hero-services" aria-label="Our focus">
-            <span className="eyebrow">Your talent. A clear direction.</span>
+        <div className="agency-home-container agency-hero-market-wrap">
+          <nav className="agency-hero-markets" aria-label="Agency markets">
+            <span className="microlabel">Your market:</span>
             <ul>
-              <li>Strategy</li>
-              <li>Content</li>
-              <li>Community</li>
-              <li>Operations</li>
+              {agencyMarkets.map((market) => (
+                <li key={market.id}>
+                  <a href={`/markets/${market.id}`} className="chip chip-sm">
+                    {market.label}
+                  </a>
+                </li>
+              ))}
             </ul>
-            <ArrowUpRight aria-hidden className="h-5 w-5" />
-          </div>
+          </nav>
         </div>
       </section>
 
       <div id="services" className="agency-section-anchor">
         <Section className="agency-home-services">
-          <div className="agency-section-heading">
-            <div>
-              <p className="eyebrow text-primary">The work</p>
-              <h2 className="h2 mt-2">Your next chapter, with a plan.</h2>
-              <p className="copy mt-3">
-                Four areas of support. One scope built around you.
-              </p>
-            </div>
-            <a href="/services" className="agency-home-text-link">
-              All service details{" "}
-              <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden />
-            </a>
-          </div>
-          <div className="agency-service-overview">
+          <SectionHeader
+            eyebrow="The work behind your next move"
+            title="Four services. One connected plan."
+            subtitle="From a clearer brand to a more organised day-to-day. Explore where support could make the biggest difference to your creator business."
+          />
+          <div className="agency-photo-services">
             {services.map((service, index) => (
               <a
                 key={service.id}
                 href={`/services/${service.id}`}
-                className="agency-service-preview group"
+                className="agency-photo-service card-base card-hover group"
               >
-                <span className="agency-service-number eyebrow" aria-hidden>
-                  0{index + 1}
-                </span>
-                <div>
+                <div className="agency-service-image img-frame">
+                  <img
+                    src={servicePhotos[index].src}
+                    alt={servicePhotos[index].alt}
+                    width="600"
+                    height="450"
+                    loading="lazy"
+                    className="img-drift"
+                    style={{ objectPosition: servicePhotos[index].position }}
+                  />
+                </div>
+                <div className="agency-photo-service-copy">
+                  <div className="agency-service-meta">
+                    <span className="eyebrow text-primary" aria-hidden>
+                      0{index + 1}
+                    </span>
+                    <ArrowRight
+                      className="arrow-nudge h-4 w-4 text-primary"
+                      aria-hidden
+                    />
+                  </div>
                   <h3 className="h3">{service.title}</h3>
                   <p className="copy agency-service-description">
                     {serviceOutputs[service.id]}
                   </p>
+                  <span className="agency-photo-service-cta">
+                    Explore this service
+                  </span>
                 </div>
-                <ArrowRight
-                  className="arrow-nudge agency-service-arrow h-4 w-4"
-                  aria-hidden
-                />
               </a>
             ))}
           </div>
+          <div className="agency-services-action">
+            <a href="/services" className="btn btn-secondary">
+              See how the services work together
+              <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden />
+            </a>
+          </div>
         </Section>
       </div>
-
-      <Section className="agency-home-example">
-        <div className="agency-example-layout">
-          <div className="agency-example-copy">
-            <p className="eyebrow text-primary">From idea to working plan</p>
-            <h2 className="h2 mt-3">Less guesswork. A brief you can use.</h2>
-            <p className="copy mt-4">
-              See how an idea and a boundary become a clear brief, with
-              practical next steps and an approval rule.
-            </p>
-          </div>
-          <ScopeSample />
-          <a
-            href="/services/content"
-            className="agency-home-text-link agency-example-link"
-          >
-            Explore content planning
-            <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden />
-          </a>
-        </div>
-      </Section>
 
       <div id="approach" className="agency-section-anchor">
         <Section className="agency-home-relationship">
@@ -282,9 +293,9 @@ export default function AgencyHome() {
         <Section className="agency-home-close">
           <div className="agency-home-close-inner">
             <SectionHeader
-              eyebrow="Your next chapter"
-              title="Let’s make room for what’s next."
-              subtitle="Tell us where you want to go. We’ll start with a conversation about the support you need."
+              eyebrow="Your next step"
+              title="Tell us what you want to work on."
+              subtitle="Share your goals and the help you are looking for. Review your details before sending an application."
             />
             <a href="/apply" className="btn btn-primary btn-lg">
               Start your application{" "}

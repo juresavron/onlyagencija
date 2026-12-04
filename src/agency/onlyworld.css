@@ -1,17 +1,17 @@
-/* One brand blue, sampled from the Onlytop wordmark. Keep small copy in ink
-   rather than introducing a second, teal shade for readable text. */
+/* Onlyworld blue remains primary. Pink gives section labels and decorative
+   details a visible accent; typography and controls stay shared. */
 .onlyworld-agency {
   --agency-brand-blue: #00aff0;
   --primary: var(--agency-brand-blue);
-  --primary-hover: color-mix(in oklab, var(--primary) 88%, var(--foreground));
+  --primary-hover: oklch(0.66 0.149191 234.220658);
   --primary-soft: color-mix(in oklab, var(--primary) 9%, var(--background));
   --primary-foreground: #fff;
   --accent: var(--primary-soft);
-  --accent-foreground: var(--foreground);
+  --accent-foreground: oklch(0.25 0.075 234);
   --ring: var(--foreground);
-  --agency-readable-primary: var(--foreground);
-  --agency-pink: var(--primary);
-  --agency-readable-pink: var(--foreground);
+  --agency-readable-primary: oklch(0.48 0.12 234);
+  --agency-pink: oklch(0.77 0.14 354);
+  --agency-readable-pink: oklch(0.44 0.15 354);
   --agency-pink-soft: color-mix(
     in oklab,
     var(--agency-pink) 18%,
@@ -37,6 +37,9 @@
 .onlyworld-agency .eyebrow-rule::after {
   margin-left: 0.5rem;
 }
+.onlyworld-agency .agency-home-hero-photo .img-frame {
+  box-shadow: 0 0 0 3px var(--agency-pink-soft);
+}
 .onlyworld-agency .agency-home-hero-photo .microlabel {
   color: var(--agency-readable-pink);
 }
@@ -61,28 +64,24 @@
 .onlyworld-agency h1 .text-primary,
 .onlyworld-agency .stat.text-primary,
 .onlyworld-agency .text-primary .stat,
-.onlyworld-agency .h2.text-primary,
-.onlyworld-agency .microlabel.text-primary,
-.onlyworld-agency .eyebrow.text-primary {
+.onlyworld-agency .h2.text-primary {
   color: var(--agency-readable-primary);
 }
-.onlyworld-agency h1 .text-primary {
-  text-decoration: underline;
-  text-decoration-color: var(--primary);
-  text-decoration-thickness: 0.12em;
-  text-underline-offset: 0.12em;
+.onlyworld-agency .microlabel.text-primary,
+.onlyworld-agency .eyebrow.text-primary {
+  color: var(--agency-readable-pink);
 }
 @media (prefers-color-scheme: dark) {
   :root:not(.light) .onlyworld-agency {
-    --agency-readable-primary: var(--foreground);
-    --agency-readable-pink: var(--foreground);
-    --accent-foreground: var(--foreground);
+    --agency-readable-primary: var(--primary);
+    --agency-readable-pink: var(--agency-pink);
+    --accent-foreground: oklch(0.9 0.045 234);
   }
 }
 .dark .onlyworld-agency {
-  --agency-readable-primary: var(--foreground);
-  --agency-readable-pink: var(--foreground);
-  --accent-foreground: var(--foreground);
+  --agency-readable-primary: var(--primary);
+  --agency-readable-pink: var(--agency-pink);
+  --accent-foreground: oklch(0.9 0.045 234);
 }
 .onlyworld-agency :is(section[id], div[id]) {
   scroll-margin-top: 6rem;

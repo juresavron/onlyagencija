@@ -1,6 +1,6 @@
 # Photography credits and provenance
 
-These are real photographs distributed with the official Creative Tim Argon Design System. They are illustrative stock images, **not Onlyagencija clients, creators, employees, testimonials, results, or endorsements**. Do not assign invented identities or client achievements to the people pictured.
+These are real photographs distributed with the official Creative Tim Argon Design System. They are illustrative stock images, **not Onlytop Agency clients, creators, employees, testimonials, results, or endorsements**. Do not assign invented identities or client achievements to the people pictured.
 
 No AI-generated images are included in this photography set. Every source file was verified in the repository's February 13, 2020 commit, before modern generative-image products. The only transformation is a WebP format conversion; photographic content was not altered.
 

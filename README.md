@@ -1,7 +1,7 @@
 # Onlytop Agency
 
 Agency website built from the Onlyworld foundation, with the original blue,
-small pink details and licensed real photography. Supports Argentina, Spain,
+visible pink accents and licensed real photography. Supports Argentina, Spain,
 Ukraine, Romania, Portugal, Poland, Greece and the United Kingdom.
 
 The site includes service and market pages, honest empty directory states,
@@ -30,6 +30,7 @@ agency migration and the remaining public-intake requirements.
 
 ## Screenshots
 
+- [Selected visual reference](docs/design/homepage-reference.png)
 - [Desktop homepage](docs/screenshots/home-desktop.png)
 - [Mobile homepage](docs/screenshots/home-mobile.png)
 - [Mobile application](docs/screenshots/application-mobile.png)
