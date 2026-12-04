@@ -6,6 +6,16 @@ inherited template Worker, account, domains and deployment automation are not
 deployment targets. Public branding is Onlytop Agency; internal
 `ONLYAGENCIJA_*` bindings and application storage names remain unchanged.
 
+## Current release
+
+The initial preview is live at **https://onlytop-agency.worldfans.workers.dev/**
+in Cloudflare account `a92371cf91375ec80a58c86db49c4cdb`. It is noindexed and has
+no custom-domain routes. Onlyworld's `fans-network` Worker and domain bindings
+were not changed. The agency database migration is applied and verified.
+Applications remain unavailable until the private Worker server secret and the
+operator's privacy/contact/retention details are configured. A page preview does
+not establish successful application or attachment persistence.
+
 ## Manual deployment
 
 Create the GitHub environment **`onlytop-agency-production`** and configure these

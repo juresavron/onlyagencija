@@ -4,7 +4,7 @@ The agency project is **`https://twdsyvypmqyjsrxjrzih.supabase.co`**. Its applic
 
 ## Apply only the agency migration
 
-Current verified state: the project is reachable, the server key is configured in the Cloud environment, and the dedicated private bucket has been created and verified. The application-table check returns `PGRST205` because the migration has not yet been applied. A live synthetic image upload succeeded and was cleaned up after the missing-table rejection. No live application record has been written.
+Current verified state (4 December 2026): the standalone migration has been applied to project `twdsyvypmqyjsrxjrzih` through the Fans Supabase connection. The application table, constraints, RLS, restricted grants and private bucket boundary were verified against the live database. The private bucket has the intended 5 MiB limit and JPEG/PNG/WebP MIME types. The dedicated deployed Worker still needs its native server secret; the Cloud environment's binding is not available in that Worker. Live JSON and photo submissions correctly return 503 without a receipt while it is missing, and no synthetic application or photo was stored.
 
 In that project's Supabase Dashboard SQL Editor, verify the project reference is **`twdsyvypmqyjsrxjrzih`**, then run only:
 

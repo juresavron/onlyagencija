@@ -29,6 +29,9 @@
 .onlyworld-agency .agency-header-apply-long {
   display: none;
 }
+.onlyworld-agency .agency-header-desktop-nav {
+  margin-inline: auto;
+}
 .onlyworld-agency .agency-header-menu-toggle,
 .onlyworld-agency .agency-header-apply-short {
   display: inline-flex;

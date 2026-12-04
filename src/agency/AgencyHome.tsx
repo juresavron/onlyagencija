@@ -1,4 +1,10 @@
-import { ArrowDown, ArrowRight, Check, ChevronDown } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+} from "lucide-react";
 import { Section, SectionHeader } from "@/components/Section";
 import { AgencyFrame } from "./AgencyFrame";
 import ScopeSample from "./ScopeSample";
@@ -55,42 +61,61 @@ export default function AgencyHome() {
       <section className="agency-home-hero" aria-labelledby="agency-home-title">
         <div className="agency-home-container agency-hero-layout">
           <div className="agency-hero-copy">
-            <p className="eyebrow text-primary">For paid-content creators</p>
+            <p className="eyebrow agency-hero-eyebrow">
+              Creator management, your way
+            </p>
             <h1 className="display" id="agency-home-title">
-              Creator management.
-              <span className="text-primary">On your terms.</span>
+              You create.
+              <span>We take it</span>
+              <span className="agency-hero-highlight">further.</span>
             </h1>
             <p className="lead agency-hero-lead">
-              Explore support with your content plan, subscriber experience and
-              everyday workflow. Agree the responsibilities before you decide.
+              Brand strategy, content planning and subscriber support for
+              paid-content creators. Built around your ambitions, your
+              boundaries and your voice.
             </p>
             <div className="agency-home-actions">
               <a href="/apply" className="btn btn-primary btn-lg">
-                Apply for support{" "}
+                Let’s talk{" "}
                 <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden />
               </a>
               <a href="#services" className="btn btn-secondary btn-lg">
-                See the services <ArrowDown className="h-4 w-4" aria-hidden />
+                Explore services <ArrowDown className="h-4 w-4" aria-hidden />
               </a>
             </div>
             <p className="caption agency-hero-note">
-              A request for review. No commitment to work together.
+              Your creativity. Your accounts. Your call.
             </p>
           </div>
           <figure className="agency-home-hero-photo">
             <div className="agency-hero-image img-frame">
               <img
-                src="/agency/photos/creative-workspace.webp"
-                alt="Illustrative working scene of a person planning at a laptop"
+                src="/agency/photos/creator-studio.webp"
+                alt="Illustrative creative portrait framed by a ring light"
                 width="1200"
-                height="800"
+                height="864"
                 fetchPriority="high"
               />
             </div>
-            <figcaption className="caption">
-              Illustrative photography · not our team or clients
+            <figcaption>
+              <span>For the way you create.</span>
+              <span className="caption">
+                Illustrative photography · not a client
+              </span>
             </figcaption>
           </figure>
+        </div>
+        <div className="agency-home-container">
+          <div className="agency-hero-services" aria-label="Our focus">
+            <span className="eyebrow">Your talent. A clear direction.</span>
+            <ul>
+              <li>Strategy</li>
+              <li>Content</li>
+              <li>Community</li>
+              <li>Operations</li>
+            </ul>
+            <ArrowUpRight aria-hidden className="h-5 w-5" />
+          </div>
         </div>
       </section>
 
@@ -99,9 +124,9 @@ export default function AgencyHome() {
           <div className="agency-section-heading">
             <div>
               <p className="eyebrow text-primary">The work</p>
-              <h2 className="h2 mt-2">What we help with.</h2>
+              <h2 className="h2 mt-2">Your next chapter, with a plan.</h2>
               <p className="copy mt-3">
-                Start with one area. Agree what belongs in your scope.
+                Four areas of support. One scope built around you.
               </p>
             </div>
             <a href="/services" className="agency-home-text-link">
@@ -109,7 +134,7 @@ export default function AgencyHome() {
               <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden />
             </a>
           </div>
-          <div className="agency-service-overview card-base">
+          <div className="agency-service-overview">
             {services.map((service, index) => (
               <a
                 key={service.id}
@@ -257,9 +282,9 @@ export default function AgencyHome() {
         <Section className="agency-home-close">
           <div className="agency-home-close-inner">
             <SectionHeader
-              eyebrow="Your next step"
-              title="Tell us what you want to work on."
-              subtitle="Share your goals and the help you are looking for. Review your details before sending an application."
+              eyebrow="Your next chapter"
+              title="Let’s make room for what’s next."
+              subtitle="Tell us where you want to go. We’ll start with a conversation about the support you need."
             />
             <a href="/apply" className="btn btn-primary btn-lg">
               Start your application{" "}
