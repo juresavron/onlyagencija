@@ -11,6 +11,8 @@ import {
 } from "./markets";
 import { services } from "./content";
 import { marketApplicationHref } from "./support-plan";
+import { resolveCurrentAgencyHost } from "./host.functions";
+import { AGENCY_ORIGIN } from "./hosts";
 import "./market-pages.css";
 
 const applicationHref = (
@@ -95,6 +97,10 @@ export function MarketsPage() {
 }
 
 export function MarketPage({ market }: { market: Market }) {
+  const countryHost = resolveCurrentAgencyHost()?.kind === "country";
+  const marketsHref = countryHost
+    ? `${AGENCY_ORIGIN}/markets?market=${market.id}`
+    : "/markets";
   return (
     <AgencyFrame>
       <div
@@ -104,7 +110,7 @@ export function MarketPage({ market }: { market: Market }) {
         <PageHeader
           breadcrumbs={[
             { label: "Home", to: "/" },
-            { label: "Markets", to: "/markets" },
+            { label: "Markets", to: marketsHref },
             { label: market.label },
           ]}
           eyebrow={`Creator management / ${market.label}`}

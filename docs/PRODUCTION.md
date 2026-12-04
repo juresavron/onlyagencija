@@ -1,40 +1,104 @@
 # Onlytop Agency production deployment
 
-The dedicated Cloudflare Worker is **`onlytop-agency`**. Its initial release uses
-its own `workers.dev` address with `workers_dev: true` and `routes: []`. The
-inherited template Worker, account, domains and deployment automation are not
-deployment targets. Public branding is Onlytop Agency; internal
-`ONLYAGENCIJA_*` bindings and application storage names remain unchanged.
+The dedicated Cloudflare Worker is **`onlytop-agency`**, with `workers_dev: true`.
+The user has authorized launching the global agency and all seven purchased
+country **agency websites**. These hosts serve local agency homepages, not
+creator directories. Local-language content and SEO follow deployment.
+Onlyworld's 25 tenant websites, its `fans-network` Worker and their domain
+bindings are excluded from this release. Public branding is Onlytop Agency;
+internal `ONLYAGENCIJA_*` bindings and application storage names remain unchanged.
 
 ## Current release
 
-The initial preview is live at **https://onlytop-agency.worldfans.workers.dev/**
-in Cloudflare account `a92371cf91375ec80a58c86db49c4cdb`. It is noindexed and has
-no custom-domain routes. Onlyworld's `fans-network` Worker and domain bindings
-were not changed. The agency database migration is applied and verified.
+The existing preview is **https://onlytop-agency.worldfans.workers.dev/**. It is
+noindexed and has no custom-domain routes. The current Wrangler configuration
+retains `routes: []` until authenticated zone verification succeeds. The present
+Cloudflare login handoff is pending; no fresh authenticated zone inspection or
+country-domain attachment has occurred. The agency database migration is applied and verified.
 Applications remain unavailable until the private Worker server secret and the
 operator's privacy/contact/retention details are configured. A page preview does
 not establish successful application or attachment persistence.
+
+## Approved country hosts
+
+| Market    | Agency hostname       | Alternate hostname        |
+| --------- | --------------------- | ------------------------- |
+| Argentina | `onlytopargentina.eu` | `www.onlytopargentina.eu` |
+| Spain     | `onlytopspain.eu`     | `www.onlytopspain.eu`     |
+| Ukraine   | `onlytopukraine.eu`   | `www.onlytopukraine.eu`   |
+| Romania   | `onlytopromania.eu`   | `www.onlytopromania.eu`   |
+| Portugal  | `onlytopportugal.eu`  | `www.onlytopportugal.eu`  |
+| Poland    | `onlytoppoland.eu`    | `www.onlytoppoland.eu`    |
+| Greece    | `onlytopgreece.eu`    | `www.onlytopgreece.eu`    |
+
+The United Kingdom remains a supported market without a purchased hostname.
+Do not infer one. `src/agency/markets.ts` still stores the approved names in the
+internal `directoryDomain` field; that historical identifier does not make the
+new websites directories. [DOMAINS.md](DOMAINS.md) retains the purchase and DNS
+history. Its older directory-launch wording is superseded by this agency launch.
+
+The recorded public DNS check on 2026-12-04 showed Cloudflare nameservers for
+six domains and no apex A/AAAA answers. Ukraine returned `NXDOMAIN` from two
+resolvers. These are dated public observations, not proof of account ownership,
+active zones, current DNS state or certificate readiness. Ukraine's registration
+and delegation remain unresolved until checked again with authenticated access
+and public DNS.
 
 ## Manual deployment
 
 Create the GitHub environment **`onlytop-agency-production`** and configure these
 environment secrets from the verified intended Cloudflare account:
 
-| Environment secret              | Purpose                                           |
-| ------------------------------- | ------------------------------------------------- |
-| `ONLYTOP_CLOUDFLARE_ACCOUNT_ID` | Explicit 32-character ID of the intended account  |
-| `ONLYTOP_CLOUDFLARE_API_TOKEN`  | Token permitted to deploy Workers in that account |
+| Environment secret              | Purpose                                                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `ONLYTOP_CLOUDFLARE_ACCOUNT_ID` | Explicit 32-character ID of the intended account                                                              |
+| `ONLYTOP_CLOUDFLARE_API_TOKEN`  | Token permitted to deploy Workers and read the selected zones, DNS records and Workers custom-domain bindings |
 
 Run the **Deploy Onlytop Agency** workflow manually. Pushes do not deploy.
 The workflow typechecks, tests, builds and validates the generated
 `dist/server/wrangler.json` before running Wrangler against that exact file.
-The artifact guard requires the dedicated name, enabled `workers.dev`, empty
-custom routes, agency isolation, the agency Supabase project, and the explicit
-account. The workflow never changes DNS, zone settings or Worker secrets.
+The artifact guard requires the dedicated name, enabled `workers.dev`, agency
+isolation, the agency Supabase project and the explicit account. It permits
+`routes: []` or any complete selection of approved apex/`www` pairs, with
+`custom_domain: true` on each route. Unknown or legacy domains, duplicates,
+wildcards, paths, protocols, unpaired hosts and zone overrides fail the guard.
+The workflow then performs a read-only preflight for configured country zones
+before deploying. Empty routes need no zone requests. The preflight performs
+no writes. The deployment itself attaches only the configured, verified custom
+domains through Wrangler; there are no separate DNS cleanup, zone-setting or
+Worker-secret commands.
+
+Before adding the approved pairs to `wrangler.jsonc`, run the authenticated
+read-only check for all seven zones:
+
+```sh
+node scripts/check-agency-deployment.mjs zones
+```
+
+It requires an explicit `CLOUDFLARE_ACCOUNT_ID` and a `CLOUDFLARE_API_TOKEN` with
+zone/DNS/Worker read access. Configure credentials privately; do not paste them
+into a command, source file or report. A pending Wrangler OAuth login alone does
+not provide this API-token environment variable. In the managed Cloud machine,
+preserve the inherited proxy and CA configuration and use Node 24 with
+`NODE_USE_ENV_PROXY=1` when required by the environment.
+
+The check requests only the approved zones. It verifies the exact account,
+active zone status, apex/`www` address-record conflicts and existing Worker
+bindings. A hostname already attached to `onlytop-agency` is accepted; a foreign
+Worker binding or ordinary conflicting A/AAAA/CNAME record blocks deployment.
+It never deletes conflicting records. Review and resolve each blocker before
+adding that country's complete pair. Do not attach Ukraine until its zone and
+delegation are verified. UK and all Onlyworld domains remain outside the list.
 
 For a direct deployment, use the same verified account and a suitable token,
-build first, inspect the generated configuration, and deploy that artifact.
+build first, validate the artifact and run the configured-zone preflight:
+
+```sh
+node scripts/check-agency-deployment.mjs guard
+node scripts/check-agency-deployment.mjs zones --configured
+```
+
+Deploy only that validated artifact from the verified account.
 Changing only a CLI Worker name cannot remove inherited custom-domain routes.
 Do not deploy an old build artifact. The root `DEPLOY.md` points to this dedicated release procedure.
 
@@ -58,16 +122,19 @@ bucket, access boundaries and a deliberate synthetic end-to-end verification.
 Before public applications open, publish the operator's privacy contact,
 retention terms and final operator/website terms. Do not invent those details.
 
-## Verify the first release
+## Verify the country release
 
 Use the dedicated `workers.dev` URL reported by Wrangler. Confirm that the
 homepage identifies Onlytop Agency; supported market and application links,
 photos and interactive controls work; unknown routes return 404; and retained
-template routes do not expose another site's content. The initial address is
+template routes do not expose another site's content. The global preview is
 noindexed. Verify storage failures never produce a successful receipt.
 
-Custom domains are a later, explicit routing change. [DOMAINS.md](DOMAINS.md)
-records the seven purchased directory domains and the unset UK domain. Verify
-zone ownership/activation, directory-to-market resolution, HTTPS, redirects
-and canonical URLs before adding routes or switching navigation. Public
-indexing also requires agency-specific metadata, robots and sitemap output.
+For every attached country, verify that `/` serves its own local agency context,
+`www` redirects to the apex over HTTPS, and market/application context stays
+correct through navigation and reloads. Confirm HTTPS certificate readiness and
+check canonical URLs, robots and sitemap responses for that exact hostname.
+The country implementation remains noindexed until the subsequent local-language
+and SEO work is ready. Do not expose template-directory metadata or publish
+fictional creator listings. Country applications retain the same private-storage
+and operator-policy requirements as the global agency.

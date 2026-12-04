@@ -3,6 +3,7 @@ import { createRouter } from "@tanstack/react-router";
 import { routerWithQueryClient } from "@tanstack/react-router-with-query";
 import { routeTree } from "./routeTree.gen";
 import { isAgencyPath } from "@/agency/identity";
+import { resolveAgencyHost, rewriteAgencyUrl } from "@/agency/hosts";
 import {
   DEV_TENANT,
   internalPath,
@@ -33,8 +34,9 @@ import {
 // rewrite runs, so in-place mutation would leak public paths into internal
 // hrefs. Search and hash are preserved by cloning the URL and swapping only
 // the pathname; returning undefined means "no rewrite needed".
-const tenantRewrite = {
+export const tenantRewrite = {
   input: ({ url }: { url: URL }): URL | undefined => {
+    if (resolveAgencyHost(url.hostname)) return rewriteAgencyUrl(url, "input");
     if (isAgencyPath(url.pathname)) return undefined;
     const tenant = resolveTenant(url.hostname) ?? DEV_TENANT;
     const internal = internalPath(tenant, url.pathname);
@@ -44,6 +46,7 @@ const tenantRewrite = {
     return rewritten;
   },
   output: ({ url }: { url: URL }): URL | undefined => {
+    if (resolveAgencyHost(url.hostname)) return rewriteAgencyUrl(url, "output");
     if (isAgencyPath(url.pathname)) return undefined;
     const tenant = resolveTenant(url.hostname) ?? DEV_TENANT;
     const publicPath = localizedPath(tenant, url.pathname);
