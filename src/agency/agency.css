@@ -382,7 +382,7 @@
 }
 .onlyworld-agency .agency-home-close-inner .btn-primary {
   background: #fff;
-  color: #10212b;
+  color: var(--primary);
   border-color: #fff;
   box-shadow: none;
 }

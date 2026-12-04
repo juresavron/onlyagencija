@@ -5,7 +5,7 @@
   --primary: var(--agency-brand-blue);
   --primary-hover: color-mix(in oklab, var(--primary) 88%, var(--foreground));
   --primary-soft: color-mix(in oklab, var(--primary) 9%, var(--background));
-  --primary-foreground: oklch(0.18 0.01 240);
+  --primary-foreground: #fff;
   --accent: var(--primary-soft);
   --accent-foreground: var(--foreground);
   --ring: var(--foreground);
