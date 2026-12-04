@@ -90,6 +90,7 @@
   text-underline-offset: 3px;
 }
 .agency-demo .demo-header {
+  container-type: inline-size;
   position: sticky;
   top: 0;
   z-index: 30;
@@ -100,11 +101,14 @@
 .agency-demo .demo-header-row {
   min-height: 5rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: clamp(0.75rem, 2vw, 2rem);
+  row-gap: 0.5rem;
+  padding-block: 0.5rem;
 }
 .agency-demo .demo-desktop-nav {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 1.75rem;
   margin-inline: auto;
@@ -122,14 +126,28 @@
 }
 .agency-demo .demo-header-actions {
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 0.5rem;
   align-items: center;
   margin-left: auto;
   flex-shrink: 0;
 }
-.agency-demo .demo-menu-toggle,
+.agency-demo .demo-menu-toggle {
+  display: inline-flex;
+}
 .agency-demo .demo-mobile-nav {
-  display: none;
+  display: flex;
+  flex-direction: column;
+  padding-block: 0.5rem 1rem;
+}
+.agency-demo .demo-mobile-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
 }
 .agency-demo .demo-back {
   display: inline-flex;
@@ -214,7 +232,7 @@
 }
 .agency-demo .demo-hero .display {
   font-family: "Anton", "Impact", var(--font-display);
-  font-size: clamp(3rem, 18cqw, 6.875rem);
+  font-size: clamp(2rem, 18cqw, 6.875rem);
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.015em;
@@ -223,7 +241,7 @@
 }
 .agency-demo .demo-hero-line {
   display: block;
-  white-space: nowrap;
+  white-space: normal;
 }
 .agency-demo .demo-highlight {
   position: relative;
@@ -282,6 +300,7 @@
   align-items: start;
 }
 .agency-demo .demo-service-tabs {
+  container-type: inline-size;
   display: grid;
   gap: 0.625rem;
 }
@@ -472,6 +491,7 @@
   align-items: start;
 }
 .agency-demo .demo-founder-statement {
+  overflow-wrap: anywhere;
   font-family: var(--font-display);
   font-size: 1.375rem;
   line-height: 1.5;
@@ -490,6 +510,7 @@
   color: #75818a;
 }
 .agency-demo .demo-role-list {
+  container-type: inline-size;
   display: grid;
   gap: 1rem;
 }
@@ -511,6 +532,8 @@
   color: var(--primary);
 }
 .agency-demo .demo-role-label {
+  display: block;
+  overflow-wrap: anywhere;
   font-size: var(--demo-small);
   color: #75818a;
   text-transform: uppercase;
@@ -651,24 +674,6 @@
   min-height: 44px;
 }
 @media (max-width: 1023px) {
-  .agency-demo .demo-desktop-nav {
-    display: none;
-  }
-  .agency-demo .demo-menu-toggle {
-    display: inline-flex;
-  }
-  .agency-demo .demo-mobile-nav {
-    display: grid;
-    padding-block: 0.5rem 1rem;
-  }
-  .agency-demo .demo-mobile-nav a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 44px;
-    border-top: 1px solid var(--border);
-    font-size: 0.875rem;
-  }
   .agency-demo .demo-hero-grid {
     gap: 2.5rem;
   }
@@ -878,10 +883,10 @@
 .agency-demo .demo-work-controls button {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
   min-height: 3.75rem;
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: 0.75rem;
   text-align: left;
   font-size: var(--demo-label);
   font-weight: 500;
@@ -897,11 +902,19 @@
 .agency-demo .demo-work-controls button[aria-pressed="true"] > :is(span, svg) {
   color: #fff;
 }
-.agency-demo .demo-work-controls button > span {
+.agency-demo .demo-work-controls .demo-work-number {
+  flex: 0 0 1.25rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
   font-size: 0.6875rem;
   color: var(--muted-foreground);
 }
+.agency-demo .demo-work-label {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
 .agency-demo .demo-work-controls button > svg {
+  flex-shrink: 0;
   margin-left: auto;
   color: var(--primary);
 }
@@ -1361,11 +1374,12 @@
   container-type: inline-size;
 }
 .agency-demo .demo-header-row > a {
-  flex-shrink: 0;
+  flex-shrink: 1;
+  max-width: 100%;
 }
 .agency-demo .wordmark {
   display: inline-block;
-  white-space: nowrap;
+  white-space: normal;
 }
 .agency-demo .demo-header-actions > .btn-primary {
   white-space: nowrap;
@@ -1393,7 +1407,7 @@
 }
 @media (max-width: 767px) {
   .agency-demo .demo-notice {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
     padding: 0.5rem 1rem;
@@ -1404,7 +1418,7 @@
     letter-spacing: 0.08em;
   }
   .agency-demo .demo-notice p {
-    white-space: nowrap;
+    white-space: normal;
   }
   .agency-demo .demo-notice a {
     margin-left: 0;
@@ -1469,6 +1483,7 @@
   padding-block: clamp(1.75rem, 4vw, 3.5rem) 3rem;
 }
 .agency-demo .demo-enquiry-card {
+  container-type: inline-size;
   border: 1px solid var(--border);
   border-radius: var(--demo-radius);
   padding: var(--demo-card-padding);
@@ -1674,4 +1689,63 @@
 }
 .agency-demo .demo-hero .lead {
   font-size: var(--demo-body);
+}
+.agency-demo .demo-service-tabs button > span:not(.demo-tab-number),
+.agency-demo .demo-review figcaption > div {
+  overflow-wrap: anywhere;
+}
+
+/* Navigation follows the reader's text size, not only the viewport width. */
+@container (min-width: 64rem) {
+  .agency-demo .demo-desktop-nav {
+    display: flex;
+  }
+  .agency-demo .demo-menu-toggle,
+  .agency-demo .demo-mobile-nav {
+    display: none;
+  }
+}
+@container (max-width: 24rem) {
+  .agency-demo .demo-full-label {
+    display: none;
+  }
+  .agency-demo .demo-compact-label {
+    display: inline;
+  }
+}
+@container (max-width: 14rem) {
+  .agency-demo .demo-role-list article {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+  }
+}
+@container (max-width: 12rem) {
+  .agency-demo .demo-enquiry-progress li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .agency-demo .demo-service-tabs button {
+    grid-template-columns: minmax(0, 1fr) 18px;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  .agency-demo .demo-service-tabs .demo-tab-number {
+    grid-column: 1;
+    white-space: nowrap;
+  }
+  .agency-demo .demo-service-tabs button > span:not(.demo-tab-number) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .agency-demo .demo-service-tabs button > svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+/* The enquiry keeps the full viewport available for fields and error focus. */
+.agency-demo:has(.demo-enquiry-page) .demo-header {
+  position: relative;
+}
+.agency-demo .demo-header[data-relaxed] {
+  position: relative;
 }

@@ -1,6 +1,6 @@
-import { useRef, useState, type ReactNode } from "react";
-import { useRouterState } from "@tanstack/react-router";
-import { demoContextHref } from "./demo-context";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { demoBackHref, demoContextHref } from "./demo-context";
+import { useDemoContext } from "./use-demo-context";
 import { ArrowLeft, ArrowUpRight, Menu, X } from "lucide-react";
 import "../onlyworld.css";
 import "./demo.css";
@@ -23,17 +23,71 @@ export function DemoWordmark() {
 export default function DemoFrame({
   children,
   application = false,
+  backHref,
 }: {
   children: ReactNode;
   application?: boolean;
+  backHref?: string;
 }) {
-  const search = useRouterState({
-    select: (state) => state.location.searchStr,
-  });
-  const homeHref = demoContextHref("/demo", search);
-  const applyHref = demoContextHref("/demo/apply", search);
+  const context = useDemoContext();
+  const homeHref = demoBackHref(context, backHref);
+  const applyHref = demoContextHref("/demo/apply", context);
   const [open, setOpen] = useState(false);
+  const [relaxedHeader, setRelaxedHeader] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const headerRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = headerRow.current;
+    if (!element) return;
+    const update = () =>
+      setRelaxedHeader(
+        element.getBoundingClientRect().height > window.innerHeight * 0.25,
+      );
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  useEffect(() => {
+    if (!open || application) return;
+    const closeWhenDesktopReturns = () => {
+      if (
+        !toggle.current ||
+        getComputedStyle(toggle.current).display !== "none"
+      )
+        return;
+      const active = document.activeElement;
+      const mobileNavigation =
+        header.current?.querySelector("#demo-mobile-nav");
+      if (
+        active &&
+        (mobileNavigation?.contains(active) || active === toggle.current)
+      ) {
+        const href = active.closest("a")?.getAttribute("href");
+        const links = header.current?.querySelectorAll<HTMLAnchorElement>(
+          ".demo-desktop-nav a",
+        );
+        const replacement =
+          links &&
+          ([...links].find((link) => link.getAttribute("href") === href) ??
+            links[0]);
+        replacement?.focus();
+      }
+      setOpen(false);
+    };
+    const observer = new ResizeObserver(closeWhenDesktopReturns);
+    if (headerRow.current) observer.observe(headerRow.current);
+    window.addEventListener("resize", closeWhenDesktopReturns);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", closeWhenDesktopReturns);
+    };
+  }, [open, application]);
   return (
     <div className="onlyworld-agency agency-demo" id="top">
       <a href="#main" className="demo-skip">
@@ -47,7 +101,9 @@ export default function DemoFrame({
         </a>
       </div>
       <header
+        ref={header}
         className="demo-header"
+        data-relaxed={relaxedHeader || undefined}
         onKeyDown={(event) => {
           if (event.key === "Escape" && open) {
             setOpen(false);
@@ -59,7 +115,7 @@ export default function DemoFrame({
             setOpen(false);
         }}
       >
-        <div className="demo-container demo-header-row">
+        <div ref={headerRow} className="demo-container demo-header-row">
           <a href={homeHref} aria-label="Onlytop Agency demo home">
             <DemoWordmark />
           </a>
