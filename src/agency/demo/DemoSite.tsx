@@ -15,6 +15,7 @@ import { services, faqs } from "../content";
 import { agencyMarkets } from "../markets";
 import DemoFrame from "./DemoFrame";
 import DemoWorkSample from "./DemoWorkSample";
+import DemoHeroCollage from "./DemoHeroCollage";
 
 const serviceExamples = [
   {
@@ -209,11 +210,16 @@ export default function DemoSite() {
               <p className="eyebrow demo-kicker">
                 <span /> OnlyFans & creator management
               </p>
-              <h1 className="display" id="demo-title">
-                Your content.
-                <br />A business
-                <br />
-                <span className="demo-highlight">behind it.</span>
+              <h1
+                className="display"
+                id="demo-title"
+                aria-label="Your content. A business behind it."
+              >
+                <span className="demo-hero-line">Your content.</span>
+                <span className="demo-hero-line">A business</span>
+                <span className="demo-hero-line">
+                  <span className="demo-highlight">behind it.</span>
+                </span>
               </h1>
               <p className="lead">
                 Strategy, content planning and subscriber experience, with clear
@@ -232,28 +238,7 @@ export default function DemoSite() {
                 boundaries. Your decision.
               </p>
             </div>
-            <figure className="demo-hero-visual">
-              <img
-                src="/agency/photos/editorial-fashion.jpg"
-                alt="Editorial stock portrait of a woman in a black evening dress; not an agency client"
-                width="1400"
-                height="2097"
-                fetchPriority="high"
-              />
-              <figcaption className="demo-image-caption">
-                <span>In your element.</span>
-                <span>
-                  Stock photograph · not a client ·{" "}
-                  <a
-                    href="https://unsplash.com/photos/a-woman-in-a-black-dress-posing-for-a-picture-aHJ0hciTzG4"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Simone Perrone ↗
-                  </a>
-                </span>
-              </figcaption>
-            </figure>
+            <DemoHeroCollage />
           </div>
         </div>
       </section>

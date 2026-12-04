@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/Anton-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .agency-demo {
   --background: #fff;
   --foreground: #111b22;
@@ -165,15 +173,18 @@
   color: var(--primary);
 }
 .agency-demo .demo-hero {
-  padding-top: 3rem;
-  background: linear-gradient(180deg, #fff 70%, var(--demo-tint));
+  padding-top: 2rem;
+  background:
+    radial-gradient(ellipse at 75% 45%, #00aff009, transparent 62%), #fff;
+  overflow: clip;
 }
 .agency-demo .demo-hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 0.95fr 1.05fr;
   align-items: center;
-  gap: 5rem;
-  padding-bottom: 3.5rem;
+  gap: 2rem;
+  min-height: 34rem;
+  padding-bottom: 2.75rem;
 }
 .agency-demo .demo-kicker {
   display: flex;
@@ -190,10 +201,17 @@
   box-shadow: 0 0 0 4px var(--demo-tint);
 }
 .agency-demo .demo-hero .display {
-  font-size: clamp(3rem, 5.1vw, 4.75rem);
-  line-height: 1.015;
-  letter-spacing: -0.045em;
-  margin-top: 1.4rem;
+  font-family: "Anton", "Impact", var(--font-display);
+  font-size: clamp(4.5rem, 7.6vw, 7.25rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin-top: 1.25rem;
+}
+.agency-demo .demo-hero-line {
+  display: block;
+  white-space: nowrap;
 }
 .agency-demo .demo-highlight {
   position: relative;
@@ -203,11 +221,21 @@
 .agency-demo .demo-highlight::after {
   content: "";
   position: absolute;
-  inset: auto -0.02em 0.07em;
-  height: 0.15em;
+  inset: auto -0.015em -0.015em;
+  height: 0.1em;
   z-index: -1;
   background: var(--primary);
-  border-radius: 2px;
+  transform: rotate(-1.5deg);
+  clip-path: polygon(
+    0 60%,
+    7% 25%,
+    45% 3%,
+    81% 16%,
+    100% 42%,
+    92% 88%,
+    44% 64%,
+    3% 95%
+  );
 }
 .agency-demo .demo-hero .lead {
   max-width: 29rem;
@@ -235,34 +263,6 @@
   color: var(--primary);
   flex-shrink: 0;
 }
-.agency-demo .demo-hero-visual {
-  margin: 0;
-}
-.agency-demo .demo-hero-visual img {
-  width: 100%;
-  aspect-ratio: 1.07;
-  object-fit: cover;
-  object-position: 50% 45%;
-  border-radius: 1.5rem;
-  background: var(--demo-tint);
-}
-.agency-demo .demo-image-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-.agency-demo .demo-image-caption span:first-child {
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-.agency-demo .demo-image-caption span:last-child {
-  color: #75818a;
-  font-size: 0.625rem;
-}
-
 .agency-demo .demo-services-layout {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -930,7 +930,7 @@
     padding-bottom: 2rem;
   }
   .agency-demo .demo-hero .display {
-    font-size: clamp(2.75rem, 11.5vw, 4.25rem);
+    font-size: clamp(3rem, 13.3vw, 6.1rem);
     margin-top: 1.25rem;
   }
   .agency-demo .demo-hero .lead {
@@ -940,13 +940,6 @@
   .agency-demo .demo-actions {
     margin-top: 1.25rem;
     gap: 1rem;
-  }
-  .agency-demo .demo-hero-visual img {
-    aspect-ratio: 1.35;
-    border-radius: 1rem;
-  }
-  .agency-demo .demo-image-caption span:first-child {
-    font-size: 0.8125rem;
   }
 
   .agency-demo .demo-heading-row {
@@ -1059,14 +1052,6 @@
   padding-block: 1.5rem;
   font-size: 0.8125rem;
   color: var(--muted-foreground);
-}
-.agency-demo .demo-hero-visual img {
-  object-position: 50% 63%;
-}
-.agency-demo .demo-image-caption a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .agency-demo .demo-press {
   padding-block: 2rem 2.5rem;
@@ -1295,10 +1280,6 @@
   }
 }
 @media (max-width: 767px) {
-  .agency-demo .demo-hero-visual img {
-    object-position: 50% 43%;
-    aspect-ratio: 1.1;
-  }
   .agency-demo .demo-press {
     padding-block: 1.5rem 2rem;
   }
@@ -1339,5 +1320,295 @@
   .agency-demo .demo-terms-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+}
+
+/* The supplied Creators Inc reference informs only this demo hero composition. */
+.agency-demo .demo-hero-collage {
+  margin: 0;
+}
+.agency-demo .demo-hero-stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 1.1;
+}
+.agency-demo .demo-collage-photo {
+  position: absolute;
+  padding: 0.35rem;
+  background: white;
+  border: 1px solid #d6e0e6;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  box-shadow: 0 8px 18px -10px #17364b55;
+}
+.agency-demo .demo-collage-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.35rem;
+}
+.agency-demo .demo-collage-photo-one {
+  width: 39%;
+  height: 38%;
+  top: 9%;
+  left: 3%;
+  transform: rotate(-10deg);
+  z-index: 1;
+}
+.agency-demo .demo-collage-photo-two {
+  width: 43%;
+  height: 39%;
+  bottom: 8%;
+  left: 1%;
+  transform: rotate(-7deg);
+  z-index: 2;
+}
+.agency-demo .demo-collage-photo-three {
+  width: 34%;
+  height: 44%;
+  right: 0;
+  top: 25%;
+  transform: rotate(9deg);
+  z-index: 1;
+}
+.agency-demo .demo-hero-phone {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  top: 3%;
+  left: 32%;
+  width: 44%;
+  height: 90%;
+  z-index: 3;
+  padding: 1.5cqw 1.1cqw 1.25cqw;
+  border: 0.6cqw solid #fff;
+  outline: 1px solid #bcc9d0;
+  border-radius: 5.5cqw;
+  background: #fff;
+  box-shadow: 1cqw 2cqw 4cqw -2cqw #17364b70;
+  transform: rotate(3deg);
+  overflow: hidden;
+}
+.agency-demo .demo-phone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  height: 4.5cqw;
+  flex-shrink: 0;
+  padding-inline: 1cqw;
+  font-size: 1.2cqw;
+  font-weight: 600;
+}
+.agency-demo .demo-phone-top i {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2.4cqw;
+  width: 13cqw;
+  border-radius: 2rem;
+  background: #111b22;
+}
+.agency-demo .demo-phone-brand {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 3.8cqw;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  padding-top: 1.5cqw;
+}
+.agency-demo .demo-phone-brand > span {
+  color: var(--primary);
+}
+.agency-demo .demo-phone-brand svg {
+  width: 3cqw;
+  height: 3cqw;
+  margin-left: auto;
+  color: var(--primary);
+}
+.agency-demo .demo-phone-subtitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.05cqw;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  padding-block: 1.2cqw 2cqw;
+  color: #53616a;
+}
+.agency-demo .demo-phone-subtitle > span {
+  padding: 0.4cqw;
+  border: 1px solid #c8dce7;
+  border-radius: 2px;
+  font-size: 0.85cqw;
+}
+.agency-demo .demo-phone-cover {
+  position: relative;
+  height: 44%;
+  flex-shrink: 0;
+  border-radius: 0.75cqw;
+  overflow: hidden;
+}
+.agency-demo .demo-phone-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.agency-demo .demo-phone-cover > div {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5cqw 1.5cqw 1.5cqw;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.3cqw;
+  background: linear-gradient(transparent, #000b);
+}
+.agency-demo .demo-phone-cover svg {
+  height: 3cqw;
+  width: 3cqw;
+}
+.agency-demo .demo-phone-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 0.5cqw;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.5cqw;
+  overflow: hidden;
+}
+.agency-demo .demo-phone-gallery img {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.agency-demo .demo-phone-gallery img:first-child {
+  object-position: center 60%;
+}
+.agency-demo .demo-phone-bottom {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 1.5cqw;
+  font-size: 1.05cqw;
+  font-weight: 600;
+  color: #53616a;
+}
+.agency-demo .demo-collage-note {
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  position: absolute;
+  z-index: 4;
+  background: #fff;
+  padding: 2.1cqw 2.2cqw;
+  border: 1px solid var(--border);
+  border-radius: 1.2cqw;
+  box-shadow: 0 1.5cqw 3cqw -2cqw #17364b66;
+  font-size: 1.15cqw;
+  color: #586771;
+}
+.agency-demo .demo-collage-note strong {
+  display: block;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 2.2cqw;
+  letter-spacing: -0.035em;
+  margin-top: 0.5cqw;
+}
+.agency-demo .demo-collage-note > svg {
+  width: 3.2cqw;
+  height: 3.2cqw;
+  color: var(--primary);
+}
+.agency-demo .demo-collage-note-top {
+  top: 6%;
+  right: -1%;
+  transform: rotate(-3deg);
+}
+.agency-demo .demo-collage-note-bottom {
+  right: -2%;
+  bottom: 4%;
+  transform: rotate(2deg);
+}
+.agency-demo .demo-collage-check {
+  height: 5cqw;
+  width: 5cqw;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+}
+.agency-demo .demo-collage-check svg {
+  height: 3cqw;
+  width: 3cqw;
+}
+.agency-demo .demo-hero-scribble {
+  position: absolute;
+  width: 35%;
+  height: 35%;
+  left: 1%;
+  top: 28%;
+  z-index: 0;
+  stroke: var(--primary);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.agency-demo .demo-hero-star {
+  position: absolute;
+  width: 8%;
+  height: 8%;
+  top: 0;
+  left: 15%;
+  transform: rotate(-10deg);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.agency-demo .demo-collage-caption {
+  font-size: 0.625rem;
+  color: #65717a;
+  line-height: 1.8;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+.agency-demo .demo-collage-caption a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: inherit;
+}
+@media (max-width: 1023px) and (min-width: 768px) {
+  .agency-demo .demo-hero .display {
+    font-size: 7.4vw;
+  }
+  .agency-demo .demo-hero-grid {
+    min-height: 30rem;
+    gap: 1.5rem;
+  }
+  .agency-demo .demo-hero .lead {
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 767px) {
+  .agency-demo .demo-hero-grid {
+    min-height: 0;
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+  .agency-demo .demo-hero-collage {
+    width: min(100%, 34rem);
+    justify-self: center;
+  }
+  .agency-demo .demo-hero-stage {
+    aspect-ratio: 1.05;
   }
 }
