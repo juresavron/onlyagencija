@@ -1,7 +1,8 @@
 /* Onlyworld blue remains primary. Pink gives section labels and decorative
    details a visible accent; typography and controls stay shared. */
 .onlyworld-agency {
-  --primary: oklch(0.710789 0.149191 234.220658);
+  --agency-brand-blue: #00aff0;
+  --primary: var(--agency-brand-blue);
   --primary-hover: oklch(0.66 0.149191 234.220658);
   --primary-soft: color-mix(in oklab, var(--primary) 9%, var(--background));
   --primary-foreground: oklch(0.18 0.01 240);
