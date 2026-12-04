@@ -34,7 +34,9 @@ export default function DemoFrame({
       </a>
       <div className="demo-notice">
         <span>DESIGN DEMO</span>
-        <p>Reviews, case study and team presentation are illustrative.</p>
+        <p>
+          Press, reviews, work samples and team presentation are illustrative.
+        </p>
         <a href="/demo#demo-notes">
           About the sample content <ArrowUpRight size={13} aria-hidden />
         </a>

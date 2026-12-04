@@ -46,3 +46,7 @@ PR #2, `Restore agreed photographic design and pink accents`, restores a large p
 7. The private Worker credential and a successful, cleaned-up end-to-end application/photo test.
 
 This is a design and usability review, not a measured conversion study. No conversion uplift is claimed.
+
+## Follow-up: evidence and photography
+
+See `TRUST_COMPONENT_AUDIT.md` for the prioritised follow-up review. The case-study placeholder is now an interactive illustrative work sample. A Featured at layout uses explicit publication-logo placeholders, not actual media endorsements. A sourced fashion portrait replaces the demo hero. Commercial boundaries use concise expandable disclosures. None of these changes establishes real reviews, staff or coverage.

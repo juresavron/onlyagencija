@@ -7,7 +7,6 @@ import {
   ChevronDown,
   ClipboardCheck,
   FileText,
-  MessageCircle,
   Quote,
   ShieldCheck,
   Sparkles,
@@ -15,6 +14,7 @@ import {
 import { services, faqs } from "../content";
 import { agencyMarkets } from "../markets";
 import DemoFrame from "./DemoFrame";
+import DemoWorkSample from "./DemoWorkSample";
 
 const serviceExamples = [
   {
@@ -234,18 +234,53 @@ export default function DemoSite() {
             </div>
             <figure className="demo-hero-visual">
               <img
-                src="/agency/photos/creator-studio.webp"
-                alt="Illustrative creative portrait with a studio ring light"
-                width="1200"
-                height="864"
+                src="/agency/photos/editorial-fashion.jpg"
+                alt="Editorial stock portrait of a woman in a black evening dress; not an agency client"
+                width="1400"
+                height="2097"
                 fetchPriority="high"
               />
-              <div className="demo-image-caption">
-                <span>Studio portrait</span>
-                <span>Illustrative photography · not a client</span>
-              </div>
+              <figcaption className="demo-image-caption">
+                <span>In your element.</span>
+                <span>
+                  Stock photograph · not a client ·{" "}
+                  <a
+                    href="https://unsplash.com/photos/a-woman-in-a-black-dress-posing-for-a-picture-aHJ0hciTzG4"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Simone Perrone ↗
+                  </a>
+                </span>
+              </figcaption>
             </figure>
           </div>
+        </div>
+      </section>
+
+      <section className="demo-press" aria-labelledby="demo-press-title">
+        <div className="demo-container">
+          <div className="demo-press-label">
+            <h2 id="demo-press-title">Featured at</h2>
+            <span>Layout preview · no press endorsements claimed</span>
+          </div>
+          <ul
+            className="demo-press-logos"
+            aria-label="Placeholder publication logos"
+          >
+            <li className="demo-press-logo-one">
+              PUBLICATION<span>LOGO PLACEHOLDER</span>
+            </li>
+            <li className="demo-press-logo-two">
+              Media outlet<span>LOGO PLACEHOLDER</span>
+            </li>
+            <li className="demo-press-logo-three">
+              THE MAGAZINE<span>LOGO PLACEHOLDER</span>
+            </li>
+            <li className="demo-press-logo-four">
+              Creator Press<span>LOGO PLACEHOLDER</span>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -293,47 +328,7 @@ export default function DemoSite() {
         </div>
       </section>
 
-      <section
-        className="demo-section demo-case"
-        aria-labelledby="demo-case-title"
-      >
-        <div className="demo-container demo-case-grid">
-          <figure className="demo-case-image">
-            <img
-              src="/agency/photos/portrait-sunlight.webp"
-              alt="Illustrative outdoor creative portrait; not the subject of a client case study"
-              width="1200"
-              height="800"
-              loading="lazy"
-            />
-            <figcaption>Illustrative photography · not a client</figcaption>
-          </figure>
-          <div>
-            <p className="eyebrow">Illustrative case study</p>
-            <h2 className="h2" id="demo-case-title">
-              A week of content, planned.
-            </h2>
-            <dl className="demo-case-steps">
-              <div>
-                <dt>Before</dt>
-                <dd>Ideas in notes. No weekly publishing plan.</dd>
-              </div>
-              <div>
-                <dt>Work</dt>
-                <dd>
-                  Choose themes and assign drafting, approval and posting.
-                </dd>
-              </div>
-              <div>
-                <dt>Deliverables</dt>
-                <dd>
-                  A weekly calendar, shoot briefs and an approval checklist.
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
+      <DemoWorkSample />
 
       <section
         className="demo-section demo-approach"
@@ -341,36 +336,40 @@ export default function DemoSite() {
         aria-labelledby="demo-approach-title"
       >
         <div className="demo-container">
-          <DemoSectionHeading
-            eyebrow="A partnership with clear edges"
-            title="How we work"
-            id="demo-approach-title"
-          />
-          <div className="demo-principles">
-            <article>
-              <ShieldCheck size={24} aria-hidden />
-              <h3 className="h3">Ownership stays with you.</h3>
-              <p className="copy">
-                Your accounts and content remain yours. Access is tied to the
-                tasks you agree, with a clear way to remove it.
-              </p>
-            </article>
-            <article>
-              <ClipboardCheck size={24} aria-hidden />
-              <h3 className="h3">The scope is written down.</h3>
-              <p className="copy">
-                Deliverables, responsibilities, fees and any commission belong
-                in the proposal before you decide.
-              </p>
-            </article>
-            <article>
-              <MessageCircle size={24} aria-hidden />
-              <h3 className="h3">Your boundaries lead.</h3>
-              <p className="copy">
-                Agree the tone, the content and the approval steps. Review
-                proposed changes before they become part of the work.
-              </p>
-            </article>
+          <div className="demo-terms-grid">
+            <DemoSectionHeading
+              eyebrow="Proposed commitments · for review"
+              title="Before you say yes."
+              id="demo-approach-title"
+            />
+            <div className="demo-faq">
+              {[
+                [
+                  "Fees & commission",
+                  "Your proposal should name every fixed fee, the commission basis, platform deductions and any extra costs before you sign.",
+                ],
+                [
+                  "Accounts & payout access",
+                  "Keep account ownership. Agree named permissions and any payout access in writing, using role-based access where supported.",
+                ],
+                [
+                  "Content & boundaries",
+                  "Agree the content, tone and approval steps. Review the final version before publishing, and have a clear route to request changes.",
+                ],
+                [
+                  "Leaving the partnership",
+                  "The agreement should explain the notice period, final charges, file handover and removal of account access.",
+                ],
+              ].map(([title, copy]) => (
+                <details key={title}>
+                  <summary>
+                    {title}
+                    <ChevronDown size={17} aria-hidden />
+                  </summary>
+                  <p className="copy">{copy}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -490,7 +489,8 @@ export default function DemoSite() {
       </section>
 
       <p className="demo-container demo-disclosure" id="demo-notes">
-        Reviews, case study, team roles and founder statement are samples.
+        Press placements, reviews, work samples, team roles and founder
+        statement are illustrative.
       </p>
     </DemoFrame>
   );
