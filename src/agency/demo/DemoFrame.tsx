@@ -1,4 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { demoContextHref } from "./demo-context";
 import { ArrowLeft, ArrowUpRight, Menu, X } from "lucide-react";
 import "../onlyworld.css";
 import "./demo.css";
@@ -25,6 +27,11 @@ export default function DemoFrame({
   children: ReactNode;
   application?: boolean;
 }) {
+  const search = useRouterState({
+    select: (state) => state.location.searchStr,
+  });
+  const homeHref = demoContextHref("/demo", search);
+  const applyHref = demoContextHref("/demo/apply", search);
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
@@ -34,11 +41,9 @@ export default function DemoFrame({
       </a>
       <div className="demo-notice">
         <span>DESIGN DEMO</span>
-        <p>
-          Press, reviews, work samples and team presentation are illustrative.
-        </p>
-        <a href="/demo#demo-notes">
-          About the sample content <ArrowUpRight size={13} aria-hidden />
+        <p>Illustrative content.</p>
+        <a href={`${homeHref}#demo-notes`}>
+          About this demo <ArrowUpRight size={13} aria-hidden />
         </a>
       </div>
       <header
@@ -55,25 +60,29 @@ export default function DemoFrame({
         }}
       >
         <div className="demo-container demo-header-row">
-          <a href="/demo" aria-label="Onlytop Agency demo home">
+          <a href={homeHref} aria-label="Onlytop Agency demo home">
             <DemoWordmark />
           </a>
           {application ? (
-            <a href="/demo" className="demo-back">
-              <ArrowLeft size={16} aria-hidden /> Back to the concept
+            <a href={homeHref} className="demo-back">
+              <ArrowLeft size={16} aria-hidden />
+              <span className="demo-full-label">Back to the concept</span>
+              <span className="demo-compact-label">Back</span>
             </a>
           ) : (
             <>
               <nav className="demo-desktop-nav" aria-label="Demo navigation">
                 {links.map(([label, id]) => (
-                  <a key={id} href={`/demo#${id}`}>
+                  <a key={id} href={`${homeHref}#${id}`}>
                     {label}
                   </a>
                 ))}
               </nav>
               <div className="demo-header-actions">
-                <a href="/demo/apply" className="btn btn-primary">
-                  Find your fit <ArrowUpRight size={16} aria-hidden />
+                <a href={applyHref} className="btn btn-primary">
+                  <span className="demo-full-label">Find your fit</span>
+                  <span className="demo-compact-label">Apply</span>
+                  <ArrowUpRight size={16} aria-hidden />
                 </a>
                 <button
                   ref={toggle}
@@ -100,7 +109,11 @@ export default function DemoFrame({
             aria-label="Mobile demo navigation"
           >
             {links.map(([label, id]) => (
-              <a key={id} href={`/demo#${id}`} onClick={() => setOpen(false)}>
+              <a
+                key={id}
+                href={`${homeHref}#${id}`}
+                onClick={() => setOpen(false)}
+              >
                 {label}
                 <ArrowUpRight size={16} aria-hidden />
               </a>

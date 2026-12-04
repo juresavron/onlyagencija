@@ -1,4 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { demoContextHref } from "./demo-context";
 import {
   ArrowDown,
   ArrowRight,
@@ -102,6 +104,9 @@ function DemoSectionHeading({
 }
 
 function Services() {
+  const search = useRouterState({
+    select: (state) => state.location.searchStr,
+  });
   const [selected, setSelected] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const example = serviceExamples[selected];
@@ -135,7 +140,10 @@ function Services() {
             title="Services"
             id="demo-services-title"
           />
-          <a className="demo-text-link" href="/demo/apply">
+          <a
+            className="demo-text-link"
+            href={demoContextHref("/demo/apply", search, services[selected].id)}
+          >
             Build your scope <ArrowUpRight size={16} aria-hidden />
           </a>
         </div>
@@ -201,6 +209,10 @@ function Services() {
 }
 
 export default function DemoSite() {
+  const search = useRouterState({
+    select: (state) => state.location.searchStr,
+  });
+  const applyHref = demoContextHref("/demo/apply", search);
   return (
     <DemoFrame>
       <section className="demo-hero" aria-labelledby="demo-title">
@@ -226,7 +238,7 @@ export default function DemoSite() {
                 responsibilities and you in control.
               </p>
               <div className="demo-actions">
-                <a className="btn btn-primary btn-lg" href="/demo/apply">
+                <a className="btn btn-primary btn-lg" href={applyHref}>
                   Explore your fit <ArrowUpRight size={17} aria-hidden />
                 </a>
                 <a href="#services" className="demo-text-link">
@@ -467,7 +479,7 @@ export default function DemoSite() {
         <p className="eyebrow">A conversation before a commitment</p>
         <h2 className="h2">Tell us what you need.</h2>
 
-        <a href="/demo/apply" className="btn btn-lg">
+        <a href={applyHref} className="btn btn-lg">
           Preview your enquiry <ArrowUpRight size={18} aria-hidden />
         </a>
         <span>Demo journey · no application is sent</span>

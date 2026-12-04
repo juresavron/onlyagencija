@@ -18,3 +18,5 @@ Read `docs/DESIGN_LANGUAGE.md` before changing agency interfaces.
 - The inherited `fans-network` Wrangler identity and deployment workflow belong to the template. Do not use them to deploy Onlyagencija or its purchased domains. Configure a separate deployment target, domain routing, and durable application storage first.
 
 - Visual inspiration is the two agency recordings (TDM and Creators Inc). The restaurant recording was withdrawn by the user; do not use it as design or content guidance. Agency services, responsibilities, plan selection and application pages should feel cohesive with those two agency references.
+
+- Responsive demo polish: headline size follows its own column through cqw so it cannot collide with the collage on wide displays. Keep compact header labels under 375px and omit miniature collage callouts on small phones. Enquiries use one focused card with name/email and optional profile/goals; market selection is removed and validated page/domain context is carried automatically. Unknown global context stays unknown. The demo remains in-memory only. All checked boxes and selected controls use brand-blue fill and white ticks/labels.

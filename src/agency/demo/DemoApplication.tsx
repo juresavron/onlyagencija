@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
@@ -6,11 +7,14 @@ import {
   CheckCircle2,
   ShieldCheck,
 } from "lucide-react";
-import { agencyMarkets } from "../markets";
-import { services } from "../content";
+import { FormField } from "@/components/FormField";
 import DemoFrame from "./DemoFrame";
+import { demoContextHref, inferDemoMarket } from "./demo-context";
 
 export default function DemoApplication() {
+  const search = useRouterState({
+    select: (state) => state.location.searchStr,
+  });
   const [ready, setReady] = useState(false);
   const [step, setStep] = useState<"details" | "review" | "complete">(
     "details",
@@ -18,82 +22,66 @@ export default function DemoApplication() {
   const [values, setValues] = useState({
     name: "",
     email: "",
-    market: "",
+    profile: "",
     message: "",
   });
-  const [selected, setSelected] = useState<string[]>([]);
-  const [understood, setUnderstood] = useState(false);
+  const [marketContext, setMarketContext] = useState<string>();
   const heading = useRef<HTMLHeadingElement>(null);
+  const previousStep = useRef(step);
+  const homeHref = demoContextHref(
+    "/demo",
+    marketContext ? `?market=${marketContext}` : search,
+  );
   useEffect(() => {
+    setMarketContext(
+      inferDemoMarket(search, window.location.hostname, document.referrer)?.id,
+    );
     setReady(true);
-  }, []);
+  }, [search]);
   useEffect(() => {
-    if (step !== "details") heading.current?.focus();
+    if (previousStep.current !== step) {
+      heading.current?.focus();
+      previousStep.current = step;
+    }
   }, [step]);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (step === "details") setStep("review");
-    else if (understood) setStep("complete");
+    setStep(step === "details" ? "review" : "complete");
   }
   return (
     <DemoFrame application>
-      <div className="demo-container demo-application-layout">
-        <aside className="demo-application-intro">
-          <p className="eyebrow">A conversation before a commitment</p>
-          <h1 className="h1">
-            Find the right
-            <br />
-            kind of support.
-          </h1>
-          <p className="copy">
-            Start with where you are and what you want help with. Review
-            everything before you send.
-          </p>
-          <ol>
-            <li>
-              <span>01</span>
-              <div>
-                <strong>Share your starting point</strong>
-                <p>Name, email, market and the work you need.</p>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <strong>Review the details</strong>
-                <p>Check your answers and make changes.</p>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <strong>Start a conversation</strong>
-                <p>
-                  The final service would review fit before proposing a scope.
-                </p>
-              </div>
-            </li>
-          </ol>
-          <div className="demo-application-privacy">
-            <ShieldCheck size={19} aria-hidden />
-            <p>
-              This is an interactive design preview. Use sample details. Nothing
-              is sent to the agency or saved in a database.
-            </p>
-          </div>
-        </aside>
+      <div className="demo-container demo-enquiry-page">
         <section
-          className="demo-application-card"
+          className="demo-enquiry-card"
           aria-labelledby="demo-application-title"
         >
-          {step !== "complete" && (
-            <ol
-              className="demo-application-progress"
-              aria-label="Application steps"
+          <div className="demo-enquiry-heading">
+            <p className="eyebrow">Onlytop Agency / Creator enquiries</p>
+            <h1
+              className="h1"
+              id="demo-application-title"
+              tabIndex={-1}
+              ref={heading}
             >
+              {step === "details"
+                ? "Let’s talk about you."
+                : step === "review"
+                  ? "Everything look right?"
+                  : "Preview complete."}
+            </h1>
+            <p className="copy">
+              {step === "details"
+                ? "A few details to start a conversation. No commitment."
+                : step === "review"
+                  ? "Check your details before the final step."
+                  : "This is how the confirmation will look."}
+            </p>
+          </div>
+          {step !== "complete" && (
+            <ol className="demo-enquiry-progress" aria-label="Enquiry steps">
               <li aria-current={step === "details" ? "step" : undefined}>
                 <span>
-                  {step === "review" ? <Check size={13} aria-hidden /> : "1"}
+                  {step === "review" ? <Check size={14} aria-hidden /> : "1"}
                 </span>
                 Your details
               </li>
@@ -102,112 +90,73 @@ export default function DemoApplication() {
               </li>
             </ol>
           )}
-          <h2
-            className="h2"
-            tabIndex={-1}
-            ref={heading}
-            id="demo-application-title"
-          >
-            {step === "details"
-              ? "Tell us a little about you."
-              : step === "review"
-                ? "Everything look right?"
-                : "Preview complete."}
-          </h2>
           {step === "complete" ? (
-            <div className="demo-application-complete">
-              <CheckCircle2 size={42} aria-hidden />
-              <p className="lead">No application was sent.</p>
+            <div className="demo-enquiry-complete">
+              <CheckCircle2 size={44} aria-hidden />
+              <h2 className="h3">No enquiry was sent.</h2>
               <p className="copy">
-                This demonstrates the confirmation step. No reference number,
-                follow-up or management agreement has been created.
+                This preview keeps your details only while this page is open.
               </p>
-              <a href="/demo" className="btn btn-primary">
-                Back to the website concept <ArrowRight size={16} aria-hidden />
+              <a href={homeHref} className="btn btn-primary">
+                Back to the website <ArrowRight size={16} aria-hidden />
               </a>
             </div>
           ) : !ready ? (
-            <p className="copy">Loading the interactive preview…</p>
+            <p className="copy demo-enquiry-loading">Preparing the preview…</p>
           ) : (
-            <form onSubmit={submit}>
+            <form
+              onSubmit={submit}
+              data-market-context={marketContext}
+              className="demo-enquiry-form"
+            >
               {step === "details" ? (
                 <>
-                  <p className="copy demo-form-lead">
-                    A few essentials to start. Your goals and profile details
-                    can come later.
-                  </p>
-                  <label className="demo-field">
-                    Name or creator name <span aria-hidden>*</span>
+                  <div className="demo-enquiry-name-email">
+                    <FormField label="Name or creator name">
+                      <input
+                        className="input"
+                        autoComplete="off"
+                        required
+                        minLength={2}
+                        maxLength={100}
+                        value={values.name}
+                        onChange={(event) =>
+                          setValues({ ...values, name: event.target.value })
+                        }
+                        placeholder="Your name"
+                      />
+                    </FormField>
+                    <FormField label="Email address">
+                      <input
+                        className="input"
+                        type="email"
+                        inputMode="email"
+                        autoComplete="off"
+                        required
+                        maxLength={254}
+                        value={values.email}
+                        onChange={(event) =>
+                          setValues({ ...values, email: event.target.value })
+                        }
+                        placeholder="you@example.com"
+                      />
+                    </FormField>
+                  </div>
+                  <FormField label="Profile link (optional)">
                     <input
                       className="input"
+                      type="url"
+                      inputMode="url"
                       autoComplete="off"
-                      required
-                      minLength={2}
-                      maxLength={100}
-                      value={values.name}
+                      maxLength={500}
+                      value={values.profile}
                       onChange={(event) =>
-                        setValues({ ...values, name: event.target.value })
+                        setValues({ ...values, profile: event.target.value })
                       }
-                      placeholder="e.g. Sample Creator"
+                      placeholder="https://instagram.com/yourname"
                     />
-                  </label>
-                  <label className="demo-field">
-                    Email address <span aria-hidden>*</span>
-                    <input
-                      className="input"
-                      type="email"
-                      autoComplete="off"
-                      required
-                      maxLength={254}
-                      value={values.email}
-                      onChange={(event) =>
-                        setValues({ ...values, email: event.target.value })
-                      }
-                      placeholder="e.g. creator@example.com"
-                    />
-                    <small>Use a sample address for this preview.</small>
-                  </label>
-                  <label className="demo-field">
-                    Your market <span aria-hidden>*</span>
-                    <select
-                      className="select"
-                      required
-                      value={values.market}
-                      onChange={(event) =>
-                        setValues({ ...values, market: event.target.value })
-                      }
-                    >
-                      <option value="">Choose a market</option>
-                      {agencyMarkets.map((market) => (
-                        <option key={market.id} value={market.id}>
-                          {market.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <fieldset className="demo-form-services">
-                    <legend>
-                      What would you like help with? <span>Optional</span>
-                    </legend>
-                    {services.map((service) => (
-                      <label key={service.id}>
-                        <input
-                          type="checkbox"
-                          checked={selected.includes(service.id)}
-                          onChange={() =>
-                            setSelected(
-                              selected.includes(service.id)
-                                ? selected.filter((id) => id !== service.id)
-                                : [...selected, service.id],
-                            )
-                          }
-                        />
-                        <span>{service.title}</span>
-                      </label>
-                    ))}
-                  </fieldset>
-                  <label className="demo-field">
-                    Anything you’d like us to know? <span>Optional</span>
+                  </FormField>
+                  <FormField label="What would you like help with? (optional)">
                     <textarea
                       className="textarea"
                       rows={3}
@@ -216,40 +165,18 @@ export default function DemoApplication() {
                       onChange={(event) =>
                         setValues({ ...values, message: event.target.value })
                       }
-                      placeholder="Your goals, your starting point, or a question."
+                      placeholder="Your goals, a question, or where you’d like more support."
                     />
-                  </label>
-                  <button
-                    type="submit"
-                    className="btn btn-primary demo-form-submit"
-                  >
-                    Review your details <ArrowRight size={16} aria-hidden />
-                  </button>
-                  <p className="caption demo-form-caption">
-                    Demo only · nothing is sent when you continue
-                  </p>
+                  </FormField>
                 </>
               ) : (
                 <>
-                  <p className="copy demo-form-lead">
-                    You can go back and change any answer.
-                  </p>
-                  <dl className="demo-review-details">
+                  <dl className="demo-enquiry-review">
                     {[
                       ["Name", values.name],
                       ["Email", values.email],
-                      [
-                        "Market",
-                        agencyMarkets.find((m) => m.id === values.market)
-                          ?.label,
-                      ],
-                      [
-                        "Support",
-                        selected
-                          .map((id) => services.find((s) => s.id === id)?.title)
-                          .join(", ") || "To discuss",
-                      ],
-                      ["Your note", values.message || "No note added"],
+                      ["Profile", values.profile || "Not added"],
+                      ["Your goals", values.message || "To discuss"],
                     ].map(([label, value]) => (
                       <div key={label}>
                         <dt>{label}</dt>
@@ -259,35 +186,34 @@ export default function DemoApplication() {
                   </dl>
                   <button
                     type="button"
-                    className="demo-text-link"
+                    className="demo-text-link demo-enquiry-edit"
                     onClick={() => setStep("details")}
                   >
-                    <ArrowLeft size={15} aria-hidden /> Edit your details
-                  </button>
-                  <label className="demo-preview-confirmation">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={understood}
-                      onChange={(event) => setUnderstood(event.target.checked)}
-                    />
-                    <span>
-                      I understand this is a design preview and no application
-                      will be sent.
-                    </span>
-                  </label>
-                  <button
-                    type="submit"
-                    className="btn btn-primary demo-form-submit"
-                  >
-                    Preview the confirmation{" "}
-                    <ArrowRight size={16} aria-hidden />
+                    <ArrowLeft size={15} aria-hidden />
+                    Edit your details
                   </button>
                 </>
               )}
+              <div className="demo-enquiry-bottom">
+                <p>
+                  <ShieldCheck size={17} aria-hidden />
+                  <span>
+                    Design preview. Use sample details. Nothing is sent.
+                  </span>
+                </p>
+                <button type="submit" className="btn btn-primary btn-lg">
+                  {step === "details"
+                    ? "Review your enquiry"
+                    : "Preview confirmation"}
+                  <ArrowRight size={17} aria-hidden />
+                </button>
+              </div>
             </form>
           )}
         </section>
+        <p className="demo-enquiry-footnote">
+          Your accounts. Your boundaries. Your decision.
+        </p>
       </div>
     </DemoFrame>
   );

@@ -45,3 +45,11 @@ The latest Creators Inc recording (11:57:21(1)) explicitly requests its hero com
 Anton is supplied by the official Google Fonts CSS endpoint (`https://fonts.googleapis.com/css2?family=Anton&display=swap`), source TTF `https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm0K0.ttf`, converted without design changes to locally hosted WOFF2. Copyright and SIL OFL are retained at `/fonts/Anton-OFL.txt` from `https://raw.githubusercontent.com/google/fonts/main/ofl/anton/OFL.txt`. The font is preloaded only on the demo route.
 
 Hero validation: production build and scoped lint passed; browser checks confirmed the font and all images loaded, with no page or headline overflow at 320px, 390px, 768px and 1280px. The hero remains decorative and has no simulated analytics or interactive social controls.
+
+## Responsive and enquiry refinement
+
+The hero scales within its column rather than continuing to grow with the viewport once the 80rem container is capped. Gutters and section gaps scale fluidly. Small-phone headers use a compact Apply label and retain the wordmark on one line; the main actions stay together. Miniature collage callouts are omitted below 480px.
+
+The demo enquiry is one focused card: name and email are required; a public profile link and goals are optional. There is no market selector or service checklist. Supported market context survives demo-page/enquiry/back links, country-domain entry or a recognised source page. A global entry stays unclassified. Review preserves details and editing returns keyboard focus to the heading. No enquiry is sent or saved. Checkbox fill, ticks and selected controls use the exact blue/white combination.
+
+Shared demo tokens now govern body/label/supporting typography, section titles, gutters, grid gaps, card padding/radius and control height. Primary controls and fields use 48px height; input text is 16px. See `RESPONSIVE_REVIEW.md` for measured checks and enquiry context behavior.
