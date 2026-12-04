@@ -1,0 +1,39 @@
+# Onlytop Agency — Onlyworld design structure
+
+Use Onlyworld's actual components and styles as the foundation, while giving the homepage an agency-specific photographic layout inspired by the supplied recordings. The user approved the clean foundation but asked for more agency character. The earlier custom editorial design is superseded. `/workspace/onlyworld` is the reference checkout; the shared components and `src/styles.css` in this application retain that source system.
+
+## Use the source components
+
+- `Section` and `SectionHeader` from `src/components/Section.tsx` provide the original centered headings, fading dividers, `max-w-7xl` containers, and section spacing.
+- `PageHeader` supplies the original centered country/directory page title and breadcrumbs.
+- `FormField` and the original `.input`, `.select`, `.textarea`, `.field-label`, and `.field-error` classes supply the application form.
+- The homepage hero adapts the source type scale and actions into a clean split layout with one real editorial photograph. Keep the application action prominent and avoid layered collage or decorative claims.
+- Services use compact output-led rows and the source bordered surfaces and type scale. One clearly labeled illustrative scope sample makes the work concrete. Avoid repeating large stock-photo cards.
+- The application panel follows `components/home/HomeCta.tsx`; FAQs follow the original `routes/faq.tsx` native details/summary treatment.
+- `src/agency/AgencyFrame.tsx` adapts `SiteHeader` and `SiteFooter` with agency-specific English copy and links. The sticky header and accessible mobile menu are retained; footer content is compact and /apply has a quiet task-focused shell. The wrapper supplies English context and avoids directory data queries.
+
+## Styling rules
+
+Keep self-hosted Space Grotesk and Inter, standard widths, responsive grids, rounded cards, pill buttons, focus states and motion tokens. The current brand color is the exact Onlytop wordmark blue, **#00AFF0**. Use this same token for actions, highlights, rules, borders and tinted surfaces. The earlier dark teal heading/label substitution and pink decorations are superseded. Small copy stays neutral ink for contrast; the hero uses a blue underline beneath ink lettering. Keep surfaces white or pale blue. Apply agency accents inside `.onlyworld-agency`, keeping the underlying Onlyworld stylesheet and legacy pages intact. Reuse `.display`, `.h1`, `.h2`, `.h3`, `.lead`, `.copy`, `.caption`, `.eyebrow`, `.microlabel`, `.card-base`, `.card-hover`, `.btn`, `.chip`, and `.rule-fade`.
+
+`src/agency/onlyworld.css` holds the single brand-blue token, dark readable text on blue buttons, neutral small text, visible focus rings and 44px controls. Legacy accent-token names resolve to that same blue or neutral ink. Soft backgrounds and hover states follow the primary blue. The homepage pairs a concise three-line headline with a balanced creative portrait, a slim service strip, compact service cards and a blue closing panel. Keep its illustrative photography disclosure and avoid the generic laptop hero.
+
+The rejected ivory/cobalt Studio Standard, serif accents, tilted imagery, photo collage, oversized asymmetric hero and dark editorial panels must not return to agency pages. Old files such as `src/design-system/tokens.css`, `components.tsx`, and `showcase.css` are inactive legacy experiments. `/design-language` now demonstrates the actual Onlyworld classes and shared components.
+
+## Content and markets
+
+Keep the agency's services, process, FAQs and application workflow. Support exactly Argentina, Spain, Ukraine, Romania, Portugal, Poland, Greece and the United Kingdom through `src/agency/markets.ts`; Germany is excluded. Do not fabricate clients, creator profiles, testimonials, earnings or results.
+
+No AI-generated imagery. The homepage uses real illustrative photographs with provenance in `PHOTO_CREDITS.md`; retain notices and do not imply pictured people are clients or staff. The references contribute split imagery, service clarity and creator-focused storytelling, not their logos, people, testimonials or performance claims.
+
+## Functionality
+
+The homepage is `/`, agency market pages are `/markets/$market`, and the eight-market directory starts at `/directory`. Country directories are `/directory/$market`. Empty directories remain honest until actual profiles are published.
+
+Applications continue to save through `POST /api/applications` on the Cloud development machine. Email is deferred. Production needs a durable application store before public launch; see `DEVELOPMENT.md`. Styling changes must preserve validation, country prefill, error messages, consent, reference numbers and private storage behavior.
+
+## Agency information architecture
+
+Use only the two agency recordings (TDM and Creators Inc) for inspiration; the user explicitly withdrew the restaurant reference. TDM contributes service clarity, partnership responsibilities and an application journey. Creators Inc contributes creator imagery, editorial section rhythm and visual service presentation. Keep those ideas within the existing fonts, palette, controls and responsive foundations.
+
+The approved audit is implemented as six homepage sections: offer, concrete services, illustrative scope, responsibilities/process, markets/essential FAQs, and a closing application CTA. The application has two screens: Your application and Review & send. Optional profile/photo details stay inside the first screen; draft reconciliation and a minimal receipt support continuity. Service, country and directory context carry into an editable brief. Services, approach, market hub and country pages follow the same compact structure. The homepage has no embedded wizard or support planner.

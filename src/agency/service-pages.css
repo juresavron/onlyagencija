@@ -1,0 +1,128 @@
+/* Service layouts use Onlyworld type, colors, controls and spacing. */
+.onlyworld-agency .service-options {
+  border-block: 1px solid var(--border);
+}
+.onlyworld-agency .service-option {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+.onlyworld-agency .service-option + .service-option {
+  border-top: 1px solid var(--border);
+}
+.onlyworld-agency .service-option > .btn {
+  grid-column: 2;
+  justify-self: start;
+}
+.onlyworld-agency .service-option > .eyebrow {
+  padding-top: 0.3rem;
+}
+.onlyworld-agency .service-output-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.onlyworld-agency .service-output-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.onlyworld-agency .service-output-list svg {
+  margin-top: 0.2rem;
+}
+.onlyworld-agency .service-agreement-note {
+  border-left: 2px solid var(--agency-pink);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+}
+.onlyworld-agency .service-detail-grid,
+.onlyworld-agency .service-role-grid {
+  display: grid;
+  gap: 2rem;
+}
+.onlyworld-agency .service-detail-grid > *,
+.onlyworld-agency .service-role-grid > * {
+  min-width: 0;
+}
+.onlyworld-agency .service-detail-outputs {
+  padding: 0;
+  list-style: none;
+}
+.onlyworld-agency .service-detail-outputs li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.onlyworld-agency .service-detail-outputs .eyebrow {
+  padding-top: 0.25rem;
+}
+.onlyworld-agency .service-scope-example {
+  align-self: start;
+  padding: 1.5rem;
+  border-top: 2px solid var(--agency-pink);
+  background: color-mix(in oklab, var(--primary-soft) 45%, var(--card));
+}
+.onlyworld-agency .service-scope-example-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.onlyworld-agency .service-sample-rows > div {
+  border-top: 1px solid var(--border);
+  padding-block: 1rem;
+}
+.onlyworld-agency .service-sample-rows dt {
+  margin-bottom: 0.375rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.onlyworld-agency .service-sample-rows dd {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.onlyworld-agency .service-role-grid {
+  border-block: 1px solid var(--border);
+  padding-block: 1.5rem;
+}
+.onlyworld-agency .service-related {
+  display: grid;
+  gap: 0.875rem;
+}
+.onlyworld-agency .service-page-cta {
+  background: var(--primary-soft);
+}
+@media (min-width: 48rem) {
+  .onlyworld-agency .service-option {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1.5rem;
+    padding-block: 1.75rem;
+  }
+  .onlyworld-agency .service-option > .btn {
+    grid-column: 3;
+  }
+  .onlyworld-agency .service-option .service-output-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .onlyworld-agency .service-detail-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.5rem;
+  }
+  .onlyworld-agency .service-role-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .onlyworld-agency .service-scope-example {
+    padding: 1.75rem;
+  }
+}

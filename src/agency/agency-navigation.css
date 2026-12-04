@@ -1,0 +1,96 @@
+/* The source header adapts to narrow screens and enlarged text. The menu is
+   nonmodal: Escape returns focus to its toggle; focus leaving closes it. */
+.onlyworld-agency .agency-header {
+  display: flex;
+  flex-direction: column;
+  max-height: 100dvh;
+}
+.onlyworld-agency .agency-header-row {
+  container-type: inline-size;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  width: 100%;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+}
+.onlyworld-agency .agency-header-brand {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency .agency-header-actions {
+  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
+}
+.onlyworld-agency .agency-header-desktop-nav,
+.onlyworld-agency .agency-header-apply-long {
+  display: none;
+}
+.onlyworld-agency .agency-header-desktop-nav {
+  margin-inline: auto;
+}
+.onlyworld-agency .agency-header-menu-toggle,
+.onlyworld-agency .agency-header-apply-short {
+  display: inline-flex;
+}
+.onlyworld-agency .agency-header-mobile-panel {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* rem follows the reader's text size, switching to the disclosure before text
+   enlargement can collide with desktop navigation. */
+@container (min-width: 60rem) {
+  .onlyworld-agency .agency-header-desktop-nav {
+    display: flex;
+  }
+  .onlyworld-agency .agency-header-menu-toggle,
+  .onlyworld-agency .agency-header-apply-short {
+    display: none;
+  }
+  .onlyworld-agency .agency-header-apply-long {
+    display: inline;
+  }
+}
+.onlyworld-agency .agency-application-header-row {
+  flex-wrap: wrap;
+}
+.onlyworld-agency .agency-back-link {
+  max-width: 100%;
+}
+.onlyworld-agency .agency-footer-links,
+.onlyworld-agency .agency-footer-legal {
+  min-width: 0;
+}
+.onlyworld-agency .agency-footer a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency.agency-application-shell {
+  display: flex;
+  flex-direction: column;
+}
+.onlyworld-agency.agency-application-shell > main {
+  flex: 1;
+}
+@media (max-width: 39.999rem) {
+  .onlyworld-agency .agency-footer-top {
+    gap: 1rem;
+  }
+  .onlyworld-agency .agency-footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    column-gap: 1.5rem;
+  }
+  .onlyworld-agency .agency-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .onlyworld-agency .agency-application-footer .agency-footer-bottom {
+    gap: 0;
+  }
+}

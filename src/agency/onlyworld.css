@@ -1,0 +1,89 @@
+/* One brand blue, sampled from the Onlytop wordmark. Keep small copy in ink
+   rather than introducing a second, teal shade for readable text. */
+.onlyworld-agency {
+  --agency-brand-blue: #00aff0;
+  --primary: var(--agency-brand-blue);
+  --primary-hover: color-mix(in oklab, var(--primary) 88%, var(--foreground));
+  --primary-soft: color-mix(in oklab, var(--primary) 9%, var(--background));
+  --primary-foreground: oklch(0.18 0.01 240);
+  --accent: var(--primary-soft);
+  --accent-foreground: var(--foreground);
+  --ring: var(--foreground);
+  --agency-readable-primary: var(--foreground);
+  --agency-pink: var(--primary);
+  --agency-readable-pink: var(--foreground);
+  --agency-pink-soft: color-mix(
+    in oklab,
+    var(--agency-pink) 18%,
+    var(--background)
+  );
+  --shadow-cta: 0 8px 20px -8px
+    color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.onlyworld-agency .eyebrow-rule::before,
+.onlyworld-agency .eyebrow-rule::after {
+  display: inline-block;
+  vertical-align: middle;
+  background-color: var(--agency-pink);
+}
+.onlyworld-agency .eyebrow-rule {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency .eyebrow-rule::before {
+  margin-right: 0.5rem;
+}
+.onlyworld-agency .eyebrow-rule::after {
+  margin-left: 0.5rem;
+}
+.onlyworld-agency .agency-home-hero-photo .microlabel {
+  color: var(--agency-readable-pink);
+}
+.onlyworld-agency .agency-apply-panel {
+  border-color: color-mix(in oklab, var(--agency-pink) 25%, var(--border));
+}
+.onlyworld-agency .btn {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.onlyworld-agency .btn-icon {
+  min-width: 44px;
+}
+.onlyworld-agency :is(h1, h2, h3, h4, p, li, a, label, .btn) {
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency :is(.input, .select, .textarea) {
+  min-width: 0;
+}
+.onlyworld-agency h1 .text-primary,
+.onlyworld-agency .stat.text-primary,
+.onlyworld-agency .text-primary .stat,
+.onlyworld-agency .h2.text-primary,
+.onlyworld-agency .microlabel.text-primary,
+.onlyworld-agency .eyebrow.text-primary {
+  color: var(--agency-readable-primary);
+}
+.onlyworld-agency h1 .text-primary {
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.12em;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .onlyworld-agency {
+    --agency-readable-primary: var(--foreground);
+    --agency-readable-pink: var(--foreground);
+    --accent-foreground: var(--foreground);
+  }
+}
+.dark .onlyworld-agency {
+  --agency-readable-primary: var(--foreground);
+  --agency-readable-pink: var(--foreground);
+  --accent-foreground: var(--foreground);
+}
+.onlyworld-agency :is(section[id], div[id]) {
+  scroll-margin-top: 6rem;
+}

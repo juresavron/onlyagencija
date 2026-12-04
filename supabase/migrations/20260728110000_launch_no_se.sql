@@ -1,0 +1,25 @@
+-- Launch Norway and Sweden.
+--
+-- Mirrors `live: true` in src/tenants/{no,se}.ts. Both flags have to move
+-- together: the code flag drives the edge pre-live gate (applyPreLiveGate) and
+-- this column drives the admin site switcher and the track-event CORS
+-- allowlist, so a half-flipped country either serves a 503 that the admin
+-- thinks is live, or accepts analytics for a site the edge is still gating.
+--
+-- Gate status at launch (DEPLOY.md §D.7 asks for ≥15 creators across ≥3
+-- cities, native-reviewed pack, translations complete):
+--
+--   no  20 creators, 6 trending, 1 city (Oslo; the rest nationwide).
+--       Short on cities — the same shape Denmark launched with.
+--   se  13 creators, 4 trending, 3 cities (Stockholm, Västerås, Norrköping).
+--       Two under on count — above Spain (14), Croatia (9), Bosnia (4).
+--
+-- Both have complete content packs and complete catalogs (nb, sv — neither
+-- shared with any other tenant, so there is no hreflang cluster and no
+-- duplicate-content sibling to worry about).
+--
+-- Serbia, Australia, Belgium and New Zealand stay pre-live: Serbia has no
+-- registered domain, the other three have empty rosters, and New Zealand's
+-- zone is still on the registrar's nameservers.
+
+update public.sites set is_live = true where id in ('no', 'se');

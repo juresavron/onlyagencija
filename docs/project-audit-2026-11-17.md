@@ -1,0 +1,35 @@
+# OnlyWorld project audit
+
+17 November 2026
+
+The audit covered the shared public templates, tenant URL and indexing rules, admin shell and workflow code, Supabase integration and local database checks, and the Cloudflare release pipeline. Browser checks used GreeceFans demo data in Chromium at 360, 768, and 1440 CSS pixels. The homepage, directory, profile, and admin login were checked at all three widths. The FAQ, promotion page, and missing-page template were also checked at 360px. The signed-in admin workflow was reviewed in code and through tests. The public layout already provides a skip link, localized navigation and tenant branding. The admin already has scoped workflow queues, destructive confirmations and retry states on individual screens.
+
+## Fixed in this pass
+
+| Area | Finding | Change |
+| --- | --- | --- |
+| Public profile | At 360px, the long Greek subscription CTA made the profile grid 461px wide and clipped the subscription card and adjacent content. | Constrained the grid and allowed the subscription labels to wrap in both the card and the floating CTA. |
+| Public navigation | Closing the mobile menu while a link had focus removed that link from the document. Resizing to desktop could leave the document scroll-locked. | Escape returns focus to the trigger. The desktop breakpoint closes the menu and restores scrolling. Short viewports can scroll the menu itself. |
+| Technical SEO | A URL with a combination of www, mixed case, a trailing slash, and an old internal slug could pass through several redirects. | The Worker emits a single 301 to the canonical URL and retains query parameters. Regression tests cover the combined redirect and case-sensitive framework requests. |
+| Admin site scope | The shell could initially render the workspace or appear to select all sites while the site list was still loading or had failed. | The workspace waits for site data. An initial failure shows a retry and the switcher displays its unavailable state. |
+| Admin login | Inputs relied on placeholders for visible labels, errors were silent to assistive technology, and password-reset work showed a sign-in spinner. | Added persistent labels, an alert for errors, and operation-specific progress and recovery feedback. |
+
+## Prioritized follow-up
+
+| Priority | Area | Finding and follow-up | Acceptance check |
+| --- | --- | --- | --- |
+| High | Production indexing | The Worker distinguishes indexable canonical pages from search variants, tracking variants, admin, and preview hosts. The local sitemap returned its expected retryable 503 because the live roster could not be fetched in this environment. Establish sitemap and index coverage across all production tenants. | Run a crawl from production-capable infrastructure, compare sitemap URLs with canonical 200 destinations, and sample noindex and alternate-language reciprocity. Use Search Console to compare submitted, indexed, and excluded URLs by tenant and template. |
+| High | Admin data completeness | Creator inventory and statistics use single Supabase selects. The import queue has a 500-row limit. At the configured API cap, lists or totals can omit older records and operators can miss work. Hosting caps and live row counts need confirmation. | Add deterministic server-side search and pagination with exact totals. Exercise all-sites and individual-site views with records beyond the cap and verify bulk actions act on the intended selection. Apply the same row-cap review to the public roster and sitemap builders. |
+| High | Admin release coverage | Many workflow mutations are covered by PGlite and the layout has focused regressions. Signed-in browser behavior still depends on Supabase auth and real data shape. | Use a seeded staging project to exercise login/recovery, tenant switching, profile creation and editing, submission conversion, order and removal workflows, and permission boundaries. Include desktop and mobile runs with two tenants and both an admin and a regular account. |
+| Medium | Public discovery | Shared route templates and locale catalogs serve the network. The Greek prototype exposes long-label layout risk. Creator detail also renders separate desktop and mobile identity headings, leading to two H1 elements in raw markup. | Validate representative locales across the smallest supported viewport, 200% zoom, and keyboard flows. Consolidate profile identity semantics when revisiting the hero, and test buyer discovery and creator submission with real tenant data. |
+| Medium | Editorial SEO | Country-specific metadata, profile evidence checks, and generated schema already exist. The older remediation document identifies biographies and source records requiring human review. | Review high-impression profiles and city/category pages first. Add sourced local detail and record identity, location, price, or trial evidence where verifiable. Use Search Console impressions and indexing data to prioritize; monitor thin and duplicate landing pages separately. |
+| Medium | Performance | Local browser layout checks and a successful Worker build establish renderability. Public performance varies with production images, cache behavior, and network conditions. | Measure production LCP, INP, and CLS by template and market. Start with homepage, directory, and profile on mobile. Measure image byte size, cache hit rate, and the trade-off from geography-specific HTML cache keys before changing the rendering or tracking design. |
+| Medium | Admin workflow design | The overview, messages, removals and orders share related workflows, but the creator inventory keeps search and filter choice in component state. | Make creator view filters shareable and restore them on return from editing. Validate the task path from each overview count to a matching filtered queue, including zero, loading, error, and stale states. |
+| Medium | Engineering quality | The repository lint command already reports formatting errors and a Supabase function rule violation. The deployment runbook also references an old branch and an earlier site-switcher location. | Clean up existing lint failures in a dedicated change and add lint to CI. Update the runbook against the current main-branch deployment and test it on a fresh environment. |
+
+## Evidence and limits
+
+- Local route checks exercised canonical and robots metadata, filtered search, a valid source-tracking variant, robots.txt, llms.txt, the missing-page status, admin indexing protection, and the sitemap failure response.
+- Public live requests for GreeceFans, ItaliaFans, and UK Fans were blocked by the cloud egress proxy. Search Console, production metrics, authenticated admin data, and hosted Supabase behavior remain unverified.
+- The automated checks cover the shared tenant configuration and release build. Visual findings apply to the rendered GreeceFans demo sample.
+- The final offline test run passed 661 tests across 55 files. Two live-data tests skipped. TypeScript, the PGlite workflow script, and the Cloudflare Worker build passed.

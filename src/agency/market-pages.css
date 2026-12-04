@@ -1,0 +1,56 @@
+/* Country pages share Onlyworld's centered titles, standard cards and controls. */
+.onlyworld-agency .agency-market-grid a,
+.onlyworld-agency .agency-market-service a {
+  text-decoration: none;
+}
+.onlyworld-agency .agency-market-card,
+.onlyworld-agency .agency-market-service,
+.onlyworld-agency .agency-market-service-link {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency .agency-market-intro > header {
+  margin-bottom: 0;
+}
+.onlyworld-agency .agency-market-services > .section {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+.onlyworld-agency .agency-market-switcher {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--border);
+}
+.onlyworld-agency .agency-market-search-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.onlyworld-agency #creator-search::-webkit-search-cancel-button {
+  display: none;
+}
+.onlyworld-agency .agency-directory-support-link a {
+  text-wrap: balance;
+}
+@media (max-width: 39.999rem) {
+  .onlyworld-agency .agency-market-search-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .onlyworld-agency .agency-market-services > .section {
+    padding-block: 2rem;
+  }
+}
+/* Country names must wrap rather than push a chip beyond a 200% text viewport. */
+.onlyworld-agency .agency-market-switcher li {
+  min-width: 0;
+  max-width: 100%;
+}
+.onlyworld-agency .agency-market-switcher .chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
