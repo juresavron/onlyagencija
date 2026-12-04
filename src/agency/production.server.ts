@@ -1,4 +1,5 @@
 import { isAgencyPath } from "./identity";
+import { countryAgencyRedirect, resolveAgencyHost } from "./hosts";
 
 /** Only this dedicated Worker opts in; the reference network stays unchanged. */
 export function isAgencyDeployment(env: unknown): boolean {
@@ -9,11 +10,7 @@ export function isAgencyDeployment(env: unknown): boolean {
 }
 
 export function isAgencyProductionHost(hostname: string): boolean {
-  return (
-    /^onlytop-agency\.[a-z0-9-]+\.workers\.dev$/i.test(hostname) ||
-    hostname === "localhost" ||
-    hostname === "127.0.0.1"
-  );
+  return !!resolveAgencyHost(hostname);
 }
 
 function shield(response: Response): Response {
@@ -35,13 +32,28 @@ function notFound(): Response {
 }
 
 /** Keep the template's APIs, admin, crawlers and tenant canonicalization out
- * of the agency deployment. Custom domains are deliberately not attached yet. */
+ * of the dedicated deployment. Country hosts expose only their own agency home. */
 export async function serveAgencyRequest(
   request: Request,
   render: (request: Request) => Response | Promise<Response>,
 ): Promise<Response> {
   const url = new URL(request.url);
-  if (!isAgencyProductionHost(url.hostname)) return shield(notFound());
+  const host = resolveAgencyHost(url.hostname);
+  if (!host) return shield(notFound());
+  if (host.kind === "country") {
+    if (url.pathname.startsWith("/api/")) return shield(notFound());
+    if (!["GET", "HEAD"].includes(request.method))
+      return shield(
+        new Response(null, { status: 405, headers: { allow: "GET, HEAD" } }),
+      );
+    if (url.hostname !== host.canonicalHostname) {
+      url.hostname = host.canonicalHostname;
+      url.protocol = "https:";
+      return shield(
+        new Response(null, { status: 301, headers: { location: url.href } }),
+      );
+    }
+  }
 
   if (url.pathname === "/api/applications") {
     if (!["GET", "POST"].includes(request.method))
@@ -72,7 +84,9 @@ export async function serveAgencyRequest(
       break;
     case "/llms.txt":
       machine = new Response(
-        "# Onlytop Agency\n\nCreator strategy, content planning, community and operations support. This initial workers.dev release is not intended for indexing.\n",
+        host.kind === "country"
+          ? `# Onlytop Agency / ${host.market.label}\n\nCreator agency support in ${host.market.label}. This initial country release is not intended for indexing.\n`
+          : "# Onlytop Agency\n\nCreator strategy, content planning, community and operations support. This initial workers.dev release is not intended for indexing.\n",
         {
           headers: { "content-type": "text/plain; charset=utf-8" },
         },
@@ -80,7 +94,10 @@ export async function serveAgencyRequest(
       break;
     case "/site.webmanifest":
       machine = Response.json({
-        name: "Onlytop Agency",
+        name:
+          host.kind === "country"
+            ? `Onlytop Agency · ${host.market.label}`
+            : "Onlytop Agency",
         short_name: "Onlytop",
         start_url: "/",
         display: "browser",
@@ -97,6 +114,28 @@ export async function serveAgencyRequest(
       });
   }
   if (machine) return shield(machine);
+  if (host.kind === "country") {
+    const clean = url.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+    if (clean === `/markets/${host.market.id}`) {
+      url.pathname = "/";
+      url.protocol = "https:";
+      return shield(
+        new Response(null, { status: 301, headers: { location: url.href } }),
+      );
+    }
+    const isAsset = /^\/(?:assets|fonts|agency)\//.test(url.pathname);
+    if (url.pathname !== "/" && !isAsset) {
+      const target = countryAgencyRedirect(url, host.market);
+      return shield(
+        target
+          ? new Response(null, {
+              status: 302,
+              headers: { location: target.href },
+            })
+          : notFound(),
+      );
+    }
+  }
   // The agency uses its own JSON endpoint and no inherited server functions.
   if (
     !isAgencyPath(url.pathname) ||

@@ -1,5 +1,14 @@
 # Directory domains
 
+
+## Current launch direction
+
+The user authorizes launching all seven purchased domains as **local agency websites**, rather than creator directories. Each apex root will serve its own country agency landing; www redirects to that apex. The UK domain remains deliberately unset, with its market page kept on the central agency site. Country-domain directory routes and promotion are excluded.
+
+Cloudflare account ownership, active zone status, origin routing and TLS must be verified before custom-domain attachment. The country sites stay noindexed during the initial routing verification. Native-language agency SEO follows deployment, using es-AR, es-ES, uk-UA, ro-RO, pt-PT, pl-PL and el-GR; the UK uses en-GB when its public canonical location is ready. Onlyworld’s existing Worker and domains are outside this release.
+
+The earlier directory naming and cart observations below remain historical context. `Market.directoryDomain` is retained as an internal field name for compatibility.
+
 On **2026-12-04**, the user confirmed purchasing these seven domains and adding them to Cloudflare. Those are user-confirmed actions; the public DNS observations below are separate verification. No live application deployment has been verified. The United Kingdom remains a supported market, with its directory domain explicitly unset at the user's request.
 
 | Market         | Directory domain      | Current directory route     |

@@ -16,7 +16,8 @@ export type Market = {
   locale: string;
   language: string;
   intro: string;
-  /** Proposed directory hostname; registration and live routing are unverified. */
+  /** Purchased country agency hostname. Legacy property name is retained;
+   * Cloudflare activation and public routing are verified separately. */
   directoryDomain: string | null;
 };
 

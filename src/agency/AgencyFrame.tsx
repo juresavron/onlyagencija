@@ -8,6 +8,7 @@ import {
 import { ArrowLeft, ArrowUpRight, Menu, X } from "lucide-react";
 import { useRouterState } from "@tanstack/react-router";
 import { EnglishUIContext } from "@/hooks/useTenant";
+import { resolveCurrentAgencyHost } from "./host.functions";
 import "./onlyworld.css";
 import "./agency-navigation.css";
 
@@ -264,6 +265,7 @@ export function AgencyFooter({
   variant?: AgencyVariant;
 }) {
   const application = variant === "application";
+  const countryHost = resolveCurrentAgencyHost()?.kind === "country";
   return (
     <footer
       className={`agency-footer border-t border-border bg-muted/20 ${application ? "agency-application-footer" : ""}`}
@@ -314,7 +316,7 @@ export function AgencyFooter({
           <p className="stat text-xs text-muted-foreground">
             © {new Date().getFullYear()} Onlytop Agency.
           </p>
-          {!application && (
+          {!application && !countryHost && (
             <a
               href="/directory"
               className="agency-footer-directory inline-flex min-h-11 items-center text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"

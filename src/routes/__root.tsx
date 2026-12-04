@@ -25,6 +25,7 @@ import { usePageViewTracking } from "@/hooks/usePageViewTracking";
 import { SUPABASE_URL } from "@/integrations/supabase/_shared";
 import { isAgencyPath } from "@/agency/identity";
 import { AgencyFrame } from "@/agency/AgencyFrame";
+import { resolveCurrentAgencyHost } from "@/agency/host.functions";
 
 // Origin of the Supabase image CDN — preconnected so the first LCP creator
 // image doesn't pay TLS setup on top of the fetch.
@@ -211,15 +212,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // expose it through router context. Unknown production hosts 404 — a
     // misconfigured domain must never render another tenant's identity.
     beforeLoad: ({ location }) => {
+      const agencyHost = resolveCurrentAgencyHost();
       const tenant = resolveCurrentTenant();
-      if (!tenant) throw notFound();
       const agencyPage = isAgencyPath(location.pathname);
+      if (!tenant && !(agencyHost && agencyPage)) throw notFound();
       return {
         // The agency does not need the reference directory's tenant record.
         // Omit it from serialized router state as well as visible metadata.
         tenant: agencyPage ? undefined : tenant,
         designLanguage: location.pathname === "/design-language",
         agencyPage,
+        agencyHost,
       };
     },
     // Resolve geo on the server (where cf-ipcountry / equivalents are reliable)
@@ -249,7 +252,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               title: match.context.designLanguage
                 ? "Onlytop Agency — Design foundations"
-                : "Onlytop Agency — Creator management built around you.",
+                : match.context.agencyHost?.kind === "country"
+                  ? `Onlytop Agency — ${match.context.agencyHost.market.label}`
+                  : "Onlytop Agency — Creator management built around you.",
             },
             { name: "robots", content: "noindex, nofollow" },
             { name: "theme-color", content: "#ffffff" },
@@ -261,6 +266,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             },
           ],
           links: [
+            ...(match.context.agencyHost?.kind === "country"
+              ? [
+                  {
+                    rel: "canonical",
+                    href: `https://${match.context.agencyHost.canonicalHostname}/`,
+                  },
+                ]
+              : []),
             { rel: "icon", type: "image/svg+xml", href: "/agency/mark.svg" },
             {
               rel: "preload",
@@ -465,14 +478,16 @@ function RootShell({ children }: { children: React.ReactNode }) {
           : (ctx?.tenant?.locale.lang ?? DEV_TENANT.locale.lang)
       }
       style={
-        {
-          "--brand-h": String(
-            (ctx?.tenant ?? DEV_TENANT).themeTokens.accentHue,
-          ),
-          "--brand-c": String(
-            (ctx?.tenant ?? DEV_TENANT).themeTokens.accentChroma,
-          ),
-        } as React.CSSProperties
+        ctx?.agencyPage
+          ? undefined
+          : ({
+              "--brand-h": String(
+                (ctx?.tenant ?? DEV_TENANT).themeTokens.accentHue,
+              ),
+              "--brand-c": String(
+                (ctx?.tenant ?? DEV_TENANT).themeTokens.accentChroma,
+              ),
+            } as React.CSSProperties)
       }
     >
       <head>
