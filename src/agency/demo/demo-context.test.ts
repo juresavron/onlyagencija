@@ -1,45 +1,221 @@
 import { describe, expect, it } from "vitest";
-import { demoContextHref, inferDemoMarket } from "./demo-context";
+import { agencyMarkets } from "../markets";
+import {
+  demoBackHref,
+  demoContextHref,
+  inferDemoContext,
+  inferDemoMarket,
+} from "./demo-context";
 
-describe("demo enquiry page context", () => {
-  it("keeps supported context between the country page, enquiry and back link", () => {
-    const href = demoContextHref(
-      "/demo/apply",
-      "?market=spain&email=private@example.com&utm_source=test",
-      "content",
+const globalHost = "onlytop-agency.worldfans.workers.dev";
+
+describe("demo enquiry navigation context", () => {
+  it.each(agencyMarkets)(
+    "keeps $label and the selected service through apply and back",
+    (market) => {
+      const context = inferDemoContext(
+        `?market=${market.id}&service=content&email=private@example.invalid&utm_source=test`,
+        globalHost,
+      );
+      const apply = demoContextHref("/demo/apply", context);
+      expect(apply).toBe(`/demo/apply?market=${market.id}&service=content`);
+      const applicationContext = inferDemoContext(
+        apply.split("?")[1],
+        globalHost,
+      );
+      expect(demoBackHref(applicationContext)).toBe(
+        `/demo?market=${market.id}&service=content`,
+      );
+    },
+  );
+
+  it("retains service while the market is inferred from a country source page", () => {
+    const demo = inferDemoContext(
+      "?service=content&name=Private+Person",
+      "agency.test",
+      "https://agency.test/markets/greece?email=private@example.invalid",
     );
-    expect(href).toBe("/demo/apply?market=spain&service=content");
-    expect(demoContextHref("/demo", href.split("?")[1])).toBe(
-      "/demo?market=spain&service=content",
+    expect(demo).toEqual({ market: "greece", service: "content" });
+    const applyHref = demoContextHref("/demo/apply", demo, "operations");
+    expect(applyHref).toBe("/demo/apply?market=greece&service=operations");
+    const application = inferDemoContext(
+      applyHref.split("?")[1],
+      "agency.test",
+    );
+    expect(demoBackHref(application)).toBe(
+      "/demo?market=greece&service=operations",
     );
   });
-  it("does not invent a country for the global page or accept unsupported values", () => {
+
+  it.each(agencyMarkets.filter((market) => market.directoryDomain))(
+    "carries the known $label domain into enquiry links without a selector",
+    (market) => {
+      const context = inferDemoContext(
+        "?service=strategy",
+        `WWW.${market.directoryDomain?.toUpperCase()}.`,
+      );
+      expect(context).toEqual({ market: market.id, service: "strategy" });
+      expect(demoContextHref("/demo/apply", context)).toBe(
+        `/demo/apply?market=${market.id}&service=strategy`,
+      );
+    },
+  );
+
+  it("keeps direct global visits unknown while preserving a valid service", () => {
+    expect(inferDemoContext("", globalHost)).toEqual({});
+    expect(inferDemoContext("?service=content", globalHost)).toEqual({
+      service: "content",
+    });
+    expect(
+      demoContextHref(
+        "/demo/apply",
+        inferDemoContext("?service=content", globalHost),
+      ),
+    ).toBe("/demo/apply?service=content");
+    expect(inferDemoMarket("", globalHost)).toBeUndefined();
+  });
+
+  it("does not invent a UK country domain or accept Germany", () => {
+    expect(inferDemoContext("", "onlytopuk.eu")).toEqual({});
+    expect(
+      inferDemoContext("?market=germany&service=unknown", globalHost),
+    ).toEqual({});
     expect(
       demoContextHref("/demo/apply", "?market=germany&service=unknown"),
     ).toBe("/demo/apply");
-    expect(
-      inferDemoMarket("", "onlytop-agency.worldfans.workers.dev"),
-    ).toBeUndefined();
   });
-  it("recognises the country domain and an explicit page context", () => {
-    expect(inferDemoMarket("", "www.onlytopportugal.eu")?.id).toBe("portugal");
+
+  it("prefers current explicit context over host and referrer context", () => {
     expect(
-      inferDemoMarket("?market=spain", "onlytop-agency.worldfans.workers.dev")
-        ?.id,
-    ).toBe("spain");
+      inferDemoContext(
+        "?market=spain&service=content",
+        "onlytopportugal.eu",
+        "https://onlytopgreece.eu/demo?service=operations",
+      ),
+    ).toEqual({ market: "spain", service: "content" });
   });
-  it("uses a known source page without treating an unrelated referrer as context", () => {
+
+  it("uses the current country host before a referring country", () => {
     expect(
-      inferDemoMarket("", "agency.test", "https://agency.test/markets/greece")
-        ?.id,
-    ).toBe("greece");
+      inferDemoContext(
+        "",
+        "onlytopportugal.eu",
+        "https://onlytopgreece.eu/markets/greece?service=operations",
+      ),
+    ).toEqual({ market: "portugal", service: "operations" });
+  });
+
+  it("recognizes trusted country and demo referrers, including www aliases", () => {
     expect(
-      inferDemoMarket(
+      inferDemoContext(
+        "",
+        "www.agency.test",
+        "https://agency.test/directory/romania?service=content",
+      ),
+    ).toEqual({ market: "romania", service: "content" });
+    expect(
+      inferDemoContext(
         "",
         "agency.test",
-        "https://unrelated.test/markets/greece",
+        "https://agency.test/demo?market=ukraine&service=operations",
       ),
-    ).toBeUndefined();
-    expect(inferDemoMarket("", "agency.test", "not-a-url")).toBeUndefined();
+    ).toEqual({ market: "ukraine", service: "operations" });
+    expect(
+      inferDemoContext(
+        "",
+        globalHost,
+        "https://www.onlytopspain.eu/demo?service=strategy",
+      ),
+    ).toEqual({ market: "spain", service: "strategy" });
+  });
+
+  it("uses a source country page/domain ahead of a conflicting source query", () => {
+    expect(
+      inferDemoContext(
+        "",
+        "agency.test",
+        "https://agency.test/markets/greece?market=spain&service=content",
+      ),
+    ).toEqual({ market: "greece", service: "content" });
+    expect(
+      inferDemoContext(
+        "",
+        globalHost,
+        "https://onlytopportugal.eu/markets/greece?market=spain&service=content",
+      ),
+    ).toEqual({ market: "portugal", service: "content" });
+  });
+
+  it.each([
+    "https://unrelated.test/markets/greece?service=content",
+    "https://onlytopspain.eu.unrelated.test/demo?market=spain&service=content",
+    "ftp://agency.test/markets/greece?service=content",
+    "javascript:alert(1)",
+    "not-a-url",
+    "",
+  ])("ignores unrelated or malformed source %s", (source) => {
+    expect(inferDemoContext("", "agency.test", source)).toEqual({});
+  });
+
+  it("never copies applicant data or tracking into navigation", () => {
+    const search =
+      "?market=spain&service=content&name=Private&email=private@example.invalid&profile=https://example.test/private&goals=private&returnTo=https://unrelated.test&utm_source=private";
+    expect(demoContextHref("/demo", search)).toBe(
+      "/demo?market=spain&service=content",
+    );
+    expect(
+      demoContextHref(
+        "/demo/apply",
+        inferDemoContext(
+          "",
+          "agency.test",
+          `https://agency.test/demo${search}`,
+        ),
+      ),
+    ).toBe("/demo/apply?market=spain&service=content");
+  });
+
+  it("validates typed context and service overrides as strictly as query data", () => {
+    expect(
+      demoContextHref("/demo/apply", { market: "germany", service: "unknown" }),
+    ).toBe("/demo/apply");
+    expect(
+      demoContextHref(
+        "/demo/apply",
+        { market: "spain", service: "content" },
+        "operations",
+      ),
+    ).toBe("/demo/apply?market=spain&service=operations");
+    expect(
+      demoContextHref(
+        "/demo/apply",
+        "?market=spain&service=content",
+        "unknown",
+      ),
+    ).toBe("/demo/apply?market=spain");
+  });
+
+  it("sanitizes a custom demo return link and retains omitted inferred context", () => {
+    const context = { market: "greece", service: "operations" };
+    expect(demoBackHref(context, "/demo?email=private@example.invalid")).toBe(
+      "/demo?market=greece&service=operations",
+    );
+    expect(
+      demoBackHref(
+        context,
+        "/demo?market=portugal&service=content&name=Private#notes",
+      ),
+    ).toBe("/demo?market=portugal&service=content");
+  });
+
+  it.each([
+    "https://unrelated.test/demo?market=spain",
+    "//unrelated.test/demo?market=spain",
+    "/demo/apply?market=spain",
+    "javascript:alert(1)",
+  ])("keeps back navigation within the demo for %s", (requested) => {
+    expect(
+      demoBackHref({ market: "greece", service: "content" }, requested),
+    ).toBe("/demo?market=greece&service=content");
   });
 });

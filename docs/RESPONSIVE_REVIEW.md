@@ -33,3 +33,15 @@ The review wraps long email/profile strings. Returning to edit restores focus to
 | Code checks | Scoped ESLint, TypeScript and production build passed |
 
 These are browser viewport and interaction checks, not a claim that every physical device or browser engine has been tested. PR #2 and the public homepage's content remain separate from this demo redesign. The public application's backend and launch prerequisites are unchanged.
+
+## Enquiry and enlarged-text follow-up
+
+The enquiry still has no country selector. A shared, validated context now follows all demo calls to action, brand/back links and the confirmation link. It retains supported market and service values from the entry page, known country domain or trusted referrer; a direct global visit remains unclassified. Personal fields and unrelated query parameters are excluded from links.
+
+Name/email are explicitly required. Inline errors are associated with their fields and focus the first invalid input. Review trims whitespace and normalizes a pasted www profile link to HTTPS; non-web profile schemes are rejected. Edit preserves those normalized values. The demo remains in memory and sends no application requests.
+
+At enlarged text sizes, navigation switches according to its available space, the wordmark and headline can wrap, and long labels stay within their cards. A header taking more than a quarter of the viewport height scrolls away so it cannot cover a focused action. The enquiry header always scrolls with the page. Progress circles move above their labels in narrow reading space, and work-sample numbers keep their width.
+
+Follow-up checks covered 320, 375, 390, 540, 768, 1024, 1440 and 1920px at normal and 200% root text, plus the 320×568 validation → review → edit → confirmation journey. All page and headline widths fit; keyboard focus remained visible after the tall-header guard. Context checks covered six entry/back-link journeys and 35 unit cases. The full suite passed 874 tests, with 2 existing credential-dependent skips.
+
+Current screenshots: [desktop enquiry](screenshots/demo-enquiry-desktop.png), [mobile enquiry](screenshots/demo-enquiry-mobile.png), [approved hero](screenshots/demo-hero-desktop.png).

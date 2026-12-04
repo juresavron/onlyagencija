@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import { useRouterState } from "@tanstack/react-router";
 import { demoContextHref } from "./demo-context";
+import { useDemoContext } from "./use-demo-context";
 import {
   ArrowDown,
   ArrowRight,
@@ -104,9 +104,7 @@ function DemoSectionHeading({
 }
 
 function Services() {
-  const search = useRouterState({
-    select: (state) => state.location.searchStr,
-  });
+  const context = useDemoContext();
   const [selected, setSelected] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const example = serviceExamples[selected];
@@ -142,7 +140,11 @@ function Services() {
           />
           <a
             className="demo-text-link"
-            href={demoContextHref("/demo/apply", search, services[selected].id)}
+            href={demoContextHref(
+              "/demo/apply",
+              context,
+              services[selected].id,
+            )}
           >
             Build your scope <ArrowUpRight size={16} aria-hidden />
           </a>
@@ -209,10 +211,8 @@ function Services() {
 }
 
 export default function DemoSite() {
-  const search = useRouterState({
-    select: (state) => state.location.searchStr,
-  });
-  const applyHref = demoContextHref("/demo/apply", search);
+  const context = useDemoContext();
+  const applyHref = demoContextHref("/demo/apply", context);
   return (
     <DemoFrame>
       <section className="demo-hero" aria-labelledby="demo-title">

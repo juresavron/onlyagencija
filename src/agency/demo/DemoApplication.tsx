@@ -1,55 +1,109 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useRouterState } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   CheckCircle2,
   ShieldCheck,
+  AlertCircle,
 } from "lucide-react";
 import { FormField } from "@/components/FormField";
 import DemoFrame from "./DemoFrame";
-import { demoContextHref, inferDemoMarket } from "./demo-context";
+import { demoContextHref } from "./demo-context";
+import { useDemoContext } from "./use-demo-context";
+
+type EnquiryField = "name" | "email" | "profile" | "message";
+type EnquiryValues = Record<EnquiryField, string>;
+type EnquiryErrors = Partial<Record<EnquiryField, string>>;
 
 export default function DemoApplication() {
-  const search = useRouterState({
-    select: (state) => state.location.searchStr,
-  });
+  const context = useDemoContext();
   const [ready, setReady] = useState(false);
   const [step, setStep] = useState<"details" | "review" | "complete">(
     "details",
   );
-  const [values, setValues] = useState({
+  const [values, setValues] = useState<EnquiryValues>({
     name: "",
     email: "",
     profile: "",
     message: "",
   });
-  const [marketContext, setMarketContext] = useState<string>();
+  const [errors, setErrors] = useState<EnquiryErrors>({});
   const heading = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(step);
-  const homeHref = demoContextHref(
-    "/demo",
-    marketContext ? `?market=${marketContext}` : search,
-  );
+  const firstError = useRef<EnquiryField | null>(null);
+  const homeHref = demoContextHref("/demo", context);
   useEffect(() => {
-    setMarketContext(
-      inferDemoMarket(search, window.location.hostname, document.referrer)?.id,
-    );
     setReady(true);
-  }, [search]);
+  }, []);
   useEffect(() => {
-    if (previousStep.current !== step) {
-      heading.current?.focus();
-      previousStep.current = step;
+    const target = firstError.current
+      ? document.getElementById(`demo-enquiry-${firstError.current}`)
+      : previousStep.current !== step
+        ? heading.current
+        : null;
+    firstError.current = null;
+    previousStep.current = step;
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start", behavior: "instant" });
     }
-  }, [step]);
+  }, [step, errors]);
+  function update(field: EnquiryField, value: string) {
+    setValues((current) => ({ ...current, [field]: value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  }
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const normalized = {
+      name: values.name.trim(),
+      email: values.email.trim(),
+      profile: values.profile.trim(),
+      message: values.message.trim(),
+    };
+    const issues: EnquiryErrors = {};
+    if (normalized.name.length < 2)
+      issues.name = "Enter a name with at least 2 characters.";
+    const emailCheck = document.createElement("input");
+    emailCheck.type = "email";
+    emailCheck.value = normalized.email;
+    if (!normalized.email || !emailCheck.validity.valid)
+      issues.email = "Enter a valid email address.";
+    if (/^www\./i.test(normalized.profile))
+      normalized.profile = `https://${normalized.profile}`;
+    if (normalized.profile) {
+      try {
+        const url = new URL(normalized.profile);
+        if (!["http:", "https:"].includes(url.protocol) || !url.hostname)
+          throw new Error("Not a web profile");
+        normalized.profile = url.href;
+      } catch {
+        issues.profile = "Enter a full http:// or https:// profile link.";
+      }
+    }
+    setErrors(issues);
+    const invalidField = Object.keys(issues)[0] as EnquiryField | undefined;
+    if (invalidField) {
+      firstError.current = invalidField;
+      setStep("details");
+      return;
+    }
+    setValues(normalized);
     setStep(step === "details" ? "review" : "complete");
   }
+  function fieldError(field: EnquiryField) {
+    return errors[field] ? (
+      <p
+        className="field-error"
+        id={`demo-enquiry-${field}-error`}
+        role="alert"
+      >
+        <AlertCircle size={14} aria-hidden /> {errors[field]}
+      </p>
+    ) : null;
+  }
   return (
-    <DemoFrame application>
+    <DemoFrame application backHref={homeHref}>
       <div className="demo-container demo-enquiry-page">
         <section
           className="demo-enquiry-card"
@@ -71,7 +125,7 @@ export default function DemoApplication() {
             </h1>
             <p className="copy">
               {step === "details"
-                ? "A few details to start a conversation. No commitment."
+                ? "Try the form with sample details. Nothing is sent."
                 : step === "review"
                   ? "Check your details before the final step."
                   : "This is how the confirmation will look."}
@@ -106,64 +160,107 @@ export default function DemoApplication() {
           ) : (
             <form
               onSubmit={submit}
-              data-market-context={marketContext}
+              noValidate
+              aria-labelledby="demo-application-title"
+              data-market-context={context.market}
+              data-service-context={context.service}
               className="demo-enquiry-form"
             >
               {step === "details" ? (
                 <>
                   <div className="demo-enquiry-name-email">
-                    <FormField label="Name or creator name">
-                      <input
-                        className="input"
-                        autoComplete="off"
-                        required
-                        minLength={2}
-                        maxLength={100}
-                        value={values.name}
-                        onChange={(event) =>
-                          setValues({ ...values, name: event.target.value })
-                        }
-                        placeholder="Your name"
-                      />
-                    </FormField>
-                    <FormField label="Email address">
-                      <input
-                        className="input"
-                        type="email"
-                        inputMode="email"
-                        autoComplete="off"
-                        required
-                        maxLength={254}
-                        value={values.email}
-                        onChange={(event) =>
-                          setValues({ ...values, email: event.target.value })
-                        }
-                        placeholder="you@example.com"
-                      />
-                    </FormField>
+                    <div>
+                      <FormField label="Name or creator name (required)">
+                        <input
+                          className={`input${errors.name ? " input-error" : ""}`}
+                          id="demo-enquiry-name"
+                          name="name"
+                          autoComplete="name"
+                          enterKeyHint="next"
+                          required
+                          minLength={2}
+                          maxLength={100}
+                          value={values.name}
+                          onChange={(event) =>
+                            update("name", event.target.value)
+                          }
+                          aria-invalid={!!errors.name}
+                          aria-describedby={
+                            errors.name ? "demo-enquiry-name-error" : undefined
+                          }
+                          placeholder="Your name"
+                        />
+                      </FormField>
+                      {fieldError("name")}
+                    </div>
+                    <div>
+                      <FormField label="Email address (required)">
+                        <input
+                          className={`input${errors.email ? " input-error" : ""}`}
+                          id="demo-enquiry-email"
+                          name="email"
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          enterKeyHint="next"
+                          required
+                          maxLength={254}
+                          value={values.email}
+                          onChange={(event) =>
+                            update("email", event.target.value)
+                          }
+                          aria-invalid={!!errors.email}
+                          aria-describedby={
+                            errors.email
+                              ? "demo-enquiry-email-error"
+                              : undefined
+                          }
+                          placeholder="you@example.com"
+                        />
+                      </FormField>
+                      {fieldError("email")}
+                    </div>
                   </div>
-                  <FormField label="Profile link (optional)">
-                    <input
-                      className="input"
-                      type="url"
-                      inputMode="url"
-                      autoComplete="off"
-                      maxLength={500}
-                      value={values.profile}
-                      onChange={(event) =>
-                        setValues({ ...values, profile: event.target.value })
-                      }
-                      placeholder="https://instagram.com/yourname"
-                    />
-                  </FormField>
+                  <div>
+                    <FormField label="Profile link (optional)">
+                      <input
+                        className={`input${errors.profile ? " input-error" : ""}`}
+                        id="demo-enquiry-profile"
+                        name="profile"
+                        type="url"
+                        inputMode="url"
+                        autoComplete="url"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                        enterKeyHint="next"
+                        maxLength={500}
+                        value={values.profile}
+                        onChange={(event) =>
+                          update("profile", event.target.value)
+                        }
+                        aria-invalid={!!errors.profile}
+                        aria-describedby={
+                          errors.profile
+                            ? "demo-enquiry-profile-error"
+                            : undefined
+                        }
+                        placeholder="https://instagram.com/yourname"
+                      />
+                    </FormField>
+                    {fieldError("profile")}
+                  </div>
                   <FormField label="What would you like help with? (optional)">
                     <textarea
                       className="textarea"
+                      id="demo-enquiry-message"
+                      name="message"
                       rows={3}
                       maxLength={2000}
                       value={values.message}
                       onChange={(event) =>
-                        setValues({ ...values, message: event.target.value })
+                        update("message", event.target.value)
                       }
                       placeholder="Your goals, a question, or where you’d like more support."
                     />

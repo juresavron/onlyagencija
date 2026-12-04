@@ -32,7 +32,10 @@ export default function DemoWorkSample() {
                 aria-controls="demo-work-preview"
                 onClick={() => setView(index)}
               >
-                <span>0{index + 1}</span> {label}
+                <span className="demo-work-number" aria-hidden>
+                  0{index + 1}
+                </span>
+                <span className="demo-work-label">{label}</span>
                 <ArrowUpRight size={16} aria-hidden />
               </button>
             ))}
