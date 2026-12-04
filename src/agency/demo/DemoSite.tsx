@@ -61,20 +61,18 @@ const serviceExamples = [
 
 const sampleReviews = [
   {
-    quote:
-      "I finally had a plan I could follow. We agreed what I’d create, what needed approval and how we’d review it. My voice stayed at the centre of the work.",
+    quote: "We turned my ideas into a weekly calendar I could actually follow.",
     name: "Creator A",
     context: "Content planning",
   },
   {
-    quote:
-      "Knowing who was doing what made the difference. I could focus on making content, with a much clearer view of the week ahead.",
+    quote: "I knew who would draft, approve and publish each post.",
     name: "Creator B",
     context: "Workflow & operations",
   },
   {
     quote:
-      "The first conversation gave me clarity. I understood the scope, the access and the fees before deciding whether the partnership was right for me.",
+      "I saw the fees and account permissions before agreeing to anything.",
     name: "Creator C",
     context: "Brand & strategy",
   },
@@ -133,8 +131,7 @@ function Services() {
         <div className="demo-heading-row">
           <DemoSectionHeading
             eyebrow="The work behind the account"
-            title="Support where it makes a difference."
-            copy="Choose the work you need. See what that work would actually produce."
+            title="Services"
             id="demo-services-title"
           />
           <a className="demo-text-link" href="/demo/apply">
@@ -244,28 +241,10 @@ export default function DemoSite() {
                 fetchPriority="high"
               />
               <div className="demo-image-caption">
-                <span>For creators with a point of view.</span>
+                <span>Studio portrait</span>
                 <span>Illustrative photography · not a client</span>
               </div>
             </figure>
-          </div>
-          <div className="demo-facts">
-            <div>
-              <strong>04</strong>
-              <span>Areas of support</span>
-            </div>
-            <div>
-              <strong>08</strong>
-              <span>Markets to explore</span>
-            </div>
-            <div>
-              <ShieldCheck size={26} aria-hidden />
-              <span>Creator-owned accounts</span>
-            </div>
-            <div>
-              <FileText size={26} aria-hidden />
-              <span>Scope & fees in writing</span>
-            </div>
           </div>
         </div>
       </section>
@@ -281,7 +260,7 @@ export default function DemoSite() {
           <div className="demo-heading-row">
             <DemoSectionHeading
               eyebrow="Creator perspective"
-              title="The relationship matters as much as the plan."
+              title="Creator reviews"
               id="demo-stories-title"
             />
             <p className="demo-sample-note">
@@ -332,39 +311,26 @@ export default function DemoSite() {
           <div>
             <p className="eyebrow">Illustrative case study</p>
             <h2 className="h2" id="demo-case-title">
-              From scattered ideas to a plan you can follow.
+              A week of content, planned.
             </h2>
-            <p className="copy demo-case-intro">
-              An example of how we would present the work behind a partnership.
-              This is a sample scenario, not a client result.
-            </p>
             <dl className="demo-case-steps">
               <div>
-                <dt>01 / The starting point</dt>
+                <dt>Before</dt>
+                <dd>Ideas in notes. No weekly publishing plan.</dd>
+              </div>
+              <div>
+                <dt>Work</dt>
                 <dd>
-                  A creator has plenty of ideas, but no consistent way to
-                  choose, prepare and schedule them.
+                  Choose themes and assign drafting, approval and posting.
                 </dd>
               </div>
               <div>
-                <dt>02 / The work</dt>
+                <dt>Deliverables</dt>
                 <dd>
-                  Define content themes, agree creative boundaries and assign
-                  preparation, approval and publishing responsibilities.
-                </dd>
-              </div>
-              <div>
-                <dt>03 / The output</dt>
-                <dd>
-                  A content calendar, shoot briefs and a shared review routine.
-                  The creator can see what comes next and who owns it.
+                  A weekly calendar, shoot briefs and an approval checklist.
                 </dd>
               </div>
             </dl>
-            <a className="demo-text-link" href="/demo/apply">
-              Talk through your starting point{" "}
-              <ArrowUpRight size={16} aria-hidden />
-            </a>
           </div>
         </div>
       </section>
@@ -377,8 +343,7 @@ export default function DemoSite() {
         <div className="demo-container">
           <DemoSectionHeading
             eyebrow="A partnership with clear edges"
-            title="Know where you stand from the start."
-            copy="What is included, who does the work, what needs your approval and how the arrangement can end."
+            title="How we work"
             id="demo-approach-title"
           />
           <div className="demo-principles">
@@ -407,29 +372,6 @@ export default function DemoSite() {
               </p>
             </article>
           </div>
-          <div className="demo-process">
-            <div>
-              <span>01</span>
-              <h3>Understand your starting point.</h3>
-              <p className="copy">
-                Your goals, current routine and the work you want help with.
-              </p>
-            </div>
-            <div>
-              <span>02</span>
-              <h3>Define the partnership.</h3>
-              <p className="copy">
-                A proposed scope, named responsibilities and commercial terms.
-              </p>
-            </div>
-            <div>
-              <span>03</span>
-              <h3>Review. Decide. Begin.</h3>
-              <p className="copy">
-                You review the proposal before any management agreement starts.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -441,8 +383,7 @@ export default function DemoSite() {
           <div>
             <DemoSectionHeading
               eyebrow="People behind the work"
-              title="A clear point of contact. A clear role for everyone."
-              copy="This concept shows how the team and its responsibilities should be introduced. Real names, experience and approved portraits belong here before launch."
+              title="Who does what"
               id="demo-people-title"
             />
             <blockquote className="demo-founder-statement">
@@ -456,20 +397,17 @@ export default function DemoSite() {
               {
                 icon: Sparkles,
                 title: "Strategy lead",
-                initial: "S",
-                text: "Your goals, positioning and priorities. The person who keeps the scope connected to your direction.",
+                text: "Your goals, positioning and priorities.",
               },
               {
                 icon: FileText,
                 title: "Content lead",
-                initial: "C",
-                text: "Themes, briefs and preparation. The person who turns ideas into a workable content plan.",
+                text: "Themes, briefs and preparation.",
               },
               {
                 icon: ClipboardCheck,
                 title: "Operations lead",
-                initial: "O",
-                text: "Responsibilities, access and review points. The person who keeps the agreed workflow clear.",
+                text: "Responsibilities, access and review points.",
               },
             ].map((role) => (
               <article key={role.title}>
@@ -498,13 +436,9 @@ export default function DemoSite() {
           <div>
             <DemoSectionHeading
               eyebrow="Before you decide"
-              title="The questions worth asking."
-              copy="Straight answers about the work, control and commercial terms."
+              title="Common questions"
               id="demo-questions-title"
             />
-            <a href="/demo/apply" className="demo-text-link">
-              Preview a conversation <ArrowUpRight size={16} aria-hidden />
-            </a>
           </div>
           <div className="demo-faq">
             {["creative-control", "fees", "income", "platforms"].map((id) => {
@@ -536,7 +470,7 @@ export default function DemoSite() {
 
       <section className="demo-section demo-markets">
         <div className="demo-container">
-          <p className="eyebrow">One approach. Eight starting points.</p>
+          <p className="eyebrow">Markets</p>
           <ul>
             {agencyMarkets.map((market) => (
               <li key={market.id}>{market.label}</li>
@@ -547,31 +481,17 @@ export default function DemoSite() {
 
       <section className="demo-container demo-close">
         <p className="eyebrow">A conversation before a commitment</p>
-        <h2 className="h2">
-          Let’s work out what
-          <br />
-          support looks like for you.
-        </h2>
-        <p>Start with your goals. Get a clear picture of the work.</p>
+        <h2 className="h2">Tell us what you need.</h2>
+
         <a href="/demo/apply" className="btn btn-lg">
           Preview your enquiry <ArrowUpRight size={18} aria-hidden />
         </a>
         <span>Demo journey · no application is sent</span>
       </section>
 
-      <aside id="demo-notes" className="demo-container demo-notes">
-        <div>
-          <p className="eyebrow">What makes this ready to publish</p>
-          <h2 className="h3">Real evidence completes the design.</h2>
-        </div>
-        <p>
-          The reviews, case study, founder statement and team roles above are
-          illustrative. Replace them with approved client quotes, documented
-          work, real team profiles and verified business/contact/privacy
-          information before using this as the public homepage. This demo makes
-          no earnings or client-count claims.
-        </p>
-      </aside>
+      <p className="demo-container demo-disclosure" id="demo-notes">
+        Reviews, case study, team roles and founder statement are samples.
+      </p>
     </DemoFrame>
   );
 }

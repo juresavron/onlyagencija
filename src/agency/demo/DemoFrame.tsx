@@ -109,39 +109,6 @@ export default function DemoFrame({
       <main id="main">{children}</main>
       <footer className="demo-footer">
         <div className="demo-container">
-          {!application && (
-            <div className="demo-footer-top">
-              <div>
-                <a href="/demo" aria-label="Onlytop Agency demo home">
-                  <DemoWordmark />
-                </a>
-                <p className="copy">
-                  Creative work.
-                  <br />
-                  Clear responsibilities.
-                </p>
-              </div>
-              <div>
-                <p className="eyebrow">Explore</p>
-                <nav aria-label="Demo footer navigation">
-                  {links.map(([label, id]) => (
-                    <a key={id} href={`/demo#${id}`}>
-                      {label}
-                    </a>
-                  ))}
-                </nav>
-              </div>
-              <div className="demo-footer-contact">
-                <p className="eyebrow">Start with a conversation</p>
-                <p className="copy">
-                  A clear idea of the work, before any commitment.
-                </p>
-                <a href="/demo/apply">
-                  Preview an enquiry <ArrowUpRight size={16} aria-hidden />
-                </a>
-              </div>
-            </div>
-          )}
           <div className="demo-footer-bottom">
             <p>© {new Date().getFullYear()} Onlytop Agency · Website concept</p>
             <a href="/">
