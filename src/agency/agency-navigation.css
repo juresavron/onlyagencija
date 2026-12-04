@@ -41,6 +41,9 @@
   flex: 1 1 auto;
   min-height: 0;
 }
+.onlyworld-agency .agency-header-desktop-nav a::after {
+  background-color: var(--agency-pink);
+}
 /* rem follows the reader's text size, switching to the disclosure before text
    enlargement can collide with desktop navigation. */
 @container (min-width: 60rem) {

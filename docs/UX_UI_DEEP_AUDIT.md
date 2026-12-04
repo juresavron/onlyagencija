@@ -1,5 +1,7 @@
 # Onlyagencija — deep UX, UI and redesign audit
 
+> Visual implementation follows the selected [photographic reference](design/homepage-reference.png), with current Onlytop Agency branding and blue-primary/pink-detail colors. Apply this audit’s usability findings within that structure. The proposed text-led homepage composition below is historical guidance, superseded by the user’s visual correction.
+
 4 December 2026 · Expert review and redesign specification
 
 ## The diagnosis
