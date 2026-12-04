@@ -1,5 +1,13 @@
 import { isAgencyPath } from "./identity";
 import { countryAgencyRedirect, resolveAgencyHost } from "./hosts";
+import { getAgencyLocale } from "./locales";
+import {
+  AGENCY_ROBOTS_NOINDEX,
+  countryAgencyRobots,
+  countryAgencySitemap,
+  isIndexableAgencyMarket,
+} from "./seo";
+import { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
 
 /** Only this dedicated Worker opts in; the reference network stays unchanged. */
 export function isAgencyDeployment(env: unknown): boolean {
@@ -13,9 +21,13 @@ export function isAgencyProductionHost(hostname: string): boolean {
   return !!resolveAgencyHost(hostname);
 }
 
-function shield(response: Response): Response {
+function shield(response: Response, indexable = false): Response {
   const out = new Response(response.body, response);
-  out.headers.set("x-robots-tag", "noindex, nofollow");
+  const successfulHtml =
+    out.status === 200 &&
+    out.headers.get("content-type")?.includes("text/html");
+  if (indexable && successfulHtml) out.headers.delete("x-robots-tag");
+  else out.headers.set("x-robots-tag", AGENCY_ROBOTS_NOINDEX);
   out.headers.set("x-content-type-options", "nosniff");
   out.headers.set("referrer-policy", "strict-origin-when-cross-origin");
   out.headers.set("cache-control", "no-store");
@@ -31,11 +43,36 @@ function notFound(): Response {
   });
 }
 
+async function renderShielded(
+  request: Request,
+  render: (request: Request) => Response | Promise<Response>,
+  indexable = false,
+): Promise<Response> {
+  try {
+    return shield(await render(request), indexable);
+  } catch (error) {
+    console.error("Agency request failed", error);
+    return shield(
+      new Response(
+        "Onlytop Agency is temporarily unavailable. Please try again.",
+        {
+          status: 503,
+          headers: {
+            "content-type": "text/plain; charset=utf-8",
+            "retry-after": "60",
+          },
+        },
+      ),
+    );
+  }
+}
+
 /** Keep the template's APIs, admin, crawlers and tenant canonicalization out
  * of the dedicated deployment. Country hosts expose only their own agency home. */
 export async function serveAgencyRequest(
   request: Request,
   render: (request: Request) => Response | Promise<Response>,
+  indexableMarkets: readonly string[] = INDEXABLE_AGENCY_MARKETS,
 ): Promise<Response> {
   const url = new URL(request.url);
   const host = resolveAgencyHost(url.hostname);
@@ -46,9 +83,16 @@ export async function serveAgencyRequest(
       return shield(
         new Response(null, { status: 405, headers: { allow: "GET, HEAD" } }),
       );
-    if (url.hostname !== host.canonicalHostname) {
+    const clean = url.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+    const ownMarketPath = clean === `/markets/${host.market.id}`;
+    if (
+      url.hostname !== host.canonicalHostname ||
+      url.protocol !== "https:" ||
+      ownMarketPath
+    ) {
       url.hostname = host.canonicalHostname;
       url.protocol = "https:";
+      if (ownMarketPath) url.pathname = "/";
       return shield(
         new Response(null, { status: 301, headers: { location: url.href } }),
       );
@@ -60,7 +104,7 @@ export async function serveAgencyRequest(
       return shield(
         new Response(null, { status: 405, headers: { allow: "GET, POST" } }),
       );
-    return shield(await render(request));
+    return renderShielded(request, render);
   }
   if (!["GET", "HEAD"].includes(request.method))
     return shield(
@@ -70,13 +114,20 @@ export async function serveAgencyRequest(
   let machine: Response | undefined;
   switch (url.pathname) {
     case "/robots.txt":
-      machine = new Response("User-agent: *\nDisallow: /\n", {
-        headers: { "content-type": "text/plain; charset=utf-8" },
-      });
+      machine = new Response(
+        host.kind === "country"
+          ? countryAgencyRobots(host.market, indexableMarkets)
+          : "User-agent: *\nDisallow: /\n",
+        {
+          headers: { "content-type": "text/plain; charset=utf-8" },
+        },
+      );
       break;
     case "/sitemap.xml":
       machine = new Response(
-        '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>',
+        host.kind === "country"
+          ? countryAgencySitemap(host.market, indexableMarkets)
+          : '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>',
         {
           headers: { "content-type": "application/xml; charset=utf-8" },
         },
@@ -85,7 +136,7 @@ export async function serveAgencyRequest(
     case "/llms.txt":
       machine = new Response(
         host.kind === "country"
-          ? `# Onlytop Agency / ${host.market.label}\n\nCreator agency support in ${host.market.label}. This initial country release is not intended for indexing.\n`
+          ? `# ${getAgencyLocale(host.market.id).hero.eyebrow}\n\n${getAgencyLocale(host.market.id).description}\n\n- [${getAgencyLocale(host.market.id).nav.homeLabel}](https://${host.canonicalHostname}/)\n`
           : "# Onlytop Agency\n\nCreator strategy, content planning, community and operations support. This initial workers.dev release is not intended for indexing.\n",
         {
           headers: { "content-type": "text/plain; charset=utf-8" },
@@ -96,7 +147,7 @@ export async function serveAgencyRequest(
       machine = Response.json({
         name:
           host.kind === "country"
-            ? `Onlytop Agency · ${host.market.label}`
+            ? `Onlytop Agency · ${getAgencyLocale(host.market.id).countryName}`
             : "Onlytop Agency",
         short_name: "Onlytop",
         start_url: "/",
@@ -115,14 +166,6 @@ export async function serveAgencyRequest(
   }
   if (machine) return shield(machine);
   if (host.kind === "country") {
-    const clean = url.pathname.toLowerCase().replace(/\/+$/, "") || "/";
-    if (clean === `/markets/${host.market.id}`) {
-      url.pathname = "/";
-      url.protocol = "https:";
-      return shield(
-        new Response(null, { status: 301, headers: { location: url.href } }),
-      );
-    }
     const isAsset = /^\/(?:assets|fonts|agency)\//.test(url.pathname);
     if (url.pathname !== "/" && !isAsset) {
       const target = countryAgencyRedirect(url, host.market);
@@ -154,21 +197,11 @@ export async function serveAgencyRequest(
       );
     }
   }
-  try {
-    return shield(await render(request));
-  } catch (error) {
-    console.error("Agency request failed", error);
-    return shield(
-      new Response(
-        "Onlytop Agency is temporarily unavailable. Please try again.",
-        {
-          status: 503,
-          headers: {
-            "content-type": "text/plain; charset=utf-8",
-            "retry-after": "60",
-          },
-        },
-      ),
-    );
-  }
+  return renderShielded(
+    request,
+    render,
+    host.kind === "country" &&
+      url.pathname === "/" &&
+      isIndexableAgencyMarket(host.market, indexableMarkets),
+  );
 }

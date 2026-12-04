@@ -9,8 +9,11 @@ import { ArrowLeft, ArrowUpRight, Menu, X } from "lucide-react";
 import { useRouterState } from "@tanstack/react-router";
 import { EnglishUIContext } from "@/hooks/useTenant";
 import { resolveCurrentAgencyHost } from "./host.functions";
+import { useAgencyLocale } from "./use-agency-locale";
+import type { AgencyLocaleContent } from "./locales/types";
 import "./onlyworld.css";
 import "./agency-navigation.css";
+import "./localized-market.css";
 
 const navigation = [
   { href: "/services", label: "Services" },
@@ -20,6 +23,26 @@ const navigation = [
 
 type AgencyVariant = "marketing" | "application";
 
+function shellLinks(locale?: AgencyLocaleContent) {
+  const countryHost = resolveCurrentAgencyHost()?.kind === "country";
+  const homeHref = locale
+    ? countryHost
+      ? "/"
+      : `/markets/${locale.marketId}`
+    : "/";
+  return {
+    homeHref,
+    applyHref: locale ? `/apply?market=${locale.marketId}` : "/apply",
+    navigation: locale
+      ? [
+          { href: `${homeHref}#services`, label: locale.nav.services },
+          { href: `${homeHref}#approach`, label: locale.nav.approach },
+          { href: `${homeHref}#faq`, label: locale.nav.faq },
+        ]
+      : navigation,
+  };
+}
+
 function Wordmark() {
   return (
     <span className="wordmark">
@@ -28,36 +51,37 @@ function Wordmark() {
   );
 }
 
-function SkipLink() {
+function SkipLink({ locale }: { locale?: AgencyLocaleContent }) {
   return (
     <a
       href="#main"
       className="sr-only left-4 top-4 z-50 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus:not-sr-only focus:absolute"
     >
-      Skip to content
+      {locale?.nav.skip ?? "Skip to content"}
     </a>
   );
 }
 
 /** A quiet shell keeps the application action separate from marketing navigation. */
-function ApplicationHeader() {
+function ApplicationHeader({ locale }: { locale?: AgencyLocaleContent }) {
+  const { homeHref } = shellLinks(locale);
   return (
     <header className="agency-application-header border-b border-border bg-background">
-      <SkipLink />
+      <SkipLink locale={locale} />
       <div className="agency-application-header-row mx-auto flex max-w-7xl items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:px-6">
         <a
-          href="/"
-          aria-label="Onlytop Agency home"
+          href={homeHref}
+          aria-label={locale?.nav.homeLabel ?? "Onlytop Agency home"}
           className="agency-header-brand flex items-center"
         >
           <Wordmark />
         </a>
         <a
-          href="/"
+          href={homeHref}
           className="agency-back-link inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-          Back to agency
+          {locale?.nav.back ?? "Back to agency"}
         </a>
       </div>
     </header>
@@ -65,20 +89,32 @@ function ApplicationHeader() {
 }
 
 /** Retains the source header's keyboard and enlarged-text behavior. */
-export function AgencyHeader() {
+export function AgencyHeader({
+  locale,
+}: { locale?: AgencyLocaleContent } = {}) {
+  const {
+    homeHref,
+    applyHref,
+    navigation: pageNavigation,
+  } = shellLinks(locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [relaxedHeader, setRelaxedHeader] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const headerRow = useRef<HTMLDivElement>(null);
   const location = useRouterState({ select: (state) => state.location });
-  const activeHref = location.pathname.startsWith("/services")
-    ? "/services"
-    : location.pathname === "/approach"
-      ? "/approach"
-      : location.pathname.startsWith("/markets")
-        ? "/markets"
-        : "";
+  const activeHref = locale
+    ? location.hash
+      ? `${homeHref}#${location.hash.replace(/^#/, "")}`
+      : ""
+    : location.pathname.startsWith("/services")
+      ? "/services"
+      : location.pathname === "/approach"
+        ? "/approach"
+        : location.pathname.startsWith("/markets")
+          ? "/markets"
+          : "";
 
   function closeWhenFocusLeaves(event: FocusEvent<HTMLElement>) {
     if (open && !event.currentTarget.contains(event.relatedTarget))
@@ -91,6 +127,23 @@ export function AgencyHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!locale || !headerRow.current) return;
+    const update = () =>
+      setRelaxedHeader(
+        (headerRow.current?.getBoundingClientRect().height ?? 0) >
+          window.innerHeight * 0.25,
+      );
+    const observer = new ResizeObserver(update);
+    observer.observe(headerRow.current);
+    window.addEventListener("resize", update);
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [locale]);
 
   useEffect(() => {
     if (!open) return;
@@ -139,17 +192,18 @@ export function AgencyHeader() {
   return (
     <header
       ref={header}
+      data-relaxed={(locale && relaxedHeader) || undefined}
       onBlurCapture={closeWhenFocusLeaves}
       className={`agency-header sticky top-0 z-30 border-b bg-background/85 backdrop-blur-md transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)] ${scrolled ? "border-border shadow-[var(--shadow-1)]" : "border-transparent"}`}
     >
-      <SkipLink />
+      <SkipLink locale={locale} />
       <div
         ref={headerRow}
         className={`agency-header-row mx-auto flex max-w-7xl items-center justify-between px-4 transition-[padding] duration-[var(--dur-base)] ease-[var(--ease-out)] ${scrolled ? "py-2" : "py-3"}`}
       >
         <a
-          href="/"
-          aria-label="Onlytop Agency home"
+          href={homeHref}
+          aria-label={locale?.nav.homeLabel ?? "Onlytop Agency home"}
           onClick={() => setOpen(false)}
           className="agency-header-brand flex items-center transition-opacity duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:opacity-80"
         >
@@ -157,9 +211,9 @@ export function AgencyHeader() {
         </a>
         <nav
           className="agency-header-desktop-nav items-center gap-7 text-sm font-medium text-muted-foreground"
-          aria-label="Main navigation"
+          aria-label={locale?.nav.mainNav ?? "Main navigation"}
         >
-          {navigation.map((item) => (
+          {pageNavigation.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -173,18 +227,26 @@ export function AgencyHeader() {
         </nav>
         <div className="agency-header-actions flex items-center gap-2">
           <a
-            href="/apply"
-            aria-label="Apply for support"
+            href={applyHref}
+            aria-label={locale?.nav.apply ?? "Apply for support"}
             className="agency-header-apply btn btn-primary btn-sm"
           >
-            <span className="agency-header-apply-short">Apply</span>
-            <span className="agency-header-apply-long">Apply for support</span>
+            <span className="agency-header-apply-short">
+              {locale?.nav.applyShort ?? "Apply"}
+            </span>
+            <span className="agency-header-apply-long">
+              {locale?.nav.apply ?? "Apply for support"}
+            </span>
           </a>
           <button
             ref={menuButton}
             type="button"
             className="agency-header-menu-toggle btn btn-secondary btn-icon"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={
+              open
+                ? (locale?.nav.closeMenu ?? "Close menu")
+                : (locale?.nav.openMenu ?? "Open menu")
+            }
             aria-expanded={open}
             aria-controls="site-mobile-menu"
             onClick={() => setOpen((value) => !value)}
@@ -204,10 +266,10 @@ export function AgencyHeader() {
         >
           <nav
             className="mx-auto max-w-7xl px-4 py-3"
-            aria-label="Mobile navigation"
+            aria-label={locale?.nav.mobileNav ?? "Mobile navigation"}
           >
             <div className="flex flex-col">
-              {navigation.map((item) => (
+              {pageNavigation.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -221,11 +283,11 @@ export function AgencyHeader() {
               ))}
             </div>
             <a
-              href="/apply"
+              href={applyHref}
               className="btn btn-primary btn-block mt-3"
               onClick={() => setOpen(false)}
             >
-              Apply for support{" "}
+              {locale?.nav.apply ?? "Apply for support"}{" "}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </nav>
@@ -237,19 +299,27 @@ export function AgencyHeader() {
   );
 }
 
-function LegalLinks() {
+function LegalLinks({ locale }: { locale?: AgencyLocaleContent }) {
   return (
     <div className="agency-footer-legal flex flex-wrap gap-x-5 text-xs text-muted-foreground">
       {[
-        { label: "Application privacy", href: "/privacy?view=tab" },
-        { label: "Website terms", href: "/terms" },
+        {
+          label: locale?.nav.privacy ?? "Application privacy",
+          href: locale
+            ? `/privacy?market=${locale.marketId}&view=tab`
+            : "/privacy?view=tab",
+        },
+        {
+          label: locale?.nav.terms ?? "Website terms",
+          href: locale ? `/terms?market=${locale.marketId}` : "/terms",
+        },
       ].map((item) => (
         <a
           key={item.href}
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${item.label} (opens in a new tab)`}
+          aria-label={`${item.label} (${locale?.nav.newTab ?? "opens in a new tab"})`}
           className="inline-flex min-h-11 items-center gap-1 underline-offset-4 hover:text-foreground hover:underline"
         >
           {item.label} <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -261,9 +331,16 @@ function LegalLinks() {
 
 export function AgencyFooter({
   variant = "marketing",
+  locale,
 }: {
   variant?: AgencyVariant;
+  locale?: AgencyLocaleContent;
 }) {
+  const {
+    homeHref,
+    applyHref,
+    navigation: pageNavigation,
+  } = shellLinks(locale);
   const application = variant === "application";
   const countryHost = resolveCurrentAgencyHost()?.kind === "country";
   return (
@@ -277,22 +354,22 @@ export function AgencyFooter({
           <div className="agency-footer-top flex flex-wrap items-start justify-between gap-x-12 gap-y-6">
             <div>
               <a
-                href="/"
-                aria-label="Onlytop Agency home"
+                href={homeHref}
+                aria-label={locale?.nav.homeLabel ?? "Onlytop Agency home"}
                 className="inline-flex min-h-11 items-center"
               >
                 <Wordmark />
               </a>
               <p className="copy mt-2 max-w-sm">
-                Creator management. Clear responsibilities. Your creative
-                control.
+                {locale?.nav.tagline ??
+                  "Creator management. Clear responsibilities. Your creative control."}
               </p>
             </div>
             <nav
-              aria-label="Footer navigation"
+              aria-label={locale?.nav.footerNav ?? "Footer navigation"}
               className="agency-footer-links flex flex-wrap gap-x-7 gap-y-1 text-sm text-muted-foreground"
             >
-              {navigation.map((item) => (
+              {pageNavigation.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -302,10 +379,10 @@ export function AgencyFooter({
                 </a>
               ))}
               <a
-                href="/apply"
+                href={applyHref}
                 className="inline-flex min-h-11 items-center font-semibold text-foreground"
               >
-                Apply for support
+                {locale?.nav.apply ?? "Apply for support"}
               </a>
             </nav>
           </div>
@@ -316,7 +393,7 @@ export function AgencyFooter({
           <p className="stat text-xs text-muted-foreground">
             © {new Date().getFullYear()} Onlytop Agency.
           </p>
-          {!application && !countryHost && (
+          {!application && !countryHost && !locale && (
             <a
               href="/directory"
               className="agency-footer-directory inline-flex min-h-11 items-center text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -324,7 +401,7 @@ export function AgencyFooter({
               Creator directory · Coming soon
             </a>
           )}
-          <LegalLinks />
+          <LegalLinks locale={locale} />
         </div>
       </div>
     </footer>
@@ -338,6 +415,7 @@ export function AgencyFrame({
   children: ReactNode;
   variant?: AgencyVariant;
 }) {
+  const locale = useAgencyLocale();
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
@@ -346,16 +424,16 @@ export function AgencyFrame({
   return (
     <EnglishUIContext.Provider value={true}>
       <div
-        className={`onlyworld-agency min-h-screen bg-background text-foreground ${resolvedVariant === "application" ? "agency-application-shell" : ""}`}
+        className={`onlyworld-agency min-h-screen bg-background text-foreground ${locale ? "agency-localized" : ""} ${resolvedVariant === "application" ? "agency-application-shell" : ""}`}
         id="top"
       >
         {resolvedVariant === "application" ? (
-          <ApplicationHeader />
+          <ApplicationHeader locale={locale} />
         ) : (
-          <AgencyHeader />
+          <AgencyHeader locale={locale} />
         )}
         <main id="main">{children}</main>
-        <AgencyFooter variant={resolvedVariant} />
+        <AgencyFooter variant={resolvedVariant} locale={locale} />
       </div>
     </EnglishUIContext.Provider>
   );

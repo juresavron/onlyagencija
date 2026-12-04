@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { getMarket, marketLocation } from "@/agency/markets";
+import { getMarket } from "@/agency/markets";
 import { MarketPage } from "@/agency/MarketPages";
 export const Route = createFileRoute("/markets/$market")({
   loader: ({ params }) => {
@@ -7,14 +7,8 @@ export const Route = createFileRoute("/markets/$market")({
     if (!market) throw notFound();
     return { market };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: `Creator management in ${loaderData?.market ? marketLocation(loaderData.market) : "your market"} — Onlytop Agency`,
-      },
-      { name: "description", content: loaderData?.market.intro ?? "" },
-    ],
-  }),
+  // Host- and locale-aware metadata belongs to the agency root. An English
+  // child title here would override the native country homepage metadata.
   component: Page,
 });
 function Page() {

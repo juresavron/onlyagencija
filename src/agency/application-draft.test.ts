@@ -146,6 +146,79 @@ describe("same-tab application drafts", () => {
 });
 
 describe("one active application draft", () => {
+  it("reconciles an already-persisted contradictory market without overwriting authored answers", () => {
+    const local = storage();
+    const argentina = applicationDraftContext(
+      new URLSearchParams("market=argentina&service=content"),
+    );
+    const portugal = applicationDraftContext(
+      new URLSearchParams("market=portugal&service=content"),
+    );
+    local.setItem(
+      APPLICATION_DRAFT_KEY,
+      JSON.stringify([
+        {
+          context: argentina,
+          savedAt: 1000,
+          values: { ...draft, market: "portugal" },
+          step: 1,
+          hadPhotos: true,
+        },
+      ]),
+    );
+    const restored = readActiveApplicationDraft(local, 1500);
+    expect(restored).toEqual({
+      context: portugal,
+      values: { ...draft, market: "portugal" },
+      step: 1,
+      hadPhotos: true,
+    });
+    // The Argentina entry can now present an explicit conflict rather than
+    // displaying Portugal and silently submitting Argentina.
+    expect(restored?.context).not.toBe(argentina);
+    expect(JSON.parse(local.getItem(APPLICATION_DRAFT_KEY)!)[0].savedAt).toBe(
+      1000,
+    );
+  });
+
+  it("keeps newly saved context and authored market consistent", () => {
+    const local = storage();
+    const argentina = applicationDraftContext(
+      new URLSearchParams("market=argentina"),
+    );
+    const portugal = applicationDraftContext(
+      new URLSearchParams("market=portugal"),
+    );
+    saveActiveApplicationDraft(
+      local,
+      argentina,
+      { ...draft, market: "portugal" },
+      { step: 0, hadPhotos: false },
+      1000,
+    );
+    expect(readActiveApplicationDraft(local, 1500)?.context).toBe(portugal);
+    expect(readActiveApplicationDraft(local, 1500)?.values.market).toBe(
+      "portugal",
+    );
+  });
+
+  it("infers a missing market from valid context without replacing an authored one", () => {
+    const local = storage();
+    const argentina = applicationDraftContext(
+      new URLSearchParams("market=argentina"),
+    );
+    saveActiveApplicationDraft(
+      local,
+      argentina,
+      { ...draft, market: "" },
+      { step: 0, hadPhotos: false },
+      1000,
+    );
+    expect(readActiveApplicationDraft(local, 1500)?.values.market).toBe(
+      "argentina",
+    );
+  });
+
   it("discovers the latest legacy enquiry across URLs and preserves its authored context", () => {
     const local = storage();
     saveApplicationDraft(local, "earlier", draft, 1000);

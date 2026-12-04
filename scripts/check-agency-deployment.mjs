@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { agencyMarkets } from "../src/agency/markets.ts";
+import { INDEXABLE_AGENCY_MARKETS } from "../src/agency/seo-release.ts";
 
 const workerName = "onlytop-agency";
 const projectUrl = "https://twdsyvypmqyjsrxjrzih.supabase.co";
@@ -96,7 +97,37 @@ export function assertAgencyDeployment(config, accountId) {
       "Build selected a different account",
     );
   }
-  return configuredDomains(config.routes);
+  const domains = configuredDomains(config.routes);
+  assertIndexableMarkets(domains);
+  return domains;
+}
+
+/** Indexing is an explicit release action after verified HTTPS launch. A
+ * country cannot advertise crawl-ready metadata without both hostname routes. */
+export function assertIndexableMarkets(
+  domains,
+  marketIds = INDEXABLE_AGENCY_MARKETS,
+) {
+  assert.ok(
+    Array.isArray(marketIds),
+    "Explicit indexing market list is required",
+  );
+  assert.equal(
+    new Set(marketIds).size,
+    marketIds.length,
+    "Duplicate indexing market",
+  );
+  for (const id of marketIds) {
+    const market = agencyMarkets.find((item) => item.id === id);
+    assert.ok(
+      market?.directoryDomain,
+      "Indexing needs an approved country domain",
+    );
+    assert.ok(
+      domains.includes(market.directoryDomain),
+      "Indexing country is missing its configured apex/www routes",
+    );
+  }
 }
 
 function readArtifact() {

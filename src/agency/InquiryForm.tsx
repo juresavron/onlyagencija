@@ -1,4 +1,8 @@
 import {
+  useApplicationI18n,
+  localizeApplicationError,
+} from "./application-i18n";
+import {
   useCallback,
   useEffect,
   useMemo,
@@ -36,7 +40,6 @@ import {
   type ApplicationReceipt,
 } from "./application-draft";
 import "./application-form.css";
-
 const FIELD_NAMES = [
   "name",
   "email",
@@ -46,11 +49,6 @@ const FIELD_NAMES = [
   "consent",
   "photos",
 ];
-const STEP_LABELS = ["Your application", "Review & send"];
-const SAVE_FAILURE =
-  "We could not confirm your application. Your details are still here. Please try again.";
-const CONNECTION_FAILURE =
-  "We could not connect to save your application. Check your connection and try again. Your details are still here.";
 function queryForContext(context: string) {
   const query = new URLSearchParams();
   try {
@@ -67,42 +65,73 @@ function contextHref(context: string) {
   const query = queryForContext(context);
   return query.size ? `/apply?${query}` : "/apply";
 }
-function valuesForContext(context: string) {
-  const query = queryForContext(context);
-  const market = query.get("market") ?? "";
-  return {
-    name: "",
-    email: "",
-    market: getMarket(market) ? market : "",
-    profileUrl: "",
-    message: applicationBrief(query),
-    consent: false,
-  };
-}
-function contextDescription(context: string) {
-  const query = queryForContext(context);
-  return [
-    query.get("intent") === "directory"
-      ? "Directory consideration"
-      : "Creator support",
-    getMarket(query.get("market") ?? "")?.label,
-    ...selectedSupport((query.get("services") ?? "").split(",")).map(
-      (service) => service.title,
-    ),
-  ]
-    .filter(Boolean)
-    .join(" · ");
-}
-
 export default function InquiryForm() {
+  const i18n = useApplicationI18n();
+  const { t } = i18n;
+  const STEP_LABELS = [t("stepApplication"), t("stepReview")];
+  const localizedBrief = useCallback(
+    (query: URLSearchParams) => {
+      const stage = query.get("stage");
+      const selected = selectedSupport(
+        (query.get("services") ?? query.get("service") ?? "").split(","),
+      );
+      return [
+        query.get("intent") === "directory" ? t("briefDirectory") : "",
+        stage && i18n.stageLabel(stage)
+          ? t("briefStage", { stage: i18n.stageLabel(stage) })
+          : "",
+        selected.length
+          ? t("briefSupport", {
+              services: selected
+                .map((service) => i18n.serviceTitle(service.id))
+                .join(", "),
+            })
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+    },
+    [i18n, t],
+  );
+  const valuesForContext = useCallback(
+    (context: string) => {
+      const query = queryForContext(context);
+      const market = query.get("market") ?? "";
+      return {
+        name: "",
+        email: "",
+        market: getMarket(market) ? market : "",
+        profileUrl: "",
+        message: localizedBrief(query),
+        consent: false,
+      };
+    },
+    [localizedBrief],
+  );
+  function contextDescription(context: string) {
+    const query = queryForContext(context);
+    return [
+      query.get("intent") === "directory"
+        ? t("pageDirectory")
+        : t("pageSupport"),
+      i18n.marketName(query.get("market") ?? ""),
+      ...selectedSupport((query.get("services") ?? "").split(",")).map(
+        (service) => i18n.serviceTitle(service.id),
+      ),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  }
   const router = useRouter();
   const search = useRouterState({
     select: (state) => state.location.searchStr,
   });
-  const requestedContext = useMemo(
-    () => applicationDraftContext(new URLSearchParams(search)),
-    [search],
-  );
+  const knownMarketId = i18n.agencyCatalog?.marketId;
+  const requestedContext = useMemo(() => {
+    const query = new URLSearchParams(search);
+    if (knownMarketId) query.set("market", knownMarketId);
+    return applicationDraftContext(query);
+  }, [search, knownMarketId]);
   const [activeContext, setActiveContext] = useState(requestedContext);
   const [loadedContext, setLoadedContext] = useState<string | null>(null);
   const ready = loadedContext === requestedContext;
@@ -127,6 +156,7 @@ export default function InquiryForm() {
   const [copyFeedback, setCopyFeedback] = useState("");
   const submissionLock = useRef(false);
   const allowLeave = useRef(false);
+  const localMarketNavigation = useRef<string | null>(null);
   const activeRequest = useRef<AbortController | null>(null);
   const focusAfterRender = useRef<string | null>(null);
   const failureRef = useRef<HTMLParagraphElement>(null);
@@ -140,19 +170,27 @@ export default function InquiryForm() {
   const selectedStage = creatorStages.find(
     (stage) => stage.id === query.get("stage"),
   );
-  const privacyHref = `/privacy?view=tab&returnTo=${encodeURIComponent(contextHref(activeContext))}`;
+  const privacyMarket = knownMarketId ?? getMarket(values.market)?.id;
+  const returnQuery = queryForContext(activeContext);
+  if (privacyMarket) returnQuery.set("market", privacyMarket);
+  const privacyParams = new URLSearchParams({
+    view: "tab",
+    returnTo: returnQuery.size ? `/apply?${returnQuery}` : "/apply",
+  });
+  if (privacyMarket) privacyParams.set("market", privacyMarket);
+  const privacyHref = `/privacy?${privacyParams}`;
   const hasUnsentPhotos = files.length > 0 && !receipt;
-
   const confirmPhotoLeave = useCallback(() => {
     if (!hasUnsentPhotos || allowLeave.current) return true;
-    const leave = window.confirm(
-      "Leave your selected photos behind? Your written draft stays in this tab, but you will need to choose the photos again.",
-    );
+    const leave = window.confirm(t("leavePhotosConfirm"));
     if (leave) allowLeave.current = true;
     return leave;
-  }, [hasUnsentPhotos]);
+  }, [hasUnsentPhotos, t]);
   useBlocker({
     shouldBlockFn: ({ current, next }) => {
+      // Changing the global market keeps this mounted enquiry and its photos.
+      if (localMarketNavigation.current && next.pathname === "/apply")
+        return false;
       if (
         current.pathname === next.pathname &&
         JSON.stringify(current.search) === JSON.stringify(next.search)
@@ -195,8 +233,14 @@ export default function InquiryForm() {
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
   }, [hasUnsentPhotos, confirmPhotoLeave]);
-
   useEffect(() => {
+    if (localMarketNavigation.current === requestedContext) {
+      localMarketNavigation.current = null;
+      setActiveContext(requestedContext);
+      setLoadedContext(requestedContext);
+      setDraftStatus("");
+      return;
+    }
     let restored: ReturnType<typeof readActiveApplicationDraft> = null;
     let confirmed: ApplicationReceipt | null = null;
     try {
@@ -243,14 +287,10 @@ export default function InquiryForm() {
         !!restored?.hadPhotos ||
         !!applicationBrief(queryForContext(context)),
     );
-    setDraftStatus(
-      restored
-        ? "Your written draft was restored in this tab. Please review it before sending."
-        : "",
-    );
+    setDraftStatus(restored ? t("draftRestored") : "");
     if (restored) focusAfterRender.current = "_step";
     setLoadedContext(requestedContext);
-  }, [requestedContext]);
+  }, [requestedContext, valuesForContext, t]);
   useEffect(() => {
     if (!ready || conflictingDraft || receipt || (!dirty && !hasSavedDraft))
       return;
@@ -266,10 +306,7 @@ export default function InquiryForm() {
       /* Storage is optional. */
     }
     setHasSavedDraft(saved);
-    if (!saved)
-      setDraftStatus(
-        "Draft recovery is unavailable in this browser. Keep this page open until you finish.",
-      );
+    if (!saved) setDraftStatus(t("draftUnavailable"));
   }, [
     ready,
     conflictingDraft,
@@ -281,6 +318,7 @@ export default function InquiryForm() {
     step,
     files.length,
     lostPhotos,
+    t,
   ]);
   useEffect(() => () => activeRequest.current?.abort(), []);
   useEffect(() => {
@@ -308,17 +346,43 @@ export default function InquiryForm() {
     failure,
     workOpen,
   ]);
-
   function update(key: string, value: string | boolean) {
     if (submissionLock.current) return;
-    setValues((current) => ({
-      ...current,
+    const nextValues = {
+      ...values,
       [key]: value,
       ...(key === "consent" ? {} : { consent: false }),
-    }));
+    };
+    setValues(nextValues);
     setDirty(true);
     setErrors((current) => ({ ...current, [key]: "" }));
     setFailure("");
+    if (key === "market" && typeof value === "string") {
+      const query = queryForContext(activeContext);
+      query.delete("market");
+      if (getMarket(value)) query.set("market", value);
+      const nextContext = applicationDraftContext(query);
+      setActiveContext(nextContext);
+      // Save before changing locale so restoration cannot read the previous
+      // market during the router update. No authored field is discarded.
+      try {
+        saveActiveApplicationDraft(
+          window.sessionStorage,
+          nextContext,
+          nextValues,
+          {
+            step,
+            hadPhotos: files.length > 0 || lostPhotos,
+          },
+        );
+      } catch {
+        /* The mounted values remain usable without browser storage. */
+      }
+      if (nextContext !== requestedContext) {
+        localMarketNavigation.current = nextContext;
+        router.history.replace(contextHref(nextContext));
+      }
+    }
   }
   function updatePhotos(next: File[]) {
     if (submissionLock.current) return;
@@ -363,21 +427,12 @@ export default function InquiryForm() {
         : !!applicationBrief(queryForContext(context)),
     );
     setConflictingDraft(null);
-    setDraftStatus(
-      keepSaved
-        ? "Your saved enquiry is open. The new link has not replaced your choices."
-        : "A new enquiry is open. Your previous draft was cleared.",
-    );
+    setDraftStatus(keepSaved ? t("draftKeep") : t("draftNew"));
     focusAfterRender.current = "_step";
     if (keepSaved) router.history.replace(contextHref(context));
   }
   function clearDraft() {
-    if (
-      submissionLock.current ||
-      !window.confirm(
-        "Clear this draft and any selected photos? This cannot be undone.",
-      )
-    )
+    if (submissionLock.current || !window.confirm(t("draftClearConfirm")))
       return;
     let cleared = false;
     try {
@@ -393,11 +448,7 @@ export default function InquiryForm() {
     setStep(0);
     setErrors({});
     setFailure("");
-    setDraftStatus(
-      cleared
-        ? "Your draft was cleared. Any selection from this link is still shown."
-        : "The fields were cleared. This browser did not allow the saved draft to be removed.",
-    );
+    setDraftStatus(cleared ? t("draftCleared") : t("draftClearFailed"));
     focusAfterRender.current = "name";
   }
   function startNew() {
@@ -428,17 +479,17 @@ export default function InquiryForm() {
   }
   async function copyReceipt() {
     if (!receipt) return;
-    const confirmation = `Onlytop Agency application received\nReference: ${receipt.reference}\nReceived: ${new Date(receipt.createdAt).toLocaleString()}\nPhotos received: ${receipt.photoCount}`;
+    const confirmation = `Onlytop Agency\n${t("receiptTitle")}\n${t("receiptReference")}: ${receipt.reference}\n${t("receiptReceived")}: ${new Date(receipt.createdAt).toLocaleString(i18n.locale)}\n${t("receiptPhotos")}: ${receipt.photoCount}`;
     try {
       await navigator.clipboard.writeText(confirmation);
-      setCopyFeedback("Confirmation copied.");
+      setCopyFeedback(t("receiptCopied"));
     } catch {
-      setCopyFeedback("Select and copy the reference above to keep it.");
+      setCopyFeedback(t("receiptCopyFailed"));
     }
   }
   function downloadReceipt() {
     if (!receipt) return;
-    const text = `Onlytop Agency application received\n\nReference: ${receipt.reference}\nReceived: ${new Date(receipt.createdAt).toLocaleString()}\nPhotos received: ${receipt.photoCount}\n\nThis confirms a saved application, not acceptance or an agreement.\n`;
+    const text = `Onlytop Agency\n${t("receiptTitle")}\n\n${t("receiptReference")}: ${receipt.reference}\n${t("receiptReceived")}: ${new Date(receipt.createdAt).toLocaleString(i18n.locale)}\n${t("receiptPhotos")}: ${receipt.photoCount}\n\n${t("receiptFileDisclaimer")}\n`;
     const url = URL.createObjectURL(
       new Blob([text], { type: "text/plain;charset=utf-8" }),
     );
@@ -460,10 +511,12 @@ export default function InquiryForm() {
     if (!result.success)
       for (const issue of result.error.issues) {
         const field = String(issue.path[0] ?? "_form");
-        if (step === 1 || field !== "consent") issues[field] ??= issue.message;
+        if (step === 1 || field !== "consent")
+          issues[field] ??= localizeApplicationError(issue.message, field, t);
       }
     const photoError = validateApplicationPhotos(files);
-    if (photoError) issues.photos = photoError;
+    if (photoError)
+      issues.photos = localizeApplicationError(photoError, "photos", t);
     setErrors(issues);
     if (Object.keys(issues).length) {
       const field = Object.keys(issues)[0];
@@ -521,7 +574,11 @@ export default function InquiryForm() {
         if (body?.fields && typeof body.fields === "object")
           for (const [field, message] of Object.entries(body.fields))
             if (FIELD_NAMES.includes(field) && typeof message === "string")
-              serverFields[field] = message.slice(0, 300);
+              serverFields[field] = localizeApplicationError(
+                message.slice(0, 300),
+                field,
+                t,
+              );
         setErrors(serverFields);
         const first = Object.keys(serverFields)[0];
         focusAfterRender.current = first ?? "_form";
@@ -533,10 +590,10 @@ export default function InquiryForm() {
           setWorkOpen(true);
         setFailure(
           response.status === 503
-            ? "Applications are temporarily unavailable. Your details are still here. Please try again later."
+            ? t("failureUnavailable")
             : first
-              ? "Check the highlighted details and try again."
-              : SAVE_FAILURE,
+              ? t("failureFields")
+              : t("failureSave"),
         );
         return;
       }
@@ -544,7 +601,7 @@ export default function InquiryForm() {
         typeof body?.reference === "string" ? body.reference.trim() : "";
       if (!reference || reference.length > 200) {
         focusAfterRender.current = "_form";
-        setFailure(SAVE_FAILURE);
+        setFailure(t("failureSave"));
         return;
       }
       const confirmed = {
@@ -569,8 +626,8 @@ export default function InquiryForm() {
       focusAfterRender.current = "_form";
       setFailure(
         controller.signal.aborted
-          ? "The connection took too long to confirm your application. Your details are still here. Please try again later."
-          : CONNECTION_FAILURE,
+          ? t("failureTimeout")
+          : t("failureConnection"),
       );
     } finally {
       window.clearTimeout(timeout);
@@ -579,7 +636,6 @@ export default function InquiryForm() {
       setPending(false);
     }
   }
-
   if (receipt)
     return (
       <div
@@ -593,24 +649,20 @@ export default function InquiryForm() {
           <Check aria-hidden="true" />
         </span>
         <h2 className="h3" id="application-success-title">
-          Application received.
+          {t("receiptTitle")}
         </h2>
-        <p className="copy">
-          Your application is saved for internal review. If a further
-          conversation is appropriate, we’ll use the contact details you
-          provided.
-        </p>
+        <p className="copy">{t("receiptText")}</p>
         <dl className="application-review-values application-receipt-values">
-          <dt>Reference</dt>
+          <dt>{t("receiptReference")}</dt>
           <dd>
             <strong className="application-reference">
               {receipt.reference}
             </strong>
           </dd>
-          <dt>Received</dt>
-          <dd>{new Date(receipt.createdAt).toLocaleString()}</dd>
-          <dt>Photos</dt>
-          <dd>{receipt.photoCount} received</dd>
+          <dt>{t("receiptReceived")}</dt>
+          <dd>{new Date(receipt.createdAt).toLocaleString(i18n.locale)}</dd>
+          <dt>{t("receiptPhotos")}</dt>
+          <dd>{t("receiptPhotoCount", { count: receipt.photoCount })}</dd>
         </dl>
         <div className="application-receipt-actions">
           <button
@@ -618,35 +670,33 @@ export default function InquiryForm() {
             className="btn btn-primary"
             onClick={downloadReceipt}
           >
-            Save confirmation
+            {t("receiptSave")}
           </button>
           <button
             type="button"
             className="btn btn-secondary"
             onClick={copyReceipt}
           >
-            Copy confirmation
+            {t("receiptCopy")}
           </button>
         </div>
         <p className="caption" aria-live="polite">
           {copyFeedback}
         </p>
         <p className="caption application-receipt-note">
-          An email receipt is not available.{" "}
-          {receiptSaved
-            ? "This confirmation stays in this tab for up to 2 hours. You can also save a copy."
-            : "Save this confirmation before leaving this page."}
+          {t("receiptNoEmail")}{" "}
+          {receiptSaved ? t("receiptStored") : t("receiptSaveBeforeLeave")}
         </p>
-        <p className="caption">
-          Sending an application does not confirm acceptance, create a directory
-          listing, or start an agreement.
-        </p>
+        <p className="caption">{t("receiptDisclaimer")}</p>
         <div className="application-receipt-actions">
-          <a className="btn btn-secondary" href="/">
-            Back to the agency
+          <a
+            className="btn btn-secondary"
+            href={knownMarketId ? `/markets/${knownMarketId}` : "/"}
+          >
+            {t("receiptBack")}
           </a>
           <button type="button" className="btn btn-ghost" onClick={startNew}>
-            Start a new application
+            {t("receiptNew")}
           </button>
         </div>
       </div>
@@ -657,18 +707,15 @@ export default function InquiryForm() {
         className="application-draft-choice"
         aria-labelledby="application-draft-choice-title"
       >
-        <p className="microlabel">A draft is already saved in this tab</p>
+        <p className="microlabel">{t("draftExisting")}</p>
         <h2 className="h3" id="application-draft-choice-title">
-          Continue your saved enquiry?
+          {t("draftChoiceTitle")}
         </h2>
-        <p className="copy">
-          This link starts a different enquiry. Choose which one to continue
-          before replacing any written details.
-        </p>
+        <p className="copy">{t("draftChoiceHelp")}</p>
         <dl className="application-context-comparison">
-          <dt>Saved enquiry</dt>
+          <dt>{t("draftSavedEnquiry")}</dt>
           <dd>{contextDescription(conflictingDraft.context)}</dd>
-          <dt>New link</dt>
+          <dt>{t("draftNewLink")}</dt>
           <dd>{contextDescription(requestedContext)}</dd>
         </dl>
         <div className="application-receipt-actions">
@@ -677,20 +724,17 @@ export default function InquiryForm() {
             type="button"
             onClick={() => resolveDraft(true)}
           >
-            Continue saved enquiry
+            {t("draftContinue")}
           </button>
           <button
             className="btn btn-secondary"
             type="button"
             onClick={() => resolveDraft(false)}
           >
-            Start new enquiry
+            {t("draftStart")}
           </button>
         </div>
-        <p className="caption">
-          Starting the new enquiry clears the saved draft. Photo files are never
-          included in a restored draft.
-        </p>
+        <p className="caption">{t("draftChoiceNote")}</p>
       </section>
     );
   const fieldError = (field: string) =>
@@ -704,12 +748,9 @@ export default function InquiryForm() {
     <>
       <noscript>
         <div className="card-base p-4">
-          <p className="copy">
-            JavaScript is required to send this application. Enable it, then
-            reload this page to continue.
-          </p>
+          <p className="copy">{t("noJavaScript")}</p>
           <a className="btn btn-secondary mt-3" href={`/apply${search}`}>
-            Reload application
+            {t("reloadApplication")}
           </a>
         </div>
       </noscript>
@@ -721,9 +762,9 @@ export default function InquiryForm() {
         aria-busy={!ready || pending}
         onSubmit={submit}
         noValidate
-        aria-label="Creator application"
+        aria-label={t("formLabel")}
       >
-        <ol className="application-progress" aria-label="Application progress">
+        <ol className="application-progress" aria-label={t("progressLabel")}>
           {STEP_LABELS.map((label, index) => (
             <li
               key={label}
@@ -748,30 +789,26 @@ export default function InquiryForm() {
           </h2>
           <p className="caption">
             {step === 0
-              ? "Name, email, and market are required. Everything under Optional details is your choice."
-              : "Check your details and optional attachments before sending."}
+              ? t(knownMarketId ? "detailsHelpKnownMarket" : "detailsHelp")
+              : t("reviewHelp")}
           </p>
         </div>
         {(selectedServices.length > 0 || selectedStage || isDirectory) && (
           <div className="application-context">
             <p className="microlabel">
-              {isDirectory
-                ? "Directory consideration"
-                : "From your support selection"}
+              {isDirectory ? t("pageDirectory") : t("contextSelection")}
             </p>
             <p className="caption">
               {[
-                ...selectedServices.map((service) => service.title),
-                selectedStage?.label,
+                ...selectedServices.map((service) =>
+                  i18n.serviceTitle(service.id),
+                ),
+                selectedStage ? i18n.stageLabel(selectedStage.id) : undefined,
               ]
                 .filter(Boolean)
-                .join(" · ") ||
-                "An application does not create or publish a directory listing."}
+                .join(" · ") || t("directoryNoListing")}
             </p>
-            <p className="caption">
-              Your starting note is included under Optional details. You can
-              edit it.
-            </p>
+            <p className="caption">{t("contextNote")}</p>
           </div>
         )}
         {(draftStatus || lostPhotos) && (
@@ -779,9 +816,7 @@ export default function InquiryForm() {
             <p className="caption">{draftStatus}</p>
             {lostPhotos && (
               <p className="caption">
-                <strong>Your photos need to be chosen again.</strong> Photo
-                files are not saved in drafts. You can also continue without
-                them.
+                <strong>{t("lostPhotosTitle")}</strong> {t("lostPhotosHelp")}
               </p>
             )}
           </div>
@@ -797,7 +832,7 @@ export default function InquiryForm() {
               <div className="application-fields">
                 <div className="field">
                   <label className="field-label" htmlFor="application-name">
-                    Name or creator name <span aria-hidden="true">*</span>
+                    {t("nameLabel")} <span aria-hidden="true">*</span>
                   </label>
                   <input
                     className={`input${errors.name ? " input-error" : ""}`}
@@ -818,7 +853,7 @@ export default function InquiryForm() {
                 </div>
                 <div className="field">
                   <label className="field-label" htmlFor="application-email">
-                    Email address <span aria-hidden="true">*</span>
+                    {t("emailLabel")} <span aria-hidden="true">*</span>
                   </label>
                   <input
                     className={`input${errors.email ? " input-error" : ""}`}
@@ -837,37 +872,57 @@ export default function InquiryForm() {
                     aria-describedby={`application-email-help${errors.email ? " application-email-error" : ""}`}
                   />
                   <p className="field-help" id="application-email-help">
-                    For any follow-up about your application.
+                    {t("emailHelp")}
                   </p>
                   {fieldError("email")}
                 </div>
-                <div className="field application-market-field">
-                  <label className="field-label" htmlFor="application-market">
-                    Market for this enquiry <span aria-hidden="true">*</span>
-                  </label>
-                  <select
-                    className={`select${errors.market ? " input-error" : ""}`}
+                {knownMarketId ? (
+                  <div
+                    className="field application-market-field"
                     id="application-market"
-                    name="market"
-                    value={values.market}
-                    onChange={(event) => update("market", event.target.value)}
-                    required
-                    aria-invalid={!!errors.market}
-                    aria-describedby={`application-market-help${errors.market ? " application-market-error" : ""}`}
+                    tabIndex={-1}
                   >
-                    <option value="">Select a market</option>
-                    {agencyMarkets.map((market) => (
-                      <option key={market.id} value={market.id}>
-                        {market.label}
-                      </option>
-                    ))}
-                  </select>
-                  <p className="field-help" id="application-market-help">
-                    Choose the country this application relates to. These are
-                    our current markets.
-                  </p>
-                  {fieldError("market")}
-                </div>
+                    <input type="hidden" name="market" value={values.market} />
+                    <p className="field-label">{t("marketLabel")}</p>
+                    <p className="copy">{i18n.marketName(values.market)}</p>
+                    {fieldError("market")}
+                  </div>
+                ) : (
+                  <>
+                    {" "}
+                    <div className="field application-market-field">
+                      <label
+                        className="field-label"
+                        htmlFor="application-market"
+                      >
+                        {t("marketLabel")} <span aria-hidden="true">*</span>
+                      </label>
+                      <select
+                        className={`select${errors.market ? " input-error" : ""}`}
+                        id="application-market"
+                        name="market"
+                        value={values.market}
+                        onChange={(event) =>
+                          update("market", event.target.value)
+                        }
+                        required
+                        aria-invalid={!!errors.market}
+                        aria-describedby={`application-market-help${errors.market ? " application-market-error" : ""}`}
+                      >
+                        <option value="">{t("marketPlaceholder")}</option>
+                        {agencyMarkets.map((market) => (
+                          <option key={market.id} value={market.id}>
+                            {i18n.marketName(market.id)}
+                          </option>
+                        ))}
+                      </select>
+                      <p className="field-help" id="application-market-help">
+                        {t("marketHelp")}
+                      </p>
+                      {fieldError("market")}
+                    </div>
+                  </>
+                )}
               </div>
               <details
                 className="application-optional-work"
@@ -876,10 +931,8 @@ export default function InquiryForm() {
               >
                 <summary>
                   <span>
-                    <strong>Optional details</strong>
-                    <span className="caption">
-                      Your goals, a profile link, or portfolio photos
-                    </span>
+                    <strong>{t("optionalTitle")}</strong>
+                    <span className="caption">{t("optionalSummary")}</span>
                   </span>
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
                 </summary>
@@ -889,14 +942,14 @@ export default function InquiryForm() {
                       className="field-label"
                       htmlFor="application-message"
                     >
-                      What would you like help with?{" "}
-                      <span className="caption">(optional)</span>
+                      {t("messageLabel")}{" "}
+                      <span className="caption">{t("optional")}</span>
                     </label>
                     <textarea
                       className={`textarea${errors.message ? " input-error" : ""}`}
                       id="application-message"
                       name="message"
-                      placeholder="For example: a content plan I can keep up with, or help with day-to-day account work."
+                      placeholder={t("messagePlaceholder")}
                       value={values.message}
                       onChange={(event) =>
                         update("message", event.target.value)
@@ -915,8 +968,8 @@ export default function InquiryForm() {
                       className="field-label"
                       htmlFor="application-profileUrl"
                     >
-                      Creator profile{" "}
-                      <span className="caption">(optional)</span>
+                      {t("profileLabel")}{" "}
+                      <span className="caption">{t("optional")}</span>
                     </label>
                     <input
                       className={`input${errors.profileUrl ? " input-error" : ""}`}
@@ -925,7 +978,7 @@ export default function InquiryForm() {
                       type="url"
                       autoCapitalize="none"
                       spellCheck={false}
-                      placeholder="https://instagram.com/yourname"
+                      placeholder={t("profilePlaceholder")}
                       value={values.profileUrl}
                       onChange={(event) =>
                         update("profileUrl", event.target.value)
@@ -935,8 +988,7 @@ export default function InquiryForm() {
                       aria-describedby={`application-profileUrl-help${errors.profileUrl ? " application-profileUrl-error" : ""}`}
                     />
                     <p className="field-help" id="application-profileUrl-help">
-                      A social or subscription profile helps us understand your
-                      work.
+                      {t("profileHelp")}
                     </p>
                     {fieldError("profileUrl")}
                   </div>
@@ -953,48 +1005,52 @@ export default function InquiryForm() {
             <>
               <div className="application-review-card">
                 <div className="application-review-title">
-                  <h3 className="text-sm font-semibold">Your details</h3>
+                  <h3 className="text-sm font-semibold">
+                    {t("reviewDetails")}
+                  </h3>
                   <button
                     type="button"
                     className="btn btn-ghost"
                     onClick={() => edit("name")}
                   >
-                    Edit details
+                    {t("editDetails")}
                   </button>
                 </div>
                 <dl className="application-review-values">
-                  <dt>Name</dt>
+                  <dt>{t("reviewName")}</dt>
                   <dd>{values.name}</dd>
-                  <dt>Email</dt>
+                  <dt>{t("reviewEmail")}</dt>
                   <dd>{values.email}</dd>
-                  <dt>Market</dt>
-                  <dd>{getMarket(values.market)?.label}</dd>
+                  <dt>{t("reviewMarket")}</dt>
+                  <dd>{i18n.marketName(values.market)}</dd>
                 </dl>
               </div>
               <div className="application-review-card">
                 <div className="application-review-title">
-                  <h3 className="text-sm font-semibold">Optional details</h3>
+                  <h3 className="text-sm font-semibold">
+                    {t("optionalTitle")}
+                  </h3>
                   <button
                     type="button"
                     className="btn btn-ghost"
                     onClick={() => edit("message")}
                   >
                     {values.profileUrl || values.message || files.length
-                      ? "Edit optional details"
-                      : "Add optional details"}
+                      ? t("editOptional")
+                      : t("addOptional")}
                   </button>
                 </div>
                 {values.profileUrl || values.message ? (
                   <dl className="application-review-values">
                     {values.profileUrl && (
                       <>
-                        <dt>Profile</dt>
+                        <dt>{t("reviewProfile")}</dt>
                         <dd>{values.profileUrl}</dd>
                       </>
                     )}
                     {values.message && (
                       <>
-                        <dt>Note</dt>
+                        <dt>{t("reviewNote")}</dt>
                         <dd className="whitespace-pre-wrap">
                           {values.message}
                         </dd>
@@ -1002,24 +1058,20 @@ export default function InquiryForm() {
                     )}
                   </dl>
                 ) : (
-                  <p className="caption">
-                    No profile link or note added. That’s fine.
-                  </p>
+                  <p className="caption">{t("noOptional")}</p>
                 )}
                 {files.length > 0 ? (
                   <>
                     <div className="application-review-title mt-4">
                       <p className="caption">
-                        {files.length} private photo
-                        {files.length === 1 ? "" : "s"}. Select a preview to
-                        inspect it.
+                        {t("reviewPhotos", { count: files.length })}
                       </p>
                       <button
                         type="button"
                         className="btn btn-ghost"
                         onClick={() => edit("photos")}
                       >
-                        Add photos
+                        {t("photoAdd")}
                       </button>
                     </div>
                     <ApplicationPhotoPreviews
@@ -1033,7 +1085,7 @@ export default function InquiryForm() {
                     />
                   </>
                 ) : (
-                  <p className="caption mt-3">No portfolio photos added.</p>
+                  <p className="caption mt-3">{t("noPhotos")}</p>
                 )}
               </div>
               <div className="application-privacy-summary">
@@ -1042,35 +1094,21 @@ export default function InquiryForm() {
                     className="h-4 w-4 shrink-0"
                     aria-hidden="true"
                   />
-                  <span>
-                    Your details and optional photos are for internal
-                    application review. They are not published in the directory.
-                  </span>
+                  <span>{t("privacySummary")}</span>
                 </p>
                 <details className="application-inline-privacy">
-                  <summary>How your application is used</summary>
+                  <summary>{t("privacyInlineTitle")}</summary>
                   <div className="caption">
-                    <p>
-                      Onlytop Agency uses what you send to understand your goals
-                      and review whether its services fit. Any follow-up uses
-                      the contact details you provide.
-                    </p>
-                    <p>
-                      Written drafts stay in this tab for up to 2 hours. Photo
-                      files and consent are not included. Do not send passwords,
-                      identity documents, payment details, or sensitive images.
-                    </p>
-                    <p>
-                      Sending an application does not create a public profile or
-                      start an agreement.
-                    </p>
+                    <p>{t("privacyInlineUse")}</p>
+                    <p>{t("privacyInlineDraft")}</p>
+                    <p>{t("privacyInlineAgreement")}</p>
                     <a
                       href={privacyHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="application-privacy-link"
                     >
-                      Full application privacy notice (new tab)
+                      {t("privacyFullLink")}
                     </a>
                   </div>
                 </details>
@@ -1088,11 +1126,7 @@ export default function InquiryForm() {
                     errors.consent ? "application-consent-error" : undefined
                   }
                 />
-                <span>
-                  I agree to Onlytop Agency reviewing my application and any
-                  photos I choose to send, as described in the application
-                  privacy notice.
-                </span>
+                <span>{t("consentLabel")}</span>
               </label>
               {fieldError("consent")}
             </>
@@ -1115,9 +1149,7 @@ export default function InquiryForm() {
             role="status"
             aria-live="polite"
           >
-            {files.length
-              ? "Uploading photos and saving your application. Please keep this page open."
-              : "Saving your application. Please keep this page open."}
+            {files.length ? t("pendingPhotos") : t("pendingApplication")}
           </p>
         )}
         <div className="application-step-actions">
@@ -1128,7 +1160,7 @@ export default function InquiryForm() {
               disabled={!ready || pending}
               onClick={() => edit("name")}
             >
-              Edit application
+              {t("editApplication")}
             </button>
           )}
           <button
@@ -1137,24 +1169,21 @@ export default function InquiryForm() {
             disabled={!ready || pending}
           >
             {!ready
-              ? "Preparing application…"
+              ? t("preparing")
               : pending
                 ? files.length
-                  ? "Sending photos and application…"
-                  : "Saving application…"
+                  ? t("sendingPhotos")
+                  : t("saving")
                 : step === 0
                   ? editingReview
-                    ? "Return to review"
-                    : "Review application"
-                  : "Send application"}
+                    ? t("returnReview")
+                    : t("reviewButton")
+                  : t("sendButton")}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
         <div className="application-draft-note">
-          <p className="caption">
-            Written details are saved in this tab for up to 2 hours. Photos and
-            consent are never saved in a draft.
-          </p>
+          <p className="caption">{t("draftNote")}</p>
           {(hasSavedDraft || dirty || files.length > 0) && (
             <button
               type="button"
@@ -1162,7 +1191,7 @@ export default function InquiryForm() {
               disabled={pending}
               onClick={clearDraft}
             >
-              Clear draft
+              {t("clearDraft")}
             </button>
           )}
         </div>

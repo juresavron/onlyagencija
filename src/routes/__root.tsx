@@ -26,6 +26,9 @@ import { SUPABASE_URL } from "@/integrations/supabase/_shared";
 import { isAgencyPath } from "@/agency/identity";
 import { AgencyFrame } from "@/agency/AgencyFrame";
 import { resolveCurrentAgencyHost } from "@/agency/host.functions";
+import { agencyLocaleMarket } from "@/agency/locale";
+import { getAgencyLocale } from "@/agency/locales";
+import { buildAgencyHead } from "@/agency/seo";
 
 // Origin of the Supabase image CDN — preconnected so the first LCP creator
 // image doesn't pay TLS setup on top of the fetch.
@@ -216,6 +219,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       const tenant = resolveCurrentTenant();
       const agencyPage = isAgencyPath(location.pathname);
       if (!tenant && !(agencyHost && agencyPage)) throw notFound();
+      const agencyMarket = agencyPage
+        ? agencyLocaleMarket(agencyHost, location.pathname, location.searchStr)
+        : undefined;
       return {
         // The agency does not need the reference directory's tenant record.
         // Omit it from serialized router state as well as visible metadata.
@@ -223,6 +229,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         designLanguage: location.pathname === "/design-language",
         agencyPage,
         agencyHost,
+        agencyMarketId: agencyMarket?.id,
+        agencyLocale: agencyMarket
+          ? getAgencyLocale(agencyMarket.id).locale
+          : "en",
+        agencyPathname: location.pathname,
       };
     },
     // Resolve geo on the server (where cf-ipcountry / equivalents are reliable)
@@ -242,55 +253,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // The agency's design workspace has its own identity. Do not inherit
       // the template directory's country branding, social cards or schemas.
       if (match.context.agencyPage) {
-        return {
-          meta: [
-            { charSet: "utf-8" },
-            {
-              name: "viewport",
-              content: "width=device-width, initial-scale=1",
-            },
-            {
-              title: match.context.designLanguage
-                ? "Onlytop Agency — Design foundations"
-                : match.context.agencyHost?.kind === "country"
-                  ? `Onlytop Agency — ${match.context.agencyHost.market.label}`
-                  : "Onlytop Agency — Creator management built around you.",
-            },
-            { name: "robots", content: "noindex, nofollow" },
-            { name: "theme-color", content: "#ffffff" },
-            {
-              name: "description",
-              content: match.context.designLanguage
-                ? "The Onlytop Agency design language: creator-first identity, foundations and reusable interface components."
-                : "Creator management built around you. Explore brand strategy, content direction and practical support across Argentina, Spain, Ukraine, Romania, Portugal, Poland, Greece and the United Kingdom.",
-            },
-          ],
-          links: [
-            ...(match.context.agencyHost?.kind === "country"
-              ? [
-                  {
-                    rel: "canonical",
-                    href: `https://${match.context.agencyHost.canonicalHostname}/`,
-                  },
-                ]
-              : []),
-            { rel: "icon", type: "image/svg+xml", href: "/agency/mark.svg" },
-            {
-              rel: "preload",
-              as: "font",
-              type: "font/woff2",
-              href: "/fonts/Inter-var-latin.woff2",
-              crossOrigin: "anonymous",
-            },
-            {
-              rel: "preload",
-              as: "font",
-              type: "font/woff2",
-              href: "/fonts/SpaceGrotesk-var-latin.woff2",
-              crossOrigin: "anonymous",
-            },
-          ],
-        };
+        return buildAgencyHead({
+          host: match.context.agencyHost,
+          pathname: match.context.agencyPathname,
+          marketId: match.context.agencyMarketId,
+          designLanguage: match.context.designLanguage,
+        });
       }
       const t = (match.context as { tenant?: SiteConfig }).tenant ?? DEV_TENANT;
       // Preload the Inter subsets this tenant actually renders on the critical
@@ -465,7 +433,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   const ctx = Route.useRouteContext() as
-    | { tenant?: SiteConfig; designLanguage?: boolean; agencyPage?: boolean }
+    | {
+        tenant?: SiteConfig;
+        designLanguage?: boolean;
+        agencyPage?: boolean;
+        agencyLocale?: string;
+      }
     | undefined;
   // Per-tenant brand accent (oklch hue/chroma) stamped inline so it is
   // SSR-correct; styles.css derives --primary and friends from these vars,
@@ -474,7 +447,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html
       lang={
         ctx?.agencyPage
-          ? "en"
+          ? (ctx.agencyLocale ?? "en")
           : (ctx?.tenant?.locale.lang ?? DEV_TENANT.locale.lang)
       }
       style={

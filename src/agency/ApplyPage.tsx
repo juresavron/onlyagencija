@@ -1,10 +1,11 @@
+import { useApplicationI18n } from "./application-i18n";
 import { useRouterState } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { AgencyFrame } from "./AgencyFrame";
 import InquiryForm from "./InquiryForm";
 import "./approach-page.css";
-
 export default function ApplyPage() {
+  const { t } = useApplicationI18n();
   const search = useRouterState({
     select: (state) => state.location.searchStr,
   });
@@ -13,26 +14,21 @@ export default function ApplyPage() {
     <AgencyFrame>
       <div className="agency-conversion-page agency-apply-page section-sm mx-auto max-w-3xl px-4 sm:px-6">
         <PageHeader
-          eyebrow={isDirectory ? "Directory consideration" : "Creator support"}
-          title={isDirectory ? "Your directory enquiry." : "Your application."}
-          lead={
-            isDirectory
-              ? "Ask to be considered for a listing. Sending this form does not create or publish a profile."
-              : "Tell us what support you need. We’ll review whether our services fit. Applying carries no commitment."
-          }
+          eyebrow={isDirectory ? t("pageDirectory") : t("pageSupport")}
+          title={isDirectory ? t("pageDirectoryTitle") : t("pageTitle")}
+          lead={isDirectory ? t("pageDirectoryLead") : t("pageLead")}
         />
         <section
           className="agency-apply-panel card-base"
           aria-labelledby="application-form-title"
         >
           <h2 className="sr-only" id="application-form-title">
-            Creator application
+            {t("formLabel")}
           </h2>
           <InquiryForm />
         </section>
         <p className="caption agency-application-expectation">
-          Any collaboration starts with a conversation. Responsibilities,
-          boundaries, and fees are agreed before work begins.
+          {t("pageExpectation")}
         </p>
       </div>
     </AgencyFrame>
