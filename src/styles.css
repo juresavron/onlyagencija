@@ -1,0 +1,1168 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* Self-hosted VARIABLE fonts, one file per script subset — kills the
+   fonts.googleapis.com network cost without the old latin-only trap that
+   dropped Greek and š/ć/č/đ/ž into system fallbacks. Each family is a single
+   variable font declared once per subset with a weight RANGE; the browser
+   fetches only the subsets a page actually uses. Space Grotesk has no Greek
+   glyphs by design — Greek headings fall back to Inter via --font-display. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/Inter-var-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/Inter-var-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/Inter-var-greek.woff2") format("woff2");
+  unicode-range:
+    U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/Inter-var-greek-ext.woff2") format("woff2");
+  unicode-range: U+1F00-1FFF;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/SpaceGrotesk-var-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/SpaceGrotesk-var-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Frequent Croatian/Bosnian/Serbian diacritics need only a tiny subset.
+   The full latin-ext faces remain available for other extended glyphs. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/Inter-var-balkan.woff2") format("woff2");
+  unicode-range:
+    U+0106-0107, U+010C-010D, U+0110-0111, U+0160-0161, U+017D-017E;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/SpaceGrotesk-var-balkan.woff2") format("woff2");
+  unicode-range:
+    U+0106-0107, U+010C-010D, U+0110-0111, U+0160-0161, U+017D-017E;
+}
+
+/* HOVER IS FOR POINTERS THAT CAN HOVER — see the @media (hover: hover) wrappers
+   on every :hover rule in the components layer below.
+
+   A touch device has no hover state, so iOS Safari fakes one: tapping an
+   element applies :hover and LEAVES IT APPLIED until you tap somewhere else.
+   Every hover style therefore latches, and on a card grid that read as a bug —
+   tap a card and its cover stayed scaled 4% with its border stuck brand-cyan,
+   so the last thing you touched looked permanently selected.
+
+   Tailwind's own `hover:` variant is already gated this way (v4 wraps it in
+   @media (hover: hover)), which is why only the hand-written rules in
+   @layer components ever latched. They are the card lift, the image drift,
+   the buttons and the chips — every one of them written here, by hand, without
+   the guard the utilities get for free.
+
+   :focus-visible is deliberately never gated — keyboard users still need it,
+   which is why Arrow Nudge keeps a separate ungated :focus-visible rule. */
+
+/* Dark engages two ways: an explicit .dark class on an ancestor (future
+   toggle / screenshot harness) OR the visitor's OS preference. An explicit
+   .light class on <html> opts back out of the OS path. */
+@custom-variant dark {
+  &:is(.dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:is(:root:not(.light) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Design system definition — "National Edition".
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * Per-tenant accent: RootShell (src/routes/__root.tsx) stamps --brand-h /
+ * --brand-c inline on <html> from the tenant's themeTokens. The --primary
+ * family below derives from those two numbers; lightness is fixed here per
+ * theme so contrast is guaranteed once, for all tenants, in both themes.
+ * The :root values of --brand-h/--brand-c are the shared network blue accent.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Semantic tokens that previously existed only as :root custom properties,
+     forcing ~200 arbitrary `[var(--x)]` utilities across the codebase. These
+     aliases change no VALUES — they just make real utilities exist
+     (bg-success, text-verified, shadow-1, duration-base, font-display …).
+     Existing [var(--x)] call sites keep working unchanged. */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-verified: var(--verified);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-border-strong: var(--border-strong);
+  --color-hairline: var(--hairline);
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+  --shadow-3: var(--shadow-3);
+  --shadow-cta: var(--shadow-cta);
+  --duration-fast: var(--dur-fast);
+  --duration-base: var(--dur-base);
+  --duration-slow: var(--dur-slow);
+  --duration-drift: var(--dur-drift);
+  --ease-out-brand: var(--ease-out);
+  --ease-in-out-brand: var(--ease-in-out);
+  --font-display: var(--font-display);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  /* Per-tenant brand accent (oklch hue/chroma). Overridden by the inline
+     style RootShell stamps on <html>; these are the shared blue dev fallback. */
+  --brand-h: 234.220658;
+  --brand-c: 0.149191;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.01 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.01 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.01 240);
+  /* Original network blue and white palette. Keep white text on primary
+     buttons and the same bright brand blue on links, icons and accents. */
+  --primary: oklch(0.710789 var(--brand-c) var(--brand-h));
+  --primary-foreground: oklch(1 0 0);
+  --primary-hover: oklch(0.66 var(--brand-c) var(--brand-h));
+  --primary-soft: color-mix(in oklab, var(--primary) 9%, var(--background));
+  --secondary: oklch(0.97 0.005 240);
+  --secondary-foreground: oklch(0.22 0.01 240);
+  --muted: oklch(0.97 0.005 240);
+  --muted-foreground: oklch(0.5 0.01 240);
+  --accent: oklch(0.965 calc(var(--brand-c) * 0.22) var(--brand-h));
+  --accent-foreground: oklch(0.25 calc(var(--brand-c) * 0.5) var(--brand-h));
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.5 0.14 150);
+  --success-soft: oklch(0.96 0.04 150);
+  --success-foreground: oklch(0.32 0.08 150);
+  --warning: oklch(0.78 0.16 60);
+  --warning-foreground: oklch(0.25 0.05 60);
+  --warning-soft: oklch(0.95 0.05 60);
+  /* Verified-badge trust blue — constant network-wide, never re-tints. */
+  --verified: oklch(0.62 0.17 245);
+  --border: oklch(0.92 0.005 240);
+  --border-strong: oklch(0.86 0.005 240);
+  --hairline: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --input: oklch(0.94 0.005 240);
+  --ring: var(--primary);
+
+  /* Elevation scale. Rest cards = none or --shadow-1; hover/popover =
+     --shadow-2; dialogs/sticky CTA = --shadow-3. --shadow-cta is reserved
+     for the primary conversion CTA only — nothing else gets a colored shadow. */
+  --shadow-1:
+    0 1px 2px oklch(0.15 0.02 260 / 0.05),
+    0 8px 24px -12px oklch(0.15 0.02 260 / 0.08);
+  --shadow-2:
+    0 2px 4px oklch(0.15 0.02 260 / 0.06),
+    0 16px 40px -16px oklch(0.15 0.02 260 / 0.16);
+  --shadow-3:
+    0 8px 16px -8px oklch(0.15 0.02 260 / 0.12),
+    0 32px 80px -24px oklch(0.15 0.02 260 / 0.28);
+  --shadow-cta: 0 8px 20px -8px
+    color-mix(in oklab, var(--primary) 45%, transparent);
+
+  /* Motion tokens — the only durations/easings that may animate anything. */
+  --dur-fast: 120ms; /* color, opacity, press */
+  --dur-base: 200ms; /* hover states, chips, menu */
+  --dur-slow: 320ms; /* entrances, dialogs */
+  --dur-drift: 600ms; /* image zoom only */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.7 0.18 150);
+  --chart-3: oklch(0.7 0.16 60);
+  --chart-4: oklch(0.6 0.18 300);
+  --chart-5: oklch(0.65 0.2 20);
+  --sidebar: oklch(0.99 0.005 240);
+  --sidebar-foreground: oklch(0.18 0.01 240);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.96 0.005 240);
+  --sidebar-accent-foreground: oklch(0.22 0.01 240);
+  --sidebar-border: oklch(0.92 0.005 240);
+  --sidebar-ring: var(--primary);
+  /* Inter sits between Space Grotesk and the system stack: Space Grotesk has
+     no Greek glyphs, so Greek display text falls back to Inter 600/700
+     (consistent, on-brand) instead of an arbitrary system bold. */
+  --font-display:
+    "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.15 0.012 260);
+  --foreground: oklch(0.95 0.005 260);
+  --card: oklch(0.19 0.014 260);
+  --card-foreground: oklch(0.95 0.005 260);
+  --popover: oklch(0.19 0.014 260);
+  --popover-foreground: oklch(0.95 0.005 260);
+  --primary: oklch(0.710789 var(--brand-c) var(--brand-h));
+  --primary-foreground: oklch(1 0 0);
+  --primary-hover: oklch(0.66 var(--brand-c) var(--brand-h));
+  --primary-soft: color-mix(in oklab, var(--primary) 12%, var(--background));
+  --secondary: oklch(0.24 0.016 260);
+  --secondary-foreground: oklch(0.95 0.005 260);
+  --muted: oklch(0.24 0.016 260);
+  --muted-foreground: oklch(0.72 0.015 260);
+  --accent: oklch(0.26 calc(var(--brand-c) * 0.35) var(--brand-h));
+  --accent-foreground: oklch(0.9 calc(var(--brand-c) * 0.3) var(--brand-h));
+  --destructive: oklch(0.68 0.19 22);
+  --destructive-foreground: oklch(0.95 0.005 260);
+  --success: oklch(0.52 0.13 150);
+  --success-soft: oklch(0.28 0.05 150);
+  --success-foreground: oklch(0.85 0.1 150);
+  --warning: oklch(0.8 0.14 60);
+  --warning-soft: oklch(0.3 0.05 60);
+  --warning-foreground: oklch(0.88 0.1 60);
+  --verified: oklch(0.62 0.17 245);
+  --border: oklch(1 0 0 / 10%);
+  --border-strong: oklch(1 0 0 / 16%);
+  --hairline: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --input: oklch(1 0 0 / 14%);
+  --ring: var(--primary);
+
+  /* Dark relies on borders; shadows are deeper but subtler. */
+  --shadow-1: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px -12px oklch(0 0 0 / 0.5);
+  --shadow-2:
+    0 2px 4px oklch(0 0 0 / 0.45), 0 16px 40px -16px oklch(0 0 0 / 0.6);
+  --shadow-3:
+    0 8px 16px -8px oklch(0 0 0 / 0.5), 0 32px 80px -24px oklch(0 0 0 / 0.7);
+  --shadow-cta: 0 8px 24px -8px
+    color-mix(in oklab, var(--primary) 35%, transparent);
+
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.19 0.014 260);
+  --sidebar-foreground: oklch(0.95 0.005 260);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.24 0.016 260);
+  --sidebar-accent-foreground: oklch(0.95 0.005 260);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--primary);
+}
+
+/* OS-level dark — the activation path for visitors (no in-app toggle yet).
+   Exact mirror of the .dark block above; an explicit .light class on <html>
+   opts back out. KEEP IN SYNC with .dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: oklch(0.15 0.012 260);
+    --foreground: oklch(0.95 0.005 260);
+    --card: oklch(0.19 0.014 260);
+    --card-foreground: oklch(0.95 0.005 260);
+    --popover: oklch(0.19 0.014 260);
+    --popover-foreground: oklch(0.95 0.005 260);
+    --primary: oklch(0.710789 var(--brand-c) var(--brand-h));
+    --primary-foreground: oklch(1 0 0);
+    --primary-hover: oklch(0.66 var(--brand-c) var(--brand-h));
+    --primary-soft: color-mix(in oklab, var(--primary) 12%, var(--background));
+    --secondary: oklch(0.24 0.016 260);
+    --secondary-foreground: oklch(0.95 0.005 260);
+    --muted: oklch(0.24 0.016 260);
+    --muted-foreground: oklch(0.72 0.015 260);
+    --accent: oklch(0.26 calc(var(--brand-c) * 0.35) var(--brand-h));
+    --accent-foreground: oklch(0.9 calc(var(--brand-c) * 0.3) var(--brand-h));
+    --destructive: oklch(0.68 0.19 22);
+    --destructive-foreground: oklch(0.95 0.005 260);
+    --success: oklch(0.52 0.13 150);
+    --success-soft: oklch(0.28 0.05 150);
+    --success-foreground: oklch(0.85 0.1 150);
+    --warning: oklch(0.8 0.14 60);
+    --warning-soft: oklch(0.3 0.05 60);
+    --warning-foreground: oklch(0.88 0.1 60);
+    --verified: oklch(0.62 0.17 245);
+    --border: oklch(1 0 0 / 10%);
+    --border-strong: oklch(1 0 0 / 16%);
+    --hairline: color-mix(in oklab, var(--foreground) 8%, transparent);
+    --input: oklch(1 0 0 / 14%);
+    --ring: var(--primary);
+
+    --shadow-1:
+      0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px -12px oklch(0 0 0 / 0.5);
+    --shadow-2:
+      0 2px 4px oklch(0 0 0 / 0.45), 0 16px 40px -16px oklch(0 0 0 / 0.6);
+    --shadow-3:
+      0 8px 16px -8px oklch(0 0 0 / 0.5), 0 32px 80px -24px oklch(0 0 0 / 0.7);
+    --shadow-cta: 0 8px 24px -8px
+      color-mix(in oklab, var(--primary) 35%, transparent);
+
+    --chart-1: var(--primary);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.19 0.014 260);
+    --sidebar-foreground: oklch(0.95 0.005 260);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.24 0.016 260);
+    --sidebar-accent-foreground: oklch(0.95 0.005 260);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: var(--primary);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------------
+   * Type scale — the only display scales that may appear on a surface:
+   * .display / .h1 / .h2 / .h3 / .lead / .eyebrow / .microlabel / .caption.
+   * Big type gets lighter (600) and tighter; small type wider and quieter.
+   * 700 is reserved for the wordmark and inline emphasis.
+   * ------------------------------------------------------------------- */
+  .display {
+    /* Homepage hero h1 only. */
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.625rem, 1.9rem + 3.6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--color-foreground);
+  }
+  .h1 {
+    /* Page titles (PageHeader). */
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 1.55rem + 2.2vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--color-foreground);
+    text-wrap: balance;
+  }
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 1.32rem + 0.9vw, 1.875rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--color-foreground);
+  }
+  .h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1875rem;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--color-foreground);
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-muted-foreground);
+  }
+  /* Editorial signature: 24px accent dashes flanking an eyebrow so it reads
+     on the Centered Edition's symmetric axis (SectionHeader, DirectoryIntro,
+     SimilarCreators). */
+  .eyebrow-rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .eyebrow-rule::before,
+  .eyebrow-rule::after {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    flex-shrink: 0;
+    background-color: var(--primary);
+  }
+  .lead {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--color-muted-foreground);
+  }
+  .microlabel {
+    /* Replaces ad-hoc text-[10px]/[11px] uppercase labels. */
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-muted-foreground);
+  }
+  .caption {
+    /* Secondary body, meta rows. */
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-muted-foreground);
+  }
+  .copy {
+    /* Running body copy: the empty-state paragraphs, the ranking criterion on
+       /best, the intro under a city or FAQ heading.
+
+       The scale had a hole here — .caption is 13px and .lead is 18px, with
+       nothing between — and twenty-two call sites filled it independently with
+       `text-[15px]`, in three shapes: over .caption (line-height 1.5), with
+       leading-relaxed (1.625), and with leading-[1.7]. Paragraphs that look
+       identical were set three ways, so the same sentence on /faq, /city and
+       /best sat at three different leadings. */
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-muted-foreground);
+  }
+  .field-text {
+    /* Typographic half of a form control, for the bespoke ones — the pill
+       search boxes, the directory sort select — that carry their own box
+       styling and so cannot take .input.
+
+       It exists for the coarse-pointer rule at the bottom of this file: iOS
+       Safari zooms the viewport for ANY focused control under 16px, and that
+       rule only reaches elements which opted into .input/.select/.textarea.
+       The homepage hero search, the directory search and the sort select never
+       did — they were hand-rolled at text-[15px], so the site's three
+       most-used controls were precisely the ones still zooming. */
+    font-size: 0.9375rem;
+  }
+  .wordmark {
+    /* The brand mark, in the header and again in the footer.
+
+       The scale's own note already reserves weight 700 for it, but it had no
+       class — both call sites spelled out `text-[19px] font-bold
+       tracking-tight` by hand, which is the one duplication on the site where
+       drift is immediately visible: a header and a footer logo at different
+       sizes on the same page. */
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--color-foreground);
+  }
+  .stat {
+    font-variant-numeric: tabular-nums;
+  }
+  .safe-bottom {
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  }
+
+  /* Category tag — CreatorCard tags, CategoryChips, profile chips. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.375rem;
+    background: var(--muted);
+    padding: 0.125rem 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+  }
+
+  /* Editorial section divider — full-width hairline that breathes at the
+     edges. Replaces hard border-t on marketing sections. */
+  .rule-fade {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--border) 12%,
+      var(--border) 88%,
+      transparent
+    );
+  }
+
+  /* Image treatment ------------------------------------------------------ */
+  /* 1px inset keyline stopping image edge-bleed on light backgrounds. */
+  .img-frame {
+    position: relative;
+  }
+  .img-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.05);
+  }
+  .dark .img-frame::after {
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .img-frame::after {
+      box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.07);
+    }
+  }
+  /* Scrim standard — place as an absolutely-positioned overlay layer
+     wherever text/pills sit on imagery. */
+  .img-scrim {
+    background: linear-gradient(
+      to top,
+      oklch(0 0 0 / 0.55),
+      oklch(0 0 0 / 0.15) 40%,
+      transparent 65%
+    );
+  }
+  /* Grain — optional texture layer; hero + no-cover profile fallback ONLY.
+     Inline feTurbulence tile, CSS-only. Skipped in dark (reads as noise). */
+  /* .grain was here: a feTurbulence noise data-URI on a ::before, at 1.5%
+     opacity, over the hero.
+
+     It had to go because Chrome was reporting it as the page's Largest
+     Contentful Paint — an aria-hidden, pointer-events-none, -z-10 decorative
+     layer with 2,520ms of element render delay. A CSS gradient is not an LCP
+     candidate, but a background-image data-URI is, so this invisible overlay
+     was the measured LCP on every page while the H1 underneath it was not.
+     The hero's radial gradients are untouched. */
+
+  /* Button system — standardized across the app */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.625rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    min-height: 40px;
+    border: 1px solid transparent;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Press */
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+  }
+
+  .btn-secondary {
+    background-color: var(--card);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+  @media (hover: hover) {
+    .btn-secondary:hover {
+      background-color: var(--muted);
+      border-color: color-mix(in oklab, var(--primary) 30%, var(--border));
+    }
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--muted-foreground);
+  }
+  @media (hover: hover) {
+    .btn-ghost:hover {
+      color: var(--foreground);
+      background-color: var(--muted);
+    }
+  }
+
+  .btn-sm {
+    padding: 0.4375rem 0.875rem;
+    font-size: 0.8125rem;
+    min-height: 36px;
+  }
+  .btn-lg {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+    min-height: 48px;
+  }
+  .btn-block {
+    width: 100%;
+  }
+  .btn-icon {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  /* Form primitives */
+  .field {
+    display: block;
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  .input,
+  .textarea,
+  .select {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    padding: 0.6875rem 1rem;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    color: var(--foreground);
+    line-height: 1.4;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .input::placeholder,
+  .textarea::placeholder {
+    color: var(--muted-foreground);
+  }
+  /* Pointer focus: the quiet accent ring, no outline.
+     `:focus-visible` is excluded so the keyboard ring below survives — this
+     rule lives in @layer components, which is declared AFTER @layer base and
+     therefore beat the global :focus-visible outline at the bottom of this
+     file unconditionally. That left keyboard users with a border shift from
+     oklch 0.92 to 0.72 (~1.9:1) plus a 15%-opacity tint as the only focus
+     signal on every input, select and textarea in the app. */
+  .input:focus:not(:focus-visible),
+  .textarea:focus:not(:focus-visible),
+  .select:focus:not(:focus-visible) {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 15%, transparent);
+  }
+  /* Keyboard focus: a real outline that meets 3:1, plus the accent border. */
+  .input:focus-visible,
+  .textarea:focus-visible,
+  .select:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-color: var(--primary);
+  }
+  .input-error {
+    border-color: var(--destructive);
+  }
+  .input-error:focus {
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 3px
+      color-mix(in oklab, var(--destructive) 18%, transparent);
+  }
+  .field-help {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+  .field-error {
+    margin-top: 0.375rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--destructive);
+  }
+
+  /* Filter chip primitive */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    padding: 0.3125rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    min-height: 32px;
+    color: var(--muted-foreground);
+    transition:
+      color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      background-color var(--dur-base) var(--ease-out);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  @media (hover: hover) {
+    .chip:hover {
+      color: var(--foreground);
+      border-color: color-mix(in oklab, var(--primary) 30%, var(--border));
+    }
+  }
+  .chip:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .chip-active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  @media (hover: hover) {
+    .chip-active:hover {
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+  }
+  .chip-sm {
+    padding: 0.1875rem 0.6875rem;
+    font-size: 0.75rem;
+  }
+
+  /* Card primitive */
+  .card-base {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+  }
+  /* Card Lift */
+  .card-hover {
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+      box-shadow: var(--shadow-2);
+    }
+  }
+
+  /* Motion patterns — the named set from the design language; nothing else
+     animates. All are neutralized by the reduced-motion kill-switch below. */
+  /* Image Drift — card cover imagery on group hover. */
+  .img-drift {
+    transition: transform var(--dur-drift) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .group:hover .img-drift {
+      transform: scale(1.04);
+    }
+  }
+  /* Arrow Nudge — trailing arrow icon inside a hovered button/link. */
+  .arrow-nudge {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  :is(a, button, .btn, .group):focus-visible .arrow-nudge {
+    transform: translateX(2px);
+  }
+  @media (hover: hover) {
+    :is(a, button, .btn, .group):hover .arrow-nudge {
+      transform: translateX(2px);
+    }
+  }
+  /* Fade-Rise — homepage hero children ONLY; plays once on load,
+     staggered in 60ms steps via .fade-rise-1..5. */
+  .fade-rise {
+    animation: fade-rise var(--dur-slow) var(--ease-out) both;
+  }
+  /* Rise-only — for the hero H1, which is the LCP element. It slides but
+     never starts at opacity:0, because Chrome does NOT record LCP for
+     opacity:0 content: fading it in would delay LCP by the whole animation. */
+  .rise-only {
+    animation: rise-only var(--dur-slow) var(--ease-out) both;
+  }
+  .fade-rise-1 {
+    animation-delay: 60ms;
+  }
+  .fade-rise-2 {
+    animation-delay: 120ms;
+  }
+  .fade-rise-3 {
+    animation-delay: 180ms;
+  }
+  .fade-rise-4 {
+    animation-delay: 240ms;
+  }
+  .fade-rise-5 {
+    animation-delay: 300ms;
+  }
+  /* Shimmer — skeleton loading sweep; replaces animate-pulse. */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--muted),
+      color-mix(in oklab, var(--foreground) 6%, var(--muted)),
+      var(--muted)
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+  /* Menu Drop — mobile menu panel (SiteHeader). */
+  .menu-drop {
+    animation: menu-drop var(--dur-base) var(--ease-out) both;
+  }
+  /* Dialog Pop — AgeGate: overlay fades, panel pops. */
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-hover:hover {
+      transform: none;
+    }
+    .btn:active {
+      transform: none;
+    }
+    .group:hover .img-drift {
+      transform: none;
+    }
+    :is(a, button, .btn, .group):is(:hover, :focus-visible) .arrow-nudge {
+      transform: none;
+    }
+    /* Hero entrance animations resolve instantly to their end state. */
+    .fade-rise,
+    .rise-only {
+      animation: none;
+    }
+  }
+
+  .scroll-row {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* overflow-x:auto clips paint on BOTH axes, and a chip's focus ring is
+       drawn entirely outside its border box (outline-offset: 2px) — so on the
+       mobile rails the keyboard focus indicator was clipped away with no scroll
+       position that could reveal it. Pad the block axis and pull it back with a
+       negative margin: room for the ring, no layout change. */
+    padding-block: 0.375rem;
+    margin-block: -0.375rem;
+    /* The scrollbar is hidden, so a right-edge fade is the only cue that more
+       chips exist — without it a rail whose last visible chip happens to land
+       flush at the viewport edge reads as complete, and the long-tail
+       city/category filters are never discovered. (The admin chip rail already
+       shipped this treatment; the conversion surface lacked it.) */
+    mask-image: linear-gradient(to right, black calc(100% - 24px), transparent);
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+  }
+  .scroll-row > * {
+    scroll-snap-align: start;
+  }
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .scroll-row {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      mask-image: none;
+      scroll-snap-type: none;
+    }
+  }
+
+  /* Standardized vertical rhythm */
+  .section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+  }
+  .section-sm {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .section-sm {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+  }
+
+  /* Prose treatment — legal pages, FAQ answers, DirectoryIntro. */
+  .prose-editorial {
+    max-width: 65ch;
+  }
+  .prose-editorial p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-muted-foreground);
+  }
+  .prose-editorial p + p {
+    margin-top: 1rem;
+  }
+  .prose-editorial h2,
+  .prose-editorial h3 {
+    color: var(--color-foreground);
+    margin-top: 2.5rem;
+  }
+  .prose-editorial a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent);
+  }
+  @media (hover: hover) {
+    .prose-editorial a:hover {
+      text-decoration-color: var(--primary);
+    }
+  }
+  /* Real list markup only — packs must never hardcode "•" glyphs, or the
+     accent ::marker and hanging indent below are dead on arrival. */
+  .prose-editorial ul {
+    margin-top: 1.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .prose-editorial li {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-muted-foreground);
+  }
+  .prose-editorial li + li {
+    margin-top: 0.5rem;
+  }
+  .prose-editorial li::marker {
+    color: var(--primary);
+  }
+}
+
+/* Motion pattern keyframes */
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rise-only {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Touch comfort on coarse pointers.
+   - Small buttons and chips grow to a 44px hit area. Chips are the directory's
+     primary mobile filter control and sit inside a pan-scrollable row, where a
+     mis-tap becomes a scroll gesture — the worst place for a 32px target.
+     Padding (not font-size) carries the growth, so the visual scale holds.
+   - Form controls go to 16px: iOS Safari zooms the viewport whenever a focused
+     control is under 16px, which misaligned the sticky header and forced a
+     pinch-out after every field. 15 -> 16px is visually near-invisible. */
+@media (pointer: coarse) {
+  .btn-sm,
+  .btn-icon {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .chip {
+    min-height: 44px;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+  .chip-sm {
+    min-height: 40px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .input,
+  .textarea,
+  .select,
+  .field-text {
+    font-size: 1rem;
+  }
+}
+
+/* Global a11y polish. Layered so a component's own radius wins over the
+   fallback 4px — a focused card must keep its rounded, un-clipped corners
+   (the unlayered rule was squaring radius-xl cards and clipping cover images). */
+@layer base {
+  :where(a, button, [role="button"], input, select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

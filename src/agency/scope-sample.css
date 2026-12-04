@@ -1,0 +1,114 @@
+.onlyworld-agency .agency-scope-sample {
+  min-width: 0;
+  overflow: hidden;
+  border-top: 2px solid var(--agency-pink);
+  box-shadow: var(--shadow-1);
+}
+.onlyworld-agency .agency-scope-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.onlyworld-agency .agency-scope-example {
+  color: var(--foreground);
+}
+.onlyworld-agency .agency-scope-intro {
+  padding: 1.5rem 2rem;
+}
+.onlyworld-agency .agency-scope-boundary {
+  margin-inline: 2rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--primary-soft);
+  border-radius: var(--radius-lg);
+}
+.onlyworld-agency .agency-scope-boundary p {
+  margin-top: 0.5rem;
+}
+.onlyworld-agency .agency-scope-boundary strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.onlyworld-agency .agency-scope-plan {
+  list-style: none;
+  margin: 1.5rem 2rem;
+  padding: 0;
+}
+.onlyworld-agency .agency-scope-plan li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.onlyworld-agency .agency-scope-plan li:first-child {
+  padding-top: 0;
+}
+.onlyworld-agency .agency-scope-index {
+  color: var(--agency-readable-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.onlyworld-agency .agency-scope-plan li > span:last-child {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  color: var(--muted-foreground);
+}
+.onlyworld-agency .agency-scope-plan strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.onlyworld-agency .agency-scope-approval {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 2rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.onlyworld-agency .agency-scope-approval-final {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--agency-readable-primary);
+}
+.onlyworld-agency .agency-scope-footer {
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 47.999rem) {
+  .onlyworld-agency .agency-scope-header {
+    padding: 1.25rem;
+  }
+  .onlyworld-agency .agency-scope-intro {
+    padding: 1.25rem;
+  }
+  .onlyworld-agency .agency-scope-boundary {
+    margin-inline: 1.25rem;
+    padding: 1rem;
+  }
+  .onlyworld-agency .agency-scope-plan {
+    margin: 1.25rem;
+  }
+  .onlyworld-agency .agency-scope-plan li > span:last-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+  .onlyworld-agency .agency-scope-approval {
+    justify-content: flex-start;
+    margin: 0 1.25rem 1.25rem;
+  }
+  .onlyworld-agency .agency-scope-footer {
+    padding: 1rem 1.25rem;
+  }
+}

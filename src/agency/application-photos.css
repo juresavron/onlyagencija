@@ -1,0 +1,158 @@
+/* Optional application photos use the existing Onlyworld controls and palette. */
+.onlyworld-agency .application-photos {
+  min-width: 0;
+}
+.onlyworld-agency .application-photos__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+.onlyworld-agency .application-photo-picker {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--border-strong);
+}
+.onlyworld-agency .application-photo-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.onlyworld-agency .application-photo-picker:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.onlyworld-agency .application-photo-picker[data-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.onlyworld-agency .application-photo-picker input:disabled {
+  cursor: not-allowed;
+}
+.onlyworld-agency .application-photos__count {
+  margin: 0;
+}
+.onlyworld-agency .application-photo-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.onlyworld-agency .application-photo-preview {
+  min-width: 0;
+  overflow: hidden;
+}
+.onlyworld-agency .application-photo-preview__image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--muted);
+}
+.onlyworld-agency .application-photo-preview__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.onlyworld-agency .application-photo-preview__image > span {
+  padding: 1rem;
+  text-align: center;
+}
+.onlyworld-agency .application-photo-preview__details {
+  min-width: 0;
+  padding: 0.875rem;
+}
+.onlyworld-agency .application-photo-preview__name {
+  margin: 0 0 0.25rem;
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+.onlyworld-agency .application-photo-preview__details .caption {
+  margin: 0;
+}
+.onlyworld-agency .application-photo-remove {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding-inline: 0.5rem;
+}
+.onlyworld-agency .application-photos > .field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+.onlyworld-agency .application-photos > .field-error svg {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+@media (min-width: 640px) {
+  .onlyworld-agency .application-photo-previews {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.onlyworld-agency button.application-photo-preview__image {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+}
+.onlyworld-agency button.application-photo-preview__image:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+.onlyworld-agency .application-photo-inspection {
+  width: min(94vw, 880px);
+  max-width: 880px;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--foreground);
+  overflow: auto;
+}
+.onlyworld-agency .application-photo-inspection::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+.onlyworld-agency .application-photo-inspection__content {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+.onlyworld-agency .application-photo-inspection__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.onlyworld-agency .application-photo-inspection__heading h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency .application-photo-inspection__content > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 68dvh;
+  object-fit: contain;
+}
+@media (max-width: 400px) {
+  .onlyworld-agency .application-photo-previews {
+    gap: 0.75rem;
+  }
+  .onlyworld-agency .application-photo-preview__details {
+    padding: 0.625rem;
+  }
+}

@@ -1,0 +1,11 @@
+-- Launch Belgium. Mirrors live:true in src/tenants/be.ts — both halves of the
+-- flag move together (edge 503 gate vs admin switcher + analytics CORS).
+--
+-- Gate status at launch: 20 visible creators (bar 15 ✓), 2 populated cities —
+-- bruxelles and liège — against the documented 3. Launched at the owner's
+-- explicit decision, the same shape dk, gb, gr and no launched with; recorded
+-- as a dated exception in src/tenants/data-gate.ts GRANDFATHERED, from which
+-- the floor only ratchets up. First French same-language sibling (fr + be);
+-- the be content pack is editorially distinct and carries bespoke prose for
+-- all ten curated cities.
+update public.sites set is_live = true where id = 'be';

@@ -1,0 +1,7 @@
+/* Status pages use the same compact country links as the agency market hub. */
+.onlyworld-agency .agency-directory-country {
+  min-width: 0;
+  min-height: 76px;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}

@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.wrangler/
+.tanstack/
+
+# Environment
+.env
+.env.*
+*.local
+
+# Misc
+.DS_Store
+*.log

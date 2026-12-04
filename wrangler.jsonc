@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "onlytop-agency",
+  "compatibility_date": "2025-09-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "routes": [],
+  "vars": {
+    "ONLYAGENCIJA_DEPLOYMENT": "agency",
+    "ONLYAGENCIJA_SUPABASE_URL": "https://twdsyvypmqyjsrxjrzih.supabase.co",
+  },
+}

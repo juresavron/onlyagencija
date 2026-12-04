@@ -1,0 +1,347 @@
+/* Task layout uses Onlyworld typography, controls, surfaces, and blue actions. */
+.onlyworld-agency .agency-apply-page.agency-conversion-page {
+  max-width: 760px;
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+}
+.onlyworld-agency .agency-apply-page.agency-conversion-page > header {
+  margin-bottom: 1.25rem;
+}
+.onlyworld-agency .agency-apply-page.agency-conversion-page > header .eyebrow {
+  margin-bottom: 0.5rem;
+}
+.onlyworld-agency .agency-apply-page.agency-conversion-page > header .lead {
+  max-width: 38rem;
+  margin-top: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.onlyworld-agency .agency-apply-panel {
+  padding: 1.25rem;
+}
+.onlyworld-agency .agency-application-expectation {
+  margin: 1.25rem 0 0;
+  text-align: center;
+}
+.onlyworld-agency .application-form {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  color: var(--foreground);
+}
+.onlyworld-agency .application-progress {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 0 1rem;
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+}
+.onlyworld-agency .application-progress li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.onlyworld-agency .application-progress li[aria-current="step"] {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.onlyworld-agency .application-progress-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.onlyworld-agency
+  .application-progress
+  li:is([aria-current="step"], [data-complete="true"])
+  .application-progress-number {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--foreground);
+}
+.onlyworld-agency .application-step-heading {
+  position: relative;
+}
+.onlyworld-agency .application-step-heading > .h3 {
+  margin-bottom: 0.5rem;
+}
+.onlyworld-agency .application-first-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.onlyworld-agency .application-editable {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.onlyworld-agency .application-editable:disabled {
+  opacity: 0.7;
+}
+.onlyworld-agency .application-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.onlyworld-agency .application-market-field {
+  grid-column: 1 / -1;
+}
+.onlyworld-agency .application-form .textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+.onlyworld-agency .application-form :is(input, select, textarea) {
+  scroll-margin-top: 6rem;
+}
+.onlyworld-agency .application-optional-work {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.onlyworld-agency .application-optional-work > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding-block: 0.875rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.onlyworld-agency .application-optional-work > summary::-webkit-details-marker {
+  display: none;
+}
+.onlyworld-agency .application-optional-work > summary .caption {
+  display: block;
+  margin-top: 0.25rem;
+}
+.onlyworld-agency .application-optional-work > summary > svg {
+  flex-shrink: 0;
+  transition: transform 160ms ease;
+}
+.onlyworld-agency .application-optional-work[open] > summary > svg {
+  transform: rotate(180deg);
+}
+.onlyworld-agency .application-optional-content {
+  display: grid;
+  gap: 1.5rem;
+  padding: 0.5rem 0 1.25rem;
+}
+.onlyworld-agency :is(.application-context, .application-recovery) {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+  border-radius: var(--radius-lg, 12px);
+  padding: 0.875rem;
+  background: var(--primary-soft);
+}
+.onlyworld-agency .application-context .microlabel {
+  color: var(--foreground);
+}
+.onlyworld-agency .application-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 44px;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  cursor: pointer;
+}
+.onlyworld-agency .application-consent input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+}
+.onlyworld-agency .application-review-card {
+  min-width: 0;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.onlyworld-agency .application-review-title,
+.onlyworld-agency .application-step-actions,
+.onlyworld-agency .application-receipt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.onlyworld-agency .application-review-title > .btn {
+  padding-inline: 0.5rem;
+}
+.onlyworld-agency .application-review-values {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.onlyworld-agency .application-review-values dt {
+  color: var(--muted-foreground);
+}
+.onlyworld-agency .application-review-values dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency .application-inline-privacy {
+  margin-top: 0.5rem;
+}
+.onlyworld-agency .application-inline-privacy > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.onlyworld-agency .application-inline-privacy > div {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.5rem 0 0.25rem;
+}
+.onlyworld-agency .application-privacy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.onlyworld-agency .application-step-actions > .btn:only-child {
+  margin-left: auto;
+}
+.onlyworld-agency .application-draft-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+}
+.onlyworld-agency .application-draft-note > p {
+  flex: 1 1 18rem;
+}
+.onlyworld-agency .application-draft-note > .btn {
+  padding-inline: 0.5rem;
+}
+.onlyworld-agency .application-form .field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+.onlyworld-agency .application-form .field-error > svg {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+.onlyworld-agency .application-failure,
+.onlyworld-agency .application-saving {
+  margin: 0;
+}
+.onlyworld-agency :is(.application-receipt, .application-draft-choice) {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  color: var(--foreground);
+}
+.onlyworld-agency .application-receipt-icon {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: var(--primary-soft);
+}
+.onlyworld-agency .application-reference {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency .application-receipt-values {
+  margin-top: 0;
+}
+.onlyworld-agency .application-receipt-actions {
+  justify-content: flex-start;
+}
+.onlyworld-agency .application-context-comparison {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.onlyworld-agency .application-context-comparison dt {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+.onlyworld-agency
+  :is(.application-receipt, .application-failure, #application-step-title) {
+  scroll-margin-top: 5rem;
+}
+.onlyworld-agency
+  :is(
+    .application-receipt,
+    .application-failure,
+    #application-step-title
+  ):focus {
+  outline: none;
+}
+.onlyworld-agency
+  :is(
+    .application-receipt,
+    .application-failure,
+    #application-step-title
+  ):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+@media (min-width: 640px) {
+  .onlyworld-agency .agency-apply-panel {
+    padding: 1.75rem;
+  }
+  .onlyworld-agency .agency-apply-page.agency-conversion-page {
+    padding-top: 2rem;
+  }
+}
+@media (max-width: 600px) {
+  .onlyworld-agency .application-fields {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+@media (max-width: 400px) {
+  .onlyworld-agency .agency-apply-panel {
+    padding: 1rem;
+  }
+  .onlyworld-agency .application-form {
+    gap: 1rem;
+  }
+  .onlyworld-agency .application-step-actions > .btn {
+    width: 100%;
+  }
+  .onlyworld-agency .application-step-actions > .btn-secondary {
+    order: 2;
+  }
+  .onlyworld-agency .application-receipt-actions > .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onlyworld-agency .application-optional-work > summary > svg {
+    transition: none;
+  }
+}

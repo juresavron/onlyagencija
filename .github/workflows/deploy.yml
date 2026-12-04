@@ -1,0 +1,80 @@
+name: Deploy Onlytop Agency
+
+# Initial release uses only the dedicated Worker's workers.dev address.
+# Custom domains and application secrets are configured separately.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: onlytop-agency-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: onlytop-agency-production
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.ONLYTOP_CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.ONLYTOP_CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Require dedicated deployment credentials
+        run: |
+          set -euo pipefail
+          if [[ ! "${CLOUDFLARE_ACCOUNT_ID:-}" =~ ^[a-f0-9]{32}$ ]]; then
+            echo "::error::Configure ONLYTOP_CLOUDFLARE_ACCOUNT_ID in the onlytop-agency-production environment."
+            exit 1
+          fi
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "::error::Configure ONLYTOP_CLOUDFLARE_API_TOKEN in the onlytop-agency-production environment."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Test
+        run: npm test -- --maxWorkers=1
+
+      - name: Build
+        run: npm run build
+
+      - name: Guard dedicated Worker
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          import assert from "node:assert/strict";
+
+          const config = JSON.parse(readFileSync("dist/server/wrangler.json", "utf8"));
+          assert.equal(config.name, "onlytop-agency", "Unexpected Worker target");
+          assert.equal(config.workers_dev, true, "workers.dev must remain enabled");
+          assert.deepEqual(config.routes, [], "Initial release cannot attach custom domains");
+          assert.equal(config.route, undefined, "Unexpected singular route");
+          assert.equal(config.vars?.ONLYAGENCIJA_DEPLOYMENT, "agency", "Agency isolation is required");
+          assert.equal(
+            config.vars?.ONLYAGENCIJA_SUPABASE_URL,
+            "https://twdsyvypmqyjsrxjrzih.supabase.co",
+            "Unexpected application project",
+          );
+          assert.match(process.env.CLOUDFLARE_ACCOUNT_ID ?? "", /^[a-f0-9]{32}$/, "Explicit account is required");
+          if (config.account_id !== undefined) {
+            assert.equal(config.account_id, process.env.CLOUDFLARE_ACCOUNT_ID, "Build selected a different account");
+          }
+          console.log("Dedicated Worker identity, account and routing verified.");
+          NODE
+
+      - name: Deploy dedicated Worker
+        run: npx wrangler deploy --config dist/server/wrangler.json

@@ -1,0 +1,123 @@
+/* Conversion-page layout; all type, colors and controls are native Onlyworld. */
+.onlyworld-agency .agency-conversion-page header nav a {
+  min-height: 44px;
+}
+.onlyworld-agency .agency-conversion-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.onlyworld-agency .agency-apply-page .application-form,
+.onlyworld-agency .agency-apply-page .application-receipt {
+  max-width: none;
+}
+.onlyworld-agency .agency-approach-principles {
+  border-top: 1px solid var(--border);
+}
+.onlyworld-agency .agency-approach-principle {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1.5rem;
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.onlyworld-agency .agency-approach-principle > .microlabel {
+  padding-top: 0.25rem;
+}
+.onlyworld-agency .agency-approach-principle > p {
+  margin: 0;
+}
+@media (hover: hover) {
+  .onlyworld-agency .agency-conversion-text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media (max-width: 640px) {
+  .onlyworld-agency .agency-approach-principle {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    padding-block: 1.5rem;
+  }
+  .onlyworld-agency .agency-approach-principle > p {
+    grid-column: 2;
+  }
+}
+.onlyworld-agency .agency-apply-page {
+  padding-top: 1.25rem;
+}
+.onlyworld-agency .agency-apply-page > header {
+  margin-bottom: 1.5rem;
+}
+.onlyworld-agency .agency-apply-page > header nav {
+  margin-bottom: 0.5rem;
+}
+.onlyworld-agency .agency-apply-page > header .lead {
+  max-width: 38rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+@media (min-width: 768px) {
+  .onlyworld-agency .agency-apply-page {
+    padding-top: 2rem;
+  }
+  .onlyworld-agency .agency-apply-page > header {
+    margin-bottom: 2rem;
+  }
+}
+
+/* The approach page answers ownership and scope questions without a stock-photo lead. */
+.onlyworld-agency .agency-approach-page .agency-approach-principle {
+  padding-block: 1.25rem;
+}
+.onlyworld-agency .agency-scope-checklist {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--agency-pink);
+  border-radius: var(--radius-xl);
+  background: var(--primary-soft);
+}
+.onlyworld-agency .agency-scope-checklist ul {
+  margin: 0;
+  padding-left: 1.125rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.onlyworld-agency .agency-scope-checklist li + li {
+  margin-top: 0.75rem;
+}
+.onlyworld-agency .agency-scope-checklist li::marker {
+  color: var(--agency-readable-primary);
+}
+.onlyworld-agency .agency-approach-process {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+.onlyworld-agency .agency-approach-process li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.onlyworld-agency .agency-approach-cta {
+  background: var(--primary-soft);
+}
+@media (min-width: 48rem) {
+  .onlyworld-agency .agency-scope-checklist {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    padding: 1.75rem;
+  }
+  .onlyworld-agency .agency-approach-process {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
