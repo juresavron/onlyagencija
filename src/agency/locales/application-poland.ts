@@ -1,6 +1,8 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
+  applicationsClosed:
+    "Zgłoszenia nie są jeszcze przyjmowane. Zajrzyj ponownie wkrótce.",
   pageSupport: "Wsparcie dla twórców",
   pageDirectory: "Zgłoszenie do katalogu",
   pageTitle: "Twoje zgłoszenie.",

@@ -1,5 +1,6 @@
 /** Complete application/legal message contract. Keep {placeholders} unchanged. */
 export const applicationEn = {
+  applicationsClosed: "Applications are not open yet. Please check back soon.",
   pageSupport: "Creator support",
   pageDirectory: "Directory consideration",
   pageTitle: "Your application.",

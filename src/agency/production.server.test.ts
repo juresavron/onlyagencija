@@ -3,6 +3,7 @@ import { isAgencyDeployment, serveAgencyRequest } from "./production.server";
 import { agencyMarkets } from "./markets";
 import { AGENCY_ORIGIN, rewriteAgencyUrl } from "./hosts";
 import { getAgencyLocale } from "./locales";
+import { isIndexableAgencyMarket } from "./seo";
 
 const origin = "https://onlytop-agency.example.workers.dev";
 
@@ -141,7 +142,9 @@ describe("country agency deployment boundary", () => {
       );
       expect(response.status).toBe(200);
       expect(await response.text()).toContain(market.label);
-      expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      expect(response.headers.get("x-robots-tag")).toBe(
+        isIndexableAgencyMarket(market) ? null : "noindex, nofollow",
+      );
       expect(render).toHaveBeenCalledTimes(1);
     },
   );
@@ -266,7 +269,7 @@ describe("country agency deployment boundary", () => {
     const body = await robots.text();
     expect(body).toContain("Allow: /");
     expect(body).not.toMatch(/^Disallow:\s*\/$/m);
-    expect(body).not.toContain("Sitemap:");
+    expect(body).toContain("Sitemap: https://onlytoppoland.eu/sitemap.xml");
     const sitemap = await serveAgencyRequest(
       new Request("https://onlytoppoland.eu/sitemap.xml"),
       render,
@@ -283,11 +286,12 @@ describe("country indexing release policy", () => {
       headers: { "content-type": "text/html; charset=utf-8" },
     });
 
-  it("keeps every country noindexed by default, including Ukraine", async () => {
+  it("keeps every staged country noindexed, including Ukraine", async () => {
     for (const market of agencyMarkets.filter((item) => item.directoryDomain)) {
       const response = await serveAgencyRequest(
         new Request(`https://${market.directoryDomain}/`),
         html,
+        [],
       );
       expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     }

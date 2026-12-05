@@ -1,6 +1,8 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
+  applicationsClosed:
+    "Прийом заявок ще не розпочався. Завітайте знову незабаром.",
   pageSupport: "Підтримка авторів",
   pageDirectory: "Розгляд для включення до каталогу",
   pageTitle: "Ваша заявка.",

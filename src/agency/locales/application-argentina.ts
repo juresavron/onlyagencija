@@ -1,6 +1,8 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
+  applicationsClosed:
+    "Las solicitudes todavía no están abiertas. Volvé a consultar pronto.",
   pageSupport: "Apoyo para creadores",
   pageDirectory: "Solicitud para el directorio",
   pageTitle: "Tu solicitud.",

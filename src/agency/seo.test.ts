@@ -20,11 +20,20 @@ const metaValue = (head: ReturnType<typeof buildAgencyHead>, key: string) =>
   head.meta.find((tag) => tag.name === key || tag.property === key)?.content;
 
 describe("agency locale metadata and release registry", () => {
-  it("starts with no countries activated and only the real homepage registered", () => {
-    expect(INDEXABLE_AGENCY_MARKETS).toEqual([]);
+  it("releases only the six verified countries and the real homepage", () => {
+    expect(INDEXABLE_AGENCY_MARKETS).toEqual([
+      "argentina",
+      "spain",
+      "romania",
+      "portugal",
+      "poland",
+      "greece",
+    ]);
     expect(AGENCY_COUNTRY_PATHS).toEqual(["/"]);
     for (const market of agencyMarkets)
-      expect(isIndexableAgencyMarket(market)).toBe(false);
+      expect(isIndexableAgencyMarket(market)).toBe(
+        !["ukraine", "united-kingdom"].includes(market.id),
+      );
   });
 
   it.each(countries)(
@@ -47,11 +56,17 @@ describe("agency locale metadata and release registry", () => {
       expect(metaValue(head, "og:url")).toBe(
         `https://${market.directoryDomain}/`,
       );
-      expect(metaValue(head, "robots")).toBe("noindex, nofollow");
+      expect(metaValue(head, "robots")).toMatch(
+        isIndexableAgencyMarket(market)
+          ? /^index, follow/
+          : /^noindex, nofollow/,
+      );
       expect(head.links.find((link) => link.rel === "canonical")?.href).toBe(
         `https://${market.directoryDomain}/`,
       );
-      expect(head.links.filter((link) => link.rel === "alternate")).toEqual([]);
+      expect(head.links.filter((link) => link.rel === "alternate")).toEqual(
+        agencyHreflangLinks(market),
+      );
     },
   );
 

@@ -138,8 +138,15 @@ function runCheck(
         if (fixture.zeroEmptyPages && result.length === 0) totalPages = 0;
         return new Response(JSON.stringify({ success: true, result, result_info: { total_pages: totalPages } }));
       };
-      process.argv = [process.execPath, ${JSON.stringify(scriptPath)}, ...${JSON.stringify(args)}];
-      await import(pathToFileURL(${JSON.stringify(scriptPath)}).href);
+      const { checkAgencyDeployment } = await import(pathToFileURL(${JSON.stringify(scriptPath)}).href);
+      // These cases exercise staged route/DNS fixtures, independently of
+      // whichever markets have since been released in production.
+      try {
+        await checkAgencyDeployment(${JSON.stringify(args)}, []);
+      } catch (error) {
+        console.error(error.message.split("\\n")[0]);
+        process.exitCode = 1;
+      }
       console.log("MOCK_REQUESTS " + JSON.stringify(calls));
     `;
     const result = spawnSync(process.execPath, ["--input-type=module"], {

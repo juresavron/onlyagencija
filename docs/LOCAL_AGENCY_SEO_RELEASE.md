@@ -19,11 +19,13 @@ Country applications and legal notices continue on the central Worker with valid
 
 ## Publication state
 
-Country launch code was merged in PR #4 (`a7176bd`). This does **not** establish deployed domains. Cloudflare was signed out during preparation and native Wrangler was unauthenticated. The GitHub deployment run [47443034081](https://github.com/juresavron/onlyagencija/actions/runs/47443034081) could not start because of the account billing lock; it never uploaded a Worker.
+On 2026-12-05, the connected Cloudflare account was verified and the native site was deployed to the dedicated `onlytop-agency` Worker through the authenticated Cloudflare API. All six active country zones were checked for conflicting address records and foreign Worker bindings before attaching their exact apex/www pairs. The twelve custom domains are enabled.
 
-No country routes are configured yet in `wrangler.jsonc`; `src/agency/seo-release.ts` therefore has an empty `INDEXABLE_AGENCY_MARKETS` allowlist. Staged country HTML stays noindex, while robots permits crawlers to read that directive. Sitemap entries and language alternates appear only after deliberate indexing release.
+The verified public HTTPS sites are Argentina, Spain, Romania, Portugal, Poland and Greece. After the staged pages passed live checks, those six markets were added to `INDEXABLE_AGENCY_MARKETS`. Each country has its native homepage, self-canonical, sitemap and reciprocal hreflang among those six domains. Ukraine remains pending in Cloudflare and is neither attached nor released for indexing. The UK domain remains unset.
 
-Public DNS preflight found delegated Cloudflare zones but no apex address answers for six domains. Ukraine returned NXDOMAIN; its registration/delegation/account state needs authenticated verification. No DNS records were changed. Domain ownership, active zones and exact apex/www Worker bindings must be checked in the owner's Cloudflare account.
+Public applications are deliberately closed through `application-release.ts`: visitors see a localized closed message and POST `/api/applications` returns 503 with no-store/noindex. The operator, privacy contact and retention details were deferred by the user; the Worker also has no private application server secret. Opening applications requires those inputs and real private persistence verification.
+
+Google Search Console currently requires sign-in. No sitemap submission, Google indexing or ranking result is claimed. The previous GitHub workflow billing lock and local Wrangler sign-in did not prevent the authenticated API deployment. The indexing release deployment ID is `9665ccf8cd2b4c65a91ab57770dc86dd`.
 
 ## Release sequence
 
@@ -44,4 +46,4 @@ The earlier inventory and content rationale are in `LOCAL_AGENCY_SEO_PLAN.md`. N
 - Native application/validation/privacy/terms/receipt journeys passed in all eight markets using mocked API responses. Photo-error/retry behavior and the legacy saved-market conflict regression also passed. No real applications were sent by those checks.
 - Representative captures: [Spain desktop](screenshots/local-agency-spain-desktop.png) and [Ukraine mobile](screenshots/local-agency-ukraine-mobile.png).
 
-These are local code/artifact checks. They do not verify deployed HTTPS, real production storage, Google indexing or rankings.
+The six deployed sites additionally passed public HTTPS checks for native SSR language/title/H1/description, canonical and Open Graph URLs, truthful entities, real font bytes, redirect behavior, crawler files and missing routes. Browser checks confirmed a working Spanish FAQ and the localized closed application journey. No real application was stored. Google indexing and rankings remain unverified.

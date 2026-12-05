@@ -1,6 +1,8 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
+  applicationsClosed:
+    "As candidaturas ainda não estão abertas. Volta em breve.",
   pageSupport: "Apoio a criadores",
   pageDirectory: "Pedido de inclusão no diretório",
   pageTitle: "A tua candidatura.",

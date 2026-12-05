@@ -1,6 +1,8 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
+  applicationsClosed:
+    "Οι αιτήσεις δεν έχουν ανοίξει ακόμη. Επισκέψου μας ξανά σύντομα.",
   pageSupport: "Υποστήριξη δημιουργών",
   pageDirectory: "Εξέταση για τον κατάλογο",
   pageTitle: "Η αίτησή σου.",

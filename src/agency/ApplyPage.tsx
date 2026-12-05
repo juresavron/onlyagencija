@@ -3,6 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { AgencyFrame } from "./AgencyFrame";
 import InquiryForm from "./InquiryForm";
+import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import "./approach-page.css";
 export default function ApplyPage() {
   const { t } = useApplicationI18n();
@@ -25,7 +26,13 @@ export default function ApplyPage() {
           <h2 className="sr-only" id="application-form-title">
             {t("formLabel")}
           </h2>
-          <InquiryForm />
+          {PUBLIC_APPLICATIONS_OPEN ? (
+            <InquiryForm />
+          ) : (
+            <p className="copy" role="status">
+              {t("applicationsClosed")}
+            </p>
+          )}
         </section>
         <p className="caption agency-application-expectation">
           {t("pageExpectation")}

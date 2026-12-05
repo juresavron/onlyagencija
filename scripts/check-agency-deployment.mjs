@@ -75,7 +75,11 @@ function requireAccount(accountId) {
   return accountId;
 }
 
-export function assertAgencyDeployment(config, accountId) {
+export function assertAgencyDeployment(
+  config,
+  accountId,
+  indexableMarkets = INDEXABLE_AGENCY_MARKETS,
+) {
   requireAccount(accountId);
   assert.equal(config.name, workerName, "Unexpected Worker target");
   assert.equal(config.workers_dev, true, "workers.dev must remain enabled");
@@ -98,7 +102,7 @@ export function assertAgencyDeployment(config, accountId) {
     );
   }
   const domains = configuredDomains(config.routes);
-  assertIndexableMarkets(domains);
+  assertIndexableMarkets(domains, indexableMarkets);
   return domains;
 }
 
@@ -292,7 +296,10 @@ export async function preflightZones({
   );
 }
 
-async function main(args) {
+export async function checkAgencyDeployment(
+  args,
+  indexableMarkets = INDEXABLE_AGENCY_MARKETS,
+) {
   const [command, ...options] = args;
   assert.ok(
     command === "guard" || command === "zones",
@@ -307,14 +314,18 @@ async function main(args) {
   );
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
   if (command === "guard") {
-    const domains = assertAgencyDeployment(readArtifact(), accountId);
+    const domains = assertAgencyDeployment(
+      readArtifact(),
+      accountId,
+      indexableMarkets,
+    );
     console.log(
       `Dedicated Worker verified; ${domains.length} approved country zone(s) configured.`,
     );
     return;
   }
   const domains = options.includes("--configured")
-    ? assertAgencyDeployment(readArtifact(), accountId)
+    ? assertAgencyDeployment(readArtifact(), accountId, indexableMarkets)
     : approvedDomains;
   if (domains.length === 0) {
     console.log("No custom domains configured; no zone requests made.");
@@ -340,7 +351,7 @@ if (
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   try {
-    await main(process.argv.slice(2));
+    await checkAgencyDeployment(process.argv.slice(2));
   } catch (error) {
     // Print a short diagnosis, never API bodies, headers or credential values.
     console.error(

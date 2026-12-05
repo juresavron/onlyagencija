@@ -1,6 +1,7 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
+  applicationsClosed: "Înscrierile nu sunt încă deschise. Revino în curând.",
   pageSupport: "Sprijin pentru creatori",
   pageDirectory: "Evaluare pentru includerea în catalog",
   pageTitle: "Cererea ta.",

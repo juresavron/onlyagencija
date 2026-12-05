@@ -10,14 +10,20 @@ internal `ONLYAGENCIJA_*` bindings and application storage names remain unchange
 
 ## Current release
 
-The existing preview is **https://onlytop-agency.worldfans.workers.dev/**. It is
-noindexed and has no custom-domain routes. The current Wrangler configuration
-retains `routes: []` until authenticated zone verification succeeds. The present
-Cloudflare login handoff is pending; no fresh authenticated zone inspection or
-country-domain attachment has occurred. The agency database migration is applied and verified.
-Applications remain unavailable until the private Worker server secret and the
-operator's privacy/contact/retention details are configured. A page preview does
-not establish successful application or attachment persistence.
+The central preview is **https://onlytop-agency.worldfans.workers.dev/** and remains
+noindexed. On 2026-12-05, authenticated Cloudflare API deployment published the
+native country pages and attached the twelve verified apex/www custom domains
+for Argentina, Spain, Romania, Portugal, Poland and Greece. Their homepages were
+checked over public HTTPS before enabling their indexing allowlist, sitemaps and
+reciprocal language links. Ukraine's zone is pending and has no configured route;
+its homepage stays noindexed. The UK domain remains unset.
+
+Applications remain closed through `src/agency/application-release.ts`. The page
+shows a localized status and the server rejects submissions before reading their
+body. Opening applications still requires the private Worker server secret,
+the operator's privacy/contact/retention details and private persistence checks.
+Google Search Console submission awaits sign-in. See
+[the release record](LOCAL_AGENCY_SEO_RELEASE.md) for validation and current limits.
 
 ## Approved country hosts
 
