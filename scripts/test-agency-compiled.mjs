@@ -287,6 +287,45 @@ try {
       locale.hero.title,
       `${market.id}: native H1 content`,
     );
+    // The production country experience must retain the photographic design,
+    // rather than silently falling back to the former text-only SEO template.
+    const images = tags(html, "img");
+    const photoSources = images
+      .map((tag) => attribute(tag, "src"))
+      .filter((src) => src?.startsWith("/agency/photos/"));
+    const mediaSources = images
+      .map((tag) => attribute(tag, "src"))
+      .filter((src) => src?.startsWith("/agency/press/"));
+    assert.ok(
+      new Set(photoSources).size >= 4,
+      `${market.id}: real photographic composition in SSR`,
+    );
+    assert.ok(
+      new Set(mediaSources).size >= 2,
+      `${market.id}: sourced magazine marks in SSR`,
+    );
+    for (const tag of images) {
+      assert.ok(
+        attribute(tag, "width") && attribute(tag, "height"),
+        `${market.id}: intrinsic image dimensions`,
+      );
+    }
+    for (const source of new Set([...photoSources, ...mediaSources])) {
+      const asset = await dispatch(`${origin}${source}`);
+      assert.equal(
+        asset.status,
+        200,
+        `${market.id}: published image ${source}`,
+      );
+      assert.ok(
+        asset.headers.get("content-type")?.startsWith("image/"),
+        `${market.id}: actual image response ${source}`,
+      );
+      assert.ok(
+        (await asset.arrayBuffer()).byteLength > 100,
+        `${market.id}: nonempty image ${source}`,
+      );
+    }
     assert.equal(
       tags(html, "link").filter((tag) => attribute(tag, "rel") === "canonical")
         .length,

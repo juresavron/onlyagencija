@@ -1,11 +1,26 @@
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
-import { PageHeader } from "@/components/PageHeader";
+import { useState } from "react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  FileText,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { Section, SectionHeader } from "@/components/Section";
 import { AgencyFrame } from "./AgencyFrame";
 import { getAgencyLocale } from "./locales";
 import { resolveCurrentAgencyHost } from "./host.functions";
 import { agencyEditorialHref, editorialPaths } from "./editorial/paths";
+import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
+import CreatorCollage from "./visual/CreatorCollage";
+import { getVisualHomepageCopy } from "./visual/copy";
+import { mediaMentions } from "./visual/media";
 import type { Market } from "./markets";
+import type { AgencyLocaleContent } from "./locales/types";
+import type { VisualHomepageCopy } from "./visual/copy";
 import "./localized-market.css";
 
 const serviceIds = {
@@ -15,209 +30,465 @@ const serviceIds = {
   operations: "operations",
 } as const;
 
-/** Country agency content has its own language; it never uses directory proof. */
-export default function LocalizedMarketPage({ market }: { market: Market }) {
+function PlanningSample({
+  content,
+  visual,
+}: {
+  content: AgencyLocaleContent;
+  visual: VisualHomepageCopy;
+}) {
+  const [view, setView] = useState(0);
+  const items =
+    view === 0
+      ? content.sample.items
+      : view === 1
+        ? content.sample.items.slice(0, 2)
+        : content.sample.items.slice(-2);
+  return (
+    <div className="visual-work-layout">
+      <div className="visual-work-copy">
+        <p className="eyebrow">{content.sample.eyebrow}</p>
+        <h2 className="h2">{content.sample.title}</h2>
+        <p className="copy">{content.sample.disclosure}</p>
+        <div
+          className="visual-work-controls"
+          role="group"
+          aria-label={visual.sample.calendarLabel}
+        >
+          {visual.sample.formatTags.map((label, index) => (
+            <button
+              type="button"
+              key={label}
+              aria-pressed={view === index}
+              aria-controls="agency-planning-preview"
+              id={`agency-planning-view-${index}`}
+              onClick={() => setView(index)}
+            >
+              <span className="visual-step-number" aria-hidden>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>{label}</span>
+              <ArrowUpRight size={17} aria-hidden />
+            </button>
+          ))}
+        </div>
+        <figure className="visual-work-photo">
+          <img
+            src="/agency/photos/creative-workspace.webp"
+            alt=""
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            {visual.photography.caption}{" "}
+            <a
+              href="/agency/photos/LICENSE.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {visual.photography.creditLabel}
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+      <div className="visual-work-surface">
+        <div
+          className="visual-work-document"
+          id="agency-planning-preview"
+          role="region"
+          aria-labelledby={`agency-planning-view-${view}`}
+        >
+          <div className="visual-document-top">
+            <span>
+              <FileText size={17} aria-hidden />
+              Onlytop Agency
+            </span>
+            <span>{visual.sample.calendarLabel}</span>
+          </div>
+          <p className="visual-document-index" aria-hidden>
+            0{view + 1} / 03
+          </p>
+          <h3 className="h3">{visual.sample.formatTags[view]}</h3>
+          <dl className="visual-brief">
+            {items.map((item, index) => (
+              <div key={item.label}>
+                <span className="visual-brief-number" aria-hidden>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <dt>{item.label}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+          <div className="visual-document-flow">
+            <span>
+              <Sparkles size={16} aria-hidden />
+              {visual.sample.ideaLabel}
+            </span>
+            <ArrowRight size={15} aria-hidden />
+            <span>{visual.sample.preparationLabel}</span>
+            <ArrowRight size={15} aria-hidden />
+            <span>
+              <Check size={16} aria-hidden />
+              {visual.sample.approvalLabel}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Shared production design; native SEO and country context stay authoritative. */
+export default function LocalizedMarketPage({
+  market,
+  global = false,
+}: {
+  market: Market;
+  global?: boolean;
+}) {
   const content = getAgencyLocale(market.id);
-  const applyHref = `/apply?market=${encodeURIComponent(market.id)}`;
-  const countryHost = resolveCurrentAgencyHost()?.kind === "country";
+  const visual = getVisualHomepageCopy(market.id);
+  const applyHref = global
+    ? "/apply"
+    : `/apply?market=${encodeURIComponent(market.id)}`;
+  const countryHost = !global && resolveCurrentAgencyHost()?.kind === "country";
+  const guideHref = agencyEditorialHref(
+    market.id,
+    "blog",
+    undefined,
+    countryHost,
+  )!;
+  const servicesHref = global
+    ? "/services"
+    : agencyEditorialHref(market.id, "services", undefined, countryHost)!;
+  const applyLabel = PUBLIC_APPLICATIONS_OPEN
+    ? content.nav.apply
+    : visual.applicationStatusLabel;
+  const hero = global
+    ? {
+        eyebrow: "OnlyFans & creator management",
+        title: "Your content. A business behind it.",
+        lead: "Brand direction, content planning and subscriber experience. Clear responsibilities, a practical plan, and you in control.",
+        note: "Your creativity. Your accounts. Your call.",
+      }
+    : content.hero;
+  const principles = [
+    {
+      title: content.process.accessTitle,
+      text: content.process.access,
+      icon: ShieldCheck,
+    },
+    {
+      title: content.process.feesTitle,
+      text: content.process.fees,
+      icon: FileText,
+    },
+    {
+      title: content.process.exitTitle,
+      text: content.process.exit,
+      icon: ArrowUpRight,
+    },
+  ];
   return (
     <AgencyFrame>
-      <div className="localized-market-page" lang={content.locale}>
+      <div
+        className={`localized-market-page visual-home ${global ? "visual-home-global" : ""}`}
+        lang={content.locale}
+      >
         <section
-          className="localized-market-offer section-sm mx-auto max-w-7xl px-4"
+          className="visual-hero"
           aria-labelledby="localized-market-title"
         >
-          <PageHeader
-            eyebrow={content.hero.eyebrow}
-            title={
-              <span id="localized-market-title">{content.hero.title}</span>
-            }
-            lead={content.hero.lead}
-          >
-            <div className="localized-market-actions flex flex-wrap justify-center gap-3">
-              <a href={applyHref} className="btn btn-primary btn-lg">
-                {content.nav.apply}{" "}
-                <ArrowRight
-                  className="arrow-nudge h-4 w-4 shrink-0"
-                  aria-hidden="true"
-                />
-              </a>
-              <a href="#services" className="btn btn-secondary btn-lg">
-                {content.nav.services}
-              </a>
+          <div className="visual-container visual-hero-grid">
+            <div className="visual-hero-copy">
+              <p className="eyebrow visual-kicker">
+                <span aria-hidden />
+                {hero.eyebrow}
+              </p>
+              <h1 id="localized-market-title">{hero.title}</h1>
+              <p className="lead">{hero.lead}</p>
+              <div className="visual-actions">
+                <a
+                  href={PUBLIC_APPLICATIONS_OPEN ? applyHref : "#services"}
+                  className="btn btn-primary btn-lg"
+                >
+                  {PUBLIC_APPLICATIONS_OPEN
+                    ? content.nav.apply
+                    : content.nav.services}
+                  <ArrowUpRight size={18} aria-hidden />
+                </a>
+                <a
+                  href={PUBLIC_APPLICATIONS_OPEN ? "#services" : guideHref}
+                  className="visual-text-link"
+                >
+                  {PUBLIC_APPLICATIONS_OPEN
+                    ? content.nav.services
+                    : editorialPaths[market.id].blogLabel}
+                  {PUBLIC_APPLICATIONS_OPEN ? (
+                    <ArrowDown size={17} aria-hidden />
+                  ) : (
+                    <ArrowUpRight size={17} aria-hidden />
+                  )}
+                </a>
+              </div>
+              <p className="visual-hero-note">
+                <ShieldCheck size={17} aria-hidden />
+                <span>
+                  {PUBLIC_APPLICATIONS_OPEN
+                    ? hero.note
+                    : visual.applicationsClosedNote}
+                </span>
+              </p>
+              {!PUBLIC_APPLICATIONS_OPEN && (
+                <a className="visual-status-link" href={applyHref}>
+                  {applyLabel}
+                  <ArrowRight size={15} aria-hidden />
+                </a>
+              )}
             </div>
-            <p className="caption mx-auto mt-4 max-w-2xl">
-              {content.hero.note}
-            </p>
-          </PageHeader>
+            <CreatorCollage text={visual.collage} />
+          </div>
+          <div className="visual-container visual-focus">
+            <p className="eyebrow">{visual.focusLabel}</p>
+            <ul>
+              {content.services.items.map((service) => (
+                <li key={service.id}>{service.title}</li>
+              ))}
+            </ul>
+            <ArrowUpRight size={21} aria-hidden />
+          </div>
         </section>
 
-        <Section className="localized-market-section">
+        {mediaMentions.length > 0 && (
+          <section
+            className="visual-media"
+            aria-labelledby="agency-media-title"
+          >
+            <div className="visual-container">
+              <div className="visual-media-heading">
+                <h2 id="agency-media-title">{visual.magazine.title}</h2>
+                <p>{visual.magazine.description}</p>
+              </div>
+              <ul className="visual-media-logos">
+                {mediaMentions.map((outlet) => (
+                  <li key={outlet.name}>
+                    <a
+                      href={outlet.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${visual.magazine.readArticle}: ${outlet.name}`}
+                    >
+                      <img
+                        src={outlet.logoSrc}
+                        alt={outlet.name}
+                        width={outlet.logoWidth}
+                        height={outlet.logoHeight}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <ArrowUpRight size={15} aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        <Section className="localized-market-section visual-services">
           <div id="services" className="localized-market-anchor">
-            <SectionHeader
-              eyebrow={content.services.eyebrow}
-              title={content.services.title}
-              subtitle={content.services.lead}
-            />
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="visual-heading-row">
+              <div>
+                <p className="eyebrow">{content.services.eyebrow}</p>
+                <h2 className="h2">{content.services.title}</h2>
+                <p className="copy">{content.services.lead}</p>
+              </div>
+              <a className="visual-text-link" href={servicesHref}>
+                {editorialPaths[market.id].servicesLabel}
+                <ArrowUpRight size={17} aria-hidden />
+              </a>
+            </div>
+            <div className="visual-service-grid">
               {content.services.items.map((service, index) => (
-                <article
-                  key={service.id}
-                  className="localized-market-service card-base flex min-w-0 flex-col p-5 sm:p-6"
-                >
-                  <span className="eyebrow text-primary" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="h3 mt-3">{service.title}</h3>
-                  <p className="copy mt-3">{service.description}</p>
-                  <ul className="my-5 space-y-3 border-t border-border pt-4">
+                <article key={service.id} className="visual-service-card">
+                  <div className="visual-card-top">
+                    <span className="visual-card-number" aria-hidden>
+                      0{index + 1}
+                    </span>
+                    <ArrowUpRight size={22} aria-hidden />
+                  </div>
+                  <h3 className="h3">{service.title}</h3>
+                  <p className="copy">{service.description}</p>
+                  <ul>
                     {service.outputs.map((output) => (
-                      <li
-                        key={output}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
-                      >
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                          aria-hidden="true"
-                        />
+                      <li key={output}>
+                        <Check size={17} aria-hidden />
                         <span>{output}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
-                    <a
-                      href={agencyEditorialHref(
-                        market.id,
-                        "service",
-                        serviceIds[service.id],
-                        countryHost,
-                      )}
-                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground hover:underline"
-                      aria-label={`${editorialPaths[market.id].viewServiceLabel}: ${service.title}`}
-                    >
-                      {editorialPaths[market.id].viewServiceLabel}
-                      <ArrowRight
-                        className="arrow-nudge h-4 w-4 shrink-0"
-                        aria-hidden
-                      />
-                    </a>
-                    <a
-                      href={`${applyHref}&service=${serviceIds[service.id]}`}
-                      className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:underline"
-                      aria-label={`${content.nav.apply}: ${service.title}`}
-                    >
-                      {content.nav.apply}
-                    </a>
-                  </div>
+                  <a
+                    href={
+                      global
+                        ? `/services/${serviceIds[service.id]}`
+                        : agencyEditorialHref(
+                            market.id,
+                            "service",
+                            serviceIds[service.id],
+                            countryHost,
+                          )
+                    }
+                    className="visual-text-link"
+                    aria-label={`${editorialPaths[market.id].viewServiceLabel}: ${service.title}`}
+                  >
+                    {editorialPaths[market.id].viewServiceLabel}
+                    <ArrowRight size={17} aria-hidden />
+                  </a>
                 </article>
               ))}
             </div>
           </div>
         </Section>
 
-        <Section className="localized-market-section bg-muted/20">
-          <SectionHeader
-            eyebrow={content.sample.eyebrow}
-            title={content.sample.title}
-            subtitle={content.sample.disclosure}
-          />
-          <dl className="localized-market-sample card-base mx-auto max-w-4xl divide-y divide-border px-5 sm:px-7">
-            {content.sample.items.map((item) => (
-              <div
-                key={item.label}
-                className="grid gap-2 py-5 sm:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] sm:gap-6"
-              >
-                <dt className="text-sm font-semibold text-foreground">
-                  {item.label}
-                </dt>
-                <dd className="copy">{item.value}</dd>
-              </div>
-            ))}
-          </dl>
+        <Section className="localized-market-section visual-work">
+          <PlanningSample content={content} visual={visual} />
         </Section>
 
-        <Section className="localized-market-section">
+        <Section className="localized-market-section visual-approach">
           <div id="approach" className="localized-market-anchor">
             <SectionHeader
               eyebrow={content.process.eyebrow}
               title={content.process.title}
             />
-            <ol className="grid gap-6 md:grid-cols-3">
+            <ol className="visual-process-grid">
               {content.process.steps.map((step, index) => (
-                <li key={step.title} className="flex items-start gap-4">
-                  <span
-                    className="stat shrink-0 pt-0.5 font-semibold text-primary"
-                    aria-hidden="true"
-                  >
-                    {String(index + 1).padStart(2, "0")}
+                <li key={step.title}>
+                  <span className="visual-step-number" aria-hidden>
+                    0{index + 1}
                   </span>
-                  <div className="min-w-0">
-                    <h3 className="h3">{step.title}</h3>
-                    <p className="copy mt-3">{step.text}</p>
-                  </div>
+                  <h3 className="h3">{step.title}</h3>
+                  <p className="copy">{step.text}</p>
                 </li>
               ))}
             </ol>
-            <div className="mt-8 grid gap-5 border-t border-border pt-6 md:grid-cols-3">
-              {[
-                {
-                  title: content.process.feesTitle,
-                  text: content.process.fees,
-                },
-                {
-                  title: content.process.accessTitle,
-                  text: content.process.access,
-                },
-                {
-                  title: content.process.exitTitle,
-                  text: content.process.exit,
-                },
-              ].map((item) => (
-                <div key={item.title}>
-                  <h3 className="text-sm font-semibold text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="copy mt-2">{item.text}</p>
-                </div>
+            <div className="visual-principles-heading">
+              <span className="eyebrow">{visual.workingPrinciples}</span>
+            </div>
+            <div className="visual-principles">
+              {principles.map(({ title, text, icon: Icon }) => (
+                <article key={title}>
+                  <Icon size={25} aria-hidden />
+                  <h3 className="h3">{title}</h3>
+                  <p className="copy">{text}</p>
+                </article>
               ))}
             </div>
           </div>
         </Section>
 
-        <Section className="localized-market-section">
-          <div id="faq" className="localized-market-anchor">
-            <SectionHeader
-              eyebrow={content.faq.eyebrow}
-              title={content.faq.title}
-            />
-            <div className="mx-auto max-w-3xl divide-y divide-border border-y border-border">
+        <Section className="localized-market-section visual-guides">
+          <div className="visual-heading-row">
+            <div>
+              <p className="eyebrow">{visual.blog.eyebrow}</p>
+              <h2 className="h2">{visual.blog.title}</h2>
+              <p className="copy">{visual.blog.description}</p>
+            </div>
+            <a className="visual-text-link" href={guideHref}>
+              {visual.blog.allGuides}
+              <ArrowUpRight size={17} aria-hidden />
+            </a>
+          </div>
+          <div className="visual-guide-grid">
+            {visual.blog.guides.map((guide, index) => (
+              <a
+                className="visual-guide-card"
+                key={guide.id}
+                href={agencyEditorialHref(
+                  market.id,
+                  "article",
+                  guide.id,
+                  countryHost,
+                )}
+              >
+                <div className="visual-guide-art" aria-hidden>
+                  <span>0{index + 1}</span>
+                  {index === 0 ? (
+                    <Sparkles size={42} strokeWidth={1.3} />
+                  ) : index === 1 ? (
+                    <FileText size={42} strokeWidth={1.3} />
+                  ) : (
+                    <ShieldCheck size={42} strokeWidth={1.3} />
+                  )}
+                </div>
+                <div className="visual-guide-copy">
+                  <h3 className="h3">{guide.title}</h3>
+                  <p className="copy">{guide.description}</p>
+                  <span className="visual-text-link">
+                    {visual.blog.readGuide}
+                    <ArrowRight size={17} aria-hidden />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </Section>
+
+        <Section className="localized-market-section visual-faq">
+          <div id="faq" className="localized-market-anchor visual-faq-grid">
+            <div>
+              <p className="eyebrow">{content.faq.eyebrow}</p>
+              <h2 className="h2">{content.faq.title}</h2>
+              <p className="copy">{visual.supportingHeadline}</p>
+            </div>
+            <div className="visual-faq-items">
               {content.faq.items.map((item) => (
                 <details key={item.q} className="localized-market-faq group">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-foreground">
+                  <summary>
                     <span>{item.q}</span>
-                    <ChevronDown
-                      className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
-                      aria-hidden="true"
-                    />
+                    <ChevronDown size={18} aria-hidden />
                   </summary>
-                  <p className="copy pb-5">{item.a}</p>
+                  <p className="copy">{item.a}</p>
                 </details>
               ))}
             </div>
           </div>
         </Section>
 
-        <Section className="localized-market-section localized-market-cta">
-          <div className="card-base mx-auto max-w-3xl bg-[var(--primary-soft)] p-6 text-center sm:p-8">
-            <h2 className="h2 text-balance">{content.cta.title}</h2>
-            <p className="copy mx-auto mt-3 max-w-2xl">{content.cta.text}</p>
-            <a href={applyHref} className="btn btn-primary btn-lg mt-6">
-              {content.cta.button}
-              <ArrowRight
-                className="arrow-nudge h-4 w-4 shrink-0"
-                aria-hidden="true"
-              />
-            </a>
+        <Section className="localized-market-section visual-closing">
+          <div className="visual-closing-panel">
+            <Sparkles size={32} strokeWidth={1.4} aria-hidden />
+            <h2 className="h2">
+              {PUBLIC_APPLICATIONS_OPEN
+                ? content.cta.title
+                : visual.supportingHeadline}
+            </h2>
+            <p>
+              {PUBLIC_APPLICATIONS_OPEN
+                ? content.cta.text
+                : visual.applicationsClosedNote}
+            </p>
+            <div className="visual-actions">
+              <a
+                href={PUBLIC_APPLICATIONS_OPEN ? applyHref : guideHref}
+                className="btn btn-lg visual-white-button"
+              >
+                {PUBLIC_APPLICATIONS_OPEN
+                  ? content.cta.button
+                  : visual.blog.allGuides}
+                <ArrowUpRight size={18} aria-hidden />
+              </a>
+              {!PUBLIC_APPLICATIONS_OPEN && (
+                <a href={applyHref} className="visual-closing-status">
+                  {applyLabel}
+                  <ArrowRight size={16} aria-hidden />
+                </a>
+              )}
+            </div>
           </div>
         </Section>
       </div>

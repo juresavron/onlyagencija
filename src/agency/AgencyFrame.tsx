@@ -11,6 +11,8 @@ import { EnglishUIContext } from "@/hooks/useTenant";
 import { resolveCurrentAgencyHost } from "./host.functions";
 import { useAgencyLocale } from "./use-agency-locale";
 import type { AgencyLocaleContent } from "./locales/types";
+import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
+import { visualHomepageCopy } from "./visual/copy";
 import {
   agencyEditorialHref,
   editorialPaths,
@@ -27,6 +29,22 @@ const navigation = [
 ];
 
 type AgencyVariant = "marketing" | "application";
+
+function applicationLabels(locale?: AgencyLocaleContent) {
+  const copy =
+    locale && Object.hasOwn(visualHomepageCopy, locale.marketId)
+      ? visualHomepageCopy[locale.marketId as keyof typeof visualHomepageCopy]
+      : visualHomepageCopy["united-kingdom"];
+  return PUBLIC_APPLICATIONS_OPEN
+    ? {
+        label: locale?.nav.apply ?? "Apply for support",
+        short: locale?.nav.applyShort ?? "Apply",
+      }
+    : {
+        label: copy.applicationStatusLabel,
+        short: copy.applicationStatusShortLabel,
+      };
+}
 
 function shellLinks(locale?: AgencyLocaleContent) {
   const countryHost = resolveCurrentAgencyHost()?.kind === "country";
@@ -119,6 +137,7 @@ export function AgencyHeader({
     applyHref,
     navigation: pageNavigation,
   } = shellLinks(locale);
+  const intake = applicationLabels(locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [relaxedHeader, setRelaxedHeader] = useState(false);
@@ -259,15 +278,11 @@ export function AgencyHeader({
         <div className="agency-header-actions flex items-center gap-2">
           <a
             href={applyHref}
-            aria-label={locale?.nav.apply ?? "Apply for support"}
+            aria-label={intake.label}
             className="agency-header-apply btn btn-primary btn-sm"
           >
-            <span className="agency-header-apply-short">
-              {locale?.nav.applyShort ?? "Apply"}
-            </span>
-            <span className="agency-header-apply-long">
-              {locale?.nav.apply ?? "Apply for support"}
-            </span>
+            <span className="agency-header-apply-short">{intake.short}</span>
+            <span className="agency-header-apply-long">{intake.label}</span>
           </a>
           <button
             ref={menuButton}
@@ -318,7 +333,7 @@ export function AgencyHeader({
               className="btn btn-primary btn-block mt-3"
               onClick={() => setOpen(false)}
             >
-              {locale?.nav.apply ?? "Apply for support"}{" "}
+              {intake.label}{" "}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </nav>
@@ -373,7 +388,7 @@ export function AgencyFooter({
     navigation: pageNavigation,
   } = shellLinks(locale);
   const application = variant === "application";
-  const countryHost = resolveCurrentAgencyHost()?.kind === "country";
+  const intake = applicationLabels(locale);
   return (
     <footer
       className={`agency-footer border-t border-border bg-muted/20 ${application ? "agency-application-footer" : ""}`}
@@ -413,7 +428,7 @@ export function AgencyFooter({
                 href={applyHref}
                 className="inline-flex min-h-11 items-center font-semibold text-foreground"
               >
-                {locale?.nav.apply ?? "Apply for support"}
+                {intake.label}
               </a>
             </nav>
           </div>
@@ -424,14 +439,6 @@ export function AgencyFooter({
           <p className="stat text-xs text-muted-foreground">
             © {new Date().getFullYear()} Onlytop Agency.
           </p>
-          {!application && !countryHost && !locale && (
-            <a
-              href="/directory"
-              className="agency-footer-directory inline-flex min-h-11 items-center text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-            >
-              Creator directory · Coming soon
-            </a>
-          )}
           <LegalLinks locale={locale} />
         </div>
       </div>

@@ -1,0 +1,383 @@
+.creator-collage {
+  width: 100%;
+  max-width: 37rem;
+  min-width: 0;
+  margin: 0;
+  justify-self: center;
+  --collage-blue: #00aff0;
+  --collage-ink: #17212b;
+}
+
+.creator-collage-stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1.08;
+  overflow: clip;
+}
+
+.creator-collage-glow {
+  position: absolute;
+  inset: 9% 1% 3%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #00aff01a 0%,
+    #00aff006 50%,
+    transparent 72%
+  );
+}
+
+.creator-collage-photo {
+  position: absolute;
+  overflow: hidden;
+  padding: clamp(0.2rem, 0.9cqw, 0.4rem);
+  border: 1px solid #dce5eb;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0.75rem 1.5rem -1rem #17364b66;
+}
+
+.creator-collage-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.4rem;
+  object-fit: cover;
+}
+
+.creator-collage-photo-one {
+  z-index: 1;
+  top: 11%;
+  left: 3%;
+  width: 37%;
+  height: 33%;
+  transform: rotate(-9deg);
+}
+
+.creator-collage-photo-one img {
+  object-position: 55% 40%;
+}
+
+.creator-collage-photo-two {
+  z-index: 2;
+  bottom: 8%;
+  left: 2%;
+  width: 40%;
+  height: 37%;
+  transform: rotate(-7deg);
+}
+
+.creator-collage-photo-two img {
+  object-position: 50% 35%;
+}
+
+.creator-collage-photo-three {
+  z-index: 1;
+  top: 27%;
+  right: 2%;
+  width: 30%;
+  height: 43%;
+  transform: rotate(9deg);
+}
+
+.creator-collage-photo-three img {
+  object-position: 50% 33%;
+}
+
+.creator-collage-phone {
+  position: absolute;
+  z-index: 3;
+  top: 3%;
+  left: 31%;
+  display: flex;
+  flex-direction: column;
+  width: 44%;
+  height: 91%;
+  overflow: hidden;
+  padding: 1.4cqw 1.05cqw 1.2cqw;
+  border: 0.6cqw solid #fff;
+  border-radius: 5.5cqw;
+  outline: 1px solid #c5d3dd;
+  background: #fff;
+  box-shadow: 1cqw 2cqw 5cqw -2cqw #17364b66;
+  transform: rotate(3deg);
+}
+
+.creator-collage-phone-top {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: 4.5cqw;
+  padding-inline: 1cqw;
+  color: var(--collage-ink);
+}
+
+.creator-collage-phone-top i {
+  position: absolute;
+  left: 50%;
+  width: 12cqw;
+  height: 2.4cqw;
+  border-radius: 2rem;
+  background: var(--collage-ink);
+  transform: translateX(-50%);
+}
+
+.creator-collage-signal {
+  font-size: 1.4cqw;
+  line-height: 1;
+}
+
+.creator-collage-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 1.1cqw;
+  color: var(--collage-ink);
+  font-family: var(--font-display);
+  font-size: 4cqw;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.05em;
+}
+
+.creator-collage-brand > span {
+  color: var(--collage-blue);
+}
+
+.creator-collage-brand > svg {
+  width: 3cqw;
+  height: 3cqw;
+  margin-left: auto;
+  color: var(--collage-blue);
+}
+
+.creator-collage-phone-label {
+  display: -webkit-box;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding-block: 0.7cqw 1.5cqw;
+  color: #53616a;
+  font-size: 1.35cqw;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.creator-collage-cover {
+  position: relative;
+  height: 46%;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 1cqw;
+}
+
+.creator-collage-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.creator-collage-cover-label {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1cqw;
+  padding: 8cqw 1.8cqw 1.8cqw;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 2.2cqw;
+  font-weight: 600;
+  line-height: 1.3;
+  background: linear-gradient(transparent, #111b22cc);
+}
+
+.creator-collage-cover-label > span {
+  max-width: 85%;
+  overflow-wrap: anywhere;
+}
+
+.creator-collage-cover-label > svg {
+  width: 3cqw;
+  height: 3cqw;
+  flex-shrink: 0;
+}
+
+.creator-collage-gallery {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+  gap: 0.6cqw;
+  overflow: hidden;
+  margin-top: 0.6cqw;
+}
+
+.creator-collage-gallery > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.creator-collage-home-indicator {
+  width: 11cqw;
+  height: 0.65cqw;
+  flex-shrink: 0;
+  margin: 1.65cqw auto 0;
+  border-radius: 2rem;
+  background: #d3dce2;
+}
+
+.creator-collage-note {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 38%;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #dce5eb;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0.75rem 1.5rem -1rem #17364b77;
+  color: var(--collage-ink);
+  font-size: clamp(0.75rem, 2cqw, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.creator-collage-note > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.creator-collage-note > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: var(--collage-blue);
+}
+
+.creator-collage-note-top {
+  top: 6%;
+  right: 0;
+  transform: rotate(-3deg);
+}
+
+.creator-collage-note-bottom {
+  right: 1%;
+  bottom: 4%;
+  transform: rotate(2deg);
+}
+
+.creator-collage-check {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--collage-blue);
+  color: #fff;
+}
+
+.creator-collage-scribble {
+  position: absolute;
+  z-index: 0;
+  top: 27%;
+  left: 1%;
+  width: 34%;
+  height: 36%;
+  stroke: var(--collage-blue);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.creator-collage-star {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 8%;
+  height: 8%;
+  stroke: var(--collage-blue);
+  stroke-width: 2;
+  transform: rotate(-10deg);
+}
+
+.creator-collage-caption {
+  max-width: 35rem;
+  margin: 0.75rem auto 0;
+  color: #586771;
+  font-size: 0.75rem;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.creator-collage-caption p {
+  margin: 0;
+}
+
+.creator-collage-caption p + p {
+  margin-top: 0.2rem;
+}
+
+.creator-collage-caption a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-block: 0.3rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.creator-collage-caption a:focus-visible {
+  border-radius: 0.15rem;
+  outline: 2px solid var(--collage-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .creator-collage {
+    max-width: 31rem;
+  }
+
+  .creator-collage-stage {
+    aspect-ratio: 1.14;
+  }
+}
+
+@media (max-width: 479px) {
+  .creator-collage-note {
+    display: none;
+  }
+
+  .creator-collage-phone {
+    left: 30%;
+    width: 47%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-collage *,
+  .creator-collage *::before,
+  .creator-collage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

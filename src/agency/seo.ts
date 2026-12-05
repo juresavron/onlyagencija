@@ -349,6 +349,19 @@ export function buildAgencyHead(
         : []),
       { rel: "icon", type: "image/svg+xml", href: "/agency/mark.svg" },
       ...agencyFontLinks(locale?.locale),
+      // Only the global English homepage uses the condensed display face.
+      // Native headings retain their script-specific Space Grotesk/Inter stack.
+      ...(host?.kind === "agency" && pathname === "/" && !designLanguage
+        ? [
+            {
+              rel: "preload",
+              as: "font",
+              type: "font/woff2",
+              href: "/fonts/Anton-latin.woff2",
+              crossOrigin: "anonymous" as const,
+            },
+          ]
+        : []),
     ],
     scripts:
       countryPage && market

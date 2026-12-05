@@ -1,5 +1,11 @@
 # Onlytop Agency — Onlyworld design structure
 
+## Production visual direction — 5 December 2026
+
+The user now explicitly requests the full visual design in production, including the photo/phone collage and magazine marks. This supersedes the older demo-only visual restrictions below. `LocalizedMarketPage.tsx` is the shared global/country experience, `visual/copy.ts` owns eight native visual catalogs, and `visual/CreatorCollage.tsx` supplies the licensed decorative composition. Preserve each native H1, metadata and editorial routes. Country headings retain script-complete Space Grotesk/Inter; only the global English hero uses condensed Anton.
+
+The production flow is visual offer → linked public media coverage of OnlyFans → actual planning services → interactive illustrative brief views → process/working principles → local guide previews → FAQs → blue closing panel. Magazine provenance is in `PRESS_SOURCES.md`. Do not copy fictional testimonials, founder quotes or team identities from the illustrative demo. Reuse those layouts for truthful responsibilities and service details. Applications remain closed, with clear native status and useful services/guides paths; don't invent contact details or open storage-backed intake.
+
 Use Onlyworld's actual components and styles as the foundation, while giving the homepage an agency-specific photographic layout inspired by the supplied recordings. The user approved the clean foundation but asked for more agency character. The earlier custom editorial design is superseded. `/workspace/onlyworld` is the reference checkout; the shared components and `src/styles.css` in this application retain that source system.
 
 ## Use the source components
