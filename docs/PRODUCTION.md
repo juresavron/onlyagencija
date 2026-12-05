@@ -10,6 +10,14 @@ internal `ONLYAGENCIJA_*` bindings and application storage names remain unchange
 
 ## Current release
 
+The finished photographic production design is now shared by the global and
+native country homepages. Worker version **`a7e4cc63-5bff-4aec-bf29-b810a31ae959`**
+was published on 2026-12-05, superseding the earlier editorial-only version
+below. It includes the localized phone/photo collage, sourced magazine marks,
+service cards, illustrative brief views, responsibilities, native guide previews
+and clear closed-application navigation. See
+[the full design/release record](PRODUCTION_VISUAL_RELEASE.md).
+
 The localized editorial release from PR #6 is now live on the six active country
 domains. Each sitemap contains twelve canonical URLs: the agency homepage,
 guide/service indexes, five guides and four service pages. The final Worker

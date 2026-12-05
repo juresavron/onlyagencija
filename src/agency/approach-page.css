@@ -62,6 +62,41 @@
   margin-top: 0.75rem;
   font-size: 1rem;
 }
+.onlyworld-agency .agency-closed-resources {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+.onlyworld-agency .agency-closed-resource {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+  min-height: 6rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--foreground);
+  background: var(--card);
+  text-decoration: none;
+}
+.onlyworld-agency .agency-closed-resource > .h3 {
+  min-width: 0;
+  flex: 1;
+}
+.onlyworld-agency .agency-closed-resource > svg:first-child {
+  color: var(--foreground);
+}
+.onlyworld-agency .agency-closed-resource:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .onlyworld-agency .agency-closed-resource:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
 @media (min-width: 768px) {
   .onlyworld-agency .agency-apply-page {
     padding-top: 2rem;
