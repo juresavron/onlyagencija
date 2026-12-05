@@ -6,7 +6,7 @@ export default {
   countryName: "Argentina",
   title: "Agencia OnlyFans en Argentina | Onlytop Agency",
   description:
-    "Planificación de marca, contenido y experiencia de suscripción para creadores de OnlyFans en Argentina. Conocé el trabajo y enviá tu solicitud.",
+    "Planificación de marca, contenido y experiencia de suscripción para creadores de OnlyFans en Argentina. Conocé los servicios, las responsabilidades y los materiales propuestos.",
   nav: {
     skip: "Ir al contenido",
     homeLabel: "Onlytop Agency — Inicio en Argentina",
@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "Onlytop Agency · Argentina",
     title: "Agencia para creadores de OnlyFans en Argentina",
-    lead: "Si sos creadora o creador, organizá tu proyecto con apoyo en marca, contenido, experiencia de suscripción y tareas recurrentes. Empezá por lo que necesitás ordenar.",
+    lead: "Apoyo de planificación para creadoras y creadores de OnlyFans: marca, contenido, experiencia de suscripción y organización del trabajo, con prioridades claras y responsabilidades acordadas.",
     note: "El servicio se centra en planificación. La producción, la publicación y la gestión de mensajes requieren un acuerdo específico.",
   },
   services: {
@@ -107,7 +107,7 @@ export default {
     ],
   },
   process: {
-    eyebrow: "Cómo empezamos",
+    eyebrow: "Antes de decidir",
     title: "Tu cuenta, tus decisiones y un alcance por escrito",
     steps: [
       {
@@ -132,12 +132,12 @@ export default {
     exit: "Revisá cómo se modifican o terminan los servicios, qué plazos se aplican y cómo se retiran los permisos. Esas condiciones pertenecen al acuerdo escrito.",
   },
   faq: {
-    eyebrow: "Antes de enviar tu solicitud",
+    eyebrow: "Preguntas frecuentes",
     title: "Preguntas sobre el trabajo y las condiciones",
     items: [
       {
         q: "¿Puedo consultar si recién empiezo?",
-        a: "Podés describir una primera propuesta de suscripción o un proyecto en marcha. La solicitud permite revisar el apoyo que buscás; no confirma aceptación.",
+        a: "Podés preparar una primera propuesta de suscripción o revisar un proyecto en marcha. El apoyo necesario depende de tus objetivos y del trabajo que querés organizar.",
       },
       {
         q: "¿La agencia crea y publica por mí?",
@@ -152,6 +152,7 @@ export default {
         a: "No se garantiza una cifra de ingresos ni de audiencia. El plan organiza prioridades y revisiones; no es una previsión de resultados.",
       },
       {
+        topic: "applications",
         q: "¿La solicitud publica mi perfil?",
         a: "No. Los datos y las fotos opcionales se envían para revisión interna. La solicitud no crea un perfil público ni te compromete a contratar.",
       },

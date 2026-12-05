@@ -5,6 +5,9 @@
   flex-direction: column;
   max-height: 100dvh;
 }
+.onlyworld-agency .agency-header[data-relaxed] {
+  position: relative;
+}
 .onlyworld-agency .agency-header-row {
   container-type: inline-size;
   flex: 0 0 auto;
@@ -20,10 +23,16 @@
   overflow-wrap: anywhere;
 }
 .onlyworld-agency .agency-header-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
   flex-shrink: 0;
   min-width: 0;
   max-width: 100%;
   margin-left: auto;
+}
+.onlyworld-agency .agency-header-apply {
+  overflow-wrap: normal;
+  word-break: normal;
 }
 .onlyworld-agency .agency-header-desktop-nav,
 .onlyworld-agency .agency-header-apply-long {

@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { getVisualHomepageCopy } from "./visual/copy";
 import { AGENCY_ORIGIN, resolveAgencyHost } from "./hosts";
 import { agencyMarkets, getMarket } from "./markets";
 import * as catalogs from "./locales";
@@ -158,7 +159,7 @@ describe("agency locale metadata and release registry", () => {
         );
         const label =
           pathname === "/apply"
-            ? locale.nav.apply
+            ? getVisualHomepageCopy(market.id).applicationStatusLabel
             : pathname === "/privacy"
               ? locale.nav.privacy
               : locale.nav.terms;
@@ -178,7 +179,7 @@ describe("agency locale metadata and release registry", () => {
   it("keeps global application and legal tab titles specific when no market is selected", () => {
     const host = resolveAgencyHost("localhost");
     for (const [pathname, label] of [
-      ["/apply", "Apply"],
+      ["/apply", "Application status"],
       ["/privacy", "Application privacy"],
       ["/terms", "Website and application terms"],
     ]) {

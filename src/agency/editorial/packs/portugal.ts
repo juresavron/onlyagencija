@@ -14,7 +14,7 @@ export default {
   },
   labels: {
     home: "Início",
-    contents: "Neste guia",
+    contents: "Nesta página",
     checklist: "Lista de verificação prática",
     relatedGuides: "Guias relacionados",
     relatedServices: "Serviços de planeamento relacionados",

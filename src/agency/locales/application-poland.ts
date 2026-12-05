@@ -1,8 +1,21 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
-  applicationsClosed:
-    "Zgłoszenia nie są jeszcze przyjmowane. Zajrzyj ponownie wkrótce.",
+  applicationsClosed: "Obecnie nie przyjmujemy zgłoszeń.",
+  closedServicesHelp: "Poznaj materiały planistyczne i podział obowiązków.",
+  closedSelectedServiceHelp: "Wróć do tej usługi i sprawdź, co obejmuje.",
+  closedGuidesHelp:
+    "Przygotuj pytania o agencje, opłaty i kontrolę nad kontami.",
+  closedLegalTitle: "Obecnie nie przyjmujemy zgłoszeń.",
+  closedLegalNotice:
+    "Informacje o zgłoszeniach na tej stronie opisują proces ich przyjmowania. Obecnie nie przyjmujemy publicznych zgłoszeń.",
+  closedStatusLink: "Status zgłoszeń",
+  closedReturn: "Wróć do statusu zgłoszeń",
+  closedTabHelp: "Zamknij tę kartę, aby wrócić do czytanej wcześniej strony.",
+  draftMemoryNote:
+    "Tekstowe wersje robocze korzystają tylko z tej karty. Zdjęcia i zgoda nigdy nie są zapisywane w wersji roboczej.",
+  draftUnavailableNote:
+    "Nie udało się zapisać ostatnio wprowadzonych danych jako wersji roboczej. Pozostaw tę stronę otwartą. Zdjęcia i zgoda nie są zapisywane w wersjach roboczych.",
   pageSupport: "Wsparcie dla twórców",
   pageDirectory: "Zgłoszenie do katalogu",
   pageTitle: "Twoje zgłoszenie.",
@@ -215,7 +228,7 @@ export default {
   privacyDraftTitle: "Niewysłane odpowiedzi w karcie przeglądarki",
   privacyDraft:
     "Odpowiedzi tekstowe można przywrócić w tej samej karcie przeglądarki przez maksymalnie dwie godziny. Szkic nie zawiera zgody ani plików zdjęć. Wybierz Usuń szkic, aby usunąć zapisane odpowiedzi; potwierdzone wysłanie również je usuwa. Po odświeżeniu lub opuszczeniu strony zdjęcia trzeba wybrać ponownie.",
-  privacyLaunchTitle: "Informacje wymagane przed publicznym uruchomieniem",
+  privacyLaunchTitle: "Informacje wymagane przed otwarciem zgłoszeń",
   privacyLaunch:
     "Nie opublikowano jeszcze monitorowanego kontaktu w sprawach prywatności, zasad przechowywania zgłoszeń ani sposobu składania wniosków o usunięcie danych. Te informacje, w tym wskazanie osób oceniających dane, należy podać przed otwarciem publicznych zgłoszeń. Ta informacja opisuje obecny przebieg zgłoszenia.",
   privacyCloseTab: "Zamknij tę kartę, aby wrócić do pierwotnego zgłoszenia.",

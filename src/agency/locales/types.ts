@@ -52,6 +52,10 @@ export type AgencyLocaleContent = {
     exitTitle: string;
     exit: string;
   };
-  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  faq: {
+    eyebrow: string;
+    title: string;
+    items: { q: string; a: string; topic?: "applications" }[];
+  };
   cta: { title: string; text: string; button: string };
 };

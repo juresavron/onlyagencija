@@ -9,6 +9,9 @@ import {
   agencyEditorialHref,
   agencyEditorialRoutes,
 } from "../src/agency/editorial/paths.ts";
+import { globalEditorialHref } from "../src/agency/editorial/global-paths.ts";
+import { GUIDE_IDS } from "../src/agency/editorial/types.ts";
+import { applicationEn } from "../src/agency/locales/application-en.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const artifactDirectory = resolve(root, "dist/server");
@@ -229,6 +232,160 @@ async function checkEditorialPage(market, locale, catalog, page, active) {
   assert.equal(alias.status, 301);
   assert.equal(alias.headers.get("location"), canonicalUrl);
   assert.ok(alias.headers.get("x-robots-tag")?.includes("noindex"));
+}
+
+const visibleText = (html) =>
+  decode(
+    html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]*>/g, " "),
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+const hrefs = (html) =>
+  tags(html, "a")
+    .map((tag) => attribute(tag, "href"))
+    .filter(Boolean)
+    .map(decode);
+
+function checkNeutralGlobalLinks(html, path) {
+  const links = hrefs(html);
+  assert.ok(
+    links.includes(globalEditorialHref("blog")),
+    `${path}: global guide discovery remains available`,
+  );
+  for (const href of links) {
+    const url = new URL(href, centralOrigin);
+    assert.ok(
+      !url.pathname.startsWith("/markets/") && !url.searchParams.has("market"),
+      `${path}: neutral link must not assign a country: ${href}`,
+    );
+  }
+  const brand = tags(html, "a").find((tag) =>
+    attribute(tag, "class")?.split(/\s+/).includes("agency-header-brand"),
+  );
+  assert.equal(
+    attribute(brand ?? "", "href"),
+    "/",
+    `${path}: global wordmark returns to the global homepage`,
+  );
+  return links;
+}
+
+async function checkGlobalGuidePage(catalog, page) {
+  const path = globalEditorialHref(page.kind, page.id);
+  assert.equal(
+    path,
+    page.kind === "blog" ? "/guides" : `/guides/${page.id}`,
+    "Global guide URLs must retain their neutral route contract",
+  );
+  const content =
+    page.kind === "blog"
+      ? catalog.blog
+      : catalog.guides.find((guide) => guide.id === page.id);
+  assert.ok(content, `${path}: shared English content exists`);
+  const canonicalUrl = centralOrigin + path;
+  const response = await dispatch(`${canonicalUrl}?utm_source=compiled-qa`);
+  assert.equal(response.status, 200, `${path}: compiled global guide renders`);
+  const html = await response.text();
+  assert.match(
+    attribute(tags(html, "html")[0] ?? "", "lang") ?? "",
+    /^en(?:-|$)/,
+    `${path}: shared content renders in English`,
+  );
+  assert.equal(title(html), `${content.title} | Onlytop Agency`);
+  assert.equal(meta(html, "description"), content.description);
+  assert.equal(canonical(html), canonicalUrl);
+  assert.equal(meta(html, "og:url"), canonicalUrl);
+  assert.equal(
+    meta(html, "og:type"),
+    page.kind === "article" ? "article" : "website",
+  );
+  assert.equal(
+    tags(html, "link").filter((tag) => attribute(tag, "rel") === "canonical")
+      .length,
+    1,
+    `${path}: exactly one canonical`,
+  );
+  assert.equal(
+    tags(html, "meta").filter((tag) => attribute(tag, "name") === "description")
+      .length,
+    1,
+    `${path}: exactly one description`,
+  );
+  assert.ok(
+    meta(html, "robots").includes("noindex") &&
+      response.headers.get("x-robots-tag")?.includes("noindex"),
+    `${path}: central resources remain noindexed`,
+  );
+  assert.deepEqual(
+    alternates(html),
+    [],
+    `${path}: neutral English reading must not claim country equivalents`,
+  );
+  const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
+  assert.equal(headings.length, 1, `${path}: one primary heading`);
+  assert.equal(visibleText(headings[0][1]), content.title);
+  const text = visibleText(html);
+  const links = checkNeutralGlobalLinks(html, path);
+  assert.ok(
+    tags(html, "a").some(
+      (tag) =>
+        attribute(tag, "href") === globalEditorialHref("blog") &&
+        attribute(tag, "aria-current") === "page",
+    ),
+    `${path}: the global Guides navigation is active`,
+  );
+  if (page.kind === "blog") {
+    assert.ok(text.includes(content.description));
+    for (const id of GUIDE_IDS) {
+      const guide = catalog.guides.find((item) => item.id === id);
+      assert.ok(guide, `${path}: each guide has shared English content`);
+      assert.ok(text.includes(guide.title));
+      assert.ok(text.includes(guide.description));
+      assert.ok(
+        links.includes(globalEditorialHref("article", id)),
+        `${path}: ${id} opens its neutral article`,
+      );
+    }
+  } else {
+    assert.ok(text.includes(content.lead), `${path}: shared English lead`);
+    for (const section of content.sections) {
+      assert.ok(text.includes(section.heading), `${path}: section heading`);
+      for (const paragraph of section.paragraphs)
+        assert.ok(
+          text.includes(paragraph),
+          `${path}: actual English body copy`,
+        );
+    }
+    for (const item of content.checklist)
+      assert.ok(text.includes(item), `${path}: actual English checklist`);
+    for (const id of content.relatedGuides)
+      assert.ok(
+        links.includes(globalEditorialHref("article", id)),
+        `${path}: related guide ${id} remains neutral`,
+      );
+    for (const id of content.relatedServices)
+      assert.ok(
+        links.includes(globalEditorialHref("service", id)),
+        `${path}: related service ${id} remains neutral`,
+      );
+    const applicationPanel = html.match(
+      /<aside\b[^>]*class="[^"]*\bagency-editorial-application\b[^"]*"[^>]*>([\s\S]*?)<\/aside>/,
+    )?.[1];
+    assert.ok(applicationPanel, `${path}: application status is explicit`);
+    assert.ok(
+      visibleText(applicationPanel).includes(catalog.labels.applicationNote),
+      `${path}: closed applications are explained`,
+    );
+    assert.deepEqual(
+      hrefs(applicationPanel),
+      ["/apply"],
+      `${path}: application status does not invent a UK market`,
+    );
+  }
+  return path;
 }
 
 try {
@@ -474,6 +631,47 @@ try {
     assert.equal(canonical(ukHtml), centralOrigin + ukPath);
     assert.ok(uk.headers.get("x-robots-tag")?.includes("noindex"));
     assert.deepEqual(alternates(ukHtml), []);
+
+    // Sharing the English reading pack must not turn a global visitor into a
+    // UK enquiry. Exercise the actual SSR artifact and its rendered links.
+    const globalGuidePages = [
+      { kind: "blog" },
+      ...GUIDE_IDS.map((id) => ({ kind: "article", id })),
+    ];
+    const globalPaths = [];
+    for (const page of globalGuidePages)
+      globalPaths.push(await checkGlobalGuidePage(ukCatalog, page));
+    assert.equal(globalPaths.length, 6);
+    const application = await dispatch(`${centralOrigin}/apply`);
+    assert.equal(application.status, 200);
+    const applicationHtml = await application.text();
+    checkNeutralGlobalLinks(applicationHtml, "/apply");
+    assert.ok(hrefs(applicationHtml).includes("/services"));
+    assert.equal(tags(applicationHtml, "form").length, 0);
+    assert.equal(tags(applicationHtml, "input").length, 0);
+    assert.ok(
+      visibleText(applicationHtml).includes(applicationEn.applicationsClosed),
+      "Global application status explains that intake remains closed",
+    );
+    assert.ok(application.headers.get("x-robots-tag")?.includes("noindex"));
+    let isolationChecks = 0;
+    for (const market of countries) {
+      for (const path of globalPaths) {
+        const rejected = await dispatch(
+          `https://${market.directoryDomain}${path}`,
+        );
+        assert.equal(
+          rejected.status,
+          404,
+          `${market.id}: global ${path} must not escape the native route set`,
+        );
+        assert.ok(rejected.headers.get("x-robots-tag")?.includes("noindex"));
+        isolationChecks++;
+      }
+    }
+    console.log(
+      `PASS global: all 6 compiled English guide pages, neutral links/status context, self-canonicals/noindex, no country hreflang, and ${isolationChecks} country-host isolation checks.`,
+    );
   }
   assert.deepEqual(
     outbound,
@@ -483,7 +681,7 @@ try {
   console.log(
     probe
       ? "Compiled HTTPS harness probe completed."
-      : "All 84 compiled country agency pages passed without external network access.",
+      : "All 84 compiled country agency pages and 6 neutral global guide pages passed without external network access.",
   );
 } finally {
   await mf.dispose();

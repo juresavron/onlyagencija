@@ -80,9 +80,11 @@
   background: var(--card);
   text-decoration: none;
 }
-.onlyworld-agency .agency-closed-resource > .h3 {
-  min-width: 0;
+.onlyworld-agency .agency-closed-resource-copy {
+  display: grid;
   flex: 1;
+  min-width: 0;
+  gap: 0.35rem;
 }
 .onlyworld-agency .agency-closed-resource > svg:first-child {
   color: var(--foreground);
@@ -155,4 +157,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;
   }
+}
+
+.onlyworld-agency .agency-approach-page .copy {
+  max-width: 65ch;
+  font-size: 1rem;
+  line-height: 1.7;
 }

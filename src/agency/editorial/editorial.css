@@ -14,8 +14,9 @@
   padding-block: clamp(2rem, 4vw, 3rem);
 }
 .onlyworld-agency .agency-editorial-reading {
-  max-width: 44rem;
+  max-width: 65ch;
   margin-inline: auto;
+  font-size: 1rem;
 }
 .onlyworld-agency .agency-editorial-body-section {
   margin-top: clamp(2rem, 4vw, 3rem);
@@ -24,7 +25,8 @@
   scroll-margin-top: 7rem;
 }
 .onlyworld-agency .agency-editorial-reading .copy {
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.75;
 }
 .onlyworld-agency .agency-editorial .btn {
   max-width: 100%;
@@ -45,7 +47,78 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.onlyworld-agency .agency-editorial-contents a {
+.onlyworld-agency .agency-editorial-contents ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+}
+.onlyworld-agency .agency-editorial-contents ol > li {
+  min-width: 0;
+  margin-block: 0;
+}
+.onlyworld-agency .agency-editorial-contents a.copy {
+  display: flex;
+  width: 100%;
   min-height: 44px;
   align-items: center;
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+@media (max-width: 47.999rem) {
+  .onlyworld-agency .agency-editorial-application {
+    /* Rem-based card padding must not consume the enlarged control's measure. */
+    padding-inline: min(1.5rem, 5vw);
+  }
+  .onlyworld-agency
+    .agency-editorial-article
+    .agency-editorial-heading
+    > .section {
+    padding-top: 1.25rem;
+  }
+  .onlyworld-agency .agency-editorial-article .agency-editorial-breadcrumb {
+    margin-bottom: 0.75rem;
+  }
+  .onlyworld-agency .agency-editorial-article .agency-editorial-breadcrumb ol {
+    justify-content: flex-start;
+  }
+  /* The full current title remains in the accessibility tree. Only this
+     noninteractive terminal crumb is clipped; both parent links stay visible. */
+  .onlyworld-agency
+    .agency-editorial-article
+    .agency-editorial-breadcrumb-current {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .onlyworld-agency .agency-editorial-article-header > header {
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+  .onlyworld-agency .agency-editorial-article-header h1 {
+    margin-inline: 0;
+    text-wrap: pretty;
+  }
+  .onlyworld-agency .agency-editorial-article-header .lead {
+    max-width: 65ch;
+    margin-top: 0.75rem;
+    margin-inline: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .onlyworld-agency .agency-editorial-article-header > header > div:last-child {
+    margin-top: 1rem;
+  }
+}
+@media (min-width: 48rem) {
+  .onlyworld-agency .agency-editorial-contents ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

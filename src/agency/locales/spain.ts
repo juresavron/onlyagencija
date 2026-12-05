@@ -6,7 +6,7 @@ export default {
   countryName: "España",
   title: "Agencia OnlyFans en España | Onlytop Agency",
   description:
-    "Planificación de marca, contenido y experiencia de suscripción para creadores de OnlyFans en España. Conoce el alcance y envía tu solicitud a Onlytop Agency.",
+    "Planificación de marca, contenido y experiencia de suscripción para creadores de OnlyFans en España. Conoce los servicios, las responsabilidades y los materiales propuestos.",
   nav: {
     skip: "Saltar al contenido",
     homeLabel: "Onlytop Agency — Inicio en España",
@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "Onlytop Agency · España",
     title: "Agencia para creadores de OnlyFans en España",
-    lead: "Planificación de marca, contenido y experiencia de suscripción para creadoras y creadores. Revisa las tareas, responsabilidades y honorarios en una propuesta antes de decidir.",
+    lead: "Planificación para creadoras y creadores de OnlyFans: dirección de marca, contenidos, experiencia de suscripción y organización del trabajo. Define las prioridades y las responsabilidades antes de empezar.",
     note: "Enviar una solicitud no inicia un acuerdo de gestión.",
   },
   services: {
@@ -112,8 +112,8 @@ export default {
     ],
   },
   process: {
-    eyebrow: "Cómo empezar",
-    title: "De la solicitud a una propuesta que puedas valorar",
+    eyebrow: "Antes de decidir",
+    title: "Prioridades, responsabilidades y condiciones claras",
     steps: [
       {
         title: "Cuéntanos qué necesitas",
@@ -137,8 +137,8 @@ export default {
     exit: "Revisa antes de empezar la duración, cómo cambiar o terminar la colaboración y cómo retirar accesos. Esas condiciones se concretan por escrito.",
   },
   faq: {
-    eyebrow: "Antes de solicitar",
-    title: "Respuestas para valorar el encaje",
+    eyebrow: "Preguntas frecuentes",
+    title: "Servicios, control creativo y condiciones",
     items: [
       {
         q: "¿Para quién es este apoyo?",
@@ -157,6 +157,7 @@ export default {
         a: "La propuesta concreta los honorarios; no hay tarifa pública ni se garantizan ingresos o crecimiento de audiencia.",
       },
       {
+        topic: "applications",
         q: "¿Qué ocurre al enviar la solicitud?",
         a: "Se envía para revisión, sin iniciar un contrato ni confirmar la colaboración. Puedes comprobar tus datos antes de enviarlos. El enlace a un perfil y las fotos de portfolio son opcionales.",
       },

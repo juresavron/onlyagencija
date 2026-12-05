@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "Onlytop Agency / Sprijin pentru creatori",
     title: "Agenție pentru creatori OnlyFans din România",
-    lead: "Sprijin pentru creatoare și creatori din România: direcție de brand, planificarea conținutului, experiența abonaților și organizare. Filmarea, editarea, publicarea și gestionarea mesajelor nu sunt incluse automat.",
+    lead: "Sprijin pentru creatoare și creatori OnlyFans în planificarea brandului, conținutului, experienței abonaților și organizarea muncii. Stabilește prioritățile, materialele de pregătit și responsabilitățile înainte de colaborare.",
     note: "Îți păstrezi conturile și limitele creative. Cererea solicită o evaluare, fără să confirme acceptarea sau începutul colaborării.",
   },
   services: {
@@ -136,7 +136,7 @@ export default {
     exit: "Înainte de începere, stabilește notificarea, sarcinile rămase, plățile și retragerea accesului la încheiere. Verifică predarea materialelor și obligațiile care continuă; condițiile concrete apar în propunerea scrisă.",
   },
   faq: {
-    eyebrow: "Înainte de cerere",
+    eyebrow: "Întrebări frecvente",
     title: "Întrebări importante",
     items: [
       {
@@ -156,6 +156,7 @@ export default {
         a: "Nu. Rezultatele depind de conținut, public, situația de pornire și schimbările platformelor. Un plan ajută la stabilirea priorităților și a următorilor pași, fără a garanta abonați sau un anumit câștig.",
       },
       {
+        topic: "applications",
         q: "Ce se întâmplă după completarea cererii?",
         a: "Cererea solicită evaluarea nevoilor tale. Nu publică un profil și nu începe administrarea contului. Înainte de a accepta colaborarea, verifică serviciile, costurile și responsabilitățile descrise în propunere.",
       },

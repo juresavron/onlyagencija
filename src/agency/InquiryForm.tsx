@@ -144,6 +144,9 @@ export default function InquiryForm() {
   const [editingReview, setEditingReview] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [hasSavedDraft, setHasSavedDraft] = useState(false);
+  const [draftSaveState, setDraftSaveState] = useState<
+    "memory" | "saved" | "unavailable"
+  >("memory");
   const [draftStatus, setDraftStatus] = useState("");
   const [lostPhotos, setLostPhotos] = useState(false);
   const [conflictingDraft, setConflictingDraft] =
@@ -281,6 +284,7 @@ export default function InquiryForm() {
     setStep(restored?.step ?? 0);
     setLostPhotos(!!restored?.hadPhotos);
     setHasSavedDraft(!!restored);
+    setDraftSaveState(restored ? "saved" : "memory");
     setWorkOpen(
       !!restored?.values.profileUrl ||
         !!restored?.values.message ||
@@ -306,7 +310,12 @@ export default function InquiryForm() {
       /* Storage is optional. */
     }
     setHasSavedDraft(saved);
+    setDraftSaveState(saved ? "saved" : "unavailable");
     if (!saved) setDraftStatus(t("draftUnavailable"));
+    else
+      setDraftStatus((current) =>
+        current === t("draftUnavailable") ? "" : current,
+      );
   }, [
     ready,
     conflictingDraft,
@@ -420,6 +429,7 @@ export default function InquiryForm() {
     setStep(keepSaved ? saved.step : 0);
     setLostPhotos(keepSaved && saved.hadPhotos);
     setHasSavedDraft(keepSaved);
+    setDraftSaveState(keepSaved ? "saved" : "memory");
     setDirty(false);
     setWorkOpen(
       keepSaved
@@ -445,6 +455,7 @@ export default function InquiryForm() {
     setLostPhotos(false);
     setDirty(false);
     setHasSavedDraft(false);
+    setDraftSaveState(cleared ? "memory" : "unavailable");
     setStep(0);
     setErrors({});
     setFailure("");
@@ -465,6 +476,7 @@ export default function InquiryForm() {
     setStep(0);
     setDirty(false);
     setHasSavedDraft(false);
+    setDraftSaveState("memory");
     setCopyFeedback("");
     setFiles([]);
     setLostPhotos(false);
@@ -1183,7 +1195,15 @@ export default function InquiryForm() {
           </button>
         </div>
         <div className="application-draft-note">
-          <p className="caption">{t("draftNote")}</p>
+          <p className="caption">
+            {t(
+              draftSaveState === "saved"
+                ? "draftNote"
+                : draftSaveState === "unavailable"
+                  ? "draftUnavailableNote"
+                  : "draftMemoryNote",
+            )}
+          </p>
           {(hasSavedDraft || dirty || files.length > 0) && (
             <button
               type="button"

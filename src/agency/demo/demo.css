@@ -773,8 +773,21 @@
     padding-bottom: 2.5rem;
   }
   .agency-demo .demo-close {
-    padding: 2.5rem 1.25rem;
+    padding: 2.5rem min(1.25rem, 5vw);
     border-radius: 1rem;
+  }
+  .agency-demo .demo-close .btn {
+    width: 100%;
+    padding: 0.75em min(1.25rem, 3vw);
+    gap: 0.35em;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  .agency-demo .demo-close .btn > svg {
+    flex-shrink: 0;
   }
   .agency-demo .demo-close .h2 {
     font-size: 1.875rem;
@@ -1748,4 +1761,21 @@
 }
 .agency-demo .demo-header[data-relaxed] {
   position: relative;
+}
+
+/* The enquiry preview keeps its completion actions explicit and reversible. */
+.agency-demo .demo-enquiry-page .demo-enquiry-complete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.agency-demo .demo-enquiry-page .demo-enquiry-complete-actions .btn {
+  margin-top: 0;
+}
+.agency-demo
+  .demo-enquiry-page
+  .demo-enquiry-loading:has(noscript a)
+  .demo-enquiry-loading-status {
+  display: none;
 }

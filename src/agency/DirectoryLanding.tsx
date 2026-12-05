@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { AgencyFrame } from "./AgencyFrame";
 import { directoryMarkets } from "./markets";
+import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import "./directory.css";
 
 /** A truthful secondary destination until real creator profiles are published. */
@@ -15,13 +16,17 @@ export default function DirectoryLanding() {
               { label: "Home", to: "/" },
               { label: "Creator directory" },
             ]}
-            eyebrow="Onlytop Agency / Coming soon"
+            eyebrow="Onlytop Agency / Creator directory"
             title={
               <>
                 Creator <span className="text-primary">directories.</span>
               </>
             }
-            lead="Creator profiles have not been published yet. Choose a market to request consideration for a future listing."
+            lead={
+              PUBLIC_APPLICATIONS_OPEN
+                ? "Creator profiles have not been published yet. Choose a market to request consideration for a future listing."
+                : "Creator profiles have not been published, and listing applications are currently closed. Choose a country to check its directory information."
+            }
           />
         </div>
         <nav id="directory-markets" aria-label="Creator directory countries">

@@ -19,6 +19,7 @@ import { Route as NewRouteImport } from './routes/new'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as IconDotsvgRouteImport } from './routes/icon[.]svg'
+import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as FreeRouteImport } from './routes/free'
 import { Route as FaviconDoticoRouteImport } from './routes/favicon[.]ico'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -43,6 +44,7 @@ import { Route as DirectoryIndexRouteImport } from './routes/directory.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ServicesServiceRouteImport } from './routes/services.$service'
 import { Route as MarketsMarketRouteImport } from './routes/markets.$market'
+import { Route as GuidesArticleRouteImport } from './routes/guides_.$article'
 import { Route as DirectoryMarketRouteImport } from './routes/directory.$market'
 import { Route as DemoApplyRouteImport } from './routes/demo_.apply'
 import { Route as CityCityRouteImport } from './routes/city.$city'
@@ -114,6 +116,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const IconDotsvgRoute = IconDotsvgRouteImport.update({
   id: '/icon.svg',
   path: '/icon.svg',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesRoute = GuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FreeRoute = FreeRouteImport.update({
@@ -235,6 +242,11 @@ const MarketsMarketRoute = MarketsMarketRouteImport.update({
   id: '/$market',
   path: '/$market',
   getParentRoute: () => MarketsRoute,
+} as any)
+const GuidesArticleRoute = GuidesArticleRouteImport.update({
+  id: '/guides_/$article',
+  path: '/guides/$article',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DirectoryMarketRoute = DirectoryMarketRouteImport.update({
   id: '/$market',
@@ -369,6 +381,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/favicon.ico': typeof FaviconDoticoRoute
   '/free': typeof FreeRoute
+  '/guides': typeof GuidesRoute
   '/icon.svg': typeof IconDotsvgRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/markets': typeof MarketsRouteWithChildren
@@ -395,6 +408,7 @@ export interface FileRoutesByFullPath {
   '/city/$city': typeof CityCityRoute
   '/demo/apply': typeof DemoApplyRoute
   '/directory/$market': typeof DirectoryMarketRoute
+  '/guides/$article': typeof GuidesArticleRoute
   '/markets/$market': typeof MarketsMarketRoute
   '/services/$service': typeof ServicesServiceRoute
   '/admin/': typeof AdminIndexRoute
@@ -425,6 +439,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/favicon.ico': typeof FaviconDoticoRoute
   '/free': typeof FreeRoute
+  '/guides': typeof GuidesRoute
   '/icon.svg': typeof IconDotsvgRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/new': typeof NewRoute
@@ -449,6 +464,7 @@ export interface FileRoutesByTo {
   '/city/$city': typeof CityCityRoute
   '/demo/apply': typeof DemoApplyRoute
   '/directory/$market': typeof DirectoryMarketRoute
+  '/guides/$article': typeof GuidesArticleRoute
   '/markets/$market': typeof MarketsMarketRoute
   '/services/$service': typeof ServicesServiceRoute
   '/admin': typeof AdminIndexRoute
@@ -482,6 +498,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/favicon.ico': typeof FaviconDoticoRoute
   '/free': typeof FreeRoute
+  '/guides': typeof GuidesRoute
   '/icon.svg': typeof IconDotsvgRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/markets': typeof MarketsRouteWithChildren
@@ -508,6 +525,7 @@ export interface FileRoutesById {
   '/city/$city': typeof CityCityRoute
   '/demo_/apply': typeof DemoApplyRoute
   '/directory/$market': typeof DirectoryMarketRoute
+  '/guides_/$article': typeof GuidesArticleRoute
   '/markets/$market': typeof MarketsMarketRoute
   '/services/$service': typeof ServicesServiceRoute
   '/admin/': typeof AdminIndexRoute
@@ -542,6 +560,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/favicon.ico'
     | '/free'
+    | '/guides'
     | '/icon.svg'
     | '/llms.txt'
     | '/markets'
@@ -568,6 +587,7 @@ export interface FileRouteTypes {
     | '/city/$city'
     | '/demo/apply'
     | '/directory/$market'
+    | '/guides/$article'
     | '/markets/$market'
     | '/services/$service'
     | '/admin/'
@@ -598,6 +618,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/favicon.ico'
     | '/free'
+    | '/guides'
     | '/icon.svg'
     | '/llms.txt'
     | '/new'
@@ -622,6 +643,7 @@ export interface FileRouteTypes {
     | '/city/$city'
     | '/demo/apply'
     | '/directory/$market'
+    | '/guides/$article'
     | '/markets/$market'
     | '/services/$service'
     | '/admin'
@@ -654,6 +676,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/favicon.ico'
     | '/free'
+    | '/guides'
     | '/icon.svg'
     | '/llms.txt'
     | '/markets'
@@ -680,6 +703,7 @@ export interface FileRouteTypes {
     | '/city/$city'
     | '/demo_/apply'
     | '/directory/$market'
+    | '/guides_/$article'
     | '/markets/$market'
     | '/services/$service'
     | '/admin/'
@@ -713,6 +737,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   FaviconDoticoRoute: typeof FaviconDoticoRoute
   FreeRoute: typeof FreeRoute
+  GuidesRoute: typeof GuidesRoute
   IconDotsvgRoute: typeof IconDotsvgRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   MarketsRoute: typeof MarketsRouteWithChildren
@@ -728,6 +753,7 @@ export interface RootRouteChildren {
   CategoryCatRoute: typeof CategoryCatRoute
   CityCityRoute: typeof CityCityRoute
   DemoApplyRoute: typeof DemoApplyRoute
+  GuidesArticleRoute: typeof GuidesArticleRoute
   CreatorSlugChar123SrcChar125Route: typeof CreatorSlugChar123SrcChar125Route
 }
 
@@ -801,6 +827,13 @@ declare module '@tanstack/react-router' {
       path: '/icon.svg'
       fullPath: '/icon.svg'
       preLoaderRoute: typeof IconDotsvgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides': {
+      id: '/guides'
+      path: '/guides'
+      fullPath: '/guides'
+      preLoaderRoute: typeof GuidesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/free': {
@@ -970,6 +1003,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/markets/$market'
       preLoaderRoute: typeof MarketsMarketRouteImport
       parentRoute: typeof MarketsRoute
+    }
+    '/guides_/$article': {
+      id: '/guides_/$article'
+      path: '/guides/$article'
+      fullPath: '/guides/$article'
+      preLoaderRoute: typeof GuidesArticleRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/directory/$market': {
       id: '/directory/$market'
@@ -1228,6 +1268,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   FaviconDoticoRoute: FaviconDoticoRoute,
   FreeRoute: FreeRoute,
+  GuidesRoute: GuidesRoute,
   IconDotsvgRoute: IconDotsvgRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   MarketsRoute: MarketsRouteWithChildren,
@@ -1243,6 +1284,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoryCatRoute: CategoryCatRoute,
   CityCityRoute: CityCityRoute,
   DemoApplyRoute: DemoApplyRoute,
+  GuidesArticleRoute: GuidesArticleRoute,
   CreatorSlugChar123SrcChar125Route: CreatorSlugChar123SrcChar125Route,
 }
 export const routeTree = rootRouteImport

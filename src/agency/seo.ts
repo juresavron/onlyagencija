@@ -4,6 +4,9 @@ import { getAgencyLocale } from "./locales";
 import { agencyMarkets, getMarket, type Market } from "./markets";
 import { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
 import { getAgencyEditorial } from "./editorial";
+import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
+import { getVisualHomepageCopy } from "./visual/copy";
+import { resolveGlobalGuidePath } from "./editorial/global-paths";
 import {
   agencyEditorialHref,
   agencyEditorialRoutes,
@@ -284,20 +287,27 @@ export function buildAgencyHead(
   const market =
     host?.kind === "country" ? host.market : getMarket(marketId ?? "");
   const locale = market ? getAgencyLocale(market.id) : undefined;
+  const globalGuide =
+    host?.kind === "agency" ? resolveGlobalGuidePath(pathname) : undefined;
   const editorialPage = market
     ? resolveEditorialPath(market.id, pathname)
     : undefined;
   const editorialContent =
     market && editorialPage
       ? editorialPageContent(market.id, editorialPage)
-      : undefined;
+      : globalGuide
+        ? editorialPageContent("united-kingdom", globalGuide)
+        : undefined;
   const countryPage = isCountryAgencyPage(host, pathname);
   const indexable =
     countryPage && isIndexableAgencyMarket(market, indexableMarkets);
   const canonical = agencyCanonical(host, pathname);
   const privatePageLabel = (
     {
-      "/apply": locale?.nav.apply ?? "Apply",
+      "/apply": PUBLIC_APPLICATIONS_OPEN
+        ? (locale?.nav.apply ?? "Apply")
+        : getVisualHomepageCopy(market?.id ?? "united-kingdom")
+            .applicationStatusLabel,
       "/privacy": locale?.nav.privacy ?? "Application privacy",
       "/terms": locale?.nav.terms ?? "Website and application terms",
     } as Record<string, string>
@@ -329,7 +339,10 @@ export function buildAgencyHead(
       { property: "og:site_name", content: "Onlytop Agency" },
       {
         property: "og:type",
-        content: editorialPage?.kind === "article" ? "article" : "website",
+        content:
+          editorialPage?.kind === "article" || globalGuide?.kind === "article"
+            ? "article"
+            : "website",
       },
       {
         property: "og:locale",
@@ -366,7 +379,38 @@ export function buildAgencyHead(
     scripts:
       countryPage && market
         ? countryAgencySchemas(market, pathname).map(jsonLd)
-        : [],
+        : globalGuide && editorialContent && canonical
+          ? [
+              agencyOrganizationSchema(),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "@id": `${AGENCY_ORIGIN}/#website`,
+                name: "Onlytop Agency",
+                url: `${AGENCY_ORIGIN}/`,
+                inLanguage: "en-GB",
+                publisher: { "@id": AGENCY_ORGANIZATION_ID },
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": globalGuide.kind === "article" ? "Article" : "Blog",
+                "@id": `${canonical}#${globalGuide.kind}`,
+                name: editorialContent.title,
+                description: editorialContent.description,
+                ...(globalGuide.kind === "article"
+                  ? {
+                      headline: editorialContent.title,
+                      author: { "@id": AGENCY_ORGANIZATION_ID },
+                      mainEntityOfPage: canonical,
+                    }
+                  : {}),
+                url: canonical,
+                inLanguage: "en-GB",
+                isPartOf: { "@id": `${AGENCY_ORIGIN}/#website` },
+                publisher: { "@id": AGENCY_ORGANIZATION_ID },
+              },
+            ].map(jsonLd)
+          : [],
   };
 }
 

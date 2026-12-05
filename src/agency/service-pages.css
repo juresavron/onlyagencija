@@ -95,7 +95,21 @@
 }
 .onlyworld-agency .service-related {
   display: grid;
+  min-width: 0;
   gap: 0.875rem;
+}
+.onlyworld-agency .service-related > * {
+  min-width: 0;
+}
+.onlyworld-agency .service-related .chip {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  flex-shrink: 1;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  line-height: 1.4;
 }
 .onlyworld-agency .service-page-cta {
   background: var(--primary-soft);
@@ -125,4 +139,12 @@
   .onlyworld-agency .service-scope-example {
     padding: 1.75rem;
   }
+}
+
+/* Planning details are reading copy, while labels and compact outputs keep
+   their existing source-system scale. */
+.onlyworld-agency :is(.service-detail-grid, .service-role-grid) .copy {
+  max-width: 65ch;
+  font-size: 1rem;
+  line-height: 1.7;
 }

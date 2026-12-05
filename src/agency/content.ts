@@ -66,9 +66,9 @@ export type AgencyProcessStep = {
 export const processSteps: AgencyProcessStep[] = [
   {
     number: "01",
-    title: "Share the work you need help with.",
+    title: "Identify the work you need help with.",
     description:
-      "Send an application with your market and the services you want to discuss. A profile link and portfolio photos are optional.",
+      "Outline your goals, available time and the services you want to explore. Use the guides to prepare questions about responsibilities, fees and account access.",
   },
   {
     number: "02",

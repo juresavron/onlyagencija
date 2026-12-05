@@ -14,7 +14,7 @@ export default {
   },
   labels: {
     home: "Strona główna",
-    contents: "W tym poradniku",
+    contents: "Na tej stronie",
     checklist: "Lista kontrolna",
     relatedGuides: "Powiązane poradniki",
     relatedServices: "Powiązane obszary wsparcia",

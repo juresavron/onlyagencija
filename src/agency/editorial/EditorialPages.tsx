@@ -14,13 +14,16 @@ import type {
   EditorialSection,
 } from "./types";
 import "./editorial.css";
+import { globalEditorialHref } from "./global-paths";
 
-function useEditorialLinks(marketId: string) {
+function useEditorialLinks(marketId: string, global = false) {
   const countryHost = resolveCurrentAgencyHost()?.kind === "country";
   return {
-    home: countryHost ? "/" : `/markets/${marketId}`,
+    home: global || countryHost ? "/" : `/markets/${marketId}`,
     href: (kind: EditorialKind, id?: string) =>
-      agencyEditorialHref(marketId, kind, id, countryHost)!,
+      (global
+        ? globalEditorialHref(kind, id)
+        : agencyEditorialHref(marketId, kind, id, countryHost))!,
   };
 }
 
@@ -50,7 +53,7 @@ function Breadcrumbs({
             <a href={collection.href}>{collection.label}</a>
           </li>
         )}
-        <li>
+        <li className="agency-editorial-breadcrumb-current">
           <span aria-hidden="true">/</span>{" "}
           <span aria-current="page" className="text-foreground">
             {current}
@@ -171,16 +174,23 @@ function BodySections({ sections }: { sections: EditorialSection[] }) {
 function ApplicationStatus({
   editorial,
   service,
+  global = false,
 }: {
   editorial: AgencyEditorial;
   service?: string;
+  global?: boolean;
 }) {
-  const params = new URLSearchParams({ market: editorial.marketId });
+  const params = new URLSearchParams(
+    global ? undefined : { market: editorial.marketId },
+  );
   if (service) params.set("service", service);
   return (
     <aside className="agency-editorial-application card-base bg-[var(--primary-soft)] p-5 sm:p-6">
       <p className="copy">{editorial.labels.applicationNote}</p>
-      <a href={`/apply?${params}`} className="btn btn-secondary mt-4">
+      <a
+        href={params.size ? `/apply?${params}` : "/apply"}
+        className="btn btn-secondary mt-4"
+      >
         {editorial.labels.apply}
         <ArrowRight className="arrow-nudge h-4 w-4 shrink-0" aria-hidden />
       </a>
@@ -191,13 +201,15 @@ function ApplicationStatus({
 function EditorialIndex({
   marketId,
   kind,
+  global = false,
 }: {
   marketId: string;
   kind: "blog" | "services";
+  global?: boolean;
 }) {
   const editorial = getAgencyEditorial(marketId);
   const locale = getAgencyLocale(marketId);
-  const links = useEditorialLinks(marketId);
+  const links = useEditorialLinks(marketId, global);
   const collection = kind === "blog" ? editorial.blog : editorial.services;
   return (
     <AgencyFrame>
@@ -245,8 +257,14 @@ function EditorialIndex({
   );
 }
 
-export function AgencyGuidesPage({ marketId }: { marketId: string }) {
-  return <EditorialIndex marketId={marketId} kind="blog" />;
+export function AgencyGuidesPage({
+  marketId,
+  global = false,
+}: {
+  marketId: string;
+  global?: boolean;
+}) {
+  return <EditorialIndex marketId={marketId} kind="blog" global={global} />;
 }
 
 export function AgencyServicesPage({ marketId }: { marketId: string }) {
@@ -256,14 +274,16 @@ export function AgencyServicesPage({ marketId }: { marketId: string }) {
 export function AgencyArticlePage({
   marketId,
   articleId,
+  global = false,
 }: {
   marketId: string;
   articleId: string;
+  global?: boolean;
 }) {
   const editorial = getAgencyEditorial(marketId);
   const article = editorial.guides.find((guide) => guide.id === articleId);
   const locale = getAgencyLocale(marketId);
-  const links = useEditorialLinks(marketId);
+  const links = useEditorialLinks(marketId, global);
   if (!article) throw notFound();
   const guides = editorial.guides.filter((guide) =>
     article.relatedGuides.includes(guide.id),
@@ -273,20 +293,25 @@ export function AgencyArticlePage({
   );
   return (
     <AgencyFrame>
-      <article className="agency-editorial" lang={locale.locale}>
+      <article
+        className="agency-editorial agency-editorial-article"
+        lang={locale.locale}
+      >
         <Section className="agency-editorial-heading">
           <Breadcrumbs
             editorial={editorial}
             home={links.home}
             collection={{
-              label: editorial.blog.title,
+              label: editorial.labels.allGuides,
               href: links.href("blog"),
             }}
             current={article.title}
           />
-          <PageHeader title={article.title} lead={article.lead}>
-            <p className="caption">{editorial.labels.byline}</p>
-          </PageHeader>
+          <div className="agency-editorial-article-header">
+            <PageHeader title={article.title} lead={article.lead}>
+              <p className="caption">{editorial.labels.byline}</p>
+            </PageHeader>
+          </div>
           <div className="agency-editorial-reading">
             <Contents
               label={editorial.labels.contents}
@@ -342,7 +367,7 @@ export function AgencyArticlePage({
         )}
         <Section className="agency-editorial-related">
           <div className="agency-editorial-reading">
-            <ApplicationStatus editorial={editorial} />
+            <ApplicationStatus editorial={editorial} global={global} />
             <a href={links.href("blog")} className="btn btn-secondary mt-5">
               {editorial.labels.allGuides}
             </a>

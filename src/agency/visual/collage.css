@@ -336,6 +336,19 @@
   margin-top: 0.2rem;
 }
 
+.creator-collage-credits,
+.creator-collage-credit-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.35rem;
+}
+
+.creator-collage-credit-links {
+  flex-wrap: nowrap;
+}
+
 .creator-collage-caption a {
   display: inline-flex;
   min-height: 2.75rem;

@@ -6,7 +6,7 @@ export default {
   countryName: "United Kingdom",
   title: "OnlyFans Agency for UK Creators | Onlytop Agency",
   description:
-    "Planning support for women and other OnlyFans creators in the UK: brand direction, content plans, subscriber experience and workflows. Tell us what you need.",
+    "Planning support for women and other OnlyFans creators in the UK: brand direction, content plans, subscriber experience and workflows. Explore the planning services.",
   nav: {
     skip: "Skip to content",
     homeLabel: "Onlytop Agency home",
@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "Onlytop Agency · United Kingdom",
     title: "An OnlyFans agency for creators in the UK",
-    lead: "Planning support for women and other creators: brand direction, content plans, subscriber experience and workflows shaped around your goals and boundaries. Production, editing, posting and inbox coverage require separate confirmation in the agreed scope.",
+    lead: "Planning support for women and other OnlyFans creators: brand direction, content plans, subscriber experience and workflows. Start with your goals and boundaries, then agree clear outputs and responsibilities.",
     note: "Apply to describe your needs for review. Submission does not confirm acceptance or promise a particular income.",
   },
   services: {
@@ -129,7 +129,7 @@ export default {
   },
   faq: {
     eyebrow: "Essential questions",
-    title: "Before you apply",
+    title: "Scope, fees and creative control",
     items: [
       {
         q: "Does this include running my account?",
@@ -137,7 +137,7 @@ export default {
       },
       {
         q: "Is the service only for women?",
-        a: "We welcome enquiries from women and other OnlyFans creators. Use the application to explain your work, goals and boundaries. Any collaboration starts with an agreed scope.",
+        a: "The support is for women and other OnlyFans creators. Planning starts with your goals, working capacity and creative boundaries. Any collaboration requires an agreed scope.",
       },
       {
         q: "Who decides what gets published?",
@@ -148,6 +148,7 @@ export default {
         a: "Fees and the charging arrangement depend on the scope agreed before starting. No fixed price or commission is published here. An application does not establish financial terms.",
       },
       {
+        topic: "applications",
         q: "What happens after I apply?",
         a: "Your application is saved for review. Keep the reference shown on the confirmation screen. Submission does not confirm acceptance or set a date for starting work together.",
       },

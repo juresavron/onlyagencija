@@ -204,10 +204,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
 }
-.visual-focus > svg {
-  flex-shrink: 0;
-  color: #00aff0;
-}
 .visual-media {
   border-block: 1px solid #dfe7ec;
   background: #f7fafc;
@@ -292,6 +288,7 @@
   flex-shrink: 0;
 }
 .visual-service-grid {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
@@ -586,6 +583,7 @@
   gap: 1.25rem;
 }
 .visual-guide-card {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -643,6 +641,16 @@
 .visual-guide-copy .visual-text-link {
   padding-top: 1rem;
   margin-top: auto;
+}
+@container (max-width: 12rem) {
+  .visual-guide-card .visual-guide-copy {
+    padding: 0.75rem;
+  }
+  .visual-home .visual-guide-copy .visual-text-link {
+    gap: 0.5rem;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
 }
 .visual-faq-grid {
   display: grid;
@@ -702,6 +710,9 @@
   background: #00aff0;
   color: white;
   text-align: center;
+}
+.visual-closing-panel > svg {
+  margin-inline: auto;
 }
 .visual-closing-panel::before,
 .visual-closing-panel::after {
@@ -810,9 +821,6 @@
   .visual-focus ul {
     justify-content: center;
   }
-  .visual-focus > svg {
-    display: none;
-  }
   .visual-work-layout,
   .visual-faq-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -868,21 +876,62 @@
   .visual-hero-copy {
     display: contents;
   }
+  .visual-hero-grid {
+    grid-template-areas:
+      "kicker"
+      "title"
+      "actions"
+      "collage"
+      "disclosure"
+      "lead"
+      "note"
+      "status"
+      "credits";
+  }
   .visual-hero-copy > .visual-kicker {
+    grid-area: kicker;
     margin-top: 1.25rem;
   }
   .visual-hero-copy > :is(h1, .lead) {
     text-align: center;
   }
   .visual-hero-copy > .visual-actions {
+    grid-area: actions;
     justify-content: center;
+    margin-block: 0.9rem 1.25rem;
+  }
+  .visual-hero-copy > h1 {
+    grid-area: title;
+  }
+  .visual-hero-copy > .lead {
+    grid-area: lead;
+  }
+  .visual-hero-copy > .visual-hero-note {
+    grid-area: note;
   }
   .visual-hero-copy > .visual-status-link {
+    grid-area: status;
     justify-self: center;
   }
   .visual-hero-grid > .creator-collage {
-    grid-row: 3;
-    margin-block: 0.75rem 1rem;
+    display: contents;
+  }
+  .visual-hero-grid .creator-collage-stage {
+    grid-area: collage;
+  }
+  .visual-hero-grid .creator-collage-caption {
+    display: contents;
+  }
+  .visual-hero-grid .creator-collage-disclosure {
+    grid-area: disclosure;
+    margin: 0.65rem auto 0;
+    max-width: 35rem;
+    text-align: center;
+  }
+  .visual-hero-grid .creator-collage-credits {
+    grid-area: credits;
+    margin: 0.1rem auto 1rem;
+    width: 100%;
   }
   .visual-hero h1 {
     font-size: clamp(2.3rem, 9.5cqw, 3.5rem);
@@ -918,10 +967,66 @@
     font-size: 0.75rem;
   }
   .visual-service-card {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) 1.4rem;
+    grid-template-areas:
+      "number title arrow"
+      "description description description"
+      "outputs outputs outputs"
+      "link link link";
+    align-content: start;
+    column-gap: 0.65rem;
     padding: 1.4rem;
   }
   .visual-card-top {
-    margin-bottom: 1.25rem;
+    display: contents;
+  }
+  .visual-card-number {
+    grid-area: number;
+    width: 2rem;
+    height: 2rem;
+    align-self: start;
+  }
+  .visual-card-top > svg {
+    grid-area: arrow;
+    align-self: start;
+    margin-top: 0.3rem;
+  }
+  .visual-service-card > .h3 {
+    grid-area: title;
+    align-self: center;
+  }
+  .visual-service-card > .copy {
+    grid-area: description;
+  }
+  .visual-service-card > ul {
+    grid-area: outputs;
+  }
+  .visual-service-card > .visual-text-link {
+    grid-area: link;
+    margin-top: 0;
+    justify-self: start;
+    align-self: start;
+  }
+  @container (max-width: 16rem) {
+    .visual-service-card {
+      grid-template-columns: minmax(0, 1fr) 1.4rem;
+      grid-template-areas:
+        "number arrow"
+        "title title"
+        "description description"
+        "outputs outputs"
+        "link link";
+      padding: 0.75rem;
+    }
+    .visual-card-number {
+      margin-bottom: 0.55rem;
+    }
+    .visual-home .visual-service-card > .visual-text-link {
+      max-width: 100%;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
   }
   .visual-work-layout {
     gap: 1.75rem;

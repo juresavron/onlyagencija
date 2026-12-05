@@ -1,63 +1,59 @@
-# Onlytop Agency — Onlyworld design structure
+# Onlytop Agency design language
 
-## Production visual direction — 5 December 2026
+## Current production contract — 5 December 2026
 
-The user now explicitly requests the full visual design in production, including the photo/phone collage and magazine marks. This supersedes the older demo-only visual restrictions below. `LocalizedMarketPage.tsx` is the shared global/country experience, `visual/copy.ts` owns eight native visual catalogs, and `visual/CreatorCollage.tsx` supplies the licensed decorative composition. Preserve each native H1, metadata and editorial routes. Country headings retain script-complete Space Grotesk/Inter; only the global English hero uses condensed Anton.
+The full photographic/phone-collage design is approved for the global and native country agency homepages. `LocalizedMarketPage.tsx` owns their shared composition, `visual/copy.ts` owns the native visual catalogs, and `visual/CreatorCollage.tsx` supplies the licensed decorative collage. This supersedes older demo-only collage restrictions, the single-portrait/six-section layout, and the rejected ivory/cobalt or pink variations.
 
-The production flow is visual offer → linked public media coverage of OnlyFans → actual planning services → interactive illustrative brief views → process/working principles → local guide previews → FAQs → blue closing panel. Magazine provenance is in `PRESS_SOURCES.md`. Do not copy fictional testimonials, founder quotes or team identities from the illustrative demo. Reuse those layouts for truthful responsibilities and service details. Applications remain closed, with clear native status and useful services/guides paths; don't invent contact details or open storage-backed intake.
+Use the existing Onlyworld typography, controls, semantic tokens, cards and motion as the foundation. The source checkout is `/workspace/onlyworld`; do not change legacy tenant styling to polish agency pages. Keep the public brand **Onlytop Agency**, with internal repository/storage identifiers remaining `onlyagencija`.
 
-Use Onlyworld's actual components and styles as the foundation, while giving the homepage an agency-specific photographic layout inspired by the supplied recordings. The user approved the clean foundation but asked for more agency character. The earlier custom editorial design is superseded. `/workspace/onlyworld` is the reference checkout; the shared components and `src/styles.css` in this application retain that source system.
+The production flow is visual offer → linked public reporting about OnlyFans → actual planning services → illustrative brief views → working process and responsibilities → native guide previews → FAQs → a blue closing panel. Preserve native H1s, metadata, routes and market context. See [PRODUCTION_VISUAL_RELEASE.md](PRODUCTION_VISUAL_RELEASE.md) for the visual release and [PRESS_SOURCES.md](PRESS_SOURCES.md) for the media provenance. Public reporting must not imply Onlytop coverage or endorsement.
 
-## Use the source components
+## Color and semantic ownership
 
-- `Section` and `SectionHeader` from `src/components/Section.tsx` provide the original centered headings, fading dividers, `max-w-7xl` containers, and section spacing.
-- `PageHeader` supplies the original centered country/directory page title and breadcrumbs.
-- `FormField` and the original `.input`, `.select`, `.textarea`, `.field-label`, and `.field-error` classes supply the application form.
-- The homepage hero adapts the source type scale and actions into a clean split layout with one real editorial photograph. Keep the application action prominent and avoid layered collage or decorative claims.
-- Services use compact output-led rows and the source bordered surfaces and type scale. One clearly labeled illustrative scope sample makes the work concrete. Avoid repeating large stock-photo cards.
-- The application panel follows `components/home/HomeCta.tsx`; FAQs follow the original `routes/faq.tsx` native details/summary treatment.
-- `src/agency/AgencyFrame.tsx` adapts `SiteHeader` and `SiteFooter` with agency-specific English copy and links. The sticky header and accessible mobile menu are retained; footer content is compact and /apply has a quiet task-focused shell. The wrapper supplies English context and avoids directory data queries.
+`src/agency/onlyworld.css` owns the agency semantic colors and their shared class aliases inside `.onlyworld-agency`. The exact brand blue is **#00AFF0**. Keep primary actions blue with white labels and icons, as explicitly requested. Use blue for highlights, rules and selected states; use readable neutral ink for small explanatory copy. There are no pink decorations, alternate teal text accents or secondary brand palettes. Historical variable names such as `--agency-pink` are compatibility aliases to the same blue, not permission to reintroduce pink.
 
-## Styling rules
+White/pale-blue production homepages must bind both their semantic values and the `--color-*` aliases used by shared heading, wordmark and copy classes. An inherited OS dark theme must not turn text white on a locally white surface. Informational pages may retain the source theme behavior; keep native controls and all legacy tenant theme rules intact.
 
-Keep self-hosted Space Grotesk and Inter, standard widths, responsive grids, rounded cards, pill buttons, focus states and motion tokens. The current brand color is the exact Onlytop wordmark blue, **#00AFF0**. Use this same token for actions, highlights, rules, borders and tinted surfaces. The earlier dark teal heading/label substitution and pink decorations are superseded. Primary buttons use white labels and icons on #00AFF0; buttons on the blue closing panel use the inverse white background with blue labels. Small copy stays neutral ink for contrast; the hero uses a blue underline beneath ink lettering. Keep surfaces white or pale blue. Apply agency accents inside `.onlyworld-agency`, keeping the underlying Onlyworld stylesheet and legacy pages intact. Reuse `.display`, `.h1`, `.h2`, `.h3`, `.lead`, `.copy`, `.caption`, `.eyebrow`, `.microlabel`, `.card-base`, `.card-hover`, `.btn`, `.chip`, and `.rule-fade`.
+The production blue closing panel deliberately uses ink copy and a white inverse button with an ink label for readability, with blue retained in its icon. Preserve this improvement; the older instruction to turn the inverse label blue is superseded. The isolated demo has its own clearly labelled concept treatment.
 
-Local agency pages keep the same six-section system and use their own native catalogs, including navigation, application, privacy and terms. Ukrainian uses Inter for Cyrillic headings where Space Grotesk has no glyphs. Inter Cyrillic/Cyrillic-extended variable WOFF2 subsets were obtained from the official Google Fonts Inter stylesheet on 4 December 2026; the unmodified files are self-hosted under `public/fonts`, with the upstream SIL Open Font License in `public/fonts/Inter-OFL.txt`. Their source is `https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap` and license source `https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt`.
+The requested exact-blue/white primary pair is a known brand constraint; it is not evidence of full contrast compliance. Do not silently substitute another blue, switch primary labels to dark text, or claim an accessibility certification. Continue to verify contextual readability, focus and control sizing.
 
-`src/agency/onlyworld.css` holds the single brand-blue token, white labels and icons on blue buttons, matching Onlyworld, neutral small text, visible focus rings and 44px controls. Legacy accent-token names resolve to that same blue or neutral ink. Soft backgrounds and hover states follow the primary blue. The homepage pairs a concise three-line headline with a balanced creative portrait, a slim service strip, compact service cards and a blue closing panel. Keep its illustrative photography disclosure and avoid the generic laptop hero.
+## Type and reading roles
 
-The rejected ivory/cobalt Studio Standard, serif accents, tilted imagery, photo collage, oversized asymmetric hero and dark editorial panels must not return to agency pages. Old files such as `src/design-system/tokens.css`, `components.tsx`, and `showcase.css` are inactive legacy experiments. `/design-language` now demonstrates the actual Onlyworld classes and shared components.
+All fonts are self-hosted. Keep the roles distinct rather than forcing every heading or paragraph to one size:
 
-## Content and markets
+- **Anton:** condensed uppercase hero on the global English production homepage and the approved illustrative demo. Do not apply it to native-script country headings, service pages or long-form reading.
+- **Space Grotesk with Inter fallback:** shared page and section headings, using the existing `.display`, `.h1`, `.h2`, `.h3` and wordmark foundations.
+- **Inter:** body copy, controls and labels; Ukrainian/Cyrillic and Greek headings use the script-complete Inter stack where appropriate.
+- **Reading copy:** use a focused prose measure and readable body sizing for native guides and detailed service/approach explanations. Keep compact metadata, captions and controls subordinate. Native contents links retain at least 44px hit areas and may form two columns when the reading width allows.
 
-Keep the agency's services, process, FAQs and application workflow. Support exactly Argentina, Spain, Ukraine, Romania, Portugal, Poland, Greece and the United Kingdom through `src/agency/markets.ts`; Germany is excluded. Do not fabricate clients, creator profiles, testimonials, earnings or results.
+Inter Latin, extended Latin, Greek and Cyrillic subsets remain local. The Cyrillic variable files came from the official Google Fonts Inter stylesheet on 4 December 2026; its SIL OFL is retained at `/fonts/Inter-OFL.txt`. The source is `https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap` and the upstream license is `https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt`.
 
-No AI-generated imagery. The homepage uses real illustrative photographs with provenance in `PHOTO_CREDITS.md`; retain notices and do not imply pictured people are clients or staff. The references contribute split imagery, service clarity and creator-focused storytelling, not their logos, people, testimonials or performance claims.
+Anton came from the official Google Fonts CSS endpoint `https://fonts.googleapis.com/css2?family=Anton&display=swap`, source TTF `https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm0K0.ttf`, converted without design changes to local WOFF2. Its copyright and SIL OFL remain at `/fonts/Anton-OFL.txt`, from `https://raw.githubusercontent.com/google/fonts/main/ofl/anton/OFL.txt`.
 
-## Functionality
+## Components, layout and controls
 
-The homepage is `/`, agency market pages are `/markets/$market`, and the eight-market directory starts at `/directory`. Country directories are `/directory/$market`. Empty directories remain honest until actual profiles are published.
+- Reuse `Section`, `SectionHeader` and `PageHeader` for shared structure. Marketing composition may vary within the approved visual system; prose columns stay narrower than the outer page grid.
+- Reuse `.card-base`, `.card-hover`, `.btn`, `.chip`, `.input`, `.select`, `.textarea`, `.field-label`, `.field-error`, `.caption` and `.rule-fade`. Keep the existing rounded surfaces and pill actions; do not introduce a new framework or unrelated geometry.
+- Links navigate; buttons perform actions. Stretched service-card links are intentional and make the complete surface actionable without nested anchors.
+- Preserve focus indicators, logical reading/tab order, labelled fields, nearby associated errors and meaningful disabled states. Targets remain at least 44px. Large body actions must keep ordinary words intact at narrow widths and enlarged text sizes; use responsive padding and natural phrase wrapping.
+- Keep form input text readable on touch devices. Do not let a local theme override break browser-native fields, checkbox states or their focus rings.
+- Source motion uses 120ms feedback, 200ms small transitions and 320ms short entrances. Hover effects should respect pointer capability; essential content remains immediate. Honor `prefers-reduced-motion`.
 
-Applications continue to save through `POST /api/applications` on the Cloud development machine. Email is deferred. Production needs a durable application store before public launch; see `DEVELOPMENT.md`. Styling changes must preserve validation, country prefill, error messages, consent, reference numbers and private storage behavior.
+`AgencyFrame.tsx` adapts the source header/footer with agency links and native copy. Keep its nonmodal mobile disclosure, Escape return-focus, close-on-focus-leave, enlarged-text behavior and quiet application shell. The internal `/design-language` route demonstrates the current contract; it remains unavailable in production. Old Studio Standard files under `src/design-system/` are not the current reference.
 
-## Agency information architecture
+## Imagery and truthful content
 
-Use only the two agency recordings (TDM and Creators Inc) for inspiration; the user explicitly withdrew the restaurant reference. TDM contributes service clarity, partnership responsibilities and an application journey. Creators Inc contributes creator imagery, editorial section rhythm and visual service presentation. Keep those ideas within the existing fonts, palette, controls and responsive foundations.
+No AI-generated imagery. Use the existing licensed local photographs, retain their credits and notices, and preserve the visible illustrative-photo disclosure. Do not identify stock subjects as agency clients, founders, employees or team members. Responsive image derivatives may optimize delivery without changing the photographic content or provenance. See [PHOTO_CREDITS.md](PHOTO_CREDITS.md).
 
-The approved audit is implemented as six homepage sections: offer, concrete services, illustrative scope, responsibilities/process, markets/essential FAQs, and a closing application CTA. The application has two screens: Your application and Review & send. Optional profile/photo details stay inside the first screen; draft reconciliation and a minimal receipt support continuity. Service, country and directory context carry into an editable brief. Services, approach, market hub and country pages follow the same compact structure. The homepage has no embedded wizard or support planner.
+The two supplied agency recordings, TDM and Creators Inc, provide composition and service-storytelling inspiration. The restaurant recording was withdrawn. Do not copy reference logos, people, testimonials or performance claims.
 
-## Demo hero reference update — 4 December 2026
+Production excludes fictional reviews, client cases, founder statements, team identities, earnings and claimed press coverage. `/demo` and `/demo/apply` are explicitly isolated illustrative concepts. Their sample proof stays visibly labelled, publication marks remain placeholders until verified, and the enquiry stays in memory without API/database writes. Do not move demo proof or review/rating structured data into production.
 
-The latest Creators Inc recording (11:57:21(1)) explicitly requests its hero composition: a bold condensed uppercase headline, a brush underline and a phone surrounded by angled creator imagery. Apply that composition only to `/demo`. Use locally hosted Anton with its SIL Open Font License, the existing sourced stock photographs, exact Onlytop blue and existing pill actions. The phone is a decorative creative concept, not a real social profile; it has no follower counts, verification badge, analytics graph or earnings claims. The surrounding callouts describe planning and creator approval. Keep the visible stock/no-client caption and source credits.
+## Markets, editorial and intake boundaries
 
-Anton is supplied by the official Google Fonts CSS endpoint (`https://fonts.googleapis.com/css2?family=Anton&display=swap`), source TTF `https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm0K0.ttf`, converted without design changes to locally hosted WOFF2. Copyright and SIL OFL are retained at `/fonts/Anton-OFL.txt` from `https://raw.githubusercontent.com/google/fonts/main/ofl/anton/OFL.txt`. The font is preloaded only on the demo route.
+Preserve Argentina, Spain, Ukraine, Romania, Portugal, Poland, Greece and the United Kingdom through `src/agency/markets.ts`; Germany is excluded. Purchased country domains are local agency sites, not promoted creator directories. Keep the six approved active markets and the staged Ukraine/UK contexts, including their release gates, native URLs, SEO and local guide/service equivalence.
 
-Hero validation: production build and scoped lint passed; browser checks confirmed the font and all images loaded, with no page or headline overflow at 320px, 390px, 768px and 1280px. The hero remains decorative and has no simulated analytics or interactive social controls.
+Native guides cover agency selection, fees, contracts, account ownership and starting without experience. Use Onlytop Agency as the brand byline without invented people, credentials, dates, fees, local legal rules, client evidence or results. Native editorial packs must match for SSR and hydration.
 
-## Responsive and enquiry refinement
-
-The hero scales within its column rather than continuing to grow with the viewport once the 80rem container is capped. Gutters and section gaps scale fluidly. Small-phone headers use a compact Apply label and retain the wordmark on one line; the main actions stay together. Miniature collage callouts are omitted below 480px.
-
-The demo enquiry is one focused card: name and email are required; a public profile link and goals are optional. There is no market selector or service checklist. Supported market context survives demo-page/enquiry/back links, country-domain entry or a recognised source page. A global entry stays unclassified. Review preserves details and editing returns keyboard focus to the heading. No enquiry is sent or saved. Checkbox fill, ticks and selected controls use the exact blue/white combination.
-
-Shared demo tokens now govern body/label/supporting typography, section titles, gutters, grid gaps, card padding/radius and control height. Primary controls and fields use 48px height; input text is 16px. See `RESPONSIVE_REVIEW.md` for measured checks and enquiry context behavior.
+Public applications remain closed through `application-release.ts` until the deferred operator/privacy/storage work is satisfied. Status pages should explain availability and offer useful native Services/Guides links. Do not invent contact details, reopen intake, submit to the API, or change persistence as part of a visual polish task. Preserve the existing two-screen application, context/draft handling and private optional-photo behavior behind the gate; email remains deferred. See [DEVELOPMENT.md](DEVELOPMENT.md).

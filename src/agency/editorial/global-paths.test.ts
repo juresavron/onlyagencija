@@ -1,0 +1,75 @@
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { AGENCY_ORIGIN, resolveAgencyHost } from "../hosts";
+import { agencyLocaleMarket } from "../locale";
+import { serveAgencyRequest } from "../production.server";
+import { buildAgencyHead } from "../seo";
+import {
+  getAgencyEditorial,
+  loadAgencyEditorial,
+  preloadAgencyEditorialForUrl,
+} from "./index";
+import { globalEditorialHref, resolveGlobalGuidePath } from "./global-paths";
+import { GUIDE_IDS } from "./types";
+
+describe("global guides preserve an unknown visitor market", () => {
+  beforeAll(async () => {
+    await loadAgencyEditorial("united-kingdom");
+  });
+
+  it("keeps every global guide and related service out of country URLs", () => {
+    expect(globalEditorialHref("blog")).toBe("/guides");
+    for (const id of GUIDE_IDS) {
+      expect(globalEditorialHref("article", id)).toBe(`/guides/${id}`);
+      expect(resolveGlobalGuidePath(`/guides/${id}`)).toEqual({
+        kind: "article",
+        id,
+      });
+    }
+    expect(globalEditorialHref("service", "content")).toBe("/services/content");
+    expect(globalEditorialHref("article", "unknown")).toBeUndefined();
+    expect(resolveGlobalGuidePath("/guides/unknown")).toBeUndefined();
+    expect(
+      resolveGlobalGuidePath("/markets/united-kingdom/guides/fees"),
+    ).toBeUndefined();
+  });
+
+  it("loads English resources without assigning UK or accepting an unrelated market query", async () => {
+    const url = new URL(`${AGENCY_ORIGIN}/guides/fees?market=spain`);
+    await preloadAgencyEditorialForUrl(url);
+    expect(
+      agencyLocaleMarket(
+        resolveAgencyHost(url.hostname),
+        url.pathname,
+        url.search,
+      ),
+    ).toBeUndefined();
+    const head = buildAgencyHead({
+      host: resolveAgencyHost(url.hostname),
+      pathname: url.pathname,
+    });
+    expect(head.meta.find((meta) => "title" in meta)?.title).toBe(
+      `${getAgencyEditorial("united-kingdom").guides.find((guide) => guide.id === "fees")!.title} | Onlytop Agency`,
+    );
+    expect(head.links.find((link) => link.rel === "canonical")?.href).toBe(
+      `${AGENCY_ORIGIN}/guides/fees`,
+    );
+    expect(head.links.some((link) => link.rel === "alternate")).toBe(false);
+    expect(
+      head.meta.find((meta) => "name" in meta && meta.name === "robots")
+        ?.content,
+    ).toContain("noindex");
+    const entities = head.scripts.map((script) => JSON.parse(script.children));
+    expect(entities.some((entity) => entity["@type"] === "Article")).toBe(true);
+    expect(entities.some((entity) => entity.areaServed)).toBe(false);
+  });
+
+  it("does not expose neutral central routes on a country's own host", async () => {
+    const render = vi.fn();
+    const response = await serveAgencyRequest(
+      new Request("https://onlytopspain.eu/guides/fees"),
+      render,
+    );
+    expect(response.status).toBe(404);
+    expect(render).not.toHaveBeenCalled();
+  });
+});

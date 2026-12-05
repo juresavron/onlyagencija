@@ -31,6 +31,7 @@ import { getAgencyLocale } from "@/agency/locales";
 import { buildAgencyHead } from "@/agency/seo";
 import { loadAgencyEditorial } from "@/agency/editorial";
 import { resolveEditorialPath } from "@/agency/editorial/paths";
+import { resolveGlobalGuidePath } from "@/agency/editorial/global-paths";
 
 // Origin of the Supabase image CDN — preconnected so the first LCP creator
 // image doesn't pay TLS setup on top of the fetch.
@@ -232,6 +233,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ) {
         await loadAgencyEditorial(agencyMarket.id);
       }
+      const globalGuide =
+        agencyHost?.kind === "agency" &&
+        resolveGlobalGuidePath(location.pathname);
+      if (globalGuide) await loadAgencyEditorial("united-kingdom");
       return {
         // The agency does not need the reference directory's tenant record.
         // Omit it from serialized router state as well as visible metadata.
@@ -242,7 +247,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         agencyMarketId: agencyMarket?.id,
         agencyLocale: agencyMarket
           ? getAgencyLocale(agencyMarket.id).locale
-          : "en",
+          : globalGuide
+            ? "en-GB"
+            : "en",
         agencyPathname: location.pathname,
       };
     },

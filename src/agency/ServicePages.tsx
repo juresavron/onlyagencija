@@ -3,6 +3,8 @@ import { Section } from "@/components/Section";
 import { PageHeader } from "@/components/PageHeader";
 import { AgencyFrame } from "./AgencyFrame";
 import { services } from "./content";
+import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
+import { globalEditorialHref } from "./editorial/global-paths";
 import ScopeSample from "./ScopeSample";
 import "./service-pages.css";
 
@@ -188,21 +190,43 @@ function ScopeExample({ detail }: { detail: ServiceDetail }) {
 }
 
 function ServiceCallToAction({ service }: { service?: Service }) {
+  const statusHref = service ? `/apply?service=${service.id}` : "/apply";
   return (
     <Section className="service-page-cta">
       <div className="mx-auto max-w-3xl text-center">
-        <h2 className="h2">Apply for agency support</h2>
+        <h2 className="h2">
+          {PUBLIC_APPLICATIONS_OPEN
+            ? "Apply for agency support"
+            : "Explore support at your pace"}
+        </h2>
         <p className="copy mx-auto mt-3 max-w-xl">
-          Share the work you want help with. Review the services,
-          responsibilities and fees before deciding whether to begin.
+          {PUBLIC_APPLICATIONS_OPEN
+            ? "Share the work you want help with. Review the services, responsibilities and fees before deciding whether to begin."
+            : "Applications are not open yet. Compare the planning work and working terms, and prepare the questions that matter to you."}
         </p>
-        <a
-          href={service ? `/apply?service=${service.id}` : "/apply"}
-          className="btn btn-primary mt-6"
-        >
-          {service ? "Apply with this service" : "Start application"}
-          <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
-        </a>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a
+            href={
+              PUBLIC_APPLICATIONS_OPEN
+                ? statusHref
+                : globalEditorialHref("blog")
+            }
+            className="btn btn-primary"
+          >
+            {PUBLIC_APPLICATIONS_OPEN
+              ? service
+                ? "Apply with this service"
+                : "Start application"
+              : "Read the guides"}
+            <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
+          </a>
+          {!PUBLIC_APPLICATIONS_OPEN && (
+            <a href={statusHref} className="btn btn-secondary">
+              Application status
+              <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </Section>
   );

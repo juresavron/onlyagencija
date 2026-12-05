@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "OnlyFans · Portugal",
     title: "Agência para criadores de OnlyFans em Portugal",
-    lead: "Apoio a criadoras e criadores que procuram organizar o seu negócio de conteúdos por subscrição. Define a tua marca, planeia os conteúdos e clarifica o trabalho à volta da criação.",
+    lead: "Planeamento para criadoras e criadores de OnlyFans: marca, conteúdos, experiência dos subscritores e organização do trabalho. Define as prioridades e as responsabilidades antes de iniciar uma colaboração.",
     note: "O apoio apresentado é de planeamento. Produção, edição, publicação e gestão de mensagens só fazem parte do serviço quando forem expressamente acordadas.",
   },
   services: {
@@ -133,7 +133,7 @@ export default {
   },
   faq: {
     eyebrow: "Perguntas frequentes",
-    title: "O que saber antes da candidatura",
+    title: "Serviços, controlo e condições",
     items: [
       {
         q: "Este apoio inclui a gestão diária da conta?",
@@ -145,13 +145,14 @@ export default {
       },
       {
         q: "Preciso de ter um perfil estabelecido?",
-        a: "Podes explicar em que fase estás, mesmo que estejas a preparar a primeira subscrição. A candidatura permite avaliar o pedido; não confirma a aceitação.",
+        a: "Podes preparar as tuas prioridades mesmo que estejas a planear a primeira subscrição. O apoio necessário depende dos teus objetivos e do trabalho que procuras organizar.",
       },
       {
         q: "Tenho de enviar fotografias?",
-        a: "Não. O perfil e as fotografias são opcionais. Os elementos enviados destinam-se à análise interna da candidatura e não criam um perfil público.",
+        a: "Não. O perfil e as fotografias de portefólio são opcionais na candidatura. Os materiais necessários para um eventual trabalho são definidos na proposta.",
       },
       {
+        topic: "applications",
         q: "O que acontece depois de enviar?",
         a: "A candidatura fica disponível para análise. Uma eventual colaboração exige uma conversa e um acordo separado. Não é prometido um rendimento ou crescimento específico.",
       },

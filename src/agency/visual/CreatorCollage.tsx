@@ -1,4 +1,5 @@
 import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { collagePhotoSources } from "./responsive-photos";
 import "./collage.css";
 
 export type CreatorCollageText = {
@@ -36,7 +37,7 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
 
         <div className="creator-collage-photo creator-collage-photo-one">
           <img
-            src="/agency/photos/portrait-sunlight.webp"
+            {...collagePhotoSources("portrait-sunlight.webp", "frame")}
             alt=""
             width="1200"
             height="800"
@@ -46,7 +47,7 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
         </div>
         <div className="creator-collage-photo creator-collage-photo-two">
           <img
-            src="/agency/photos/creator-studio.webp"
+            {...collagePhotoSources("creator-studio.webp", "frame")}
             alt=""
             width="1200"
             height="864"
@@ -56,7 +57,7 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
         </div>
         <div className="creator-collage-photo creator-collage-photo-three">
           <img
-            src="/agency/photos/portrait-blue.webp"
+            {...collagePhotoSources("portrait-blue.webp", "frame")}
             alt=""
             width="800"
             height="1141"
@@ -78,7 +79,7 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
           <div className="creator-collage-phone-label">{text.phoneLabel}</div>
           <div className="creator-collage-cover">
             <img
-              src="/agency/photos/editorial-fashion.jpg"
+              {...collagePhotoSources("editorial-fashion.jpg", "main")}
               alt=""
               width="1400"
               height="2097"
@@ -93,7 +94,7 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
           <div className="creator-collage-gallery">
             {gallery.map((photo, index) => (
               <img
-                src={`/agency/photos/${photo.file}`}
+                {...collagePhotoSources(photo.file, "thumbnail")}
                 alt=""
                 width={photo.width}
                 height={photo.height}
@@ -120,24 +121,28 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
         </svg>
       </div>
       <figcaption className="creator-collage-caption">
-        <p>{text.caption}</p>
-        <p>
-          {text.sourceLabel}{" "}
-          <a
-            href="https://unsplash.com/photos/a-woman-in-a-black-dress-posing-for-a-picture-aHJ0hciTzG4"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Simone Perrone
-          </a>
-          {" / "}
-          <a
-            href="/agency/photos/LICENSE.html"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Creative Tim
-          </a>
+        <p className="creator-collage-disclosure">{text.caption}</p>
+        <p className="creator-collage-credits">
+          <span className="creator-collage-credit-label">
+            {text.sourceLabel}
+          </span>
+          <span className="creator-collage-credit-links">
+            <a
+              href="https://unsplash.com/photos/a-woman-in-a-black-dress-posing-for-a-picture-aHJ0hciTzG4"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Simone Perrone
+            </a>
+            <span aria-hidden="true">/</span>
+            <a
+              href="/agency/photos/LICENSE.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Creative Tim
+            </a>
+          </span>
         </p>
       </figcaption>
     </figure>
