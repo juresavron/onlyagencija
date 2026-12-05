@@ -10,9 +10,49 @@ internal `ONLYAGENCIJA_*` bindings and application storage names remain unchange
 
 ## Current release
 
-The finished photographic production design is now shared by the global and
+The design polish from [PR #9](https://github.com/juresavron/onlyagencija/pull/9)
+is live as Worker version **`608125f4-ad86-4e16-9991-7016516e5dbc`**, deployed
+on 2026-12-05 at 21:15 CET (20:15 UTC) and serving 100% of production traffic.
+Cloudflare deployment ID: `9e7ced1c-76a0-4557-bd06-a8ed715eecec`.
+The source audit commit `a0b6839a2e34f6e1cb4c785c80b7f7e07550dabb` was
+squash-merged as `36f0fa9ca7820a2ceb71597ef58a446daa910754`; the merged tree
+was verified identical to the freshly built and tested source.
+
+This release improves mobile actions/layouts, typography, native copy,
+dark-preference readability, neutral global guides, and truthful closed-intake
+and demo feedback. Responsive WebP derivatives serve the same licensed photos.
+The six active country apex/www bindings were verified in the intended
+Cloudflare account and left unchanged. Ukraine/UK and application release gates
+were not opened. Onlyworld resources were outside this deployment.
+
+Release validation:
+
+- Fresh production build, TypeScript, changed-source ESLint and diff checks passed.
+  All **1,130 tests passed**, with two existing credential-gated skips.
+- Compiled checks passed **84 country pages**, **six neutral global guide pages**
+  and **42 country-host isolation probes**, with external networking blocked.
+- The PR audit recorded **250 passing standard viewport visits** plus enlarged
+  text, dark-preference and keyboard review. Those viewport sweeps were
+  predeployment checks and were not claimed as a fresh live browser sweep.
+- Live HTTPS checks passed **all 72 public country pages**, checking native
+  language, one H1, self-canonicals and indexability. **149 referenced asset
+  responses matched the validated local build byte for byte**, including
+  responsive photos, magazine marks, styles, fonts and JavaScript.
+- All **12 HTTP/www redirects**, **six unknown-route 404s**, **six localized
+  noindexed closed-application pages**, the central homepage and neutral global
+  guides passed. No application was submitted.
+- Cloudflare confirmed the new version at 100% traffic after upload. The prior
+  version `a7e4cc63-5bff-4aec-bf29-b810a31ae959` remains the rollback reference.
+
+See [the detailed design audit](FULL_DESIGN_POLISH_REVIEW.md). Public intake
+remains closed while the previously deferred operator/privacy/retention details
+and private production persistence verification are outstanding. Search Console
+submission and rankings are not claimed. The audit's documented primary-button
+contrast constraint remains.
+
+The preceding photographic production design was shared by the global and
 native country homepages. Worker version **`a7e4cc63-5bff-4aec-bf29-b810a31ae959`**
-was published on 2026-12-05, superseding the earlier editorial-only version
+was published earlier on 2026-12-05, superseding the editorial-only version
 below. It includes the localized phone/photo collage, sourced magazine marks,
 service cards, illustrative brief views, responsibilities, native guide previews
 and clear closed-application navigation. See
