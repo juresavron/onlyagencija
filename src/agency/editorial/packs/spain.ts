@@ -39,13 +39,13 @@ export default {
       title: "Cómo elegir una agencia de OnlyFans en España",
       description:
         "Compara tareas, entregables, honorarios y accesos antes de elegir una agencia para tu proyecto de OnlyFans.",
-      lead: "Si eres creadora o creador en España, elegir una agencia empieza por entender qué trabajo necesitas delegar o planificar. Una presentación atractiva puede despertar interés; la decisión requiere responsabilidades claras, ejemplos identificables y condiciones que puedas revisar sin apuro.",
+      lead: "Si eres creadora o creador en España, elegir una agencia empieza por entender qué trabajo necesitas delegar o planificar. Una presentación atractiva puede despertar interés; la decisión requiere responsabilidades claras, ejemplos identificables y condiciones que puedas revisar sin prisa.",
       sections: [
         {
-          heading: "Define primero qué ayuda buscás",
+          heading: "Define primero qué ayuda buscas",
           paragraphs: [
             "Anota las tareas que hoy te cuestan: explicar tu propuesta, preparar ideas, organizar publicaciones o definir conversaciones con suscriptores. Separa las decisiones estratégicas de la ejecución cotidiana. Una agencia puede ofrecer planificación sin grabar, editar ni responder mensajes; la palabra gestión no aclara por sí sola esas diferencias.",
-            "Convierte cada necesidad en una pregunta sobre trabajo concreto. Si pedís apoyo de contenido, pregunta qué documento recibes, quién crea las piezas y cómo se aprueban. Incluye tu disponibilidad: un plan que exige más trabajo del que puedes sostener tampoco resuelve tu problema.",
+            "Convierte cada necesidad en una pregunta sobre trabajo concreto. Si pides apoyo de contenido, pregunta qué documento recibes, quién crea las piezas y cómo se aprueban. Incluye tu disponibilidad: un plan que exige más trabajo del que puedes sostener tampoco resuelve tu problema.",
           ],
         },
         {
@@ -145,10 +145,10 @@ export default {
       title: "Qué revisar en un acuerdo con una agencia de OnlyFans",
       description:
         "Una guía para revisar servicios, aprobaciones, honorarios, derechos y condiciones de salida antes de firmar.",
-      lead: "Un acuerdo escrito sirve para saber qué acepta cada parte y cómo se resuelven los cambios. No alcanza con que el documento diga gestión integral. Si estás evaluando una agencia, usa estas preguntas para convertir esa descripción en tareas y condiciones que puedas entender.",
+      lead: "Un acuerdo escrito sirve para saber qué acepta cada parte y cómo se resuelven los cambios. No basta con que el documento diga gestión integral. Si estás evaluando una agencia, usa estas preguntas para convertir esa descripción en tareas y condiciones que puedas entender.",
       sections: [
         {
-          heading: "Identifica las partes y la versión que revisás",
+          heading: "Identifica las partes y la versión que revisas",
           paragraphs: [
             "Comprueba quién presta el servicio, quién contrata y qué datos permiten identificar a cada parte. Revisa que el nombre usado en la propuesta coincida con quien asume las obligaciones. Si otra persona firma o interviene, pregunta en qué carácter lo hace y qué responsabilidad tiene.",
             "Mantén juntos el acuerdo, sus anexos y la propuesta de servicios. Una presentación o un intercambio de mensajes puede contener promesas que no aparecen en la versión final. Señala esas diferencias antes de aceptar y guarda una copia del texto que efectivamente acordaste.",
@@ -252,7 +252,7 @@ export default {
         "Cómo preparar tu proyecto antes de buscar una agencia de OnlyFans",
       description:
         "Prepara objetivos, límites y un primer alcance de planificación antes de buscar una agencia de OnlyFans.",
-      lead: "No necesitas tener todas las respuestas para ordenar un proyecto, pero sí distinguir qué quieres crear y qué ayuda estás buscando. Si recién empezás, estas preguntas te permiten preparar una conversación sobre servicios sin convertir expectativas en promesas de ingresos.",
+      lead: "No necesitas tener todas las respuestas para ordenar un proyecto, pero sí distinguir qué quieres crear y qué ayuda estás buscando. Si acabas de empezar, estas preguntas te permiten preparar una conversación sobre servicios sin convertir expectativas en promesas de ingresos.",
       sections: [
         {
           heading: "Empieza por tus límites y tu disponibilidad",
@@ -265,7 +265,7 @@ export default {
           heading: "Escribe qué experiencia quieres ofrecer",
           paragraphs: [
             "Describe con palabras sencillas qué tipo de contenido quieres compartir y qué podría esperar alguien que se suscriba. No hace falta presentar una marca terminada. La utilidad del ejercicio es descubrir preguntas pendientes sobre temas, frecuencia, tono y diferencias entre contenido público y de suscripción.",
-            "Separa esa propuesta de una previsión de resultados. Tener una idea clara no permite deducir ingresos, seguidores ni plazos de crecimiento. Podés evaluar un primer trabajo por la claridad de sus entregables y por las decisiones que te ayuda a tomar.",
+            "Separa esa propuesta de una previsión de resultados. Tener una idea clara no permite deducir ingresos, seguidores ni plazos de crecimiento. Puedes evaluar un primer trabajo por la claridad de sus entregables y por las decisiones que te ayuda a tomar.",
           ],
         },
         {
@@ -279,13 +279,13 @@ export default {
           heading: "Elige qué decisiones quieres acompañar",
           paragraphs: [
             "En vez de pedir ayuda con todo, señala dónde aparece la dificultad principal: presentar el perfil, convertir ideas en un plan, organizar la experiencia de suscripción o repartir tareas. Una necesidad delimitada facilita comparar servicios y entender qué parte del trabajo sigue siendo tuya.",
-            "Revisa qué herramientas ya usás y qué documentación puedes compartir sin entregar accesos innecesarios. No compres servicios adicionales solo para que una propuesta parezca completa. Pregunta qué es imprescindible, qué es opcional y qué podría evaluarse más adelante.",
+            "Revisa qué herramientas ya usas y qué documentación puedes compartir sin entregar accesos innecesarios. No compres servicios adicionales solo para que una propuesta parezca completa. Pregunta qué es imprescindible, qué es opcional y qué podría evaluarse más adelante.",
           ],
         },
         {
           heading: "Evalúa una propuesta antes de comprometerte",
           paragraphs: [
-            "Comprueba entregables, responsabilidades, honorarios, condiciones de pago y salida. Acuerda qué se revisa y cómo se plantean cambios. Si hay cláusulas que no entendés, busca asesoramiento antes de aceptar; empezar no te obliga a resolver cuestiones contractuales por intuición.",
+            "Comprueba entregables, responsabilidades, honorarios, condiciones de pago y salida. Acuerda qué se revisa y cómo se plantean cambios. Si hay cláusulas que no entiendes, busca asesoramiento antes de aceptar; empezar no te obliga a resolver cuestiones contractuales por intuición.",
             "Para Onlytop Agency, el alcance descrito es de planificación. La creación, edición, publicación y gestión de mensajes requieren responsabilidades expresas. Las solicitudes todavía no están abiertas, por lo que esta guía sirve para preparar tus preguntas, no para enviar datos por una vía alternativa.",
           ],
         },
@@ -395,7 +395,7 @@ export default {
           heading: "Conectar descubrimiento y propuesta",
           paragraphs: [
             "El plan revisa qué canales y formatos quieres explorar y cómo explican tu contenido. No se trata de abrir cuentas en todos lados, sino de identificar opciones que puedas sostener y decisiones que necesiten más información antes de avanzar.",
-            "La bienvenida, las series recurrentes y las indicaciones sobre lo que ofrecés forman parte de la experiencia de suscripción. Documentar esos puntos ayuda a revisar si lo que se comunica coincide con lo que quieres crear, sin convertirlo en una promesa de retención.",
+            "La bienvenida, las series recurrentes y las indicaciones sobre lo que ofreces forman parte de la experiencia de suscripción. Documentar esos puntos ayuda a revisar si lo que se comunica coincide con lo que quieres crear, sin convertirlo en una promesa de retención.",
           ],
         },
         {
@@ -407,7 +407,7 @@ export default {
         {
           heading: "Qué revisamos contigo",
           paragraphs: [
-            "La propuesta identifica los entregables y los momentos de revisión. Comparte los canales que usás, las preguntas que quieres ordenar y tus límites. Si se propone cambiar el alcance, distingue el nuevo trabajo de lo que ya estaba previsto.",
+            "La propuesta identifica los entregables y los momentos de revisión. Comparte los canales que usas, las preguntas que quieres ordenar y tus límites. Si se propone cambiar el alcance, distingue el nuevo trabajo de lo que ya estaba previsto.",
           ],
         },
       ],

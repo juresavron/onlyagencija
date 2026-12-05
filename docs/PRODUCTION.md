@@ -10,6 +10,16 @@ internal `ONLYAGENCIJA_*` bindings and application storage names remain unchange
 
 ## Current release
 
+The localized editorial release from PR #6 is now live on the six active country
+domains. Each sitemap contains twelve canonical URLs: the agency homepage,
+guide/service indexes, five guides and four service pages. The final Worker
+version is **`70fe23d9-9848-4184-9044-2ce37c1a2b02`**, published on 2026-12-05
+through the authenticated API, including the Spain Spanish wording refinement.
+All 72 public country pages passed live HTTPS/content/SEO checks; a browser
+journey verified guide → article → service → localized closed application.
+See [the editorial release record](LOCALIZED_EDITORIAL.md). Search Console
+still requires Google sign-in, so no sitemap submission is recorded.
+
 The central preview is **https://onlytop-agency.worldfans.workers.dev/** and remains
 noindexed. On 2026-12-05, authenticated Cloudflare API deployment published the
 native country pages and attached the twelve verified apex/www custom domains
