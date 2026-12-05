@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import { Section, SectionHeader } from "@/components/Section";
 import { AgencyFrame } from "./AgencyFrame";
 import {
   agencyMarkets,
@@ -9,10 +8,8 @@ import {
   marketLocation,
   type Market,
 } from "./markets";
-import { services } from "./content";
 import { marketApplicationHref } from "./support-plan";
-import { resolveCurrentAgencyHost } from "./host.functions";
-import { AGENCY_ORIGIN } from "./hosts";
+import LocalizedMarketPage from "./LocalizedMarketPage";
 import "./market-pages.css";
 
 const applicationHref = (
@@ -97,91 +94,7 @@ export function MarketsPage() {
 }
 
 export function MarketPage({ market }: { market: Market }) {
-  const countryHost = resolveCurrentAgencyHost()?.kind === "country";
-  const marketsHref = countryHost
-    ? `${AGENCY_ORIGIN}/markets?market=${market.id}`
-    : "/markets";
-  return (
-    <AgencyFrame>
-      <div
-        className="agency-market-intro section-sm mx-auto max-w-6xl px-4 sm:px-6"
-        id="market-title"
-      >
-        <PageHeader
-          breadcrumbs={[
-            { label: "Home", to: "/" },
-            { label: "Markets", to: marketsHref },
-            { label: market.label },
-          ]}
-          eyebrow={`Creator management / ${market.label}`}
-          title={
-            <>
-              Creator support in{" "}
-              <span className="text-primary">{marketLocation(market)}.</span>
-            </>
-          }
-          lead="Support with your brand, content, audience and day-to-day operations. For creators exploring their first paid-content offer or developing an established business."
-        >
-          <a className="btn btn-primary btn-lg" href={applicationHref(market)}>
-            Apply for support{" "}
-            <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
-          </a>
-          <p className="caption mt-3">
-            {market.label} will be selected in your application.
-          </p>
-        </PageHeader>
-      </div>
-      <Section className="agency-market-services">
-        <SectionHeader
-          eyebrow="The work we can support"
-          title="Choose the support you need."
-          subtitle="Explore a focused service or bring several areas together. The scope and responsibilities are agreed with you."
-        />
-        <div className="grid gap-4 md:grid-cols-2" id="support">
-          {services.map((service, index) => (
-            <article
-              key={service.id}
-              id={service.id}
-              className="agency-market-service card-base p-5 sm:p-6"
-            >
-              <p className="eyebrow mb-3 text-primary">0{index + 1}</p>
-              <h3 className="h3">{service.title}</h3>
-              <p className="copy mt-2">{service.description}</p>
-              <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm text-muted-foreground">
-                {service.details.slice(0, 2).map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-              <a
-                className="agency-market-service-link mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
-                href={applicationHref(market, { serviceId: service.id })}
-                aria-label={`Apply for ${service.title.toLowerCase()} in ${market.label}`}
-              >
-                Apply for this support{" "}
-                <ArrowRight
-                  className="arrow-nudge h-4 w-4 shrink-0"
-                  aria-hidden="true"
-                />
-              </a>
-            </article>
-          ))}
-        </div>
-        <div className="agency-market-agreement mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-border pt-5">
-          <p className="copy max-w-2xl">
-            Your accounts and final approvals stay with you. Applying starts an
-            internal review and does not commit you to working together.
-          </p>
-          <a
-            href="/approach"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
-          >
-            How we work <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-      </Section>
-      <MarketSwitcher market={market} />
-    </AgencyFrame>
-  );
+  return <LocalizedMarketPage market={market} />;
 }
 
 type PublishedProfile = {

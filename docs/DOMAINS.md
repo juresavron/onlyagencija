@@ -1,4 +1,8 @@
-# Directory domains
+# Agency country domains
+
+## Live status — 2026-12-05
+
+Argentina, Spain, Romania, Portugal, Poland and Greece are attached to the dedicated `onlytop-agency` Worker with both apex and www custom domains. Public HTTPS/native SEO and canonical redirects were verified before releasing those six homepages for indexing. Ukraine's Cloudflare zone remains pending and is not attached. The UK domain remains unset. See [the release record](LOCAL_AGENCY_SEO_RELEASE.md) for validation and remaining application/Search Console requirements. The earlier DNS observations below are retained as history.
 
 
 ## Current launch direction

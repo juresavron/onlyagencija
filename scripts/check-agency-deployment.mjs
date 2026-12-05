@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { agencyMarkets } from "../src/agency/markets.ts";
+import { INDEXABLE_AGENCY_MARKETS } from "../src/agency/seo-release.ts";
 
 const workerName = "onlytop-agency";
 const projectUrl = "https://twdsyvypmqyjsrxjrzih.supabase.co";
@@ -74,7 +75,11 @@ function requireAccount(accountId) {
   return accountId;
 }
 
-export function assertAgencyDeployment(config, accountId) {
+export function assertAgencyDeployment(
+  config,
+  accountId,
+  indexableMarkets = INDEXABLE_AGENCY_MARKETS,
+) {
   requireAccount(accountId);
   assert.equal(config.name, workerName, "Unexpected Worker target");
   assert.equal(config.workers_dev, true, "workers.dev must remain enabled");
@@ -96,7 +101,37 @@ export function assertAgencyDeployment(config, accountId) {
       "Build selected a different account",
     );
   }
-  return configuredDomains(config.routes);
+  const domains = configuredDomains(config.routes);
+  assertIndexableMarkets(domains, indexableMarkets);
+  return domains;
+}
+
+/** Indexing is an explicit release action after verified HTTPS launch. A
+ * country cannot advertise crawl-ready metadata without both hostname routes. */
+export function assertIndexableMarkets(
+  domains,
+  marketIds = INDEXABLE_AGENCY_MARKETS,
+) {
+  assert.ok(
+    Array.isArray(marketIds),
+    "Explicit indexing market list is required",
+  );
+  assert.equal(
+    new Set(marketIds).size,
+    marketIds.length,
+    "Duplicate indexing market",
+  );
+  for (const id of marketIds) {
+    const market = agencyMarkets.find((item) => item.id === id);
+    assert.ok(
+      market?.directoryDomain,
+      "Indexing needs an approved country domain",
+    );
+    assert.ok(
+      domains.includes(market.directoryDomain),
+      "Indexing country is missing its configured apex/www routes",
+    );
+  }
 }
 
 function readArtifact() {
@@ -261,7 +296,10 @@ export async function preflightZones({
   );
 }
 
-async function main(args) {
+export async function checkAgencyDeployment(
+  args,
+  indexableMarkets = INDEXABLE_AGENCY_MARKETS,
+) {
   const [command, ...options] = args;
   assert.ok(
     command === "guard" || command === "zones",
@@ -276,14 +314,18 @@ async function main(args) {
   );
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
   if (command === "guard") {
-    const domains = assertAgencyDeployment(readArtifact(), accountId);
+    const domains = assertAgencyDeployment(
+      readArtifact(),
+      accountId,
+      indexableMarkets,
+    );
     console.log(
       `Dedicated Worker verified; ${domains.length} approved country zone(s) configured.`,
     );
     return;
   }
   const domains = options.includes("--configured")
-    ? assertAgencyDeployment(readArtifact(), accountId)
+    ? assertAgencyDeployment(readArtifact(), accountId, indexableMarkets)
     : approvedDomains;
   if (domains.length === 0) {
     console.log("No custom domains configured; no zone requests made.");
@@ -309,7 +351,7 @@ if (
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
   try {
-    await main(process.argv.slice(2));
+    await checkAgencyDeployment(process.argv.slice(2));
   } catch (error) {
     // Print a short diagnosis, never API bodies, headers or credential values.
     console.error(

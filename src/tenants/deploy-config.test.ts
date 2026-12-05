@@ -51,6 +51,32 @@ const defaultZones = Object.fromEntries(
   ]),
 );
 
+describe("country indexing deployment gate", () => {
+  it.each([
+    ["staged countries", [], [], true],
+    ["a configured country", [domains[0]], ["argentina"], true],
+    ["a country without its routes", [], ["argentina"], false],
+    ["another country's routes", [domains[1]], ["argentina"], false],
+    ["the unset UK domain", domains, ["united-kingdom"], false],
+    ["an unknown market", domains, ["germany"], false],
+    ["duplicate release entries", domains, ["argentina", "argentina"], false],
+  ])("validates %s", (_label, configured, active, valid) => {
+    const result = spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `
+      const { assertIndexableMarkets } = await import(${JSON.stringify(scriptPath)});
+      assertIndexableMarkets(${JSON.stringify(configured)}, ${JSON.stringify(active)});
+    `,
+      ],
+      { encoding: "utf8", timeout: 15_000 },
+    );
+    expect(result.status === 0, result.stderr).toBe(valid);
+  });
+});
+
 type MockFixture = {
   zones?: Record<string, unknown[]>;
   records?: Record<string, unknown[]>;
@@ -112,8 +138,15 @@ function runCheck(
         if (fixture.zeroEmptyPages && result.length === 0) totalPages = 0;
         return new Response(JSON.stringify({ success: true, result, result_info: { total_pages: totalPages } }));
       };
-      process.argv = [process.execPath, ${JSON.stringify(scriptPath)}, ...${JSON.stringify(args)}];
-      await import(pathToFileURL(${JSON.stringify(scriptPath)}).href);
+      const { checkAgencyDeployment } = await import(pathToFileURL(${JSON.stringify(scriptPath)}).href);
+      // These cases exercise staged route/DNS fixtures, independently of
+      // whichever markets have since been released in production.
+      try {
+        await checkAgencyDeployment(${JSON.stringify(args)}, []);
+      } catch (error) {
+        console.error(error.message.split("\\n")[0]);
+        process.exitCode = 1;
+      }
       console.log("MOCK_REQUESTS " + JSON.stringify(calls));
     `;
     const result = spawnSync(process.execPath, ["--input-type=module"], {

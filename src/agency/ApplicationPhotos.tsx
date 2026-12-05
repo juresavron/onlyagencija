@@ -1,3 +1,7 @@
+import {
+  useApplicationI18n,
+  localizeApplicationError,
+} from "./application-i18n";
 import { useEffect, useRef, useState } from "react";
 import { AlertCircle, ImagePlus, X } from "lucide-react";
 import {
@@ -7,14 +11,12 @@ import {
   validateApplicationPhotos,
 } from "./application-photos";
 import "./application-photos.css";
-
 type Props = {
   files: File[];
   onChange(files: File[]): void;
   disabled?: boolean;
   error?: string;
 };
-
 function PhotoPreview({
   file,
   index,
@@ -26,17 +28,16 @@ function PhotoPreview({
   disabled: boolean;
   onRemove(): void;
 }) {
+  const { t } = useApplicationI18n();
   const [url, setUrl] = useState<string>();
   const [previewFailed, setPreviewFailed] = useState(false);
   const inspectionRef = useRef<HTMLDialogElement>(null);
-
   useEffect(() => {
     const objectUrl = URL.createObjectURL(file);
     setUrl(objectUrl);
     setPreviewFailed(false);
     return () => URL.revokeObjectURL(objectUrl);
   }, [file]);
-
   return (
     <li className="application-photo-preview card-base">
       <button
@@ -44,19 +45,19 @@ function PhotoPreview({
         className="application-photo-preview__image"
         data-photo-inspect
         disabled={disabled || previewFailed || !url}
-        aria-label={`Inspect ${file.name}, photo ${index + 1}`}
+        aria-label={t("photoInspect", { name: file.name, index: index + 1 })}
         onClick={() => inspectionRef.current?.showModal()}
       >
         {url && !previewFailed ? (
           <img
             src={url}
-            alt={`Selected portfolio photo ${index + 1}`}
+            alt={t("photoAlt", { index: index + 1 })}
             decoding="async"
             onError={() => setPreviewFailed(true)}
           />
         ) : (
           <span className="caption">
-            {previewFailed ? "Preview unavailable" : "Preparing preview…"}
+            {previewFailed ? t("photoUnavailable") : t("photoPreparing")}
           </span>
         )}
       </button>
@@ -70,9 +71,13 @@ function PhotoPreview({
           type="button"
           disabled={disabled}
           onClick={onRemove}
-          aria-label={`Remove ${file.name}, photo ${index + 1}`}
+          aria-label={t("photoRemoveLabel", {
+            name: file.name,
+            index: index + 1,
+          })}
         >
-          <X className="h-3.5 w-3.5" aria-hidden="true" /> Remove
+          <X className="h-3.5 w-3.5" aria-hidden="true" />
+          {t("photoRemove")}
         </button>
       </div>
       <dialog
@@ -97,21 +102,19 @@ function PhotoPreview({
               className="btn btn-secondary"
               onClick={() => inspectionRef.current?.close()}
             >
-              <X className="h-4 w-4" aria-hidden="true" /> Close preview
+              <X className="h-4 w-4" aria-hidden="true" />
+              {t("photoClose")}
             </button>
           </div>
           {url && (
-            <img src={url} alt={`Full selected portfolio photo ${index + 1}`} />
+            <img src={url} alt={t("photoFullAlt", { index: index + 1 })} />
           )}
-          <p className="caption">
-            This photo is only sent when you submit your application.
-          </p>
+          <p className="caption">{t("photoInspectNote")}</p>
         </div>
       </dialog>
     </li>
   );
 }
-
 /** Used on both editing and review so the final private files can be inspected. */
 export function ApplicationPhotoPreviews({
   files,
@@ -122,9 +125,10 @@ export function ApplicationPhotoPreviews({
   disabled?: boolean;
   onRemove(index: number): void;
 }) {
+  const { t } = useApplicationI18n();
   if (!files.length) return null;
   return (
-    <ul className="application-photo-previews" aria-label="Selected photos">
+    <ul className="application-photo-previews" aria-label={t("photoListLabel")}>
       {files.map((file, index) => (
         <PhotoPreview
           key={`${file.name}-${file.size}-${file.lastModified}-${index}`}
@@ -149,7 +153,6 @@ export function ApplicationPhotoPreviews({
     </ul>
   );
 }
-
 /** Controlled in-memory files; no photos or object URLs enter browser storage. */
 export default function ApplicationPhotos({
   files,
@@ -157,6 +160,7 @@ export default function ApplicationPhotos({
   disabled = false,
   error,
 }: Props) {
+  const { t } = useApplicationI18n();
   const inputRef = useRef<HTMLInputElement>(null);
   const [selectionError, setSelectionError] = useState("");
   const feedback = selectionError || error;
@@ -168,25 +172,24 @@ export default function ApplicationPhotos({
   ]
     .filter(Boolean)
     .join(" ");
-
   function choosePhotos(incoming: File[]) {
     if (disabled || incoming.length === 0) return;
     const next = [...files, ...incoming];
     const issue = validateApplicationPhotos(next);
     if (issue) {
-      setSelectionError(`${issue} No new photos were added.`);
+      setSelectionError(
+        `${localizeApplicationError(issue, "photos", t)} ${t("photoNoneAdded")}`,
+      );
       return;
     }
     setSelectionError("");
     onChange(next);
   }
-
   function removePhoto(index: number) {
     if (disabled) return;
     setSelectionError("");
     onChange(files.filter((_, position) => position !== index));
   }
-
   return (
     <div className="field application-photos">
       <label
@@ -194,15 +197,13 @@ export default function ApplicationPhotos({
         id="application-photos-label"
         htmlFor="application-photos"
       >
-        Portfolio photos <span className="caption">(optional)</span>
+        {t("photoLabel")} <span className="caption">{t("optional")}</span>
       </label>
       <p className="field-help" id="application-photos-help">
-        Share work samples if you would like to. Photos are for internal review
-        and are not published in the directory.
+        {t("photoHelp")}
       </p>
       <p className="caption mt-2" id="application-photos-limits">
-        Up to 3 JPG, PNG, or WebP photos, 5 MiB each. Do not include identity
-        documents or sensitive images.
+        {t("photoLimits")}
       </p>
 
       <div className="application-photos__controls">
@@ -212,7 +213,7 @@ export default function ApplicationPhotos({
         >
           <ImagePlus className="h-4 w-4 text-primary" aria-hidden="true" />
           <span id="application-photos-action">
-            {files.length ? "Add photos" : "Choose photos"}
+            {files.length ? t("photoAdd") : t("photoChoose")}
           </span>
           <input
             ref={inputRef}
@@ -244,7 +245,10 @@ export default function ApplicationPhotos({
           role="status"
           aria-live="polite"
         >
-          {files.length} of {MAX_APPLICATION_PHOTOS} photos selected
+          {t("photoCount", {
+            count: files.length,
+            max: MAX_APPLICATION_PHOTOS,
+          })}
         </p>
       </div>
 
@@ -260,8 +264,7 @@ export default function ApplicationPhotos({
         onRemove={removePhoto}
       />
       <p className="caption mt-3" id="application-photos-memory">
-        Photo files are not saved in your draft. If you leave or reload, choose
-        them again or continue without photos.
+        {t("photoMemory")}
       </p>
     </div>
   );

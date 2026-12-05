@@ -1,0 +1,29 @@
+/* Native country pages use the source type scale, surfaces and controls. */
+.onlyworld-agency .localized-market-offer > header {
+  margin-bottom: 0;
+}
+.onlyworld-agency .localized-market-section > .section {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+.onlyworld-agency .localized-market-anchor {
+  scroll-margin-top: 6rem;
+}
+.onlyworld-agency .localized-market-page :is(h1, h2, h3, p, a, dt, dd) {
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency .localized-market-page .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.onlyworld-agency .localized-market-faq summary::-webkit-details-marker {
+  display: none;
+}
+.onlyworld-agency .localized-market-faq summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+.onlyworld-agency.agency-localized .agency-header[data-relaxed] {
+  position: relative;
+}

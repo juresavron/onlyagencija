@@ -1,8 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
 import ApplyPage from "@/agency/ApplyPage";
-export const Route = createFileRoute("/apply")({
-  component: ApplyPage,
-  head: () => ({
-    meta: [{ title: "Apply to Onlytop Agency — Creator management" }],
-  }),
-});
+// Host/query-aware agency metadata is supplied by the root route.
+export const Route = createFileRoute("/apply")({ component: ApplyPage });

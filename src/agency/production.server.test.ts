@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { isAgencyDeployment, serveAgencyRequest } from "./production.server";
 import { agencyMarkets } from "./markets";
 import { AGENCY_ORIGIN, rewriteAgencyUrl } from "./hosts";
+import { getAgencyLocale } from "./locales";
+import { isIndexableAgencyMarket } from "./seo";
 
 const origin = "https://onlytop-agency.example.workers.dev";
 
@@ -140,7 +142,9 @@ describe("country agency deployment boundary", () => {
       );
       expect(response.status).toBe(200);
       expect(await response.text()).toContain(market.label);
-      expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      expect(response.headers.get("x-robots-tag")).toBe(
+        isIndexableAgencyMarket(market) ? null : "noindex, nofollow",
+      );
       expect(render).toHaveBeenCalledTimes(1);
     },
   );
@@ -165,6 +169,18 @@ describe("country agency deployment boundary", () => {
       expect(internal.headers.get("location")).toBe(
         `https://${market.directoryDomain}/`,
       );
+      for (const entry of [
+        `https://www.${market.directoryDomain}/MARKETS/${market.id}/?service=content`,
+        `http://www.${market.directoryDomain}/markets/${market.id}?service=content`,
+        `http://${market.directoryDomain}/?service=content`,
+      ]) {
+        const canonical = await serveAgencyRequest(new Request(entry), render);
+        expect(canonical.status).toBe(301);
+        expect(canonical.headers.get("location")).toBe(
+          `https://${market.directoryDomain}/?service=content`,
+        );
+        expect(canonical.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      }
       expect(render).not.toHaveBeenCalled();
     },
   );
@@ -240,22 +256,216 @@ describe("country agency deployment boundary", () => {
       new Request("https://onlytoppoland.eu/site.webmanifest"),
       render,
     );
-    expect((await manifest.json()).name).toBe("Onlytop Agency · Poland");
+    expect((await manifest.json()).name).toBe("Onlytop Agency · Polska");
     const llms = await serveAgencyRequest(
       new Request("https://onlytoppoland.eu/llms.txt"),
       render,
     );
-    expect(await llms.text()).toContain("Onlytop Agency / Poland");
+    expect(await llms.text()).toContain(getAgencyLocale("poland").description);
     const robots = await serveAgencyRequest(
       new Request("https://onlytoppoland.eu/robots.txt"),
       render,
     );
-    expect(await robots.text()).toContain("Disallow: /");
+    const body = await robots.text();
+    expect(body).toContain("Allow: /");
+    expect(body).not.toMatch(/^Disallow:\s*\/$/m);
+    expect(body).toContain("Sitemap: https://onlytoppoland.eu/sitemap.xml");
     const sitemap = await serveAgencyRequest(
       new Request("https://onlytoppoland.eu/sitemap.xml"),
       render,
     );
     expect(await sitemap.text()).not.toContain("greecefans");
+    expect(render).not.toHaveBeenCalled();
+  });
+});
+
+describe("country indexing release policy", () => {
+  const active = ["spain"];
+  const html = () =>
+    new Response("<h1>Agencia OnlyFans en España</h1>", {
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+
+  it("keeps every staged country noindexed, including Ukraine", async () => {
+    for (const market of agencyMarkets.filter((item) => item.directoryDomain)) {
+      const response = await serveAgencyRequest(
+        new Request(`https://${market.directoryDomain}/`),
+        html,
+        [],
+      );
+      expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+  });
+
+  it("removes noindex only from an explicitly active country HTML 200 homepage", async () => {
+    for (const method of ["GET", "HEAD"]) {
+      const response = await serveAgencyRequest(
+        new Request("https://onlytopspain.eu/", { method }),
+        html,
+        active,
+      );
+      expect(response.status).toBe(200);
+      expect(response.headers.has("x-robots-tag")).toBe(false);
+      expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+      expect(response.headers.get("content-security-policy")).toBe(
+        "frame-ancestors 'self'",
+      );
+    }
+    const inactive = await serveAgencyRequest(
+      new Request("https://onlytopargentina.eu/"),
+      html,
+      active,
+    );
+    expect(inactive.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+  });
+
+  it("keeps preview, demo and central market pages shielded when a country activates", async () => {
+    for (const path of [
+      "/",
+      "/demo",
+      "/demo/apply",
+      "/markets/spain",
+      "/apply?market=spain",
+      "/privacy?market=spain",
+      "/terms?market=spain",
+    ]) {
+      const response = await serveAgencyRequest(
+        new Request(origin + path),
+        html,
+        active,
+      );
+      expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+  });
+
+  it("shields redirects, errors, non-HTML output and auxiliary routes even on an active country", async () => {
+    const render = vi.fn(html);
+    for (const path of [
+      "/markets/spain",
+      "/apply",
+      "/privacy",
+      "/terms",
+      "/does-not-exist",
+      "/robots.txt",
+      "/sitemap.xml",
+      "/llms.txt",
+      "/site.webmanifest",
+      "/favicon.ico",
+      "/agency/mark.svg",
+    ]) {
+      const response = await serveAgencyRequest(
+        new Request(`https://onlytopspain.eu${path}`),
+        render,
+        active,
+      );
+      expect(response.headers.get("x-robots-tag"), path).toBe(
+        "noindex, nofollow",
+      );
+    }
+    const www = await serveAgencyRequest(
+      new Request("https://www.onlytopspain.eu/"),
+      render,
+      active,
+    );
+    expect(www.status).toBe(301);
+    expect(www.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    for (const status of [301, 404, 500, 503]) {
+      const response = await serveAgencyRequest(
+        new Request("https://onlytopspain.eu/"),
+        () =>
+          new Response("Failure", {
+            status,
+            headers: { "content-type": "text/html" },
+          }),
+        active,
+      );
+      expect(response.headers.get("x-robots-tag"), String(status)).toBe(
+        "noindex, nofollow",
+      );
+    }
+    const json = await serveAgencyRequest(
+      new Request("https://onlytopspain.eu/"),
+      () => Response.json({ error: "failure" }),
+      active,
+    );
+    expect(json.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+  });
+
+  it("keeps thrown SSR failures noindexed on an active country", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const failed = await serveAgencyRequest(
+        new Request("https://onlytopspain.eu/"),
+        () => {
+          throw new Error("SSR failed");
+        },
+        active,
+      );
+      expect(failed.status).toBe(503);
+      expect(failed.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    } finally {
+      quiet.mockRestore();
+    }
+  });
+
+  it("keeps thrown central application errors shielded without exposing a receipt", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const failed = await serveAgencyRequest(
+        new Request(origin + "/api/applications", {
+          method: "POST",
+          body: "private payload",
+        }),
+        () => {
+          throw new Error("Application handler failed");
+        },
+        active,
+      );
+      expect(failed.status).toBe(503);
+      expect(failed.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      expect(failed.headers.get("cache-control")).toBe("no-store");
+      expect(await failed.text()).not.toContain("OA-");
+    } finally {
+      quiet.mockRestore();
+    }
+  });
+
+  it("advertises and lists only the active host-local root without rendering or database reads", async () => {
+    const render = vi.fn(() => {
+      throw new Error("Machine routes must not render");
+    });
+    const robots = await serveAgencyRequest(
+      new Request("https://onlytopspain.eu/robots.txt"),
+      render,
+      active,
+    );
+    expect(await robots.text()).toContain(
+      "Sitemap: https://onlytopspain.eu/sitemap.xml",
+    );
+    const sitemap = await serveAgencyRequest(
+      new Request("https://onlytopspain.eu/sitemap.xml"),
+      render,
+      active,
+    );
+    const xml = await sitemap.text();
+    expect(sitemap.headers.get("content-type")).toContain("application/xml");
+    expect(xml.match(/<loc>/g)).toHaveLength(1);
+    expect(xml).toContain("<loc>https://onlytopspain.eu/</loc>");
+    expect(xml).not.toMatch(
+      /directory|creator|city|privacy|apply|lastmod|greecefans|workers\.dev/,
+    );
+    const inactive = await serveAgencyRequest(
+      new Request("https://onlytopukraine.eu/sitemap.xml"),
+      render,
+      active,
+    );
+    expect(await inactive.text()).not.toContain("<loc>");
+    const central = await serveAgencyRequest(
+      new Request(origin + "/robots.txt"),
+      render,
+      active,
+    );
+    expect(await central.text()).toContain("Disallow: /");
     expect(render).not.toHaveBeenCalled();
   });
 });

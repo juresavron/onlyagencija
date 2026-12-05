@@ -12,6 +12,8 @@ type Props = {
    *  the on-page corroboration of the month stamp the dated meta title claims. */
   stamp?: ReactNode;
   breadcrumbs?: Crumb[];
+  /** Agency catalogs can label breadcrumb navigation without tenant UI copy. */
+  breadcrumbLabel?: string;
   /** Centered Edition: every public page header renders centered at all
    *  breakpoints; the prop is retained so existing call sites keep compiling. */
   align?: "left" | "center";
@@ -24,6 +26,7 @@ export function PageHeader({
   lead,
   stamp,
   breadcrumbs,
+  breadcrumbLabel,
   children,
 }: Props) {
   const t = useT();
@@ -31,7 +34,7 @@ export function PageHeader({
     <header className="mb-8 text-center md:mb-10">
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav
-          aria-label={t("profile.breadcrumbAria")}
+          aria-label={breadcrumbLabel ?? t("profile.breadcrumbAria")}
           className="caption mb-4 flex flex-wrap items-center justify-center"
         >
           {breadcrumbs.map((c, i) => (

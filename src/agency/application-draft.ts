@@ -187,13 +187,40 @@ export function clearApplicationDraft(
  * explicitly whether to keep it or replace it when an incoming context differs.
  * Legacy context-specific drafts are read here by their latest saved timestamp.
  */
+function consistentActiveDraft(draft: Draft): Draft {
+  try {
+    const parsed: unknown = JSON.parse(draft.context);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+      return draft;
+    const context = parsed as Record<string, unknown>;
+    const query = new URLSearchParams();
+    for (const key of ["market", "services", "stage", "intent"])
+      if (typeof context[key] === "string") query.set(key, context[key]);
+    const authoredMarket = getMarket(draft.values.market);
+    const incomingMarket = getMarket(query.get("market") ?? "");
+    // A validated authored choice wins. A contradictory old context must lead
+    // to the normal explicit enquiry choice, never silently change the payload.
+    const market = authoredMarket?.id ?? incomingMarket?.id ?? "";
+    if (market) query.set("market", market);
+    return {
+      ...draft,
+      context: applicationDraftContext(query),
+      values: { ...draftFields(draft.values), market },
+    };
+  } catch {
+    // Older opaque context identifiers remain readable by the legacy helpers.
+    return draft;
+  }
+}
+
 export function readActiveApplicationDraft(
   storage: DraftStorage,
   now = Date.now(),
 ): ActiveApplicationDraft | null {
   try {
     const drafts = readDrafts(storage, now);
-    const draft = drafts.at(-1);
+    const latest = drafts.at(-1);
+    const draft = latest ? consistentActiveDraft(latest) : undefined;
     try {
       if (draft)
         storage.setItem(APPLICATION_DRAFT_KEY, JSON.stringify([draft]));
@@ -222,13 +249,13 @@ export function saveActiveApplicationDraft(
   now = Date.now(),
 ) {
   try {
-    const draft: Draft = {
+    const draft = consistentActiveDraft({
       context,
       savedAt: now,
       values: draftFields(values),
       step: metadata.step === 1 ? 1 : 0,
       hadPhotos: metadata.hadPhotos === true,
-    };
+    });
     storage.setItem(APPLICATION_DRAFT_KEY, JSON.stringify([draft]));
     return true;
   } catch {
