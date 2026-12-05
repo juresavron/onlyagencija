@@ -1,5 +1,15 @@
 # Localized agency guides and services
 
+## Production release — 2026-12-05
+
+PR #6 is merged and its guides and service pages have been published to the dedicated `onlytop-agency` Worker. Argentina, Spain, Romania, Portugal, Poland and Greece each expose twelve canonical URLs: the local agency homepage, two indexes, five guides and four service pages. This makes 30 guides and 24 service pages live across the six active markets. Ukraine remains pending at Cloudflare; the UK still has no country hostname.
+
+Public HTTPS checks passed all 72 country pages for native SSR content, titles/descriptions, full-path canonicals, equivalent reciprocal alternates, Article/Service/Breadcrumb schemas, robots, twelve-URL sitemaps, redirects, application context and unknown-route 404s. The central UK guide preview remains noindexed. A live Spain browser journey passed from the guide index through an article and related service to the localized closed application page. These were read-only checks; no application was submitted.
+
+The Spain pack also replaces remaining Argentine second-person verb forms and regional phrasing with Spain Spanish. Argentina's separate wording is retained. The final production version is recorded in `PRODUCTION.md`.
+
+Google Search Console still shows its Google sign-in page in the connected Chrome session. No sitemap submission or indexing result is claimed. Applications remain closed while the operator/privacy details and private persistence verification are deferred.
+
 ## Content
 
 Each of the eight markets has five creator-facing guides: choosing an agency, understanding fees, reviewing a contract, account ownership/access, and starting without experience. Four dedicated pages explain the actual planning offer: brand strategy, content planning, audience/subscriber experience and operations planning. Guides link to relevant service pages and related guides; service pages link back to useful reading.
