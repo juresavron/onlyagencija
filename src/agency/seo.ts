@@ -3,12 +3,16 @@ import { AGENCY_ORIGIN, type AgencyHost } from "./hosts";
 import { getAgencyLocale } from "./locales";
 import { agencyMarkets, getMarket, type Market } from "./markets";
 import { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
+import { getAgencyEditorial } from "./editorial";
+import {
+  agencyEditorialHref,
+  agencyEditorialRoutes,
+  resolveEditorialPath,
+  type EditorialRoute,
+} from "./editorial/paths";
 
 export { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
 
-/** Only actual translated pages belong here. No directories, placeholders,
- * application states or guessed service/city pages enter the sitemap. */
-export const AGENCY_COUNTRY_PATHS = ["/"] as const;
 export const AGENCY_ORGANIZATION_ID = `${AGENCY_ORIGIN}/#organization`;
 export const AGENCY_ROBOTS_NOINDEX = "noindex, nofollow";
 export const AGENCY_ROBOTS_INDEX =
@@ -31,11 +35,50 @@ export function isCountryAgencyHome(
   );
 }
 
+/** Registry paths only: one home, two indexes, five guides and four services.
+ * No database, dates, directories, private state or guessed city pages. */
+export function agencyCountryPaths(marketId: string): string[] {
+  if (!getMarket(marketId)) return [];
+  return [
+    "/",
+    ...agencyEditorialRoutes(marketId)
+      .map((page) => agencyEditorialHref(marketId, page.kind, page.id))
+      .filter((path): path is string => !!path),
+  ];
+}
+
+export function isCountryAgencyPage(
+  host: AgencyHost | undefined,
+  pathname: string,
+) {
+  return (
+    host?.kind === "country" &&
+    (isCountryAgencyHome(host, pathname) ||
+      !!resolveEditorialPath(host.market.id, pathname))
+  );
+}
+
+function countryPageUrl(market: Market, page?: EditorialRoute) {
+  if (!market.directoryDomain) return undefined;
+  const path = page ? agencyEditorialHref(market.id, page.kind, page.id) : "/";
+  if (!path) return undefined;
+  const origin = `https://${market.directoryDomain}`;
+  const url = new URL(path, origin);
+  return url.origin === origin && !url.search && !url.hash
+    ? url.href
+    : undefined;
+}
+
 export function agencyCanonical(
   host: AgencyHost | undefined,
   pathname: string,
 ) {
-  if (host?.kind === "country") return `https://${host.canonicalHostname}/`;
+  const pathOnly = pathname.split(/[?#]/)[0];
+  if (host?.kind === "country") {
+    if (isCountryAgencyHome(host, pathOnly)) return countryPageUrl(host.market);
+    const page = resolveEditorialPath(host.market.id, pathOnly);
+    return page ? countryPageUrl(host.market, page) : undefined;
+  }
   // The trusted central origin cannot be replaced by a protocol-relative path,
   // query parameter, fragment or the hostname of a local preview process.
   const path =
@@ -51,14 +94,18 @@ export function agencyCanonical(
 export function agencyHreflangLinks(
   market: Market,
   indexableMarkets: readonly string[] = INDEXABLE_AGENCY_MARKETS,
+  pathname = "/",
 ) {
   if (!isIndexableAgencyMarket(market, indexableMarkets)) return [];
+  const home = pathname === "/" || pathname === `/markets/${market.id}`;
+  const page = home ? undefined : resolveEditorialPath(market.id, pathname);
+  if (!home && !page) return [];
   return agencyMarkets
     .filter((peer) => isIndexableAgencyMarket(peer, indexableMarkets))
     .map((peer) => ({
       rel: "alternate",
       hrefLang: getAgencyLocale(peer.id).locale,
-      href: `https://${peer.directoryDomain}/`,
+      href: countryPageUrl(peer, page)!,
     }));
 }
 
@@ -73,11 +120,34 @@ export function agencyOrganizationSchema() {
   };
 }
 
-export function countryAgencySchemas(market: Market) {
+function editorialPageContent(marketId: string, page: EditorialRoute) {
+  const catalog = getAgencyEditorial(marketId);
+  if (page.kind === "blog") return catalog.blog;
+  if (page.kind === "services") return catalog.services;
+  const detail =
+    page.kind === "article"
+      ? catalog.guides.find((guide) => guide.id === page.id)
+      : catalog.servicePages.find((service) => service.id === page.id);
+  if (!detail)
+    throw new Error("Registered agency editorial content is missing.");
+  return detail;
+}
+
+export function countryAgencySchemas(
+  market: Market,
+  pathname = "/",
+): Record<string, unknown>[] {
   if (!market.directoryDomain) return [];
   const locale = getAgencyLocale(market.id);
   const origin = `https://${market.directoryDomain}`;
-  return [
+  const page =
+    pathname === "/" || pathname === `/markets/${market.id}`
+      ? undefined
+      : resolveEditorialPath(market.id, pathname);
+  if (!page && pathname !== "/" && pathname !== `/markets/${market.id}`)
+    return [];
+  const canonical = countryPageUrl(market, page)!;
+  const schemas: Record<string, unknown>[] = [
     agencyOrganizationSchema(),
     {
       "@context": "https://schema.org",
@@ -89,18 +159,87 @@ export function countryAgencySchemas(market: Market) {
       inLanguage: locale.locale,
       publisher: { "@id": AGENCY_ORGANIZATION_ID },
     },
-    {
+  ];
+  if (!page)
+    return [
+      ...schemas,
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${origin}/#agency-support`,
+        name: locale.hero.title,
+        description: locale.hero.lead,
+        serviceType: locale.services.items.map((service) => service.title),
+        url: `${origin}/`,
+        provider: { "@id": AGENCY_ORGANIZATION_ID },
+        areaServed: { "@type": "Country", name: locale.countryName },
+      },
+    ];
+  const catalog = getAgencyEditorial(market.id);
+  const content = editorialPageContent(market.id, page);
+  const common = {
+    "@context": "https://schema.org",
+    "@id": `${canonical}#${page.kind}`,
+    url: canonical,
+    name: content.title,
+    description: content.description,
+    inLanguage: locale.locale,
+    isPartOf: { "@id": `${origin}/#website` },
+    publisher: { "@id": AGENCY_ORGANIZATION_ID },
+  };
+  if (page.kind === "article") {
+    schemas.push({
+      ...common,
+      "@type": "Article",
+      headline: content.title,
+      author: { "@id": AGENCY_ORGANIZATION_ID },
+      mainEntityOfPage: canonical,
+    });
+  } else if (page.kind === "service") {
+    const service = catalog.servicePages.find((item) => item.id === page.id)!;
+    schemas.push({
       "@context": "https://schema.org",
       "@type": "Service",
-      "@id": `${origin}/#agency-support`,
-      name: locale.hero.title,
-      description: locale.hero.lead,
-      serviceType: locale.services.items.map((service) => service.title),
-      url: `${origin}/`,
+      "@id": `${canonical}#service`,
+      name: service.title,
+      description: `${service.lead} ${service.executionBoundary}`,
+      serviceType: service.title,
+      url: canonical,
       provider: { "@id": AGENCY_ORGANIZATION_ID },
       areaServed: { "@type": "Country", name: locale.countryName },
-    },
-  ];
+      serviceOutput: service.outputs.map((name) => ({
+        "@type": "CreativeWork",
+        name,
+      })),
+    });
+  } else {
+    schemas.push({
+      ...common,
+      "@type": page.kind === "blog" ? "Blog" : "CollectionPage",
+    });
+  }
+  const breadcrumbs = [{ name: catalog.labels.home, item: `${origin}/` }];
+  if (page.kind === "article" || page.kind === "service") {
+    breadcrumbs.push({
+      name:
+        page.kind === "article" ? catalog.blog.title : catalog.services.title,
+      item: countryPageUrl(market, {
+        kind: page.kind === "article" ? "blog" : "services",
+      })!,
+    });
+  }
+  breadcrumbs.push({ name: content.title, item: canonical });
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${canonical}#breadcrumbs`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      ...crumb,
+    })),
+  });
+  return schemas;
 }
 
 export function agencyFontLinks(locale = "en") {
@@ -145,9 +284,16 @@ export function buildAgencyHead(
   const market =
     host?.kind === "country" ? host.market : getMarket(marketId ?? "");
   const locale = market ? getAgencyLocale(market.id) : undefined;
-  const countryHome = isCountryAgencyHome(host, pathname);
+  const editorialPage = market
+    ? resolveEditorialPath(market.id, pathname)
+    : undefined;
+  const editorialContent =
+    market && editorialPage
+      ? editorialPageContent(market.id, editorialPage)
+      : undefined;
+  const countryPage = isCountryAgencyPage(host, pathname);
   const indexable =
-    countryHome && isIndexableAgencyMarket(market, indexableMarkets);
+    countryPage && isIndexableAgencyMarket(market, indexableMarkets);
   const canonical = agencyCanonical(host, pathname);
   const privatePageLabel = (
     {
@@ -158,13 +304,16 @@ export function buildAgencyHead(
   )[pathname];
   const title = designLanguage
     ? "Onlytop Agency — Design foundations"
-    : privatePageLabel
-      ? `${privatePageLabel} | Onlytop Agency`
-      : (locale?.title ??
-        "Onlytop Agency — Creator management built around you.");
+    : editorialContent
+      ? `${editorialContent.title} | Onlytop Agency`
+      : privatePageLabel
+        ? `${privatePageLabel} | Onlytop Agency`
+        : (locale?.title ??
+          "Onlytop Agency — Creator management built around you.");
   const description = designLanguage
     ? "The Onlytop Agency design language: creator-first identity, foundations and reusable interface components."
-    : (locale?.description ??
+    : (editorialContent?.description ??
+      locale?.description ??
       "Creator management built around you. Explore brand strategy, content direction and practical support across Argentina, Spain, Ukraine, Romania, Portugal, Poland, Greece and the United Kingdom.");
   return {
     meta: [
@@ -178,28 +327,33 @@ export function buildAgencyHead(
       },
       { name: "theme-color", content: "#ffffff" },
       { property: "og:site_name", content: "Onlytop Agency" },
-      { property: "og:type", content: "website" },
+      {
+        property: "og:type",
+        content: editorialPage?.kind === "article" ? "article" : "website",
+      },
       {
         property: "og:locale",
         content: (locale?.locale ?? "en-GB").replace("-", "_"),
       },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:url", content: canonical },
+      ...(canonical ? [{ property: "og:url", content: canonical }] : []),
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
     links: [
-      { rel: "canonical", href: canonical },
-      ...(countryHome && market
-        ? agencyHreflangLinks(market, indexableMarkets)
+      ...(canonical ? [{ rel: "canonical", href: canonical }] : []),
+      ...(countryPage && market
+        ? agencyHreflangLinks(market, indexableMarkets, pathname)
         : []),
       { rel: "icon", type: "image/svg+xml", href: "/agency/mark.svg" },
       ...agencyFontLinks(locale?.locale),
     ],
     scripts:
-      countryHome && market ? countryAgencySchemas(market).map(jsonLd) : [],
+      countryPage && market
+        ? countryAgencySchemas(market, pathname).map(jsonLd)
+        : [],
   };
 }
 
@@ -222,10 +376,12 @@ export function countryAgencySitemap(
   indexableMarkets: readonly string[] = INDEXABLE_AGENCY_MARKETS,
 ) {
   const entries = isIndexableAgencyMarket(market, indexableMarkets)
-    ? AGENCY_COUNTRY_PATHS.map(
-        (path) =>
-          `<url><loc>https://${market.directoryDomain}${path}</loc></url>`,
-      ).join("")
+    ? agencyCountryPaths(market.id)
+        .map(
+          (path) =>
+            `<url><loc>https://${market.directoryDomain}${path}</loc></url>`,
+        )
+        .join("")
     : "";
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</urlset>`;
 }

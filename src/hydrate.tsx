@@ -1,7 +1,7 @@
 // Client entry.
 //
 // Legacy directory pages warm the tenant's message catalog and content pack
-// BEFORE hydration. Agency pages use English UI and their own content, so they
+// BEFORE hydration. Agency pages use their own locale catalogs, so they
 // skip these tenant preloads. Both are loaded on demand (one chunk per
 // language / per tenant) instead of being statically imported, because
 // bundling all 16 catalogs and all 20 country packs made them ~73% of the
@@ -21,6 +21,7 @@ import { loadMessages } from "./i18n";
 import { loadContent } from "./tenants/content";
 import { DEV_TENANT, resolveTenant } from "./tenants";
 import { isAgencyPath } from "./agency/identity";
+import { preloadAgencyEditorialForUrl } from "./agency/editorial";
 
 // This bootstrap module is not a Fast Refresh component boundary.
 // eslint-disable-next-line react-refresh/only-export-components
@@ -36,6 +37,7 @@ function HydrationCommit({
 }
 
 export async function hydrate() {
+  await preloadAgencyEditorialForUrl(new URL(window.location.href));
   if (!isAgencyPath(window.location.pathname)) {
     const tenant = resolveTenant(window.location.hostname) ?? DEV_TENANT;
     await Promise.all([

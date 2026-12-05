@@ -1,9 +1,9 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { AGENCY_ORIGIN, resolveAgencyHost } from "./hosts";
 import { agencyMarkets, getMarket } from "./markets";
 import * as catalogs from "./locales";
 import {
-  AGENCY_COUNTRY_PATHS,
+  agencyCountryPaths,
   AGENCY_ORGANIZATION_ID,
   INDEXABLE_AGENCY_MARKETS,
   agencyCanonical,
@@ -14,13 +14,19 @@ import {
   countryAgencySitemap,
   isIndexableAgencyMarket,
 } from "./seo";
+import * as editorialCatalogs from "./editorial";
+import {
+  agencyEditorialHref,
+  agencyEditorialRoutes,
+  resolveEditorialPath,
+} from "./editorial/paths";
 
 const countries = agencyMarkets.filter((market) => market.directoryDomain);
 const metaValue = (head: ReturnType<typeof buildAgencyHead>, key: string) =>
   head.meta.find((tag) => tag.name === key || tag.property === key)?.content;
 
 describe("agency locale metadata and release registry", () => {
-  it("releases only the six verified countries and the real homepage", () => {
+  it("releases only the six verified countries and twelve registered native pages", () => {
     expect(INDEXABLE_AGENCY_MARKETS).toEqual([
       "argentina",
       "spain",
@@ -29,7 +35,15 @@ describe("agency locale metadata and release registry", () => {
       "poland",
       "greece",
     ]);
-    expect(AGENCY_COUNTRY_PATHS).toEqual(["/"]);
+    for (const market of agencyMarkets) {
+      const paths = agencyCountryPaths(market.id);
+      expect(paths).toHaveLength(12);
+      expect(new Set(paths).size).toBe(12);
+      expect(paths[0]).toBe("/");
+      for (const path of paths.slice(1))
+        expect(resolveEditorialPath(market.id, path)).toBeDefined();
+    }
+    expect(agencyCountryPaths("unknown")).toEqual([]);
     for (const market of agencyMarkets)
       expect(isIndexableAgencyMarket(market)).toBe(
         !["ukraine", "united-kingdom"].includes(market.id),
@@ -198,6 +212,286 @@ describe("agency locale metadata and release registry", () => {
           (link) => link.href === "/fonts/SpaceGrotesk-var-latin-ext.woff2",
         ),
       ).toBe(true);
+    }
+  });
+});
+
+describe("native guide and service SEO", () => {
+  beforeAll(async () => {
+    await Promise.all(
+      agencyMarkets.map((market) =>
+        editorialCatalogs.loadAgencyEditorial(market.id),
+      ),
+    );
+  });
+
+  it.each(countries)(
+    "gives every $label editorial page its own native canonical and metadata",
+    (market) => {
+      const host = resolveAgencyHost(market.directoryDomain!);
+      const catalog = editorialCatalogs.getAgencyEditorial(market.id);
+      for (const page of agencyEditorialRoutes(market.id)) {
+        const nativePath = agencyEditorialHref(market.id, page.kind, page.id)!;
+        const internalPath = agencyEditorialHref(
+          market.id,
+          page.kind,
+          page.id,
+          false,
+        )!;
+        const content =
+          page.kind === "blog"
+            ? catalog.blog
+            : page.kind === "services"
+              ? catalog.services
+              : page.kind === "article"
+                ? catalog.guides.find((guide) => guide.id === page.id)!
+                : catalog.servicePages.find(
+                    (service) => service.id === page.id,
+                  )!;
+        const canonical = `https://${market.directoryDomain}${nativePath}`;
+        expect(
+          agencyCanonical(
+            host,
+            `${internalPath}?market=spain&private=value#review`,
+          ),
+        ).toBe(canonical);
+        expect(agencyCanonical(host, nativePath)).toBe(canonical);
+        expect(canonical).not.toBe(`https://${market.directoryDomain}/`);
+        const head = buildAgencyHead({ host, pathname: internalPath });
+        expect(head.meta.find((tag) => tag.title)?.title).toBe(
+          `${content.title} | Onlytop Agency`,
+        );
+        expect(metaValue(head, "description")).toBe(content.description);
+        expect(metaValue(head, "og:url")).toBe(canonical);
+        expect(metaValue(head, "og:type")).toBe(
+          page.kind === "article" ? "article" : "website",
+        );
+        expect(head.links.find((link) => link.rel === "canonical")?.href).toBe(
+          canonical,
+        );
+        expect(metaValue(head, "robots")).toMatch(
+          isIndexableAgencyMarket(market)
+            ? /^index, follow/
+            : /^noindex, nofollow/,
+        );
+      }
+    },
+  );
+
+  it.each(agencyMarkets)(
+    "keeps $locale editorial previews on the central Worker private and self-canonical",
+    (market) => {
+      const catalog = editorialCatalogs.getAgencyEditorial(market.id);
+      const pathname = agencyEditorialHref(
+        market.id,
+        "article",
+        "fees",
+        false,
+      )!;
+      const head = buildAgencyHead({
+        host: resolveAgencyHost("localhost"),
+        pathname,
+        marketId: market.id,
+      });
+      expect(head.meta.find((tag) => tag.title)?.title).toBe(
+        `${catalog.guides.find((guide) => guide.id === "fees")!.title} | Onlytop Agency`,
+      );
+      expect(head.links.find((link) => link.rel === "canonical")?.href).toBe(
+        `${AGENCY_ORIGIN}${pathname}`,
+      );
+      expect(head.links.filter((link) => link.rel === "alternate")).toEqual([]);
+      expect(metaValue(head, "robots")).toBe("noindex, nofollow");
+      expect(head.scripts).toEqual([]);
+    },
+  );
+
+  it("does not assign a home canonical or language alternates to unknown, private or foreign country paths", () => {
+    const host = resolveAgencyHost("onlytopspain.eu");
+    for (const pathname of [
+      "/guias/not-a-guide",
+      "/servicios/not-a-service",
+      "/markets/poland/guides/fees",
+      "/apply",
+      "/privacy",
+      "/terms",
+      "/does-not-exist",
+    ]) {
+      expect(agencyCanonical(host, pathname)).toBeUndefined();
+      const head = buildAgencyHead({ host, pathname });
+      expect(
+        head.links.filter((link) =>
+          ["canonical", "alternate"].includes(link.rel),
+        ),
+      ).toEqual([]);
+      expect(metaValue(head, "og:url")).toBeUndefined();
+      expect(metaValue(head, "robots")).toBe("noindex, nofollow");
+      expect(head.scripts).toEqual([]);
+    }
+  });
+
+  it("links reciprocal equivalents by topic/service ID across only the six active countries", () => {
+    const spain = getMarket("spain")!;
+    for (const page of agencyEditorialRoutes("spain")) {
+      const path = agencyEditorialHref("spain", page.kind, page.id)!;
+      const alternates = agencyHreflangLinks(
+        spain,
+        INDEXABLE_AGENCY_MARKETS,
+        path,
+      );
+      expect(alternates).toHaveLength(6);
+      expect(
+        alternates.some(
+          (link) => link.href === `https://onlytopspain.eu${path}`,
+        ),
+      ).toBe(true);
+      for (const link of alternates) {
+        const url = new URL(link.href);
+        const peer = countries.find(
+          (market) => market.directoryDomain === url.hostname,
+        )!;
+        expect(peer).toBeDefined();
+        expect(peer.id).not.toMatch(/ukraine|united-kingdom/);
+        expect(resolveEditorialPath(peer.id, url.pathname)).toEqual(page);
+        expect(
+          agencyHreflangLinks(peer, INDEXABLE_AGENCY_MARKETS, url.pathname),
+        ).toEqual(alternates);
+      }
+    }
+    const fees = agencyHreflangLinks(
+      spain,
+      INDEXABLE_AGENCY_MARKETS,
+      "/guias/precios-agencia-onlyfans",
+    );
+    expect(fees.find((link) => link.hrefLang === "es-AR")?.href).toBe(
+      "https://onlytopargentina.eu/guias/costos-agencia-onlyfans",
+    );
+    expect(fees.every((link) => new URL(link.href).pathname !== "/")).toBe(
+      true,
+    );
+    expect(
+      agencyHreflangLinks(spain, INDEXABLE_AGENCY_MARKETS, "/guias/unknown"),
+    ).toEqual([]);
+  });
+
+  it.each(countries)(
+    "lists exactly twelve canonical URLs for active $label and no URLs while staged",
+    (market) => {
+      const xml = countryAgencySitemap(market);
+      const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(
+        (match) => match[1],
+      );
+      expect(locations).toEqual(
+        isIndexableAgencyMarket(market)
+          ? agencyCountryPaths(market.id).map(
+              (path) => `https://${market.directoryDomain}${path}`,
+            )
+          : [],
+      );
+      expect(xml).not.toMatch(
+        /lastmod|\/apply|\/privacy|\/terms|\/directory|workers\.dev|greecefans/,
+      );
+      for (const location of locations) {
+        expect(new URL(location).search).toBe("");
+        expect(new URL(location).hash).toBe("");
+      }
+    },
+  );
+
+  it("models article authorship and breadcrumbs without inventing people, dates, offices or ratings", () => {
+    const market = getMarket("spain")!;
+    const catalog = editorialCatalogs.getAgencyEditorial("spain");
+    const path = agencyEditorialHref("spain", "article", "fees")!;
+    const schemas = countryAgencySchemas(market, path);
+    const article = schemas.find((entity) => entity["@type"] === "Article")!;
+    const website = schemas.find((entity) => entity["@type"] === "WebSite")!;
+    const organization = schemas.find(
+      (entity) => entity["@type"] === "Organization",
+    )!;
+    expect(article).toMatchObject({
+      url: `https://onlytopspain.eu${path}`,
+      headline: catalog.guides.find((guide) => guide.id === "fees")!.title,
+      author: { "@id": AGENCY_ORGANIZATION_ID },
+      publisher: { "@id": AGENCY_ORGANIZATION_ID },
+      isPartOf: { "@id": website["@id"] },
+    });
+    expect(organization["@id"]).toBe(AGENCY_ORGANIZATION_ID);
+    const breadcrumbs = schemas.find(
+      (entity) => entity["@type"] === "BreadcrumbList",
+    )!;
+    expect(breadcrumbs.itemListElement).toEqual([
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: catalog.labels.home,
+        item: "https://onlytopspain.eu/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: catalog.blog.title,
+        item: "https://onlytopspain.eu/guias",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: catalog.guides.find((guide) => guide.id === "fees")!.title,
+        item: `https://onlytopspain.eu${path}`,
+      },
+    ]);
+    expect(JSON.stringify(schemas)).not.toMatch(
+      /"(?:datePublished|dateModified|reviewedBy|review|aggregateRating|address|offers)"|"@type":"Person"/,
+    );
+  });
+
+  it("describes only the actual planning outputs and execution boundary on service detail pages", () => {
+    const market = getMarket("spain")!;
+    const catalog = editorialCatalogs.getAgencyEditorial("spain");
+    for (const content of catalog.servicePages) {
+      const path = agencyEditorialHref("spain", "service", content.id)!;
+      const schemas = countryAgencySchemas(market, path);
+      const service = schemas.find((entity) => entity["@type"] === "Service")!;
+      expect(service).toMatchObject({
+        name: content.title,
+        description: `${content.lead} ${content.executionBoundary}`,
+        url: `https://onlytopspain.eu${path}`,
+        provider: { "@id": AGENCY_ORGANIZATION_ID },
+        areaServed: { "@type": "Country", name: "España" },
+        serviceOutput: content.outputs.map((name) => ({
+          "@type": "CreativeWork",
+          name,
+        })),
+      });
+      expect(JSON.stringify(schemas)).not.toMatch(
+        /"(?:price|offers|review|aggregateRating|address|datePublished)"/,
+      );
+    }
+  });
+
+  it("safely serializes authored editorial text that could close a script element", () => {
+    const catalog = editorialCatalogs.getAgencyEditorial("spain");
+    const headline = "Guía </script><script>alert(1)</script>&\u2028\u2029";
+    const spy = vi
+      .spyOn(editorialCatalogs, "getAgencyEditorial")
+      .mockReturnValue({
+        ...catalog,
+        guides: catalog.guides.map((guide) =>
+          guide.id === "fees" ? { ...guide, title: headline } : guide,
+        ),
+      });
+    try {
+      const head = buildAgencyHead({
+        host: resolveAgencyHost("onlytopspain.eu"),
+        pathname: "/markets/spain/guides/fees",
+      });
+      for (const script of head.scripts)
+        expect(script.children).not.toMatch(/[<>&\u2028\u2029]/);
+      expect(
+        head.scripts
+          .map((script) => JSON.parse(script.children))
+          .find((entity) => entity["@type"] === "Article").headline,
+      ).toBe(headline);
+    } finally {
+      spy.mockRestore();
     }
   });
 });

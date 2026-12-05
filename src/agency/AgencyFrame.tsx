@@ -11,6 +11,11 @@ import { EnglishUIContext } from "@/hooks/useTenant";
 import { resolveCurrentAgencyHost } from "./host.functions";
 import { useAgencyLocale } from "./use-agency-locale";
 import type { AgencyLocaleContent } from "./locales/types";
+import {
+  agencyEditorialHref,
+  editorialPaths,
+  resolveEditorialPath,
+} from "./editorial/paths";
 import "./onlyworld.css";
 import "./agency-navigation.css";
 import "./localized-market.css";
@@ -35,9 +40,26 @@ function shellLinks(locale?: AgencyLocaleContent) {
     applyHref: locale ? `/apply?market=${locale.marketId}` : "/apply",
     navigation: locale
       ? [
-          { href: `${homeHref}#services`, label: locale.nav.services },
+          {
+            href: agencyEditorialHref(
+              locale.marketId,
+              "services",
+              undefined,
+              countryHost,
+            )!,
+            label: editorialPaths[locale.marketId].servicesLabel,
+          },
           { href: `${homeHref}#approach`, label: locale.nav.approach },
           { href: `${homeHref}#faq`, label: locale.nav.faq },
+          {
+            href: agencyEditorialHref(
+              locale.marketId,
+              "blog",
+              undefined,
+              countryHost,
+            )!,
+            label: editorialPaths[locale.marketId].blogLabel,
+          },
         ]
       : navigation,
   };
@@ -104,10 +126,19 @@ export function AgencyHeader({
   const header = useRef<HTMLElement>(null);
   const headerRow = useRef<HTMLDivElement>(null);
   const location = useRouterState({ select: (state) => state.location });
+  const editorialRoute = locale
+    ? resolveEditorialPath(locale.marketId, location.pathname)
+    : undefined;
   const activeHref = locale
-    ? location.hash
-      ? `${homeHref}#${location.hash.replace(/^#/, "")}`
-      : ""
+    ? editorialRoute
+      ? pageNavigation[
+          editorialRoute.kind === "blog" || editorialRoute.kind === "article"
+            ? 3
+            : 0
+        ].href
+      : location.hash
+        ? `${homeHref}#${location.hash.replace(/^#/, "")}`
+        : ""
     : location.pathname.startsWith("/services")
       ? "/services"
       : location.pathname === "/approach"

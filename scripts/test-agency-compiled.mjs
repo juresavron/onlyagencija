@@ -5,6 +5,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { Miniflare, Log, LogLevel } from "miniflare";
 import { agencyMarkets } from "../src/agency/markets.ts";
 import { INDEXABLE_AGENCY_MARKETS } from "../src/agency/seo-release.ts";
+import {
+  agencyEditorialHref,
+  agencyEditorialRoutes,
+} from "../src/agency/editorial/paths.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const artifactDirectory = resolve(root, "dist/server");
@@ -98,6 +102,134 @@ const canonical = (html) =>
 const title = (html) =>
   decode(html.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]);
 const dispatch = (url) => mf.dispatchFetch(url, { redirect: "manual" });
+const entities = (html) =>
+  [
+    ...html.matchAll(
+      /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+    ),
+  ].map((match) => JSON.parse(match[1]));
+const alternates = (html) =>
+  tags(html, "link")
+    .filter(
+      (tag) =>
+        attribute(tag, "rel") === "alternate" && attribute(tag, "hrefLang"),
+    )
+    .map((tag) => ({
+      locale: attribute(tag, "hrefLang"),
+      href: decode(attribute(tag, "href")),
+    }));
+
+function expectedAlternates(active, page) {
+  return active
+    ? countries
+        .filter((peer) => INDEXABLE_AGENCY_MARKETS.includes(peer.id))
+        .map((peer) => ({
+          locale: peer.locale,
+          href: `https://${peer.directoryDomain}${page ? agencyEditorialHref(peer.id, page.kind, page.id) : "/"}`,
+        }))
+    : [];
+}
+
+async function checkEditorialPage(market, locale, catalog, page, active) {
+  const origin = `https://${market.directoryDomain}`;
+  const path = agencyEditorialHref(market.id, page.kind, page.id);
+  const internal = agencyEditorialHref(market.id, page.kind, page.id, false);
+  assert.ok(path && internal, `${market.id}: registered editorial URLs`);
+  const content =
+    page.kind === "blog"
+      ? catalog.blog
+      : page.kind === "services"
+        ? catalog.services
+        : page.kind === "article"
+          ? catalog.guides.find((guide) => guide.id === page.id)
+          : catalog.servicePages.find((service) => service.id === page.id);
+  assert.ok(content, `${market.id}: actual editorial content`);
+  const canonicalUrl = origin + path;
+  const response = await dispatch(`${canonicalUrl}?utm_source=compiled-qa`);
+  assert.equal(
+    response.status,
+    200,
+    `${market.id} ${path}: native page renders on its own host`,
+  );
+  const html = await response.text();
+  assert.equal(attribute(tags(html, "html")[0] ?? "", "lang"), locale.locale);
+  assert.equal(title(html), `${content.title} | Onlytop Agency`);
+  assert.equal(meta(html, "description"), content.description);
+  assert.equal(meta(html, "og:url"), canonicalUrl);
+  assert.equal(meta(html, "og:locale"), locale.locale.replace("-", "_"));
+  assert.equal(
+    meta(html, "og:type"),
+    page.kind === "article" ? "article" : "website",
+  );
+  assert.equal(canonical(html), canonicalUrl);
+  assert.equal(
+    tags(html, "link").filter((tag) => attribute(tag, "rel") === "canonical")
+      .length,
+    1,
+  );
+  assert.equal(
+    tags(html, "meta").filter((tag) => attribute(tag, "name") === "description")
+      .length,
+    1,
+  );
+  const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
+  assert.equal(headings.length, 1);
+  assert.equal(decode(headings[0][1].replace(/<[^>]*>/g, "")), content.title);
+  assert.equal(response.headers.has("x-robots-tag"), !active);
+  assert.ok(
+    active
+      ? meta(html, "robots").startsWith("index, follow")
+      : meta(html, "robots").includes("noindex"),
+  );
+  assert.deepEqual(alternates(html), expectedAlternates(active, page));
+  const schemas = entities(html);
+  assert.ok(
+    schemas.some(
+      (entity) =>
+        entity["@type"] === "Organization" &&
+        entity["@id"] === `${centralOrigin}/#organization`,
+    ),
+  );
+  assert.ok(
+    schemas.some(
+      (entity) => entity["@type"] === "WebSite" && entity.url === `${origin}/`,
+    ),
+  );
+  const breadcrumbs = schemas.find(
+    (entity) => entity["@type"] === "BreadcrumbList",
+  );
+  assert.ok(breadcrumbs);
+  assert.equal(breadcrumbs.itemListElement.at(-1).item, canonicalUrl);
+  if (page.kind === "article") {
+    const article = schemas.find((entity) => entity["@type"] === "Article");
+    assert.ok(article);
+    assert.equal(article.headline, content.title);
+    assert.deepEqual(article.author, {
+      "@id": `${centralOrigin}/#organization`,
+    });
+    assert.equal(article.url, canonicalUrl);
+  } else if (page.kind === "service") {
+    const service = schemas.find((entity) => entity["@type"] === "Service");
+    assert.ok(service);
+    assert.equal(service.url, canonicalUrl);
+    assert.deepEqual(
+      service.serviceOutput.map((output) => output.name),
+      content.outputs,
+    );
+    assert.ok(service.description.includes(content.executionBoundary));
+  }
+  assert.ok(
+    !/"(?:datePublished|dateModified|reviewedBy|aggregateRating|review|offers|address)"/.test(
+      JSON.stringify(schemas),
+    ),
+  );
+  const alias = await dispatch(
+    `http://www.${market.directoryDomain}${internal}`,
+  );
+  assert.equal(alias.status, 301);
+  assert.equal(alias.headers.get("location"), canonicalUrl);
+  assert.ok(alias.headers.get("x-robots-tag")?.includes("noindex"));
+}
 
 try {
   if (probe)
@@ -190,31 +322,17 @@ try {
         : meta(html, "robots").includes("noindex"),
     );
 
-    const alternates = tags(html, "link").filter(
-      (tag) =>
-        attribute(tag, "rel") === "alternate" && attribute(tag, "hrefLang"),
-    );
-    assert.equal(
-      alternates.length,
-      active
-        ? countries.filter((peer) => INDEXABLE_AGENCY_MARKETS.includes(peer.id))
-            .length
-        : 0,
-    );
-    const entities = [
-      ...html.matchAll(
-        /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
-      ),
-    ].map((match) => JSON.parse(match[1]));
+    assert.deepEqual(alternates(html), expectedAlternates(active));
+    const schemas = entities(html);
     assert.ok(
-      entities.some(
+      schemas.some(
         (entity) =>
           entity["@type"] === "Organization" &&
           entity["@id"] === `${centralOrigin}/#organization`,
       ),
     );
     assert.ok(
-      entities.some(
+      schemas.some(
         (entity) =>
           entity["@type"] === "WebSite" &&
           entity.url === `${origin}/` &&
@@ -222,7 +340,7 @@ try {
       ),
     );
     assert.ok(
-      entities.some(
+      schemas.some(
         (entity) =>
           entity["@type"] === "Service" &&
           entity.provider?.["@id"] === `${centralOrigin}/#organization`,
@@ -242,7 +360,31 @@ try {
     const locations = [
       ...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g),
     ].map((match) => match[1]);
-    assert.deepEqual(locations, active ? [`${origin}/`] : []);
+    const routes = agencyEditorialRoutes(market.id);
+    const expectedPaths = [
+      "/",
+      ...routes.map((page) =>
+        agencyEditorialHref(market.id, page.kind, page.id),
+      ),
+    ];
+    assert.equal(new Set(expectedPaths).size, 12);
+    assert.deepEqual(
+      locations,
+      active ? expectedPaths.map((path) => origin + path) : [],
+    );
+    const { default: catalog } = await import(
+      pathToFileURL(resolve(root, `src/agency/editorial/packs/${market.id}.ts`))
+        .href
+    );
+    for (const page of routes)
+      await checkEditorialPage(market, locale, catalog, page, active);
+    for (const kind of ["blog", "services"]) {
+      const missing = await dispatch(
+        `${origin}${agencyEditorialHref(market.id, kind)}/unknown`,
+      );
+      assert.equal(missing.status, 404);
+      assert.ok(missing.headers.get("x-robots-tag")?.includes("noindex"));
+    }
 
     for (const entry of [
       `http://${market.directoryDomain}/`,
@@ -265,8 +407,34 @@ try {
     assert.equal(missing.status, 404);
     assert.ok(missing.headers.get("x-robots-tag")?.includes("noindex"));
     console.log(
-      `PASS ${market.id}: compiled HTTPS SSR, native metadata/entities, release policy, crawlers and redirects.`,
+      `PASS ${market.id}: all 12 compiled native pages, page canonicals/entities, reciprocal alternates, release policy, crawlers and redirects.`,
     );
+  }
+  // The UK has content but no country domain. Its central preview must stay
+  // native, self-canonical and noindexed without an invented destination.
+  if (!probe) {
+    const { default: ukCatalog } = await import(
+      pathToFileURL(
+        resolve(root, "src/agency/editorial/packs/united-kingdom.ts"),
+      ).href
+    );
+    const ukPath = agencyEditorialHref(
+      "united-kingdom",
+      "article",
+      "fees",
+      false,
+    );
+    const uk = await dispatch(centralOrigin + ukPath);
+    assert.equal(uk.status, 200);
+    const ukHtml = await uk.text();
+    assert.equal(attribute(tags(ukHtml, "html")[0] ?? "", "lang"), "en-GB");
+    assert.equal(
+      title(ukHtml),
+      `${ukCatalog.guides.find((guide) => guide.id === "fees").title} | Onlytop Agency`,
+    );
+    assert.equal(canonical(ukHtml), centralOrigin + ukPath);
+    assert.ok(uk.headers.get("x-robots-tag")?.includes("noindex"));
+    assert.deepEqual(alternates(ukHtml), []);
   }
   assert.deepEqual(
     outbound,
@@ -276,7 +444,7 @@ try {
   console.log(
     probe
       ? "Compiled HTTPS harness probe completed."
-      : "All seven compiled country agency checks passed without external network access.",
+      : "All 84 compiled country agency pages passed without external network access.",
   );
 } finally {
   await mf.dispose();

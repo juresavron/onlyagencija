@@ -1,0 +1,51 @@
+/* Native editorial pages reuse the agency's source components and blue tokens. */
+.onlyworld-agency .agency-editorial {
+  overflow-wrap: anywhere;
+}
+.onlyworld-agency .agency-editorial-heading > .section {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+.onlyworld-agency .agency-editorial-heading h1 {
+  max-width: 62rem;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.onlyworld-agency .agency-editorial-related > .section {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+.onlyworld-agency .agency-editorial-reading {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.onlyworld-agency .agency-editorial-body-section {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.onlyworld-agency .agency-editorial :is(section[id], nav[id]) {
+  scroll-margin-top: 7rem;
+}
+.onlyworld-agency .agency-editorial-reading .copy {
+  line-height: 1.8;
+}
+.onlyworld-agency .agency-editorial .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.onlyworld-agency .agency-editorial-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.onlyworld-agency .agency-editorial-card {
+  text-decoration: none;
+}
+.onlyworld-agency .agency-editorial-card:hover :is(h2, h3) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.onlyworld-agency .agency-editorial-contents a {
+  min-height: 44px;
+  align-items: center;
+}

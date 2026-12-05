@@ -59,8 +59,12 @@ import { Route as AdminManagedRouteImport } from './routes/admin.managed'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AdminImportRouteImport } from './routes/admin.import'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as MarketsMarketServicesRouteImport } from './routes/markets.$market_.services'
+import { Route as MarketsMarketGuidesRouteImport } from './routes/markets.$market_.guides'
 import { Route as CreatorSlugChar123SrcChar125RouteImport } from './routes/creator.$slug.{-$src}'
 import { Route as AdminAnalyticsCreatorIdRouteImport } from './routes/admin.analytics_.$creatorId'
+import { Route as MarketsMarketServicesServiceRouteImport } from './routes/markets.$market_.services_.$service'
+import { Route as MarketsMarketGuidesArticleRouteImport } from './routes/markets.$market_.guides_.$article'
 
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
@@ -312,6 +316,16 @@ const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
   path: '/analytics',
   getParentRoute: () => AdminRoute,
 } as any)
+const MarketsMarketServicesRoute = MarketsMarketServicesRouteImport.update({
+  id: '/$market_/services',
+  path: '/$market/services',
+  getParentRoute: () => MarketsRoute,
+} as any)
+const MarketsMarketGuidesRoute = MarketsMarketGuidesRouteImport.update({
+  id: '/$market_/guides',
+  path: '/$market/guides',
+  getParentRoute: () => MarketsRoute,
+} as any)
 const CreatorSlugChar123SrcChar125Route =
   CreatorSlugChar123SrcChar125RouteImport.update({
     id: '/creator/$slug/{-$src}',
@@ -323,6 +337,18 @@ const AdminAnalyticsCreatorIdRoute = AdminAnalyticsCreatorIdRouteImport.update({
   path: '/analytics/$creatorId',
   getParentRoute: () => AdminRoute,
 } as any)
+const MarketsMarketServicesServiceRoute =
+  MarketsMarketServicesServiceRouteImport.update({
+    id: '/$market_/services_/$service',
+    path: '/$market/services/$service',
+    getParentRoute: () => MarketsRoute,
+  } as any)
+const MarketsMarketGuidesArticleRoute =
+  MarketsMarketGuidesArticleRouteImport.update({
+    id: '/$market_/guides_/$article',
+    path: '/$market/guides/$article',
+    getParentRoute: () => MarketsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -377,6 +403,10 @@ export interface FileRoutesByFullPath {
   '/services/': typeof ServicesIndexRoute
   '/admin/analytics/$creatorId': typeof AdminAnalyticsCreatorIdRoute
   '/creator/$slug/{-$src}': typeof CreatorSlugChar123SrcChar125Route
+  '/markets/$market/guides': typeof MarketsMarketGuidesRoute
+  '/markets/$market/services': typeof MarketsMarketServicesRoute
+  '/markets/$market/guides/$article': typeof MarketsMarketGuidesArticleRoute
+  '/markets/$market/services/$service': typeof MarketsMarketServicesServiceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -427,6 +457,10 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesIndexRoute
   '/admin/analytics/$creatorId': typeof AdminAnalyticsCreatorIdRoute
   '/creator/$slug/{-$src}': typeof CreatorSlugChar123SrcChar125Route
+  '/markets/$market/guides': typeof MarketsMarketGuidesRoute
+  '/markets/$market/services': typeof MarketsMarketServicesRoute
+  '/markets/$market/guides/$article': typeof MarketsMarketGuidesArticleRoute
+  '/markets/$market/services/$service': typeof MarketsMarketServicesServiceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -482,6 +516,10 @@ export interface FileRoutesById {
   '/services/': typeof ServicesIndexRoute
   '/admin/analytics_/$creatorId': typeof AdminAnalyticsCreatorIdRoute
   '/creator/$slug/{-$src}': typeof CreatorSlugChar123SrcChar125Route
+  '/markets/$market_/guides': typeof MarketsMarketGuidesRoute
+  '/markets/$market_/services': typeof MarketsMarketServicesRoute
+  '/markets/$market_/guides_/$article': typeof MarketsMarketGuidesArticleRoute
+  '/markets/$market_/services_/$service': typeof MarketsMarketServicesServiceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -538,6 +576,10 @@ export interface FileRouteTypes {
     | '/services/'
     | '/admin/analytics/$creatorId'
     | '/creator/$slug/{-$src}'
+    | '/markets/$market/guides'
+    | '/markets/$market/services'
+    | '/markets/$market/guides/$article'
+    | '/markets/$market/services/$service'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -588,6 +630,10 @@ export interface FileRouteTypes {
     | '/services'
     | '/admin/analytics/$creatorId'
     | '/creator/$slug/{-$src}'
+    | '/markets/$market/guides'
+    | '/markets/$market/services'
+    | '/markets/$market/guides/$article'
+    | '/markets/$market/services/$service'
   id:
     | '__root__'
     | '/'
@@ -642,6 +688,10 @@ export interface FileRouteTypes {
     | '/services/'
     | '/admin/analytics_/$creatorId'
     | '/creator/$slug/{-$src}'
+    | '/markets/$market_/guides'
+    | '/markets/$market_/services'
+    | '/markets/$market_/guides_/$article'
+    | '/markets/$market_/services_/$service'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1033,6 +1083,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAnalyticsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/markets/$market_/services': {
+      id: '/markets/$market_/services'
+      path: '/$market/services'
+      fullPath: '/markets/$market/services'
+      preLoaderRoute: typeof MarketsMarketServicesRouteImport
+      parentRoute: typeof MarketsRoute
+    }
+    '/markets/$market_/guides': {
+      id: '/markets/$market_/guides'
+      path: '/$market/guides'
+      fullPath: '/markets/$market/guides'
+      preLoaderRoute: typeof MarketsMarketGuidesRouteImport
+      parentRoute: typeof MarketsRoute
+    }
     '/creator/$slug/{-$src}': {
       id: '/creator/$slug/{-$src}'
       path: '/creator/$slug/{-$src}'
@@ -1046,6 +1110,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/analytics/$creatorId'
       preLoaderRoute: typeof AdminAnalyticsCreatorIdRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/markets/$market_/services_/$service': {
+      id: '/markets/$market_/services_/$service'
+      path: '/$market/services/$service'
+      fullPath: '/markets/$market/services/$service'
+      preLoaderRoute: typeof MarketsMarketServicesServiceRouteImport
+      parentRoute: typeof MarketsRoute
+    }
+    '/markets/$market_/guides_/$article': {
+      id: '/markets/$market_/guides_/$article'
+      path: '/$market/guides/$article'
+      fullPath: '/markets/$market/guides/$article'
+      preLoaderRoute: typeof MarketsMarketGuidesArticleRouteImport
+      parentRoute: typeof MarketsRoute
     }
   }
 }
@@ -1099,11 +1177,19 @@ const DirectoryRouteWithChildren = DirectoryRoute._addFileChildren(
 interface MarketsRouteChildren {
   MarketsMarketRoute: typeof MarketsMarketRoute
   MarketsIndexRoute: typeof MarketsIndexRoute
+  MarketsMarketGuidesRoute: typeof MarketsMarketGuidesRoute
+  MarketsMarketServicesRoute: typeof MarketsMarketServicesRoute
+  MarketsMarketGuidesArticleRoute: typeof MarketsMarketGuidesArticleRoute
+  MarketsMarketServicesServiceRoute: typeof MarketsMarketServicesServiceRoute
 }
 
 const MarketsRouteChildren: MarketsRouteChildren = {
   MarketsMarketRoute: MarketsMarketRoute,
   MarketsIndexRoute: MarketsIndexRoute,
+  MarketsMarketGuidesRoute: MarketsMarketGuidesRoute,
+  MarketsMarketServicesRoute: MarketsMarketServicesRoute,
+  MarketsMarketGuidesArticleRoute: MarketsMarketGuidesArticleRoute,
+  MarketsMarketServicesServiceRoute: MarketsMarketServicesServiceRoute,
 }
 
 const MarketsRouteWithChildren =
