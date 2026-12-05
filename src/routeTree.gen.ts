@@ -34,6 +34,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BestRouteImport } from './routes/best'
 import { Route as ApproachRouteImport } from './routes/approach'
 import { Route as ApplyRouteImport } from './routes/apply'
+import { Route as AgencyAdminRouteImport } from './routes/agency-admin'
 import { Route as AdvertiseRouteImport } from './routes/advertise'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AddProfileRouteImport } from './routes/add-profile'
@@ -64,6 +65,7 @@ import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as MarketsMarketServicesRouteImport } from './routes/markets.$market_.services'
 import { Route as MarketsMarketGuidesRouteImport } from './routes/markets.$market_.guides'
 import { Route as CreatorSlugChar123SrcChar125RouteImport } from './routes/creator.$slug.{-$src}'
+import { Route as ApiAgencyAdminSplatRouteImport } from './routes/api.agency-admin.$'
 import { Route as AdminAnalyticsCreatorIdRouteImport } from './routes/admin.analytics_.$creatorId'
 import { Route as MarketsMarketServicesServiceRouteImport } from './routes/markets.$market_.services_.$service'
 import { Route as MarketsMarketGuidesArticleRouteImport } from './routes/markets.$market_.guides_.$article'
@@ -191,6 +193,11 @@ const ApproachRoute = ApproachRouteImport.update({
 const ApplyRoute = ApplyRouteImport.update({
   id: '/apply',
   path: '/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgencyAdminRoute = AgencyAdminRouteImport.update({
+  id: '/agency-admin',
+  path: '/agency-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdvertiseRoute = AdvertiseRouteImport.update({
@@ -344,6 +351,11 @@ const CreatorSlugChar123SrcChar125Route =
     path: '/creator/$slug/{-$src}',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiAgencyAdminSplatRoute = ApiAgencyAdminSplatRouteImport.update({
+  id: '/api/agency-admin/$',
+  path: '/api/agency-admin/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminAnalyticsCreatorIdRoute = AdminAnalyticsCreatorIdRouteImport.update({
   id: '/analytics_/$creatorId',
   path: '/analytics/$creatorId',
@@ -367,6 +379,7 @@ export interface FileRoutesByFullPath {
   '/add-profile': typeof AddProfileRoute
   '/admin': typeof AdminRouteWithChildren
   '/advertise': typeof AdvertiseRoute
+  '/agency-admin': typeof AgencyAdminRoute
   '/apply': typeof ApplyRoute
   '/approach': typeof ApproachRoute
   '/best': typeof BestRoute
@@ -416,6 +429,7 @@ export interface FileRoutesByFullPath {
   '/markets/': typeof MarketsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/admin/analytics/$creatorId': typeof AdminAnalyticsCreatorIdRoute
+  '/api/agency-admin/$': typeof ApiAgencyAdminSplatRoute
   '/creator/$slug/{-$src}': typeof CreatorSlugChar123SrcChar125Route
   '/markets/$market/guides': typeof MarketsMarketGuidesRoute
   '/markets/$market/services': typeof MarketsMarketServicesRoute
@@ -426,6 +440,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/add-profile': typeof AddProfileRoute
   '/advertise': typeof AdvertiseRoute
+  '/agency-admin': typeof AgencyAdminRoute
   '/apply': typeof ApplyRoute
   '/approach': typeof ApproachRoute
   '/best': typeof BestRoute
@@ -472,6 +487,7 @@ export interface FileRoutesByTo {
   '/markets': typeof MarketsIndexRoute
   '/services': typeof ServicesIndexRoute
   '/admin/analytics/$creatorId': typeof AdminAnalyticsCreatorIdRoute
+  '/api/agency-admin/$': typeof ApiAgencyAdminSplatRoute
   '/creator/$slug/{-$src}': typeof CreatorSlugChar123SrcChar125Route
   '/markets/$market/guides': typeof MarketsMarketGuidesRoute
   '/markets/$market/services': typeof MarketsMarketServicesRoute
@@ -484,6 +500,7 @@ export interface FileRoutesById {
   '/add-profile': typeof AddProfileRoute
   '/admin': typeof AdminRouteWithChildren
   '/advertise': typeof AdvertiseRoute
+  '/agency-admin': typeof AgencyAdminRoute
   '/apply': typeof ApplyRoute
   '/approach': typeof ApproachRoute
   '/best': typeof BestRoute
@@ -533,6 +550,7 @@ export interface FileRoutesById {
   '/markets/': typeof MarketsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/admin/analytics_/$creatorId': typeof AdminAnalyticsCreatorIdRoute
+  '/api/agency-admin/$': typeof ApiAgencyAdminSplatRoute
   '/creator/$slug/{-$src}': typeof CreatorSlugChar123SrcChar125Route
   '/markets/$market_/guides': typeof MarketsMarketGuidesRoute
   '/markets/$market_/services': typeof MarketsMarketServicesRoute
@@ -546,6 +564,7 @@ export interface FileRouteTypes {
     | '/add-profile'
     | '/admin'
     | '/advertise'
+    | '/agency-admin'
     | '/apply'
     | '/approach'
     | '/best'
@@ -595,6 +614,7 @@ export interface FileRouteTypes {
     | '/markets/'
     | '/services/'
     | '/admin/analytics/$creatorId'
+    | '/api/agency-admin/$'
     | '/creator/$slug/{-$src}'
     | '/markets/$market/guides'
     | '/markets/$market/services'
@@ -605,6 +625,7 @@ export interface FileRouteTypes {
     | '/'
     | '/add-profile'
     | '/advertise'
+    | '/agency-admin'
     | '/apply'
     | '/approach'
     | '/best'
@@ -651,6 +672,7 @@ export interface FileRouteTypes {
     | '/markets'
     | '/services'
     | '/admin/analytics/$creatorId'
+    | '/api/agency-admin/$'
     | '/creator/$slug/{-$src}'
     | '/markets/$market/guides'
     | '/markets/$market/services'
@@ -662,6 +684,7 @@ export interface FileRouteTypes {
     | '/add-profile'
     | '/admin'
     | '/advertise'
+    | '/agency-admin'
     | '/apply'
     | '/approach'
     | '/best'
@@ -711,6 +734,7 @@ export interface FileRouteTypes {
     | '/markets/'
     | '/services/'
     | '/admin/analytics_/$creatorId'
+    | '/api/agency-admin/$'
     | '/creator/$slug/{-$src}'
     | '/markets/$market_/guides'
     | '/markets/$market_/services'
@@ -723,6 +747,7 @@ export interface RootRouteChildren {
   AddProfileRoute: typeof AddProfileRoute
   AdminRoute: typeof AdminRouteWithChildren
   AdvertiseRoute: typeof AdvertiseRoute
+  AgencyAdminRoute: typeof AgencyAdminRoute
   ApplyRoute: typeof ApplyRoute
   ApproachRoute: typeof ApproachRoute
   BestRoute: typeof BestRoute
@@ -754,6 +779,7 @@ export interface RootRouteChildren {
   CityCityRoute: typeof CityCityRoute
   DemoApplyRoute: typeof DemoApplyRoute
   GuidesArticleRoute: typeof GuidesArticleRoute
+  ApiAgencyAdminSplatRoute: typeof ApiAgencyAdminSplatRoute
   CreatorSlugChar123SrcChar125Route: typeof CreatorSlugChar123SrcChar125Route
 }
 
@@ -932,6 +958,13 @@ declare module '@tanstack/react-router' {
       path: '/apply'
       fullPath: '/apply'
       preLoaderRoute: typeof ApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agency-admin': {
+      id: '/agency-admin'
+      path: '/agency-admin'
+      fullPath: '/agency-admin'
+      preLoaderRoute: typeof AgencyAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/advertise': {
@@ -1144,6 +1177,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CreatorSlugChar123SrcChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/agency-admin/$': {
+      id: '/api/agency-admin/$'
+      path: '/api/agency-admin/$'
+      fullPath: '/api/agency-admin/$'
+      preLoaderRoute: typeof ApiAgencyAdminSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/analytics_/$creatorId': {
       id: '/admin/analytics_/$creatorId'
       path: '/analytics/$creatorId'
@@ -1254,6 +1294,7 @@ const rootRouteChildren: RootRouteChildren = {
   AddProfileRoute: AddProfileRoute,
   AdminRoute: AdminRouteWithChildren,
   AdvertiseRoute: AdvertiseRoute,
+  AgencyAdminRoute: AgencyAdminRoute,
   ApplyRoute: ApplyRoute,
   ApproachRoute: ApproachRoute,
   BestRoute: BestRoute,
@@ -1285,6 +1326,7 @@ const rootRouteChildren: RootRouteChildren = {
   CityCityRoute: CityCityRoute,
   DemoApplyRoute: DemoApplyRoute,
   GuidesArticleRoute: GuidesArticleRoute,
+  ApiAgencyAdminSplatRoute: ApiAgencyAdminSplatRoute,
   CreatorSlugChar123SrcChar125Route: CreatorSlugChar123SrcChar125Route,
 }
 export const routeTree = rootRouteImport
