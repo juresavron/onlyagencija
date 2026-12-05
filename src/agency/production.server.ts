@@ -6,8 +6,10 @@ import {
   countryAgencyRobots,
   countryAgencySitemap,
   isIndexableAgencyMarket,
+  isCountryAgencyPage,
 } from "./seo";
 import { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
+import { agencyEditorialHref, resolveEditorialPath } from "./editorial/paths";
 
 /** Only this dedicated Worker opts in; the reference network stays unchanged. */
 export function isAgencyDeployment(env: unknown): boolean {
@@ -68,7 +70,8 @@ async function renderShielded(
 }
 
 /** Keep the template's APIs, admin, crawlers and tenant canonicalization out
- * of the dedicated deployment. Country hosts expose only their own agency home. */
+ * of the dedicated deployment. Country hosts expose only their own agency
+ * home and registered native editorial/service pages. */
 export async function serveAgencyRequest(
   request: Request,
   render: (request: Request) => Response | Promise<Response>,
@@ -85,14 +88,23 @@ export async function serveAgencyRequest(
       );
     const clean = url.pathname.toLowerCase().replace(/\/+$/, "") || "/";
     const ownMarketPath = clean === `/markets/${host.market.id}`;
+    const editorialPage = resolveEditorialPath(host.market.id, clean);
+    const editorialPath = editorialPage
+      ? agencyEditorialHref(
+          host.market.id,
+          editorialPage.kind,
+          editorialPage.id,
+        )
+      : undefined;
+    const canonicalPath = ownMarketPath ? "/" : (editorialPath ?? url.pathname);
     if (
       url.hostname !== host.canonicalHostname ||
       url.protocol !== "https:" ||
-      ownMarketPath
+      url.pathname !== canonicalPath
     ) {
       url.hostname = host.canonicalHostname;
       url.protocol = "https:";
-      if (ownMarketPath) url.pathname = "/";
+      url.pathname = canonicalPath;
       return shield(
         new Response(null, { status: 301, headers: { location: url.href } }),
       );
@@ -167,7 +179,11 @@ export async function serveAgencyRequest(
   if (machine) return shield(machine);
   if (host.kind === "country") {
     const isAsset = /^\/(?:assets|fonts|agency)\//.test(url.pathname);
-    if (url.pathname !== "/" && !isAsset) {
+    if (
+      url.pathname !== "/" &&
+      !isAsset &&
+      !resolveEditorialPath(host.market.id, url.pathname)
+    ) {
       const target = countryAgencyRedirect(url, host.market);
       return shield(
         target
@@ -181,7 +197,11 @@ export async function serveAgencyRequest(
   }
   // The agency uses its own JSON endpoint and no inherited server functions.
   if (
-    !isAgencyPath(url.pathname) ||
+    (!isAgencyPath(url.pathname) &&
+      !(
+        host.kind === "country" &&
+        resolveEditorialPath(host.market.id, url.pathname)
+      )) ||
     url.pathname.startsWith("/_") ||
     url.pathname === "/design-language"
   )
@@ -201,7 +221,7 @@ export async function serveAgencyRequest(
     request,
     render,
     host.kind === "country" &&
-      url.pathname === "/" &&
+      isCountryAgencyPage(host, url.pathname) &&
       isIndexableAgencyMarket(host.market, indexableMarkets),
   );
 }

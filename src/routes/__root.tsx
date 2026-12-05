@@ -29,6 +29,8 @@ import { resolveCurrentAgencyHost } from "@/agency/host.functions";
 import { agencyLocaleMarket } from "@/agency/locale";
 import { getAgencyLocale } from "@/agency/locales";
 import { buildAgencyHead } from "@/agency/seo";
+import { loadAgencyEditorial } from "@/agency/editorial";
+import { resolveEditorialPath } from "@/agency/editorial/paths";
 
 // Origin of the Supabase image CDN — preconnected so the first LCP creator
 // image doesn't pay TLS setup on top of the fetch.
@@ -214,7 +216,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // Resolve the tenant from the Host header (SSR) / hostname (client) and
     // expose it through router context. Unknown production hosts 404 — a
     // misconfigured domain must never render another tenant's identity.
-    beforeLoad: ({ location }) => {
+    beforeLoad: async ({ location }) => {
       const agencyHost = resolveCurrentAgencyHost();
       const tenant = resolveCurrentTenant();
       const agencyPage = isAgencyPath(location.pathname);
@@ -222,6 +224,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       const agencyMarket = agencyPage
         ? agencyLocaleMarket(agencyHost, location.pathname, location.searchStr)
         : undefined;
+      // Catalog reads in head() and the route are synchronous. Await only
+      // this market's native content before either can render, in SSR/client.
+      if (
+        agencyMarket &&
+        resolveEditorialPath(agencyMarket.id, location.pathname)
+      ) {
+        await loadAgencyEditorial(agencyMarket.id);
+      }
       return {
         // The agency does not need the reference directory's tenant record.
         // Omit it from serialized router state as well as visible metadata.

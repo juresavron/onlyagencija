@@ -3,6 +3,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section, SectionHeader } from "@/components/Section";
 import { AgencyFrame } from "./AgencyFrame";
 import { getAgencyLocale } from "./locales";
+import { resolveCurrentAgencyHost } from "./host.functions";
+import { agencyEditorialHref, editorialPaths } from "./editorial/paths";
 import type { Market } from "./markets";
 import "./localized-market.css";
 
@@ -17,6 +19,7 @@ const serviceIds = {
 export default function LocalizedMarketPage({ market }: { market: Market }) {
   const content = getAgencyLocale(market.id);
   const applyHref = `/apply?market=${encodeURIComponent(market.id)}`;
+  const countryHost = resolveCurrentAgencyHost()?.kind === "country";
   return (
     <AgencyFrame>
       <div className="localized-market-page" lang={content.locale}>
@@ -81,17 +84,31 @@ export default function LocalizedMarketPage({ market }: { market: Market }) {
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href={`${applyHref}&service=${serviceIds[service.id]}`}
-                    className="mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground hover:underline"
-                    aria-label={`${content.nav.apply}: ${service.title}`}
-                  >
-                    {content.nav.apply}{" "}
-                    <ArrowRight
-                      className="arrow-nudge h-4 w-4 shrink-0"
-                      aria-hidden="true"
-                    />
-                  </a>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1">
+                    <a
+                      href={agencyEditorialHref(
+                        market.id,
+                        "service",
+                        serviceIds[service.id],
+                        countryHost,
+                      )}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground hover:underline"
+                      aria-label={`${editorialPaths[market.id].viewServiceLabel}: ${service.title}`}
+                    >
+                      {editorialPaths[market.id].viewServiceLabel}
+                      <ArrowRight
+                        className="arrow-nudge h-4 w-4 shrink-0"
+                        aria-hidden
+                      />
+                    </a>
+                    <a
+                      href={`${applyHref}&service=${serviceIds[service.id]}`}
+                      className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:underline"
+                      aria-label={`${content.nav.apply}: ${service.title}`}
+                    >
+                      {content.nav.apply}
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>

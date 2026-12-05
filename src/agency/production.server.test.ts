@@ -3,6 +3,7 @@ import { isAgencyDeployment, serveAgencyRequest } from "./production.server";
 import { agencyMarkets } from "./markets";
 import { AGENCY_ORIGIN, rewriteAgencyUrl } from "./hosts";
 import { getAgencyLocale } from "./locales";
+import { agencyEditorialHref, agencyEditorialRoutes } from "./editorial/paths";
 import { isIndexableAgencyMarket } from "./seo";
 
 const origin = "https://onlytop-agency.example.workers.dev";
@@ -187,13 +188,7 @@ describe("country agency deployment boundary", () => {
 
   it("routes application and demo entry to the central agency with host market context", async () => {
     const render = vi.fn();
-    for (const path of [
-      "/apply",
-      "/services",
-      "/approach",
-      "/demo",
-      "/demo/apply",
-    ]) {
+    for (const path of ["/apply", "/approach", "/demo", "/demo/apply"]) {
       const response = await serveAgencyRequest(
         new Request(
           `https://onlytopspain.eu${path}?service=content&email=private@example.invalid`,
@@ -430,7 +425,7 @@ describe("country indexing release policy", () => {
     }
   });
 
-  it("advertises and lists only the active host-local root without rendering or database reads", async () => {
+  it("advertises twelve active host-local pages without rendering or database reads", async () => {
     const render = vi.fn(() => {
       throw new Error("Machine routes must not render");
     });
@@ -449,7 +444,7 @@ describe("country indexing release policy", () => {
     );
     const xml = await sitemap.text();
     expect(sitemap.headers.get("content-type")).toContain("application/xml");
-    expect(xml.match(/<loc>/g)).toHaveLength(1);
+    expect(xml.match(/<loc>/g)).toHaveLength(12);
     expect(xml).toContain("<loc>https://onlytopspain.eu/</loc>");
     expect(xml).not.toMatch(
       /directory|creator|city|privacy|apply|lastmod|greecefans|workers\.dev/,
@@ -466,6 +461,138 @@ describe("country indexing release policy", () => {
       active,
     );
     expect(await central.text()).toContain("Disallow: /");
+    expect(render).not.toHaveBeenCalled();
+  });
+});
+
+describe("native country guide and service request boundary", () => {
+  const countries = agencyMarkets.filter((market) => market.directoryDomain);
+  const html = () =>
+    new Response("Native agency content", {
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+
+  it.each(countries)(
+    "renders all eleven registered $label pages in their own market context",
+    async (market) => {
+      for (const page of agencyEditorialRoutes(market.id)) {
+        const path = agencyEditorialHref(market.id, page.kind, page.id)!;
+        const render = vi.fn((request: Request) => {
+          const internal = rewriteAgencyUrl(new URL(request.url), "input");
+          expect(internal?.pathname).toBe(
+            agencyEditorialHref(market.id, page.kind, page.id, false),
+          );
+          return html();
+        });
+        const response = await serveAgencyRequest(
+          new Request(`https://${market.directoryDomain}${path}`),
+          render,
+        );
+        expect(response.status, path).toBe(200);
+        expect(response.headers.has("x-robots-tag"), path).toBe(
+          market.id === "ukraine",
+        );
+        expect(render).toHaveBeenCalledTimes(1);
+      }
+    },
+  );
+
+  it("canonicalizes legacy aliases, internal routes, casing and www/HTTP in one hop", async () => {
+    const render = vi.fn(html);
+    for (const [source, target] of [
+      ["/blog", "/guias"],
+      ["/blog/fees", "/guias/precios-agencia-onlyfans"],
+      ["/services", "/servicios"],
+      ["/services/content", "/servicios/planificacion-contenido"],
+      ["/markets/spain/guides/fees", "/guias/precios-agencia-onlyfans"],
+      ["/markets/spain/services/content", "/servicios/planificacion-contenido"],
+      ["/GUIAS/PRECIOS-AGENCIA-ONLYFANS/", "/guias/precios-agencia-onlyfans"],
+    ]) {
+      for (const origin of [
+        "https://onlytopspain.eu",
+        "http://www.onlytopspain.eu",
+      ]) {
+        const response = await serveAgencyRequest(
+          new Request(`${origin}${source}?service=content`),
+          render,
+        );
+        expect(response.status, source).toBe(301);
+        expect(response.headers.get("location")).toBe(
+          `https://onlytopspain.eu${target}?service=content`,
+        );
+        expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      }
+    }
+    expect(render).not.toHaveBeenCalled();
+  });
+
+  it("rejects unknown guide/service slugs and foreign-market internal routes before rendering", async () => {
+    const render = vi.fn(html);
+    for (const path of [
+      "/guias/unknown",
+      "/servicios/unknown",
+      "/blog/unknown",
+      "/services/unknown",
+      "/markets/poland/guides/fees",
+      "/markets/spain/guides/unknown",
+      "/guias/precios-agencia-onlyfans/extra",
+    ]) {
+      const response = await serveAgencyRequest(
+        new Request(`https://onlytopspain.eu${path}`),
+        render,
+      );
+      expect(response.status, path).toBe(404);
+      expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+    expect(render).not.toHaveBeenCalled();
+  });
+
+  it("keeps editorial preview pages and staged countries noindexed", async () => {
+    for (const page of agencyEditorialRoutes("spain")) {
+      const central = agencyEditorialHref("spain", page.kind, page.id, false)!;
+      const preview = await serveAgencyRequest(
+        new Request(origin + central),
+        html,
+      );
+      expect(preview.status).toBe(200);
+      expect(preview.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      const stagedPath = agencyEditorialHref("ukraine", page.kind, page.id)!;
+      const staged = await serveAgencyRequest(
+        new Request(`https://onlytopukraine.eu${stagedPath}`),
+        html,
+      );
+      expect(staged.status).toBe(200);
+      expect(staged.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+  });
+
+  it("does not expose the inherited blog or relax error/private API controls", async () => {
+    const render = vi.fn(html);
+    for (const path of ["/blog", "/blog/fees", "/admin", "/api/legacy"]) {
+      expect(
+        (await serveAgencyRequest(new Request(origin + path), render)).status,
+      ).toBe(404);
+    }
+    const url = "https://onlytopspain.eu/guias/precios-agencia-onlyfans";
+    for (const status of [301, 404, 500, 503]) {
+      const response = await serveAgencyRequest(
+        new Request(url),
+        () =>
+          new Response("Failure", {
+            status,
+            headers: { "content-type": "text/html" },
+          }),
+      );
+      expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+    expect(
+      (
+        await serveAgencyRequest(
+          new Request(url, { method: "POST", body: "private payload" }),
+          render,
+        )
+      ).status,
+    ).toBe(405);
     expect(render).not.toHaveBeenCalled();
   });
 });
