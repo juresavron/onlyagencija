@@ -49,6 +49,61 @@ describe("dedicated agency deployment boundary", () => {
     expect(render).not.toHaveBeenCalled();
   });
 
+  it("routes only the dedicated central admin API and keeps it private", async () => {
+    const render = vi.fn(() => Response.json({ user: null }));
+    const response = await serveAgencyRequest(
+      new Request(`${origin}/api/agency-admin/session`),
+      render,
+    );
+    expect(render).toHaveBeenCalledTimes(1);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(response.headers.get("referrer-policy")).toBe("no-referrer");
+  });
+
+  it("redirects plaintext central admin pages but rejects plaintext API credentials", async () => {
+    const render = vi.fn();
+    const page = await serveAgencyRequest(
+      new Request(origin.replace("https:", "http:") + "/agency-admin"),
+      render,
+    );
+    expect(page.status).toBe(301);
+    expect(page.headers.get("location")).toBe(origin + "/agency-admin");
+    const login = await serveAgencyRequest(
+      new Request(
+        origin.replace("https:", "http:") + "/api/agency-admin/login",
+        { method: "POST", body: "private credentials" },
+      ),
+      render,
+    );
+    expect(login.status).toBe(403);
+    expect(render).not.toHaveBeenCalled();
+  });
+
+  it.each(agencyMarkets.filter((market) => market.directoryDomain))(
+    "keeps $label admin pages and APIs unavailable for all methods",
+    async (market) => {
+      const render = vi.fn();
+      for (const path of [
+        "/agency-admin",
+        "/api/agency-admin/login",
+        "/api/agency-admin/session",
+      ])
+        for (const method of ["GET", "POST", "PATCH"])
+          expect(
+            (
+              await serveAgencyRequest(
+                new Request(`https://${market.directoryDomain}${path}`, {
+                  method,
+                }),
+                render,
+              )
+            ).status,
+          ).toBe(404);
+      expect(render).not.toHaveBeenCalled();
+    },
+  );
+
   it("returns agency machine identity without template rendering", async () => {
     const render = vi.fn();
     const robots = await serveAgencyRequest(

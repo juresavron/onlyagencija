@@ -749,6 +749,70 @@ try {
     console.log(
       `PASS global: all 6 compiled English guide pages, neutral links/status context, self-canonicals/noindex, no country hreflang, and ${isolationChecks} country-host isolation checks.`,
     );
+
+    const adminPage = await dispatch(`${centralOrigin}/agency-admin`);
+    assert.equal(adminPage.status, 200, "Dedicated admin page is registered");
+    const adminHtml = await adminPage.text();
+    assert.equal(title(adminHtml), "Agency admin | Onlytop Agency");
+    assert.ok(adminPage.headers.get("x-robots-tag")?.includes("noindex"));
+    assert.ok(adminPage.headers.get("cache-control")?.includes("no-store"));
+    assert.equal(adminPage.headers.get("referrer-policy"), "no-referrer");
+
+    // Missing sessions must be rejected before credentials or external data
+    // are consulted. This harness deliberately has no private Auth binding.
+    const privatePaths = [
+      "/session",
+      "/applications",
+      "/applications/11111111-1111-4111-8111-111111111111",
+      "/applications/11111111-1111-4111-8111-111111111111/photos/22222222-2222-4222-8222-222222222222",
+    ];
+    for (const path of privatePaths) {
+      const response = await dispatch(
+        `${centralOrigin}/api/agency-admin${path}`,
+      );
+      assert.equal(response.status, 401, `Unauthenticated admin ${path}`);
+      assert.ok(response.headers.get("cache-control")?.includes("no-store"));
+      assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+      assert.equal((await response.json()).code, "unauthorized");
+    }
+    const crossSite = await mf.dispatchFetch(
+      `${centralOrigin}/api/agency-admin/login`,
+      {
+        method: "POST",
+        headers: {
+          origin: "https://unrelated.example",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          email: "mock@example.invalid",
+          password: "unused",
+        }),
+      },
+    );
+    assert.equal(crossSite.status, 403);
+    assert.equal(crossSite.headers.has("set-cookie"), false);
+
+    for (const path of [
+      "/admin",
+      "/%61dmin",
+      "/%5fserverFn/private",
+      "/%61pi/creators",
+    ])
+      assert.equal(
+        (await dispatch(centralOrigin + path)).status,
+        404,
+        `Inherited/encoded route stays unavailable: ${path}`,
+      );
+    for (const market of countries)
+      for (const path of ["/agency-admin", "/api/agency-admin/session"])
+        assert.equal(
+          (await dispatch(`https://${market.directoryDomain}${path}`)).status,
+          404,
+          `${market.id}: dedicated admin remains central-only`,
+        );
+    console.log(
+      "PASS admin: private central page/API registration, authorization before external access, no-store/noindex/referrer, cross-site cookie safety, encoded legacy isolation and country-host exclusion.",
+    );
   }
   assert.deepEqual(
     outbound,

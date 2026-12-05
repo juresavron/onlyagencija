@@ -33,4 +33,4 @@ Final captures: [full desktop](screenshots/premium-agency/after-desktop.png), [f
 
 The explicitly requested white figures on `#00AFF0` measure 2.50:1, the same known constraint as primary blue/white actions. Figure labels measure 6.36:1. This release does not claim complete contrast compliance or assistive-technology certification.
 
-The new figures do not replace actual operator/contact details, permissioned creator evidence or a documented case study. Those remain separate facts to supply. Applications remain closed. The dedicated application admin is separate work in `codex/agency-admin`; this design change neither enables that admin nor deploys either branch.
+The new figures do not replace actual operator/contact details, permissioned creator evidence or a documented case study. Those remain separate facts to supply. Applications remain closed. The same PR now includes the separately protected [application admin](AGENCY_ADMIN.md), following the user's request to prepare all work together. Its database migration, owner activation and deployment remain pending.

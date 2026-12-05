@@ -45,6 +45,37 @@ function notFound(): Response {
   });
 }
 
+/** Inspect decoded aliases before the framework has a chance to match them.
+ * Public Unicode paths are not blanket-rejected; only malformed/control
+ * encodings and aliases of private, inherited or framework roots are denied.
+ */
+function decodedBoundaryPath(pathname: string): string | undefined {
+  let decoded = pathname;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    // Encoded separators can change the path hierarchy after routing.
+    if (/%(?:2f|5c)/i.test(decoded)) return undefined;
+    let next: string;
+    try {
+      next = decodeURIComponent(decoded);
+    } catch {
+      return undefined;
+    }
+    if (
+      next.includes("\\") ||
+      next.includes("?") ||
+      next.includes("#") ||
+      [...next].some(
+        (character) =>
+          character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127,
+      )
+    )
+      return undefined;
+    if (next === decoded) return decoded.replace(/\/{2,}/g, "/");
+    decoded = next;
+  }
+  return undefined;
+}
+
 async function renderShielded(
   request: Request,
   render: (request: Request) => Response | Promise<Response>,
@@ -80,8 +111,21 @@ export async function serveAgencyRequest(
   const url = new URL(request.url);
   const host = resolveAgencyHost(url.hostname);
   if (!host) return shield(notFound());
+  const boundaryPath = decodedBoundaryPath(url.pathname);
+  if (
+    boundaryPath === undefined ||
+    (boundaryPath !== url.pathname &&
+      (!isAgencyPath(boundaryPath.toLowerCase()) ||
+        boundaryPath.startsWith("/_") ||
+        /^\/agency-admin(?:\/|$)/i.test(boundaryPath)))
+  )
+    return shield(notFound());
   if (host.kind === "country") {
-    if (url.pathname.startsWith("/api/")) return shield(notFound());
+    if (
+      url.pathname.startsWith("/api/") ||
+      /^\/agency-admin(?:\/|$)/i.test(url.pathname)
+    )
+      return shield(notFound());
     if (!["GET", "HEAD"].includes(request.method))
       return shield(
         new Response(null, { status: 405, headers: { allow: "GET, HEAD" } }),
@@ -109,6 +153,45 @@ export async function serveAgencyRequest(
         new Response(null, { status: 301, headers: { location: url.href } }),
       );
     }
+  }
+
+  const privateAdminPath =
+    /^\/agency-admin(?:\/|$)/.test(url.pathname) ||
+    url.pathname.startsWith("/api/agency-admin/");
+  if (
+    host.kind === "agency" &&
+    privateAdminPath &&
+    url.protocol !== "https:" &&
+    !["localhost", "127.0.0.1"].includes(url.hostname)
+  ) {
+    if (
+      /^\/agency-admin(?:\/|$)/.test(url.pathname) &&
+      ["GET", "HEAD"].includes(request.method)
+    ) {
+      url.protocol = "https:";
+      const response = shield(
+        new Response(null, { status: 301, headers: { location: url.href } }),
+      );
+      response.headers.set("referrer-policy", "no-referrer");
+      return response;
+    }
+    const response = shield(
+      Response.json(
+        { error: "Use the secure HTTPS admin website.", code: "forbidden" },
+        { status: 403 },
+      ),
+    );
+    response.headers.set("referrer-policy", "no-referrer");
+    return response;
+  }
+
+  // Only the central agency exposes its dedicated authenticated API. Country
+  // hosts already reject every API above; inherited /admin and server functions
+  // stay blocked. The handler itself verifies its host and each private request.
+  if (host.kind === "agency" && url.pathname.startsWith("/api/agency-admin/")) {
+    const response = await renderShielded(request, render);
+    response.headers.set("referrer-policy", "no-referrer");
+    return response;
   }
 
   if (url.pathname === "/api/applications") {
@@ -217,11 +300,14 @@ export async function serveAgencyRequest(
       );
     }
   }
-  return renderShielded(
+  const response = await renderShielded(
     request,
     render,
     host.kind === "country" &&
       isCountryAgencyPage(host, url.pathname) &&
       isIndexableAgencyMarket(host.market, indexableMarkets),
   );
+  if (/^\/agency-admin(?:\/|$)/.test(url.pathname))
+    response.headers.set("referrer-policy", "no-referrer");
+  return response;
 }
