@@ -6,7 +6,7 @@ The full photographic/phone-collage design is approved for the global and native
 
 Use the existing Onlyworld typography, controls, semantic tokens, cards and motion as the foundation. The source checkout is `/workspace/onlyworld`; do not change legacy tenant styling to polish agency pages. Keep the public brand **Onlytop Agency**, with internal repository/storage identifiers remaining `onlyagencija`.
 
-The production flow is visual offer → linked public reporting about OnlyFans → actual planning services → illustrative brief views → working process and responsibilities → native guide previews → FAQs → a blue closing panel. Preserve native H1s, metadata, routes and market context. See [PRODUCTION_VISUAL_RELEASE.md](PRODUCTION_VISUAL_RELEASE.md) for the visual release and [PRESS_SOURCES.md](PRESS_SOURCES.md) for the media provenance. Public reporting must not imply Onlytop coverage or endorsement.
+The requested next release follows visual offer → agency-wide company figures → actual planning services → illustrative brief views → working process and responsibilities → native guides and linked public reporting about OnlyFans → FAQs → a blue closing panel. The latest stats reference approves an oversized two-column numerical overview. The user explicitly requires white numbers and plus signs on the existing blue; keep labels, heading and attribution in neutral ink, with simple rules and generous space. This figure color pair shares the documented 2.50:1 brand contrast constraint. Reduce repetitive nested card framing around work samples, principles and reading cards. Preserve native H1s, metadata, routes and market context. See [PRODUCTION_VISUAL_RELEASE.md](PRODUCTION_VISUAL_RELEASE.md) for the earlier visual release and [PRESS_SOURCES.md](PRESS_SOURCES.md) for the media provenance. Public reporting must not imply Onlytop coverage or endorsement.
 
 ## Color and semantic ownership
 
@@ -49,6 +49,8 @@ No AI-generated imagery. Use the existing licensed local photographs, retain the
 The two supplied agency recordings, TDM and Creators Inc, provide composition and service-storytelling inspiration. The restaurant recording was withdrawn. Do not copy reference logos, people, testimonials or performance claims.
 
 Production excludes fictional reviews, client cases, founder statements, team identities, earnings and claimed press coverage. `/demo` and `/demo/apply` are explicitly isolated illustrative concepts. Their sample proof stays visibly labelled, publication marks remain placeholders until verified, and the enquiry stays in memory without API/database writes. Do not move demo proof or review/rating structured data into production.
+
+The four agency figures supplied and confirmed by the user on 5 December 2026 are an authorized exception to the previously absent company metrics: 25+ creators, 67,320+ subscribers, 4+ years in the industry and 24 team members. Present them as agency-wide, company-reported figures, with native labels and explicit locale formatting. Use a static semantic definition list; do not simulate live growth or introduce count-up motion. They are not country-specific rosters, independently verified results, ratings or evidence that stock subjects work with the agency. Retain the source/definition limits in [AGENCY_METRIC_PROVENANCE.md](AGENCY_METRIC_PROVENANCE.md).
 
 ## Markets, editorial and intake boundaries
 

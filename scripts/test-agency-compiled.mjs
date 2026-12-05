@@ -12,6 +12,12 @@ import {
 import { globalEditorialHref } from "../src/agency/editorial/global-paths.ts";
 import { GUIDE_IDS } from "../src/agency/editorial/types.ts";
 import { applicationEn } from "../src/agency/locales/application-en.ts";
+import {
+  AGENCY_METRICS,
+  formatAgencyMetric,
+} from "../src/agency/visual/agency-metrics.ts";
+import { getAgencyProofCopy } from "../src/agency/visual/agency-proof-copy.ts";
+import { getAgencyReachCopy } from "../src/agency/visual/agency-reach-copy.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const artifactDirectory = resolve(root, "dist/server");
@@ -273,6 +279,75 @@ function checkNeutralGlobalLinks(html, path) {
   return links;
 }
 
+function checkCompanyMetrics(html, market) {
+  const copy = getAgencyProofCopy(market.id);
+  const section = html.match(
+    /<section\b[^>]*class="agency-metrics"[^>]*>([\s\S]*?)<\/section>/,
+  )?.[1];
+  assert.ok(section, `${market.id}: company figures render server-side`);
+  assert.ok(visibleText(section).includes(copy.title));
+  assert.ok(visibleText(section).includes(copy.reportedNote));
+  const labels = [...section.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>/g)];
+  const values = [...section.matchAll(/<dd\b[^>]*>([\s\S]*?)<\/dd>/g)];
+  assert.equal(labels.length, 4, `${market.id}: four named company measures`);
+  assert.equal(values.length, 4);
+  AGENCY_METRICS.forEach((metric, index) => {
+    assert.equal(visibleText(labels[index][1]), copy.labels[metric.id]);
+    assert.equal(
+      decode(values[index][1].replace(/<[^>]*>/g, "")),
+      `${formatAgencyMetric(metric, market.locale)}${metric.atLeast ? "+" : ""}`,
+      `${market.id}: exact agency figure with native grouping and qualifier`,
+    );
+  });
+  assert.equal(tags(section, "a").length, 0);
+  assert.equal(tags(section, "button").length, 0);
+  assert.ok(
+    !/"(?:numberOfEmployees|aggregateRating|ratingValue)"/.test(
+      JSON.stringify(entities(html)),
+    ),
+    `${market.id}: company-reported figures are not promoted into verified proof`,
+  );
+  assert.ok(
+    html.indexOf('class="agency-metrics"') < html.indexOf('id="services"'),
+    `${market.id}: agency figures precede service details`,
+  );
+  assert.ok(
+    html.indexOf('class="visual-guide-grid"') <
+      html.indexOf('class="visual-media"'),
+    `${market.id}: external platform reporting stays in the resource context`,
+  );
+}
+
+function checkMarketFootprint(html, market) {
+  const copy = getAgencyReachCopy(market.id);
+  const section = html.match(
+    /<section\b[^>]*class="agency-reach"[^>]*>([\s\S]*?)<\/section>/,
+  )?.[1];
+  assert.ok(section, `${market.id}: market footprint renders server-side`);
+  assert.ok(visibleText(section).includes(copy.title));
+  const links = tags(section, "a");
+  assert.equal(links.length, agencyMarkets.length);
+  for (const target of agencyMarkets) {
+    assert.ok(visibleText(section).includes(copy.marketLabels[target.id]));
+    assert.ok(
+      links.some(
+        (link) =>
+          attribute(link, "href") === `${centralOrigin}/markets/${target.id}`,
+      ),
+      `${market.id}: ${target.id} uses the working central market context`,
+    );
+  }
+  const current = links.filter(
+    (link) => attribute(link, "aria-current") === "page",
+  );
+  assert.equal(current.length, 1);
+  assert.equal(
+    attribute(current[0], "href"),
+    `${centralOrigin}/markets/${market.id}`,
+  );
+  assert.ok(!section.includes("germany"));
+}
+
 async function checkGlobalGuidePage(catalog, page) {
   const path = globalEditorialHref(page.kind, page.id);
   assert.equal(
@@ -444,6 +519,8 @@ try {
       locale.hero.title,
       `${market.id}: native H1 content`,
     );
+    checkCompanyMetrics(html, market);
+    checkMarketFootprint(html, market);
     // The production country experience must retain the photographic design,
     // rather than silently falling back to the former text-only SEO template.
     const images = tags(html, "img");
