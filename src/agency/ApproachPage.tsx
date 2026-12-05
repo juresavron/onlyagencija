@@ -3,6 +3,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { AgencyFrame } from "./AgencyFrame";
 import { principles, processSteps } from "./content";
+import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
+import { globalEditorialHref } from "./editorial/global-paths";
 import "./approach-page.css";
 
 const scopeChecklist = [
@@ -73,7 +75,9 @@ export default function ApproachPage() {
           </section>
           <section className="mt-10" aria-labelledby="approach-process-title">
             <h2 className="h3" id="approach-process-title">
-              From application to agreed scope
+              {PUBLIC_APPLICATIONS_OPEN
+                ? "From application to agreed scope"
+                : "Preparing for an agreed scope"}
             </h2>
             <ol className="agency-approach-process mt-5">
               {processSteps.map((step) => (
@@ -88,15 +92,42 @@ export default function ApproachPage() {
         </div>
         <Section className="agency-approach-cta">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="h2">Apply for agency support</h2>
+            <h2 className="h2">
+              {PUBLIC_APPLICATIONS_OPEN
+                ? "Apply for agency support"
+                : "Understand the work before you decide"}
+            </h2>
             <p className="copy mt-3">
-              Tell us what you create and the work you want help with. Review
-              your application before sending.
+              {PUBLIC_APPLICATIONS_OPEN
+                ? "Tell us what you create and the work you want help with. Review your application before sending."
+                : "Applications are not open yet. Explore the planning services and read the guides to prepare your questions."}
             </p>
-            <a href="/apply" className="btn btn-primary mt-6">
-              Start application
-              <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <a
+                href={PUBLIC_APPLICATIONS_OPEN ? "/apply" : "/services"}
+                className="btn btn-primary"
+              >
+                {PUBLIC_APPLICATIONS_OPEN
+                  ? "Start application"
+                  : "Explore services"}
+                <ArrowRight
+                  className="arrow-nudge h-4 w-4"
+                  aria-hidden="true"
+                />
+              </a>
+              {!PUBLIC_APPLICATIONS_OPEN && (
+                <a
+                  href={globalEditorialHref("blog")}
+                  className="btn btn-secondary"
+                >
+                  Read the guides
+                  <ArrowRight
+                    className="arrow-nudge h-4 w-4"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
+            </div>
           </div>
         </Section>
       </div>

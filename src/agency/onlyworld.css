@@ -9,6 +9,20 @@
   --accent: var(--primary-soft);
   --accent-foreground: var(--foreground);
   --ring: var(--foreground);
+  /* Shared source classes consume these aliases. Bind them at the agency
+     boundary so a local white surface cannot inherit a dark root's white ink. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
   --agency-readable-primary: var(--foreground);
   --agency-pink: var(--primary);
   --agency-readable-pink: var(--foreground);
@@ -19,6 +33,19 @@
   );
   --shadow-cta: 0 8px 20px -8px
     color-mix(in oklab, var(--primary) 45%, transparent);
+}
+/* The photographic homepage deliberately stays light under either OS theme.
+   Keep its footer surface in the same source light palette as its local ink. */
+.onlyworld-agency:has(.visual-home) {
+  --muted: oklch(0.97 0.005 240);
+}
+/* The illustrative enquiry also stays white. Keep the source error hue,
+   with enough ink for small validation copy on its light surface. */
+.onlyworld-agency.agency-demo {
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: #fff;
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
 }
 .onlyworld-agency .eyebrow-rule::before,
 .onlyworld-agency .eyebrow-rule::after {
@@ -51,6 +78,23 @@
 }
 .onlyworld-agency .btn-icon {
   min-width: 44px;
+}
+.onlyworld-agency:not(.agency-demo) main .btn:not(.btn-icon) {
+  /* Preserve full words when text is enlarged on narrow screens. The header
+     and demo own their compact control layouts separately. */
+  min-width: 0;
+  padding-inline: clamp(0.5rem, 2.5vw, 1.125rem);
+  flex-wrap: wrap;
+  column-gap: min(0.5rem, 2.5vw);
+  row-gap: 0.25rem;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.onlyworld-agency:not(.agency-demo) main .btn > svg {
+  flex-shrink: 0;
+}
+.onlyworld-agency:not(.agency-demo) main .btn-lg {
+  padding-inline: clamp(0.75rem, 3vw, 1.5rem);
 }
 .onlyworld-agency :is(h1, h2, h3, h4, p, li, a, label, .btn) {
   overflow-wrap: anywhere;

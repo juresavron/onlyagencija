@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { getMarket, marketLocation } from "@/agency/markets";
 import { DirectoryMarketPage } from "@/agency/MarketPages";
+import { PUBLIC_APPLICATIONS_OPEN } from "@/agency/application-release";
 export const Route = createFileRoute("/directory/$market")({
   loader: ({ params }) => {
     const market = getMarket(params.market);
@@ -10,13 +11,13 @@ export const Route = createFileRoute("/directory/$market")({
   head: ({ loaderData }) => ({
     meta: [
       {
-        title: `${loaderData?.market.label ?? "Market"} creator directory coming soon — Onlytop Agency`,
+        title: `${loaderData?.market.label ?? "Market"} creator directory — Onlytop Agency`,
       },
       {
         name: "description",
         content: loaderData?.market
-          ? `Creator profiles in ${marketLocation(loaderData.market)} are coming soon. Explore other country directories or apply to be considered for a listing in ${marketLocation(loaderData.market)}.`
-          : "Creator profiles are coming soon. Explore the supported country directories or apply to be considered for a listing.",
+          ? `No creator profiles have been published in ${marketLocation(loaderData.market)}. ${PUBLIC_APPLICATIONS_OPEN ? "Explore country directory information and agency services." : "Listing applications are currently closed; explore agency services."}`
+          : "Creator profiles have not been published. Explore the supported country directories and agency services.",
       },
     ],
   }),

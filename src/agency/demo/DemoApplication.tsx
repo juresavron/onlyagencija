@@ -151,12 +151,34 @@ export default function DemoApplication() {
               <p className="copy">
                 This preview keeps your details only while this page is open.
               </p>
-              <a href={homeHref} className="btn btn-primary">
-                Back to the website <ArrowRight size={16} aria-hidden />
-              </a>
+              <div className="demo-enquiry-complete-actions">
+                <a href={homeHref} className="btn btn-primary">
+                  Back to the demo <ArrowRight size={16} aria-hidden />
+                </a>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setStep("details")}
+                >
+                  Edit preview
+                </button>
+              </div>
             </div>
           ) : !ready ? (
-            <p className="copy demo-enquiry-loading">Preparing the preview…</p>
+            <div className="copy demo-enquiry-loading">
+              <p className="demo-enquiry-loading-status" role="status">
+                Preparing the preview…
+              </p>
+              <noscript>
+                <p>
+                  JavaScript is required to try this form preview. No enquiry is
+                  sent.
+                </p>
+                <a href={homeHref} className="btn btn-secondary mt-4">
+                  Back to the demo
+                </a>
+              </noscript>
+            </div>
           ) : (
             <form
               onSubmit={submit}

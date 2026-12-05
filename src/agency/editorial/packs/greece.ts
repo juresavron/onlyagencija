@@ -14,7 +14,7 @@ export default {
   },
   labels: {
     home: "Αρχική",
-    contents: "Σε αυτόν τον οδηγό",
+    contents: "Σε αυτή τη σελίδα",
     checklist: "Πρακτική λίστα ελέγχου",
     relatedGuides: "Σχετικοί οδηγοί",
     relatedServices: "Σχετικές υπηρεσίες",

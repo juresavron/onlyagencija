@@ -14,6 +14,7 @@ import { AgencyFrame } from "./AgencyFrame";
 import { getAgencyLocale } from "./locales";
 import { resolveCurrentAgencyHost } from "./host.functions";
 import { agencyEditorialHref, editorialPaths } from "./editorial/paths";
+import { globalEditorialHref } from "./editorial/global-paths";
 import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import CreatorCollage from "./visual/CreatorCollage";
 import { getVisualHomepageCopy } from "./visual/copy";
@@ -42,8 +43,8 @@ function PlanningSample({
     view === 0
       ? content.sample.items
       : view === 1
-        ? content.sample.items.slice(0, 2)
-        : content.sample.items.slice(-2);
+        ? visual.sample.directionItems
+        : visual.sample.approvalItems;
   return (
     <div className="visual-work-layout">
       <div className="visual-work-copy">
@@ -110,7 +111,9 @@ function PlanningSample({
           <p className="visual-document-index" aria-hidden>
             0{view + 1} / 03
           </p>
-          <h3 className="h3">{visual.sample.formatTags[view]}</h3>
+          <h3 className="h3" aria-live="polite" aria-atomic="true">
+            {visual.sample.formatTags[view]}
+          </h3>
           <dl className="visual-brief">
             {items.map((item, index) => (
               <div key={item.label}>
@@ -157,12 +160,9 @@ export default function LocalizedMarketPage({
     ? "/apply"
     : `/apply?market=${encodeURIComponent(market.id)}`;
   const countryHost = !global && resolveCurrentAgencyHost()?.kind === "country";
-  const guideHref = agencyEditorialHref(
-    market.id,
-    "blog",
-    undefined,
-    countryHost,
-  )!;
+  const guideHref = global
+    ? globalEditorialHref("blog")
+    : agencyEditorialHref(market.id, "blog", undefined, countryHost)!;
   const servicesHref = global
     ? "/services"
     : agencyEditorialHref(market.id, "services", undefined, countryHost)!;
@@ -194,6 +194,15 @@ export default function LocalizedMarketPage({
       icon: ArrowUpRight,
     },
   ];
+  const processSteps = PUBLIC_APPLICATIONS_OPEN
+    ? content.process.steps
+    : visual.closedProcessSteps;
+  const faqs = PUBLIC_APPLICATIONS_OPEN
+    ? content.faq.items
+    : [
+        visual.closedApplicationsFaq,
+        ...content.faq.items.filter((item) => item.topic !== "applications"),
+      ];
   return (
     <AgencyFrame>
       <div
@@ -260,7 +269,6 @@ export default function LocalizedMarketPage({
                 <li key={service.id}>{service.title}</li>
               ))}
             </ul>
-            <ArrowUpRight size={21} aria-hidden />
           </div>
         </section>
 
@@ -366,7 +374,7 @@ export default function LocalizedMarketPage({
               title={content.process.title}
             />
             <ol className="visual-process-grid">
-              {content.process.steps.map((step, index) => (
+              {processSteps.map((step, index) => (
                 <li key={step.title}>
                   <span className="visual-step-number" aria-hidden>
                     0{index + 1}
@@ -408,12 +416,16 @@ export default function LocalizedMarketPage({
               <a
                 className="visual-guide-card"
                 key={guide.id}
-                href={agencyEditorialHref(
-                  market.id,
-                  "article",
-                  guide.id,
-                  countryHost,
-                )}
+                href={
+                  global
+                    ? globalEditorialHref("article", guide.id)
+                    : agencyEditorialHref(
+                        market.id,
+                        "article",
+                        guide.id,
+                        countryHost,
+                      )
+                }
               >
                 <div className="visual-guide-art" aria-hidden>
                   <span>0{index + 1}</span>
@@ -446,7 +458,7 @@ export default function LocalizedMarketPage({
               <p className="copy">{visual.supportingHeadline}</p>
             </div>
             <div className="visual-faq-items">
-              {content.faq.items.map((item) => (
+              {faqs.map((item) => (
                 <details key={item.q} className="localized-market-faq group">
                   <summary>
                     <span>{item.q}</span>

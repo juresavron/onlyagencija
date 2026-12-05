@@ -6,7 +6,7 @@ export default {
   countryName: "Polska",
   title: "Agencja OnlyFans dla twórców w Polsce | Onlytop Agency",
   description:
-    "Wsparcie dla twórczyń i twórców OnlyFans w Polsce: kierunek marki, plan treści, doświadczenie subskrybentów i organizacja pracy. Opisz swoje potrzeby.",
+    "Wsparcie dla twórczyń i twórców OnlyFans w Polsce: kierunek marki, plan treści, doświadczenie subskrybentów i organizacja pracy. Poznaj zakres wsparcia.",
   nav: {
     skip: "Przejdź do treści",
     homeLabel: "Onlytop Agency — strona główna",
@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "Onlytop Agency · Polska",
     title: "Agencja dla twórców OnlyFans w Polsce",
-    lead: "Pomagamy twórczyniom i twórcom zaplanować markę, treści, doświadczenie subskrybentów i codzienną pracę. Punktem wyjścia są twoje cele, możliwości i granice. Produkcja, montaż, publikacja oraz obsługa wiadomości wymagają osobnego potwierdzenia w uzgodnionym zakresie.",
+    lead: "Pomagamy twórczyniom i twórcom OnlyFans zaplanować markę, treści, relacje z subskrybentami i organizację pracy. Punktem wyjścia są twoje cele i granice, a zakres określa materiały oraz podział odpowiedzialności.",
     note: "Zgłoszenie pozwala przedstawić potrzeby do rozpatrzenia. Nie oznacza przyjęcia do współpracy ani obietnicy zarobków.",
   },
   services: {
@@ -129,7 +129,7 @@ export default {
   },
   faq: {
     eyebrow: "Najważniejsze pytania",
-    title: "Co warto wiedzieć przed zgłoszeniem",
+    title: "Zakres, opłaty i kontrola nad treściami",
     items: [
       {
         q: "Czy wsparcie obejmuje prowadzenie konta?",
@@ -137,7 +137,7 @@ export default {
       },
       {
         q: "Czy oferta jest tylko dla kobiet?",
-        a: "Zwracamy się do twórczyń i twórców OnlyFans. Opisz swoją sytuację i potrzeby; nie musisz dopasowywać swojej twórczości do wymyślonego przez agencję wizerunku.",
+        a: "Wsparcie jest skierowane do twórczyń i twórców OnlyFans. Planowanie opiera się na twoich celach, potrzebach i granicach twórczych.",
       },
       {
         q: "Kto zatwierdza treści?",
@@ -148,6 +148,7 @@ export default {
         a: "Opłaty zależą od uzgodnionego zakresu i sposobu rozliczenia. Nie podajemy tutaj stawki ani prowizji. Warunki finansowe wymagają omówienia przed rozpoczęciem pracy.",
       },
       {
+        topic: "applications",
         q: "Co dzieje się po wysłaniu zgłoszenia?",
         a: "Zgłoszenie zostaje zapisane do rozpatrzenia. Zachowaj numer referencyjny z potwierdzenia. Wysłanie formularza nie potwierdza przyjęcia ani nie ustala terminu rozpoczęcia współpracy.",
       },

@@ -13,6 +13,7 @@ import { useAgencyLocale } from "./use-agency-locale";
 import type { AgencyLocaleContent } from "./locales/types";
 import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import { visualHomepageCopy } from "./visual/copy";
+import { globalEditorialHref } from "./editorial/global-paths";
 import {
   agencyEditorialHref,
   editorialPaths,
@@ -26,6 +27,7 @@ const navigation = [
   { href: "/services", label: "Services" },
   { href: "/approach", label: "How we work" },
   { href: "/markets", label: "Markets" },
+  { href: globalEditorialHref("blog")!, label: "Guides" },
 ];
 
 type AgencyVariant = "marketing" | "application";
@@ -164,7 +166,10 @@ export function AgencyHeader({
         ? "/approach"
         : location.pathname.startsWith("/markets")
           ? "/markets"
-          : "";
+          : location.pathname === "/guides" ||
+              location.pathname.startsWith("/guides/")
+            ? globalEditorialHref("blog")
+            : "";
 
   function closeWhenFocusLeaves(event: FocusEvent<HTMLElement>) {
     if (open && !event.currentTarget.contains(event.relatedTarget))
@@ -179,7 +184,7 @@ export function AgencyHeader({
   }, []);
 
   useEffect(() => {
-    if (!locale || !headerRow.current) return;
+    if (!headerRow.current) return;
     const update = () =>
       setRelaxedHeader(
         (headerRow.current?.getBoundingClientRect().height ?? 0) >
@@ -193,7 +198,7 @@ export function AgencyHeader({
       observer.disconnect();
       window.removeEventListener("resize", update);
     };
-  }, [locale]);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -242,7 +247,7 @@ export function AgencyHeader({
   return (
     <header
       ref={header}
-      data-relaxed={(locale && relaxedHeader) || undefined}
+      data-relaxed={relaxedHeader || undefined}
       onBlurCapture={closeWhenFocusLeaves}
       className={`agency-header sticky top-0 z-30 border-b bg-background/85 backdrop-blur-md transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)] ${scrolled ? "border-border shadow-[var(--shadow-1)]" : "border-transparent"}`}
     >

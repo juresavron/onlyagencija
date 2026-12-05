@@ -21,6 +21,8 @@ export type VisualHomepageCopy = {
   applicationStatusLabel: string;
   applicationStatusShortLabel: string;
   applicationsClosedNote: string;
+  closedProcessSteps: readonly { title: string; text: string }[];
+  closedApplicationsFaq: { q: string; a: string };
   supportingHeadline: string;
   focusLabel: string;
   sample: {
@@ -29,6 +31,8 @@ export type VisualHomepageCopy = {
     ideaLabel: string;
     preparationLabel: string;
     approvalLabel: string;
+    directionItems: readonly { label: string; value: string }[];
+    approvalItems: readonly { label: string; value: string }[];
   };
   magazine: {
     eyebrow: string;
@@ -66,8 +70,25 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     applicationStatusLabel: "Estado de las solicitudes",
     applicationStatusShortLabel: "Solicitudes",
-    applicationsClosedNote:
-      "Las solicitudes todavía no están abiertas. Volvé a consultar pronto.",
+    applicationsClosedNote: "Las solicitudes están cerradas por el momento.",
+    closedProcessSteps: [
+      {
+        title: "Definí tus prioridades",
+        text: "Anotá qué querés crear, cuánto tiempo tenés y qué tareas necesitás ordenar.",
+      },
+      {
+        title: "Explorá el apoyo disponible",
+        text: "Compará los servicios y el ejemplo de brief. Distinguí la planificación de las tareas que requieren un acuerdo aparte.",
+      },
+      {
+        title: "Prepará tus preguntas",
+        text: "Revisá las guías sobre honorarios, acuerdos y control de la cuenta. Antes de empezar, el alcance y las responsabilidades deben quedar por escrito.",
+      },
+    ],
+    closedApplicationsFaq: {
+      q: "¿Están abiertas las solicitudes?",
+      a: "Las solicitudes están cerradas por el momento. Podés conocer los servicios y leer las guías para preparar tus preguntas.",
+    },
     supportingHeadline: "Tu creatividad. Un rumbo claro.",
     focusLabel: "En qué podemos ayudarte",
     sample: {
@@ -79,6 +100,30 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       calendarLabel: "Ejemplo de planificación",
       ideaLabel: "Idea",
       preparationLabel: "Preparación",
+      directionItems: [
+        {
+          label: "Ideas",
+          value:
+            "Tres ideas para una semana: presentar tu enfoque, responder una pregunta frecuente y anticipar una serie de contenido.",
+        },
+        {
+          label: "Preparación",
+          value:
+            "Definir el objetivo, el formato y el tiempo disponible para cada idea antes de armar el calendario.",
+        },
+      ],
+      approvalItems: [
+        {
+          label: "Límite creativo",
+          value:
+            "No mostrar ubicaciones personales ni incluir temas fuera de los límites definidos por la persona creadora.",
+        },
+        {
+          label: "Aprobación",
+          value:
+            "Revisar el brief y aprobar cada material antes de usarlo. Los cambios vuelven a revisión.",
+        },
+      ],
       approvalLabel: "Tu aprobación",
     },
     magazine: {
@@ -90,7 +135,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Antes de decidir",
-      title: "Buenas preguntas. Decisiones más claras.",
+      title: "Honorarios, acuerdos y control de tu cuenta",
       description:
         "Guías para comparar agencias, entender honorarios y acuerdos, y cuidar el control de tus cuentas.",
       allGuides: "Ver todas las guías",
@@ -117,7 +162,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       ],
     },
     photography: {
-      caption: "Fotografía ilustrativa; no representa a un cliente.",
+      caption: "Fotografía ilustrativa de un espacio de trabajo.",
       creditLabel: "Créditos de las fotografías",
     },
     workingPrinciples: "Cómo cuidamos la forma de trabajar",
@@ -134,8 +179,25 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     applicationStatusLabel: "Estado de las solicitudes",
     applicationStatusShortLabel: "Solicitudes",
-    applicationsClosedNote:
-      "Las solicitudes todavía no están abiertas. Vuelve a consultar pronto.",
+    applicationsClosedNote: "Las solicitudes están cerradas por el momento.",
+    closedProcessSteps: [
+      {
+        title: "Define tus prioridades",
+        text: "Anota qué quieres crear, cuánto tiempo tienes y qué tareas necesitas organizar.",
+      },
+      {
+        title: "Explora el apoyo disponible",
+        text: "Compara los servicios y el ejemplo de brief. Distingue la planificación de las tareas que requieren un acuerdo aparte.",
+      },
+      {
+        title: "Prepara tus preguntas",
+        text: "Revisa las guías sobre honorarios, acuerdos y control de la cuenta. Antes de empezar, el alcance y las responsabilidades deben quedar por escrito.",
+      },
+    ],
+    closedApplicationsFaq: {
+      q: "¿Están abiertas las solicitudes?",
+      a: "Las solicitudes están cerradas por el momento. Puedes conocer los servicios y leer las guías para preparar tus preguntas.",
+    },
     supportingHeadline: "Tu creatividad. Una dirección clara.",
     focusLabel: "En qué podemos ayudarte",
     sample: {
@@ -147,6 +209,30 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       calendarLabel: "Ejemplo de planificación",
       ideaLabel: "Idea",
       preparationLabel: "Preparación",
+      directionItems: [
+        {
+          label: "Ideas",
+          value:
+            "Tres ideas para una semana: presentar tu enfoque, responder una pregunta frecuente y anticipar una serie de contenido.",
+        },
+        {
+          label: "Preparación",
+          value:
+            "Definir el objetivo, el formato y el tiempo disponible para cada idea antes de preparar el calendario.",
+        },
+      ],
+      approvalItems: [
+        {
+          label: "Límite creativo",
+          value:
+            "No mostrar ubicaciones personales ni incluir temas fuera de los límites definidos por la persona creadora.",
+        },
+        {
+          label: "Aprobación",
+          value:
+            "Revisar el brief y aprobar cada material antes de usarlo. Los cambios vuelven a revisión.",
+        },
+      ],
       approvalLabel: "Tu aprobación",
     },
     magazine: {
@@ -158,7 +244,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Antes de decidir",
-      title: "Buenas preguntas. Decisiones más claras.",
+      title: "Honorarios, acuerdos y control de tu cuenta",
       description:
         "Guías para comparar agencias, entender honorarios y acuerdos, y mantener el control de tus cuentas.",
       allGuides: "Ver todas las guías",
@@ -185,7 +271,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       ],
     },
     photography: {
-      caption: "Fotografía ilustrativa; no representa a un cliente.",
+      caption: "Fotografía ilustrativa de un espacio de trabajo.",
       creditLabel: "Créditos de las fotografías",
     },
     workingPrinciples: "Una forma de trabajar clara desde el principio",
@@ -195,23 +281,64 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       label: "Ілюстративна фотокомпозиція творчого процесу",
       caption: "Ілюстративні фотографії, а не зображення клієнтів чи команди.",
       sourceLabel: "Джерела та авторство",
-      phoneLabel: "Твій творчий простір",
+      phoneLabel: "Ваш творчий простір",
       planningLabel: "План контенту",
-      approvalLabel: "Ти погоджуєш рішення",
+      approvalLabel: "Ви погоджуєте рішення",
       contentLabel: "Ідеї з чітким напрямом",
     },
     applicationStatusLabel: "Статус заявок",
     applicationStatusShortLabel: "Заявки",
-    applicationsClosedNote:
-      "Прийом заявок ще не розпочався. Завітайте знову незабаром.",
-    supportingHeadline: "Твоя творчість. Чіткий напрям.",
+    applicationsClosedNote: "Приймання заявок наразі закрито.",
+    closedProcessSteps: [
+      {
+        title: "Визначте пріоритети",
+        text: "Запишіть, який контент ви хочете створювати, скільки маєте часу та які завдання потрібно впорядкувати.",
+      },
+      {
+        title: "Перегляньте варіанти підтримки",
+        text: "Порівняйте послуги й приклад брифу. Відокремте планування від виконання завдань, яке потрібно погодити окремо.",
+      },
+      {
+        title: "Підготуйте запитання",
+        text: "Прочитайте матеріали про оплату, договори й контроль над акаунтом. Обсяг роботи та відповідальність потрібно погодити письмово до початку співпраці.",
+      },
+    ],
+    closedApplicationsFaq: {
+      q: "Чи можна зараз подати заявку?",
+      a: "Приймання заявок наразі закрито. Ви можете переглянути послуги й матеріали, щоб підготувати свої запитання.",
+    },
+    supportingHeadline: "Ваша творчість. Чіткий напрям.",
     focusLabel: "Із чим можемо допомогти",
     sample: {
       formatTags: ["Повний бриф", "Ідеї та напрям", "Межі та погодження"],
       calendarLabel: "Приклад планування",
       ideaLabel: "Ідея",
       preparationLabel: "Підготовка",
-      approvalLabel: "Твоє погодження",
+      directionItems: [
+        {
+          label: "Ідеї",
+          value:
+            "Три ідеї на тиждень: представити свій підхід, відповісти на поширене запитання й анонсувати серію контенту.",
+        },
+        {
+          label: "Підготовка",
+          value:
+            "Визначити мету, формат і доступний час для кожної ідеї до складання календаря.",
+        },
+      ],
+      approvalItems: [
+        {
+          label: "Творчі межі",
+          value:
+            "Не показувати особисті місця перебування й не включати теми поза межами, визначеними авторкою чи автором.",
+        },
+        {
+          label: "Погодження",
+          value:
+            "Переглянути бриф і погодити кожен матеріал до використання. Зміни потребують повторного погодження.",
+        },
+      ],
+      approvalLabel: "Ваше погодження",
     },
     magazine: {
       eyebrow: "Контекст і новини",
@@ -222,7 +349,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Перш ніж вирішувати",
-      title: "Влучні запитання. Зрозуміліші рішення.",
+      title: "Оплата, договори й контроль над акаунтом",
       description:
         "Поради, які допоможуть порівняти агенції, розібратися з оплатою й умовами співпраці та зберегти контроль над акаунтами.",
       allGuides: "Усі поради",
@@ -232,24 +359,24 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
           id: "choose-agency",
           title: "Як обрати агенцію",
           description:
-            "Порівняй завдання, відповідальність і пропозиції, перш ніж рухатися далі.",
+            "Порівняйте завдання, відповідальність і пропозиції, перш ніж рухатися далі.",
         },
         {
           id: "fees",
           title: "Що перевірити в оплаті",
           description:
-            "Уточни, які роботи входять у вартість, як оплачуються послуги та які можливі додаткові витрати.",
+            "Уточніть, які роботи входять у вартість, як оплачуються послуги та які можливі додаткові витрати.",
         },
         {
           id: "account-ownership",
           title: "Контроль над акаунтом",
           description:
-            "Визнач, хто й що може робити та які рішення потребують твого погодження.",
+            "Визначте, хто й що може робити та які рішення потребують вашого погодження.",
         },
       ],
     },
     photography: {
-      caption: "Ілюстративна фотографія, а не зображення клієнта.",
+      caption: "Ілюстративна фотографія робочого простору.",
       creditLabel: "Авторство фотографій",
     },
     workingPrinciples: "Зрозумілі принципи співпраці",
@@ -264,10 +391,27 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       approvalLabel: "Tu aprobi deciziile",
       contentLabel: "Idei cu direcție",
     },
-    applicationStatusLabel: "Starea înscrierilor",
-    applicationStatusShortLabel: "Înscrieri",
-    applicationsClosedNote:
-      "Înscrierile nu sunt încă deschise. Revino în curând.",
+    applicationStatusLabel: "Starea cererilor",
+    applicationStatusShortLabel: "Cereri",
+    applicationsClosedNote: "Cererile nu sunt acceptate momentan.",
+    closedProcessSteps: [
+      {
+        title: "Stabilește prioritățile",
+        text: "Notează ce vrei să creezi, cât timp ai la dispoziție și ce sarcini trebuie organizate.",
+      },
+      {
+        title: "Explorează sprijinul disponibil",
+        text: "Compară serviciile și exemplul de brief. Separă planificarea de executarea sarcinilor care necesită un acord distinct.",
+      },
+      {
+        title: "Pregătește întrebările",
+        text: "Citește ghidurile despre costuri, contracte și controlul contului. Serviciile și responsabilitățile trebuie stabilite în scris înainte de colaborare.",
+      },
+    ],
+    closedApplicationsFaq: {
+      q: "Pot trimite o cerere acum?",
+      a: "Cererile nu sunt acceptate momentan. Poți explora serviciile și ghidurile pentru a-ți pregăti întrebările.",
+    },
     supportingHeadline: "Creativitatea ta. O direcție clară.",
     focusLabel: "Cu ce te putem ajuta",
     sample: {
@@ -275,6 +419,30 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       calendarLabel: "Exemplu de planificare",
       ideaLabel: "Idee",
       preparationLabel: "Pregătire",
+      directionItems: [
+        {
+          label: "Idei",
+          value:
+            "Trei idei pentru o săptămână: prezintă-ți abordarea, răspunde la o întrebare frecventă și anunță o serie de conținut.",
+        },
+        {
+          label: "Pregătire",
+          value:
+            "Stabilește obiectivul, formatul și timpul disponibil pentru fiecare idee înainte de a alcătui calendarul.",
+        },
+      ],
+      approvalItems: [
+        {
+          label: "Limite creative",
+          value:
+            "Nu dezvălui locuri personale și nu include subiecte în afara limitelor stabilite de creatoare sau creator.",
+        },
+        {
+          label: "Aprobare",
+          value:
+            "Revizuiește brief-ul și aprobă fiecare material înainte de utilizare. Modificările trec din nou prin verificare.",
+        },
+      ],
       approvalLabel: "Aprobarea ta",
     },
     magazine: {
@@ -286,7 +454,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Înainte să decizi",
-      title: "Întrebări bune. Decizii mai clare.",
+      title: "Costuri, contracte și controlul contului",
       description:
         "Ghiduri pentru a compara agenții, a înțelege costurile și acordurile și a păstra controlul asupra conturilor tale.",
       allGuides: "Vezi toate ghidurile",
@@ -313,7 +481,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       ],
     },
     photography: {
-      caption: "Fotografie ilustrativă; nu reprezintă un client.",
+      caption: "Fotografie ilustrativă a unui spațiu de lucru.",
       creditLabel: "Creditele fotografiilor",
     },
     workingPrinciples: "O colaborare clară de la început",
@@ -330,8 +498,25 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     applicationStatusLabel: "Estado das candidaturas",
     applicationStatusShortLabel: "Candidaturas",
-    applicationsClosedNote:
-      "As candidaturas ainda não estão abertas. Volta em breve.",
+    applicationsClosedNote: "As candidaturas estão encerradas de momento.",
+    closedProcessSteps: [
+      {
+        title: "Define as tuas prioridades",
+        text: "Anota o que queres criar, o tempo de que dispões e as tarefas que precisas de organizar.",
+      },
+      {
+        title: "Explora o apoio disponível",
+        text: "Compara os serviços e o exemplo de briefing. Distingue o planeamento das tarefas que exigem um acordo separado.",
+      },
+      {
+        title: "Prepara as tuas perguntas",
+        text: "Lê os guias sobre honorários, acordos e controlo da conta. O âmbito e as responsabilidades devem ficar por escrito antes da colaboração.",
+      },
+    ],
+    closedApplicationsFaq: {
+      q: "As candidaturas estão abertas?",
+      a: "As candidaturas estão encerradas de momento. Podes conhecer os serviços e ler os guias para preparar as tuas perguntas.",
+    },
     supportingHeadline: "A tua criatividade. Um rumo claro.",
     focusLabel: "Em que te podemos ajudar",
     sample: {
@@ -343,18 +528,42 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       calendarLabel: "Exemplo de planeamento",
       ideaLabel: "Ideia",
       preparationLabel: "Preparação",
+      directionItems: [
+        {
+          label: "Ideias",
+          value:
+            "Três ideias para uma semana: apresentar a tua abordagem, responder a uma pergunta frequente e antecipar uma série de conteúdos.",
+        },
+        {
+          label: "Preparação",
+          value:
+            "Definir o objetivo, o formato e o tempo disponível para cada ideia antes de preparar o calendário.",
+        },
+      ],
+      approvalItems: [
+        {
+          label: "Limites criativos",
+          value:
+            "Não revelar locais pessoais nem incluir temas fora dos limites definidos pela criadora ou pelo criador.",
+        },
+        {
+          label: "Aprovação",
+          value:
+            "Rever o briefing e aprovar cada material antes da utilização. As alterações voltam a ser revistas.",
+        },
+      ],
       approvalLabel: "A tua aprovação",
     },
     magazine: {
       eyebrow: "Contexto e atualidade",
       title: "OnlyFans nos meios de comunicação",
       description:
-        "Artigos externos sobre o OnlyFans e a economia dos criadores. Estas publicações não representam referências nem recomendações da Onlytop Agency.",
+        "Artigos sobre o OnlyFans e a economia dos criadores. Estas publicações não apresentam nem recomendam a Onlytop Agency.",
       readArticle: "Ler o artigo",
     },
     blog: {
       eyebrow: "Antes de decidir",
-      title: "Boas perguntas. Decisões mais claras.",
+      title: "Honorários, acordos e controlo da conta",
       description:
         "Guias para comparar agências, perceber honorários e acordos e manter o controlo das tuas contas.",
       allGuides: "Ver todos os guias",
@@ -381,7 +590,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       ],
     },
     photography: {
-      caption: "Fotografia ilustrativa; não representa um cliente.",
+      caption: "Fotografia ilustrativa de um espaço de trabalho.",
       creditLabel: "Créditos das fotografias",
     },
     workingPrinciples: "Uma colaboração clara desde o início",
@@ -394,12 +603,29 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       phoneLabel: "Twoja przestrzeń twórcza",
       planningLabel: "Plan treści",
       approvalLabel: "Ty zatwierdzasz decyzje",
-      contentLabel: "Pomysły z kierunkiem",
+      contentLabel: "Pomysły z jasnym planem",
     },
     applicationStatusLabel: "Status zgłoszeń",
     applicationStatusShortLabel: "Zgłoszenia",
-    applicationsClosedNote:
-      "Zgłoszenia nie są jeszcze przyjmowane. Zajrzyj ponownie wkrótce.",
+    applicationsClosedNote: "Obecnie nie przyjmujemy zgłoszeń.",
+    closedProcessSteps: [
+      {
+        title: "Ustal priorytety",
+        text: "Zapisz, co chcesz tworzyć, ile masz czasu i które zadania wymagają uporządkowania.",
+      },
+      {
+        title: "Poznaj zakres wsparcia",
+        text: "Porównaj usługi i przykładowy brief. Oddziel planowanie od realizacji zadań, które wymagają osobnego uzgodnienia.",
+      },
+      {
+        title: "Przygotuj pytania",
+        text: "Przeczytaj poradniki o opłatach, umowach i kontroli nad kontem. Zakres pracy i odpowiedzialność należy ustalić na piśmie przed rozpoczęciem współpracy.",
+      },
+    ],
+    closedApplicationsFaq: {
+      q: "Czy można teraz wysłać zgłoszenie?",
+      a: "Obecnie nie przyjmujemy zgłoszeń. Możesz zapoznać się z usługami i poradnikami, aby przygotować swoje pytania.",
+    },
     supportingHeadline: "Twoja twórczość. Jasny kierunek.",
     focusLabel: "W czym możemy pomóc",
     sample: {
@@ -407,6 +633,30 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       calendarLabel: "Przykładowy plan",
       ideaLabel: "Pomysł",
       preparationLabel: "Przygotowanie",
+      directionItems: [
+        {
+          label: "Pomysły",
+          value:
+            "Trzy pomysły na tydzień: przedstawienie swojego podejścia, odpowiedź na częste pytanie i zapowiedź serii treści.",
+        },
+        {
+          label: "Przygotowanie",
+          value:
+            "Określ cel, format i dostępny czas dla każdego pomysłu przed ułożeniem kalendarza.",
+        },
+      ],
+      approvalItems: [
+        {
+          label: "Granice twórcze",
+          value:
+            "Nie ujawniaj prywatnych miejsc ani nie uwzględniaj tematów poza granicami ustalonymi przez twórczynię lub twórcę.",
+        },
+        {
+          label: "Akceptacja",
+          value:
+            "Sprawdź brief i zaakceptuj każdy materiał przed wykorzystaniem. Zmiany wymagają ponownego sprawdzenia.",
+        },
+      ],
       approvalLabel: "Twoja akceptacja",
     },
     magazine: {
@@ -418,7 +668,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Zanim podejmiesz decyzję",
-      title: "Dobre pytania. Jaśniejsze decyzje.",
+      title: "Opłaty, umowy i kontrola nad kontem",
       description:
         "Poradniki, które pomogą porównać agencje, zrozumieć opłaty i umowy oraz zachować kontrolę nad kontami.",
       allGuides: "Wszystkie poradniki",
@@ -440,12 +690,12 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
           id: "account-ownership",
           title: "Własność i dostęp do konta",
           description:
-            "Ustal, kto ma dostęp do konta i które decyzje wymagają Twojej akceptacji.",
+            "Ustal, kto ma dostęp do konta i które decyzje wymagają twojej akceptacji.",
         },
       ],
     },
     photography: {
-      caption: "Zdjęcie poglądowe; nie przedstawia klienta.",
+      caption: "Poglądowe zdjęcie miejsca pracy.",
       creditLabel: "Autorstwo zdjęć",
     },
     workingPrinciples: "Jasne zasady współpracy od początku",
@@ -463,8 +713,25 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     applicationStatusLabel: "Κατάσταση αιτήσεων",
     applicationStatusShortLabel: "Αιτήσεις",
-    applicationsClosedNote:
-      "Οι αιτήσεις δεν έχουν ανοίξει ακόμη. Επισκέψου μας ξανά σύντομα.",
+    applicationsClosedNote: "Προς το παρόν δεν δεχόμαστε αιτήσεις.",
+    closedProcessSteps: [
+      {
+        title: "Όρισε τις προτεραιότητές σου",
+        text: "Σημείωσε τι θέλεις να δημιουργήσεις, πόσο χρόνο διαθέτεις και ποιες εργασίες χρειάζονται οργάνωση.",
+      },
+      {
+        title: "Δες τη διαθέσιμη υποστήριξη",
+        text: "Σύγκρινε τις υπηρεσίες και το ενδεικτικό brief. Ξεχώρισε τον σχεδιασμό από την εκτέλεση εργασιών που απαιτεί ξεχωριστή συμφωνία.",
+      },
+      {
+        title: "Προετοίμασε τις ερωτήσεις σου",
+        text: "Διάβασε τους οδηγούς για αμοιβές, συμφωνίες και έλεγχο λογαριασμού. Το αντικείμενο και οι ευθύνες πρέπει να συμφωνηθούν γραπτώς πριν από τη συνεργασία.",
+      },
+    ],
+    closedApplicationsFaq: {
+      q: "Μπορώ να υποβάλω αίτηση τώρα;",
+      a: "Προς το παρόν δεν δεχόμαστε αιτήσεις. Μπορείς να δεις τις υπηρεσίες και τους οδηγούς για να προετοιμάσεις τις ερωτήσεις σου.",
+    },
     supportingHeadline: "Η δημιουργικότητά σου. Μια ξεκάθαρη κατεύθυνση.",
     focusLabel: "Πού μπορούμε να βοηθήσουμε",
     sample: {
@@ -472,6 +739,30 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       calendarLabel: "Ενδεικτικός σχεδιασμός",
       ideaLabel: "Ιδέα",
       preparationLabel: "Προετοιμασία",
+      directionItems: [
+        {
+          label: "Ιδέες",
+          value:
+            "Τρεις ιδέες για μία εβδομάδα: παρουσίαση της προσέγγισής σου, απάντηση σε μια συχνή ερώτηση και προαναγγελία μιας σειράς περιεχομένου.",
+        },
+        {
+          label: "Προετοιμασία",
+          value:
+            "Όρισε τον στόχο, τη μορφή και τον διαθέσιμο χρόνο για κάθε ιδέα πριν οργανώσεις το ημερολόγιο.",
+        },
+      ],
+      approvalItems: [
+        {
+          label: "Δημιουργικά όρια",
+          value:
+            "Μην αποκαλύπτεις ιδιωτικές τοποθεσίες και μην περιλαμβάνεις θέματα πέρα από τα όρια που έχει ορίσει το άτομο που δημιουργεί.",
+        },
+        {
+          label: "Έγκριση",
+          value:
+            "Έλεγξε το brief και έγκρινε κάθε υλικό πριν χρησιμοποιηθεί. Οι αλλαγές περνούν από νέο έλεγχο.",
+        },
+      ],
       approvalLabel: "Η έγκρισή σου",
     },
     magazine: {
@@ -483,7 +774,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Πριν αποφασίσεις",
-      title: "Καλές ερωτήσεις. Πιο ξεκάθαρες αποφάσεις.",
+      title: "Αμοιβές, συμφωνίες και έλεγχος λογαριασμού",
       description:
         "Οδηγοί για να συγκρίνεις πρακτορεία, να κατανοήσεις αμοιβές και συμφωνίες και να διατηρήσεις τον έλεγχο των λογαριασμών σου.",
       allGuides: "Όλοι οι οδηγοί",
@@ -510,7 +801,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       ],
     },
     photography: {
-      caption: "Ενδεικτική φωτογραφία· δεν απεικονίζει πελάτη.",
+      caption: "Ενδεικτική φωτογραφία χώρου εργασίας.",
       creditLabel: "Συντελεστές φωτογραφιών",
     },
     workingPrinciples: "Ξεκάθαρη συνεργασία από την αρχή",
@@ -527,8 +818,25 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     applicationStatusLabel: "Application status",
     applicationStatusShortLabel: "Applications",
-    applicationsClosedNote:
-      "Applications are not open yet. Please check back soon.",
+    applicationsClosedNote: "Applications are currently closed.",
+    closedProcessSteps: [
+      {
+        title: "Identify your priorities",
+        text: "Note what you want to create, your available time and the tasks you need to organise.",
+      },
+      {
+        title: "Explore the support",
+        text: "Compare the services and illustrative brief. Separate planning from hands-on tasks that need their own agreement.",
+      },
+      {
+        title: "Prepare your questions",
+        text: "Read the guides on fees, agreements and account access. Agree the scope and responsibilities in writing before work begins.",
+      },
+    ],
+    closedApplicationsFaq: {
+      q: "Are applications open?",
+      a: "Applications are currently closed. You can explore the services and guides to prepare your questions.",
+    },
     supportingHeadline: "Your creativity. A clear direction.",
     focusLabel: "Where we can help",
     sample: {
@@ -536,6 +844,30 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       calendarLabel: "Illustrative plan",
       ideaLabel: "Idea",
       preparationLabel: "Preparation",
+      directionItems: [
+        {
+          label: "Ideas",
+          value:
+            "Three ideas for a week: introduce your approach, answer a common question and preview a content series.",
+        },
+        {
+          label: "Preparation",
+          value:
+            "Define the objective, format and available time for each idea before drafting the calendar.",
+        },
+      ],
+      approvalItems: [
+        {
+          label: "Creative boundary",
+          value:
+            "Keep personal locations private and exclude topics outside the boundaries set by the creator.",
+        },
+        {
+          label: "Approval",
+          value:
+            "Review the brief and approve each piece before use. Changes return for review.",
+        },
+      ],
       approvalLabel: "Your approval",
     },
     magazine: {
@@ -547,7 +879,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Before you decide",
-      title: "Good questions. Clearer decisions.",
+      title: "Agency fees, agreements and account access",
       description:
         "Guides to comparing agencies, understanding fees and agreements, and keeping control of your accounts.",
       allGuides: "Explore all guides",
@@ -574,7 +906,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       ],
     },
     photography: {
-      caption: "Illustrative photography, not a client portrait.",
+      caption: "Illustrative workspace photograph.",
       creditLabel: "Photography credits",
     },
     workingPrinciples: "Clear working principles from the start",

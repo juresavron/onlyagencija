@@ -1,6 +1,21 @@
 /** Complete application/legal message contract. Keep {placeholders} unchanged. */
 export const applicationEn = {
-  applicationsClosed: "Applications are not open yet. Please check back soon.",
+  applicationsClosed: "Applications are currently closed.",
+  closedServicesHelp: "Explore planning outputs and how the work is shared.",
+  closedSelectedServiceHelp:
+    "Return to this service and review what it includes.",
+  closedGuidesHelp:
+    "Prepare questions about agencies, fees and account control.",
+  closedLegalTitle: "Applications are currently closed.",
+  closedLegalNotice:
+    "The application information here describes the intake flow. Public applications are not currently being accepted.",
+  closedStatusLink: "Application status",
+  closedReturn: "Return to application status",
+  closedTabHelp: "Close this tab to return to the page you were reading.",
+  draftMemoryNote:
+    "Written drafts use this tab only. Photos and consent are never saved in a draft.",
+  draftUnavailableNote:
+    "Your latest details could not be saved as a draft. Keep this page open. Photos and consent are not saved in drafts.",
   pageSupport: "Creator support",
   pageDirectory: "Directory consideration",
   pageTitle: "Your application.",
@@ -210,7 +225,7 @@ export const applicationEn = {
   privacyDraftTitle: "Unsent answers in your browser tab",
   privacyDraft:
     "Written answers can be restored in the same browser tab for up to two hours. That browser draft excludes consent and photo files. Use Clear draft to remove the saved answers; a confirmed submission also clears them. Photos need to be selected again after a reload or after leaving the page.",
-  privacyLaunchTitle: "Information still required before public launch",
+  privacyLaunchTitle: "Information required before applications can open",
   privacyLaunch:
     "A monitored privacy contact, application retention terms and a route for deletion requests have not yet been published. Those details, including who reviews the information, must be supplied before public applications open. This notice describes the current application flow.",
   privacyCloseTab: "Close this tab to return to your original application.",

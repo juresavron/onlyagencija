@@ -1,8 +1,23 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
-  applicationsClosed:
-    "As candidaturas ainda não estão abertas. Volta em breve.",
+  applicationsClosed: "As candidaturas estão encerradas de momento.",
+  closedServicesHelp:
+    "Conhece os entregáveis e a distribuição de responsabilidades.",
+  closedSelectedServiceHelp: "Volta a este serviço e consulta o que inclui.",
+  closedGuidesHelp:
+    "Prepara perguntas sobre agências, honorários e controlo das contas.",
+  closedLegalTitle: "As candidaturas estão encerradas de momento.",
+  closedLegalNotice:
+    "A informação sobre candidaturas nesta página descreve o processo de receção. Atualmente, não são aceites candidaturas públicas.",
+  closedStatusLink: "Estado das candidaturas",
+  closedReturn: "Voltar ao estado das candidaturas",
+  closedTabHelp:
+    "Fecha este separador para regressar à página que estavas a ler.",
+  draftMemoryNote:
+    "Os rascunhos escritos usam apenas este separador. As fotografias e o consentimento nunca são guardados num rascunho.",
+  draftUnavailableNote:
+    "Não foi possível guardar os teus últimos dados como rascunho. Mantém esta página aberta. As fotografias e o consentimento não são guardados nos rascunhos.",
   pageSupport: "Apoio a criadores",
   pageDirectory: "Pedido de inclusão no diretório",
   pageTitle: "A tua candidatura.",
@@ -222,7 +237,7 @@ export default {
   privacyDraftTitle: "Respostas por enviar no separador do navegador",
   privacyDraft:
     "As respostas escritas podem ser recuperadas no mesmo separador por um máximo de duas horas. Esse rascunho não inclui o consentimento nem os ficheiros das fotografias. Usa Apagar rascunho para remover as respostas guardadas; um envio confirmado também as apaga. É necessário escolher novamente as fotografias após voltar a carregar ou sair da página.",
-  privacyLaunchTitle: "Informação ainda necessária antes do lançamento público",
+  privacyLaunchTitle: "Informação necessária antes de abrir as candidaturas",
   privacyLaunch:
     "Ainda não foram publicados um canal de contacto para questões de privacidade, as condições de conservação das candidaturas e um canal para pedidos de eliminação. Esses dados, incluindo quem analisa a informação, devem ser fornecidos antes de abrir candidaturas ao público. Este aviso descreve o funcionamento atual da candidatura.",
   privacyCloseTab:

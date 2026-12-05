@@ -1,7 +1,23 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
-  applicationsClosed: "Înscrierile nu sunt încă deschise. Revino în curând.",
+  applicationsClosed: "Cererile nu sunt acceptate momentan.",
+  closedServicesHelp:
+    "Descoperă livrabilele și cum se împart responsabilitățile.",
+  closedSelectedServiceHelp: "Revino la acest serviciu și verifică ce include.",
+  closedGuidesHelp:
+    "Pregătește întrebări despre agenții, onorarii și controlul conturilor.",
+  closedLegalTitle: "Cererile nu sunt acceptate momentan.",
+  closedLegalNotice:
+    "Informațiile despre cereri de pe această pagină descriu procesul de înscriere. Momentan nu se acceptă cereri publice.",
+  closedStatusLink: "Starea înscrierilor",
+  closedReturn: "Înapoi la starea înscrierilor",
+  closedTabHelp:
+    "Închide această filă pentru a reveni la pagina pe care o citeai.",
+  draftMemoryNote:
+    "Ciornele scrise folosesc doar această filă. Fotografiile și acordul nu sunt niciodată salvate într-o ciornă.",
+  draftUnavailableNote:
+    "Ultimele date introduse nu au putut fi salvate ca ciornă. Păstrează această pagină deschisă. Fotografiile și acordul nu sunt salvate în ciorne.",
   pageSupport: "Sprijin pentru creatori",
   pageDirectory: "Evaluare pentru includerea în catalog",
   pageTitle: "Cererea ta.",
@@ -218,7 +234,7 @@ export default {
   privacyDraftTitle: "Răspunsurile netrimise din fila browserului",
   privacyDraft:
     "Răspunsurile scrise pot fi restaurate în aceeași filă a browserului timp de cel mult două ore. Ciorna exclude consimțământul și fișierele foto. Folosește Șterge ciorna pentru a elimina răspunsurile salvate; trimiterea confirmată le șterge de asemenea. Fotografiile trebuie alese din nou după reîncărcare sau după părăsirea paginii.",
-  privacyLaunchTitle: "Informații încă necesare înainte de lansarea publică",
+  privacyLaunchTitle: "Informații necesare înainte de deschiderea înscrierilor",
   privacyLaunch:
     "Nu au fost publicate încă un contact monitorizat pentru confidențialitate, condițiile de păstrare a cererilor și o modalitate de solicitare a ștergerii. Aceste detalii, inclusiv cine evaluează informațiile, trebuie furnizate înainte de deschiderea cererilor publice. Informarea descrie fluxul actual al cererii.",
   privacyCloseTab: "Închide această filă pentru a reveni la cererea inițială.",

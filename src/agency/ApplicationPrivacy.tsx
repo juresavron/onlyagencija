@@ -5,6 +5,10 @@ import { AgencyFrame } from "./AgencyFrame";
 import { services } from "./content";
 import { getMarket } from "./markets";
 import { creatorStages } from "./support-plan";
+import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
+import { agencyEditorialHref, editorialPaths } from "./editorial/paths";
+import { globalEditorialHref } from "./editorial/global-paths";
+import { resolveCurrentAgencyHost } from "./host.functions";
 
 function applicationReturn(requested: string | null) {
   if (!requested) return null;
@@ -53,6 +57,16 @@ export default function ApplicationPrivacy() {
     returnTo = `${url.pathname}${url.search}`;
   }
   const homeHref = marketId ? `/markets/${marketId}` : "/";
+  const countryHost = resolveCurrentAgencyHost()?.kind === "country";
+  const paths = editorialPaths[marketId ?? "united-kingdom"];
+  const servicesHref = marketId
+    ? agencyEditorialHref(marketId, "services", undefined, countryHost)!
+    : "/services";
+  const guidesHref = marketId
+    ? agencyEditorialHref(marketId, "blog", undefined, countryHost)!
+    : globalEditorialHref("blog")!;
+  const statusHref =
+    returnTo ?? (marketId ? `/apply?market=${marketId}` : "/apply");
   return (
     <AgencyFrame>
       <div className="section-sm mx-auto max-w-3xl px-4 sm:px-6">
@@ -64,9 +78,44 @@ export default function ApplicationPrivacy() {
           ]}
           eyebrow={t("privacyEyebrow")}
           title={t("privacyTitle")}
-          lead={t("privacyLead")}
+          lead={t(
+            PUBLIC_APPLICATIONS_OPEN ? "privacyLead" : "closedLegalTitle",
+          )}
         />
-        {openedInTab && (
+        {!PUBLIC_APPLICATIONS_OPEN && (
+          <aside
+            className="mb-7 rounded-xl border border-border bg-muted/30 p-4"
+            role="note"
+            aria-label={t("closedLegalTitle")}
+          >
+            <p className="copy">{t("closedLegalNotice")}</p>
+            <details className="mt-3">
+              <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">
+                {t("privacyLaunchTitle")}
+              </summary>
+              <p className="caption mt-2">{t("privacyLaunch")}</p>
+            </details>
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+              {[
+                [statusHref, t("closedStatusLink")],
+                [servicesHref, paths.servicesLabel],
+                [guidesHref, paths.blogLabel],
+              ].map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+            {openedInTab && (
+              <p className="caption mt-3">{t("closedTabHelp")}</p>
+            )}
+          </aside>
+        )}
+        {openedInTab && PUBLIC_APPLICATIONS_OPEN && (
           <div
             className="mb-7 rounded-xl border border-border bg-muted/30 p-4"
             role="note"
@@ -116,11 +165,13 @@ export default function ApplicationPrivacy() {
         <div className="mt-8 border-t border-border pt-5">
           {openedInTab ? (
             <p className="text-sm text-muted-foreground">
-              {t("privacyCloseTab")}
+              {t(
+                PUBLIC_APPLICATIONS_OPEN ? "privacyCloseTab" : "closedTabHelp",
+              )}
             </p>
           ) : returnTo ? (
             <a href={returnTo} className="btn btn-primary">
-              {t("privacyReturn")}
+              {t(PUBLIC_APPLICATIONS_OPEN ? "privacyReturn" : "closedReturn")}
             </a>
           ) : (
             <div className="text-sm text-muted-foreground">

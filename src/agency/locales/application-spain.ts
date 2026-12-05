@@ -1,8 +1,22 @@
 import type { ApplicationMessages } from "./application-en";
 
 export default {
-  applicationsClosed:
-    "Las solicitudes todavía no están abiertas. Vuelve a consultar pronto.",
+  applicationsClosed: "Las solicitudes están cerradas por el momento.",
+  closedServicesHelp: "Conoce los entregables y cómo se reparten las tareas.",
+  closedSelectedServiceHelp: "Vuelve a este servicio y revisa qué incluye.",
+  closedGuidesHelp:
+    "Prepara preguntas sobre agencias, honorarios y control de las cuentas.",
+  closedLegalTitle: "Las solicitudes están cerradas por el momento.",
+  closedLegalNotice:
+    "La información sobre solicitudes de esta página describe el proceso de recepción. Por el momento no se aceptan solicitudes públicas.",
+  closedStatusLink: "Estado de las solicitudes",
+  closedReturn: "Volver al estado de las solicitudes",
+  closedTabHelp:
+    "Cierra esta pestaña para volver a la página que estabas leyendo.",
+  draftMemoryNote:
+    "Los borradores escritos usan solo esta pestaña. Las fotos y el consentimiento nunca se guardan en un borrador.",
+  draftUnavailableNote:
+    "No se han podido guardar tus últimos datos como borrador. Mantén esta página abierta. Las fotos y el consentimiento no se guardan en los borradores.",
   pageSupport: "Apoyo para creadores",
   pageDirectory: "Solicitud para el directorio",
   pageTitle: "Tu solicitud.",
@@ -218,7 +232,7 @@ export default {
   privacyDraftTitle: "Respuestas sin enviar en tu pestaña del navegador",
   privacyDraft:
     "Las respuestas escritas pueden recuperarse en la misma pestaña hasta dos horas. Ese borrador no incluye consentimiento ni fotos. Usa Borrar borrador para eliminar las respuestas guardadas; un envío confirmado también las borra. Tienes que elegir las fotos de nuevo después de recargar o salir de la página.",
-  privacyLaunchTitle: "Información pendiente antes del lanzamiento público",
+  privacyLaunchTitle: "Información necesaria antes de abrir las solicitudes",
   privacyLaunch:
     "Todavía no se han publicado un canal de contacto para consultas de privacidad, las condiciones de conservación de las solicitudes ni un canal para pedir su eliminación. Estos datos, incluido quién revisa la información, deben proporcionarse antes de abrir solicitudes al público. Este aviso describe el funcionamiento actual de la solicitud.",
   privacyCloseTab: "Cierra esta pestaña para volver a tu solicitud original.",

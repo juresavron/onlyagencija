@@ -10,6 +10,7 @@ import {
 } from "./markets";
 import { marketApplicationHref } from "./support-plan";
 import LocalizedMarketPage from "./LocalizedMarketPage";
+import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import "./market-pages.css";
 
 const applicationHref = (
@@ -52,7 +53,7 @@ function MarketSwitcher({
   );
 }
 
-/** Country choice is application context, not a promise of localized service. */
+/** Country choice opens native information and preserves the selected market. */
 export function MarketsPage() {
   return (
     <AgencyFrame>
@@ -61,7 +62,11 @@ export function MarketsPage() {
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Markets" }]}
           eyebrow="Onlytop Agency / Markets"
           title="Choose your market."
-          lead="Creator support across eight markets. Select your country to explore the services and carry your market into your application."
+          lead={
+            PUBLIC_APPLICATIONS_OPEN
+              ? "Creator support across eight markets. Select your country to explore the services and carry your market into your application."
+              : "Explore services, guides and working principles for each of our eight markets. Choose your country to read in its language."
+          }
         />
         <nav aria-label="Agency countries">
           <ul className="agency-market-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -135,7 +140,7 @@ export function DirectoryMarketPage({ market }: { market: Market }) {
             eyebrow={
               marketProfiles.length
                 ? "Creator directory"
-                : "Creator directory / Coming soon"
+                : "Creator directory / No published profiles"
             }
             title={
               <>
@@ -146,7 +151,7 @@ export function DirectoryMarketPage({ market }: { market: Market }) {
             lead={
               marketProfiles.length
                 ? `Explore published creator profiles in ${marketLocation(market)}.`
-                : `No creator profiles have been published in ${marketLocation(market)} yet.`
+                : `No creator profiles have been published in ${marketLocation(market)}.`
             }
           />
         </div>
@@ -238,15 +243,17 @@ export function DirectoryMarketPage({ market }: { market: Market }) {
               For creators in {marketLocation(market)}
             </h2>
             <p className="copy mt-3">
-              You can request consideration for a future listing. The request
-              stays private and does not create a public profile or a management
-              agreement.
+              {PUBLIC_APPLICATIONS_OPEN
+                ? "You can request consideration for a future listing. The request stays private and does not create a public profile or a management agreement."
+                : "Listing applications are currently closed, and creator profiles have not been published. You can explore agency services while you read about the directory."}
             </p>
             <a
               className="btn btn-primary mt-5"
               href={applicationHref(market, { intent: "directory" })}
             >
-              Request listing consideration{" "}
+              {PUBLIC_APPLICATIONS_OPEN
+                ? "Request listing consideration"
+                : "Application status"}{" "}
               <ArrowRight
                 className="arrow-nudge h-4 w-4 shrink-0"
                 aria-hidden="true"
