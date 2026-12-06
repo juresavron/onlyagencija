@@ -103,3 +103,28 @@
     gap: 0;
   }
 }
+
+/* Keep the brand and native application action on one row on small phones.
+   Text enlargement can still wrap the header into accessible separate rows. */
+@media (max-width: 24rem) {
+  .onlyworld-agency .agency-header-row {
+    column-gap: 0.5rem;
+  }
+}
+@container (max-width: 21rem) {
+  .onlyworld-agency .agency-header-brand .wordmark {
+    font-size: 1.0625rem;
+  }
+  .onlyworld-agency .agency-header-actions {
+    flex-shrink: 1;
+    gap: 0.375rem;
+  }
+  .onlyworld-agency .agency-header-apply {
+    min-width: 0;
+    max-width: 6.25rem;
+    padding-inline: 0.5rem;
+  }
+  .onlyworld-agency .agency-header-apply-short {
+    display: block;
+  }
+}

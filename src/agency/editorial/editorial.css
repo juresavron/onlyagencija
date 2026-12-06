@@ -70,6 +70,16 @@
   line-height: 1.5;
 }
 @media (max-width: 47.999rem) {
+  /* Card padding and type must share the card's real measure when text is
+     enlarged; keep prose/card titles left-aligned and preserve the base scale. */
+  .onlyworld-agency .agency-editorial-card {
+    container-type: inline-size;
+    padding-inline: min(1.25rem, 4vw);
+  }
+  .onlyworld-agency .agency-editorial-card .h3 {
+    font-size: min(1.1875rem, max(0.9375rem, 9cqw));
+    text-wrap: balance;
+  }
   .onlyworld-agency .agency-editorial-reading h2.h2 {
     font-size: min(clamp(1.5rem, 1.32rem + 0.9vw, 1.875rem), max(1rem, 9cqw));
   }
@@ -97,9 +107,7 @@
   }
   /* The full current title remains in the accessibility tree. Only this
      noninteractive terminal crumb is clipped; both parent links stay visible. */
-  .onlyworld-agency
-    .agency-editorial-article
-    .agency-editorial-breadcrumb-current {
+  .onlyworld-agency .agency-editorial .agency-editorial-breadcrumb-current {
     position: absolute;
     width: 1px;
     height: 1px;

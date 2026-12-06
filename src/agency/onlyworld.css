@@ -132,6 +132,21 @@
   scroll-margin-top: 6rem;
 }
 
+/* Keep public page titles on their centered axis while sizing against the
+   actual reading measure. The shared Onlyworld scale is retained at ordinary
+   text sizes; narrow/enlarged layouts get room for complete heading words.
+   Low-specificity selectors let detailed article headers keep their own scale. */
+@media (max-width: 47.999rem) {
+  .onlyworld-agency:where(:not(.agency-demo, .agency-admin))
+    :where(main header:has(> h1.h1)) {
+    container-type: inline-size;
+  }
+  .onlyworld-agency:where(:not(.agency-demo, .agency-admin))
+    :where(main header > h1.h1) {
+    font-size: min(clamp(2rem, 1.55rem + 2.2vw, 3rem), max(1.25rem, 11cqw));
+  }
+}
+
 /* The agency's selected state is always brand blue with a white check. */
 .onlyworld-agency input[type="checkbox"] {
   appearance: none;

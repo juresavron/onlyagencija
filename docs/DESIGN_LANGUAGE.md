@@ -44,6 +44,12 @@ Anton came from the official Google Fonts CSS endpoint `https://fonts.googleapis
 
 `AgencyFrame.tsx` adapts the source header/footer with agency links and native copy. Keep its nonmodal mobile disclosure, Escape return-focus, close-on-focus-leave, enlarged-text behavior and quiet application shell. The internal `/design-language` route demonstrates the current contract; it remains unavailable in production. Old Studio Standard files under `src/design-system/` are not the current reference.
 
+## Mobile alignment and reading measure
+
+Below the stacked homepage breakpoint (900px), center the complete introduction blocks for services, work samples, figures, results, reach, guides and FAQs, including their bounded paragraphs and secondary links. Center the actual hero paragraph box as well as its text. Keep card descriptions, document rows, numbered process steps, country links, FAQ answers and article prose aligned for reading. Desktop composition remains unchanged.
+
+Mobile headline sizing follows the available container after gutters and card padding. Keep normal typography intact while giving enlarged text enough width for complete native words; do not solve narrow layouts by reducing all body text. Small-phone navigation keeps the wordmark, native application action and menu usable together. The application shows three equally spaced steps at ordinary sizes and a readable vertical sequence when enlarged text needs more room. Public mobile breadcrumbs retain parent navigation without visually repeating the full current headline. All application/photo requirements and native heading text remain intact.
+
 ## Imagery and truthful content
 
 No AI-generated imagery. Use the existing licensed local photographs, retain their credits and notices, and preserve the visible illustrative-photo disclosure. Do not identify stock subjects as agency clients, founders, employees or team members. Responsive image derivatives may optimize delivery without changing the photographic content or provenance. See [PHOTO_CREDITS.md](PHOTO_CREDITS.md).
