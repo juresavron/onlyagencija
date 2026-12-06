@@ -5,8 +5,7 @@ export const latinTestimonials = {
     title: "Testimonios",
     attributionLabel: "Iniciales de la creadora",
     translationNote: "Traducido del inglés.",
-    photoNote:
-      "Las fotografías no identifican a las autoras de los testimonios.",
+
     creditLabel: "Créditos fotográficos",
     quotes: {
       ml: "Tenía muchas ideas, pero no un plan claro. Contar con un equipo que me ayudara a organizar mi contenido hizo que todo el proceso me resultara más fácil de manejar.",
@@ -20,8 +19,7 @@ export const latinTestimonials = {
     title: "Testimonios",
     attributionLabel: "Iniciales de la creadora",
     translationNote: "Traducido del inglés.",
-    photoNote:
-      "Las fotografías no identifican a las autoras de los testimonios.",
+
     creditLabel: "Créditos fotográficos",
     quotes: {
       ml: "Tenía muchas ideas, pero no un plan claro. Tener un equipo que me ayudara a organizar mi contenido hizo que todo el proceso me resultara más fácil de gestionar.",
@@ -35,7 +33,7 @@ export const latinTestimonials = {
     title: "Mărturii",
     attributionLabel: "Inițialele creatoarei",
     translationNote: "Tradus din engleză.",
-    photoNote: "Fotografiile nu identifică autoarele mărturiilor.",
+
     creditLabel: "Credite foto",
     quotes: {
       ml: "Aveam multe idei, dar nu aveam un plan clar. Faptul că o echipă m-a ajutat să îmi organizez conținutul a făcut ca întregul proces să mi se pară mai ușor de gestionat.",
@@ -49,7 +47,7 @@ export const latinTestimonials = {
     title: "Testemunhos",
     attributionLabel: "Iniciais da criadora",
     translationNote: "Traduzido do inglês.",
-    photoNote: "As fotografias não identificam as autoras dos testemunhos.",
+
     creditLabel: "Créditos fotográficos",
     quotes: {
       ml: "Tinha muitas ideias, mas não tinha um plano claro. Ter uma equipa a ajudar-me a organizar o meu conteúdo fez com que todo o processo me parecesse mais fácil de gerir.",

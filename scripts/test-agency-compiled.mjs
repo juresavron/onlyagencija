@@ -490,7 +490,7 @@ function checkTestimonials(html, market) {
   TESTIMONIALS.forEach((item, index) => {
     assert.equal(visibleText(quotes[index][1]), copy.quotes[item.id]);
   });
-  assert.ok(visibleText(section).includes(copy.photoNote));
+  assert.ok(section.includes('href="/agency/photos/COURSE_ASSETS.html"'));
   if (copy.translationNote) {
     assert.ok(visibleText(section).includes(copy.translationNote));
   }

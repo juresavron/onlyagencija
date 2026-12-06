@@ -5,7 +5,7 @@ export const europeTestimonials = {
     title: "Відгуки",
     attributionLabel: "Ініціали авторки",
     translationNote: "Перекладено з англійської.",
-    photoNote: "Фотографії не вказують, хто є авторками відгуків.",
+
     creditLabel: "Авторство фотографій",
     quotes: {
       ml: "У мене було багато ідей, але не було чіткого плану. Коли команда допомогла впорядкувати мій контент, я відчула, що з усім процесом легше впоратися.",
@@ -19,7 +19,7 @@ export const europeTestimonials = {
     title: "Opinie",
     attributionLabel: "Inicjały twórczyni",
     translationNote: "Przetłumaczono z języka angielskiego.",
-    photoNote: "Zdjęcia nie identyfikują autorek opinii.",
+
     creditLabel: "Autorstwo zdjęć",
     quotes: {
       ml: "Miałam mnóstwo pomysłów, ale brakowało mi jasnego planu. Dzięki pomocy zespołu w uporządkowaniu moich treści poczułam, że łatwiej mi zapanować nad całym procesem.",
@@ -33,8 +33,7 @@ export const europeTestimonials = {
     title: "Μαρτυρίες",
     attributionLabel: "Αρχικά δημιουργού",
     translationNote: "Μετάφραση από τα αγγλικά.",
-    photoNote:
-      "Οι φωτογραφίες δεν δηλώνουν ποιες είναι οι συντάκτριες των μαρτυριών.",
+
     creditLabel: "Συντελεστές φωτογραφιών",
     quotes: {
       ml: "Είχα πολλές ιδέες, αλλά δεν είχα ξεκάθαρο πλάνο. Με τη βοήθεια μιας ομάδας στην οργάνωση του περιεχομένου μου, ένιωσα ότι μπορούσα να διαχειριστώ πιο εύκολα όλη τη διαδικασία.",

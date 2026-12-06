@@ -19,7 +19,7 @@ const english: TestimonialsCopy = {
   title: "What creators say",
   attributionLabel: "Creator initials",
   translationNote: "",
-  photoNote: "The photographs do not identify the testimonial authors.",
+
   creditLabel: "Photography credits",
   quotes: {
     ml: "I had plenty of ideas but no clear plan. Having a team help me organise my content made the whole process feel more manageable.",
