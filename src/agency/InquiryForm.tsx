@@ -22,7 +22,11 @@ import { agencyMarkets, getMarket } from "./markets";
 import ApplicationPhotos, {
   ApplicationPhotoPreviews,
 } from "./ApplicationPhotos";
-import { validateApplicationPhotos } from "./application-photos";
+import {
+  MIN_APPLICATION_PHOTOS,
+  REQUIRED_APPLICATION_PHOTO_MESSAGE,
+  validateApplicationPhotos,
+} from "./application-photos";
 import {
   applicationBrief,
   creatorStages,
@@ -69,7 +73,7 @@ function contextHref(context: string) {
 export default function InquiryForm() {
   const i18n = useApplicationI18n();
   const { t } = i18n;
-  const STEP_LABELS = [t("stepApplication"), t("stepReview")];
+  const STEP_LABELS = [t("stepApplication"), t("stepPhotos"), t("stepReview")];
   const localizedBrief = useCallback(
     (query: URLSearchParams) => {
       const stage = query.get("stage");
@@ -139,7 +143,7 @@ export default function InquiryForm() {
   const [values, setValues] = useState(() =>
     valuesForContext(requestedContext),
   );
-  const [step, setStep] = useState<0 | 1>(0);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
   const [files, setFiles] = useState<File[]>([]);
   const [workOpen, setWorkOpen] = useState(false);
   const [editingReview, setEditingReview] = useState(false);
@@ -404,15 +408,26 @@ export default function InquiryForm() {
     setLostPhotos(false);
     setDirty(true);
     setValues((current) => ({ ...current, consent: false }));
-    setErrors((current) => ({ ...current, photos: "", consent: "" }));
+    const removedLastOnReview =
+      step === 2 && next.length < MIN_APPLICATION_PHOTOS;
+    setErrors((current) => ({
+      ...current,
+      photos: removedLastOnReview ? t("errorPhotoRequired") : "",
+      consent: "",
+    }));
+    if (removedLastOnReview) {
+      setStep(1);
+      setEditingReview(true);
+      focusAfterRender.current = "photos";
+    }
     setFailure("");
     allowLeave.current = false;
   }
   function edit(field: "name" | "message" | "photos") {
     focusAfterRender.current = field;
-    if (field !== "name") setWorkOpen(true);
+    if (field === "message") setWorkOpen(true);
     setEditingReview(true);
-    setStep(0);
+    setStep(field === "photos" ? 1 : 0);
   }
   function resolveDraft(keepSaved: boolean) {
     const saved = conflictingDraft;
@@ -528,29 +543,36 @@ export default function InquiryForm() {
     if (!result.success)
       for (const issue of result.error.issues) {
         const field = String(issue.path[0] ?? "_form");
-        if (step === 1 || field !== "consent")
+        if (step === 2 || field !== "consent")
           issues[field] ??= localizeApplicationError(issue.message, field, t);
       }
-    const photoError = validateApplicationPhotos(files);
+    const photoError =
+      step > 0 && files.length < MIN_APPLICATION_PHOTOS
+        ? REQUIRED_APPLICATION_PHOTO_MESSAGE
+        : validateApplicationPhotos(files);
     if (photoError)
       issues.photos = localizeApplicationError(photoError, "photos", t);
     setErrors(issues);
     if (Object.keys(issues).length) {
-      const field = Object.keys(issues)[0];
-      if (["profileUrl", "message", "photos"].includes(field))
-        setWorkOpen(true);
+      const field =
+        Object.keys(issues).find((key) => key !== "consent") ?? "consent";
+      if (["profileUrl", "message"].includes(field)) setWorkOpen(true);
       if (field !== "consent") {
-        setStep(0);
-        setEditingReview(step === 1);
+        setStep(field === "photos" ? 1 : 0);
+        setEditingReview(step === 2 || editingReview);
       }
       focusAfterRender.current = field;
       return;
     }
-    if (step === 0) {
+    if (step < 2) {
       if (profileUrl !== values.profileUrl)
         setValues((current) => ({ ...current, profileUrl }));
-      setLostPhotos(false);
-      setStep(1);
+      if (step === 1) setLostPhotos(false);
+      setStep(
+        step === 1 || (editingReview && files.length >= MIN_APPLICATION_PHOTOS)
+          ? 2
+          : 1,
+      );
       setEditingReview(false);
       focusAfterRender.current = "_step";
       setFailure("");
@@ -562,20 +584,14 @@ export default function InquiryForm() {
     setFailure("");
     const controller = new AbortController();
     activeRequest.current = controller;
-    const timeout = window.setTimeout(
-      () => controller.abort(),
-      files.length ? 120000 : 20000,
-    );
+    const timeout = window.setTimeout(() => controller.abort(), 120000);
     try {
-      const multipart = files.length ? new FormData() : null;
-      if (multipart) {
-        multipart.append("application", JSON.stringify(result.data));
-        for (const file of files) multipart.append("photos", file);
-      }
+      const multipart = new FormData();
+      multipart.append("application", JSON.stringify(result.data));
+      for (const file of files) multipart.append("photos", file);
       const response = await fetch("/api/applications", {
         method: "POST",
-        headers: multipart ? undefined : { "Content-Type": "application/json" },
-        body: multipart ?? JSON.stringify(result.data),
+        body: multipart,
         signal: controller.signal,
       });
       let body: Record<string, unknown> | null = null;
@@ -600,10 +616,10 @@ export default function InquiryForm() {
         const first = Object.keys(serverFields)[0];
         focusAfterRender.current = first ?? "_form";
         if (first && first !== "consent") {
-          setStep(0);
+          setStep(first === "photos" ? 1 : 0);
           setEditingReview(true);
         }
-        if (first && ["profileUrl", "message", "photos"].includes(first))
+        if (first && ["profileUrl", "message"].includes(first))
           setWorkOpen(true);
         setFailure(
           response.status === 503
@@ -805,12 +821,14 @@ export default function InquiryForm() {
             className={step === 0 ? "application-first-heading" : "h3"}
             id="application-step-title"
           >
-            {STEP_LABELS[step]}
+            {step === 1 ? t("photoStepTitle") : STEP_LABELS[step]}
           </h2>
           <p className="caption">
             {step === 0
               ? t(knownMarketId ? "detailsHelpKnownMarket" : "detailsHelp")
-              : t("reviewHelp")}
+              : step === 1
+                ? t("photoStepDescription")
+                : t("reviewHelp")}
           </p>
         </div>
         {(selectedServices.length > 0 || selectedStage || isDirectory) && (
@@ -1012,15 +1030,16 @@ export default function InquiryForm() {
                     </p>
                     {fieldError("profileUrl")}
                   </div>
-                  <ApplicationPhotos
-                    files={files}
-                    onChange={updatePhotos}
-                    disabled={pending}
-                    error={errors.photos}
-                  />
                 </div>
               </details>
             </>
+          ) : step === 1 ? (
+            <ApplicationPhotos
+              files={files}
+              onChange={updatePhotos}
+              disabled={pending}
+              error={errors.photos}
+            />
           ) : (
             <>
               <div className="application-review-card">
@@ -1055,7 +1074,7 @@ export default function InquiryForm() {
                     className="btn btn-ghost"
                     onClick={() => edit("message")}
                   >
-                    {values.profileUrl || values.message || files.length
+                    {values.profileUrl || values.message
                       ? t("editOptional")
                       : t("addOptional")}
                   </button>
@@ -1080,20 +1099,23 @@ export default function InquiryForm() {
                 ) : (
                   <p className="caption">{t("noOptional")}</p>
                 )}
+              </div>
+              <div className="application-review-card">
+                <div className="application-review-title">
+                  <h3 className="text-sm font-semibold">{t("photoLabel")}</h3>
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => edit("photos")}
+                  >
+                    {t("editPhotos")}
+                  </button>
+                </div>
                 {files.length > 0 ? (
                   <>
-                    <div className="application-review-title mt-4">
-                      <p className="caption">
-                        {t("reviewPhotos", { count: files.length })}
-                      </p>
-                      <button
-                        type="button"
-                        className="btn btn-ghost"
-                        onClick={() => edit("photos")}
-                      >
-                        {t("photoAdd")}
-                      </button>
-                    </div>
+                    <p className="caption">
+                      {t("reviewPhotos", { count: files.length })}
+                    </p>
                     <ApplicationPhotoPreviews
                       files={files}
                       disabled={pending}
@@ -1105,7 +1127,7 @@ export default function InquiryForm() {
                     />
                   </>
                 ) : (
-                  <p className="caption mt-3">{t("noPhotos")}</p>
+                  <p className="field-error">{t("errorPhotoRequired")}</p>
                 )}
               </div>
               <div className="application-privacy-summary">
@@ -1182,14 +1204,18 @@ export default function InquiryForm() {
           </p>
         )}
         <div className="application-step-actions">
-          {step === 1 && (
+          {step > 0 && (
             <button
               type="button"
               className="btn btn-secondary"
               disabled={!ready || pending}
-              onClick={() => edit("name")}
+              onClick={() => {
+                focusAfterRender.current = "_step";
+                if (step === 2) setEditingReview(true);
+                setStep(step === 2 ? 1 : 0);
+              }}
             >
-              {t("editApplication")}
+              {step === 2 ? t("editPhotos") : t("editApplication")}
             </button>
           )}
           <button
@@ -1204,10 +1230,12 @@ export default function InquiryForm() {
                   ? t("sendingPhotos")
                   : t("saving")
                 : step === 0
-                  ? editingReview
+                  ? editingReview && files.length >= MIN_APPLICATION_PHOTOS
                     ? t("returnReview")
-                    : t("reviewButton")
-                  : t("sendButton")}
+                    : t("continueToPhotos")
+                  : step === 1
+                    ? t("continueToReview")
+                    : t("sendButton")}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>

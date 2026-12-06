@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "Onlytop Agency · România",
     title: "Agenție pentru creatori OnlyFans din România",
-    lead: "Te ajutăm să îți planifici brandul, conținutul și experiența abonaților. Stabilim prioritățile și cine se ocupă de fiecare sarcină.",
+    lead: "Dăm ideilor tale o direcție clară, de la conținut la experiența abonaților și munca de zi cu zi. Facem planul împreună, iar tu ai ultimul cuvânt.",
     note: "Îți păstrezi conturile și limitele creative. Cererea solicită o evaluare, fără să confirme acceptarea sau începutul colaborării.",
   },
   services: {
@@ -116,7 +116,7 @@ export default {
     steps: [
       {
         title: "Spune-ne ce cauți",
-        text: "Descrie conținutul, obiectivele și ajutorul dorit. O explicație scurtă este suficientă; linkul profilului și exemplele de lucru sunt opționale.",
+        text: "Descrie conținutul, obiectivele și ajutorul dorit. Adaugă între 1 și 3 fotografii private în format JPEG, PNG sau WebP, de maximum 5 MiB fiecare. Linkul către profil este opțional.",
       },
       {
         title: "Discută serviciile de care ai nevoie",
@@ -164,7 +164,7 @@ export default {
   },
   cta: {
     title: "Spune-ne ce ajutor cauți",
-    text: "Descrie obiectivele și întrebările tale. Poți verifica și modifica datele înainte de trimitere; profilul public și exemplele de lucru sunt opționale.",
+    text: "Descrie obiectivele și întrebările tale, apoi adaugă între 1 și 3 fotografii private. Poți verifica și modifica datele și fotografiile înainte de trimitere.",
     button: "Completează cererea",
   },
 } satisfies AgencyLocaleContent;

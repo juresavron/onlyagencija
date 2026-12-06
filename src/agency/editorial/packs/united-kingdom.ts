@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/united-kingdom.ts";
 
 export default {
   marketId: "united-kingdom",
   blog: {
-    title: "OnlyFans creator guides",
+    title: "OnlyFans growth, pricing and agency guides",
     description:
-      "Practical reading for creators considering an OnlyFans agency: compare the work, understand fees and protect your decisions before agreeing a scope.",
+      "Practical guides for adult women and other creators: attract paid subscribers, price content, compare free and paid models, and prepare legal and agency questions.",
   },
   services: {
     title: "Planning services for OnlyFans creators",
@@ -16,6 +17,7 @@ export default {
     home: "Home",
     contents: "On this page",
     checklist: "Your practical checklist",
+    sources: "Official resources to check",
     relatedGuides: "Related guides",
     relatedServices: "Related planning services",
     readGuide: "Read the guide",
@@ -34,6 +36,7 @@ export default {
     byline: "Onlytop Agency",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "How to choose an OnlyFans agency",
@@ -237,6 +240,21 @@ export default {
           heading: "Describe your offer in plain language",
           paragraphs: [
             "Write a short explanation of what you want to create and why someone might value a subscription. Think about themes, tone and the experience you want to provide rather than copying another creator’s identity. Your public profile and subscription offer should tell a consistent story. Treat early ideas as decisions to review, not fixed promises about demand. A brand-planning conversation can help you organise the offer, but cannot establish in advance how many people will subscribe.",
+          ],
+        },
+        {
+          heading: "Planning example: a profile and offer brief",
+          paragraphs: [
+            "Use this illustrative planning example to connect your profile with an offer you can deliver. Fill it in before changing a username, cover or biography, then check whether each element describes the same creator-approved direction. It is a planning template, not a completed agency client record.",
+            "Review the brief when your capacity or preferences change. A profile can be memorable without inventing a persona, copying another creator or revealing private locations. Any recommendation to produce, publish or change account details still needs a separate decision about responsibility and approval.",
+          ],
+          bullets: [
+            "Adult audience: describe who you want to reach and the interest your work addresses, without assuming everyone wants the same thing.",
+            "Theme and voice: choose a repeatable creative theme and three words that describe how you want to sound.",
+            "Included value: state what the subscription provides and identify any separately priced extras before someone purchases.",
+            "Realistic cadence: estimate preparation, creation and review time, then write a rhythm you can sustain within your weekly capacity.",
+            "Boundaries: list excluded subjects, private details and requests that require a fresh decision from you.",
+            "Profile alignment: check that your name, images and short description communicate this same offer; note the next change to review.",
           ],
         },
         {

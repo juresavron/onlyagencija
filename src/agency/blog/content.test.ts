@@ -9,7 +9,9 @@ import {
   blogDocumentSchema,
   emptyBlogDocument,
   publishProblem,
+  SOURCE_GUIDE_COUNT,
 } from "./contracts";
+import { GUIDE_IDS } from "../editorial/types";
 const id = "11111111-1111-4111-8111-111111111111";
 const actor = "22222222-2222-4222-8222-222222222222";
 const timestamp = "2026-12-06T10:00:00.000Z";
@@ -87,6 +89,13 @@ function store(initial = fixture()) {
   };
 }
 describe("agency blog editor boundary", () => {
+  it("supports relationships to all ten current guides and counts all eighty native source guides", () => {
+    expect(SOURCE_GUIDE_COUNT).toBe(80);
+    expect(
+      blogDocumentSchema.parse({ ...document(), relatedGuides: [...GUIDE_IDS] })
+        .relatedGuides,
+    ).toEqual([...GUIDE_IDS]);
+  });
   it("leaves existing application and session routes to the parent admin handler", async () => {
     const context = store();
     for (const path of [

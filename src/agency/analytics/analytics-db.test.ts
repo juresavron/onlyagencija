@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { analyticsData } from "./contracts";
+import { GUIDE_IDS } from "../editorial/types";
 
 const migration = readFileSync(
   new URL(
@@ -11,6 +12,13 @@ const migration = readFileSync(
   "utf8",
 );
 const db = new PGlite();
+const expandedGuidesMigration = readFileSync(
+  new URL(
+    "../../../supabase/migrations/20261206173649_onlyagencija_analytics_expanded_guides.sql",
+    import.meta.url,
+  ),
+  "utf8",
+);
 async function asRole<T>(
   role: string,
   sql: string,
@@ -53,6 +61,7 @@ beforeAll(async () => {
     alter table public.onlyagencija_applications enable row level security;
     grant select on public.onlyagencija_applications to service_role;`);
   await db.exec(migration);
+  await db.exec(expandedGuidesMigration);
 }, 20_000);
 beforeEach(async () => {
   await db.exec(
@@ -64,6 +73,67 @@ afterAll(async () => {
 });
 
 describe("private daily analytics migration", () => {
+  it("counts every registered guide and still denies arbitrary guide keys", async () => {
+    for (const id of GUIDE_IDS) await record("spain", "spain", `guide:${id}`);
+    const data = await summary();
+    expect(data.pageViews).toBe(10);
+    expect(new Set(data.pages.map((row) => row.page))).toEqual(
+      new Set(GUIDE_IDS.map((id) => `guide:${id}`)),
+    );
+    await expect(
+      record("spain", "spain", "guide:unregistered-page"),
+    ).rejects.toThrow(/constraint/);
+  });
+  it("upgrades the five-guide database without changing existing counters or access controls", async () => {
+    const existing = new PGlite();
+    try {
+      await existing.exec(`create role anon;create role authenticated;create role service_role bypassrls;
+        create table public.onlyagencija_applications(created_at timestamptz,market text);`);
+      await existing.exec(migration);
+      await existing.exec(
+        "select public.onlyagencija_record_pageview('global','global','guide:fees','direct')",
+      );
+      await expect(
+        existing.exec(
+          "select public.onlyagencija_record_pageview('global','global','guide:content-pricing','direct')",
+        ),
+      ).rejects.toThrow(/constraint/);
+      await existing.exec(expandedGuidesMigration);
+      await existing.exec(
+        "select public.onlyagencija_record_pageview('global','global','guide:content-pricing','direct')",
+      );
+      await existing.exec(expandedGuidesMigration);
+      expect(
+        (
+          await existing.query(
+            "select page,views::int from public.onlyagencija_analytics_daily order by page",
+          )
+        ).rows,
+      ).toEqual([
+        { page: "guide:content-pricing", views: 1 },
+        { page: "guide:fees", views: 1 },
+      ]);
+      expect(
+        (
+          await existing.query(
+            "select relrowsecurity from pg_class where oid='public.onlyagencija_analytics_daily'::regclass",
+          )
+        ).rows[0],
+      ).toEqual({ relrowsecurity: true });
+      for (const role of ["anon", "authenticated"]) {
+        expect(
+          (
+            await existing.query<{ permitted: boolean }>(
+              "select has_function_privilege($1,'public.onlyagencija_record_pageview(text,text,text,text)','execute') as permitted",
+              [role],
+            )
+          ).rows[0].permitted,
+        ).toBe(false);
+      }
+    } finally {
+      await existing.close();
+    }
+  }, 20_000);
   it("counts only registered published articles in the exact market, after CMS exists", async () => {
     // Analytics migration intentionally precedes the CMS migration. Non-blog
     // counters work already; blog keys fail closed without that dependency.

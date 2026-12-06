@@ -139,7 +139,7 @@ export function ApplicationPhotoPreviews({
             onRemove(index);
             requestAnimationFrame(() => {
               const previews = document.querySelectorAll<HTMLButtonElement>(
-                "[data-photo-inspect]",
+                "[data-photo-inspect]:not(:disabled)",
               );
               const target =
                 previews[Math.min(index, previews.length - 1)] ??
@@ -197,7 +197,7 @@ export default function ApplicationPhotos({
         id="application-photos-label"
         htmlFor="application-photos"
       >
-        {t("photoLabel")} <span className="caption">{t("optional")}</span>
+        {t("photoLabel")} <span aria-hidden="true">*</span>
       </label>
       <p className="field-help" id="application-photos-help">
         {t("photoHelp")}
@@ -221,6 +221,7 @@ export default function ApplicationPhotos({
             name="photos"
             type="file"
             multiple
+            aria-required="true"
             accept={APPLICATION_PHOTO_TYPES.join(",")}
             disabled={disabled}
             aria-labelledby="application-photos-label application-photos-action"

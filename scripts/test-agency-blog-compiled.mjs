@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { GUIDE_IDS } from "../src/agency/editorial/types.ts";
 import { Miniflare, Log, LogLevel } from "miniflare";
 
 // Every upstream response is an isolated fixture. No env files, native
@@ -324,6 +325,20 @@ try {
       assert.equal(response.status, 200);
       assert.equal(canonical(html), origin + "/insights");
       assert.ok(visible(html).includes(normalize(document.title)));
+      const { default: catalog } = await import(
+        pathToFileURL(
+          resolve(
+            root,
+            `src/agency/editorial/packs/${market === "global" ? "united-kingdom" : market}.ts`,
+          ),
+        ).href
+      );
+      assert.equal(catalog.guides.length, GUIDE_IDS.length);
+      for (const guide of catalog.guides)
+        assert.ok(
+          visible(html).includes(normalize(guide.title)),
+          `${market}: blog index bridges every source guide`,
+        );
       noSecrets(html);
       const api = await dispatch(
           `${origin}/api/agency-blog?market=${market}&slug=${document.slug}`,

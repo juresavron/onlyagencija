@@ -29,12 +29,16 @@ export default {
   formLabel: "Zgłoszenie twórcy",
   progressLabel: "Postęp zgłoszenia",
   stepApplication: "Twoje zgłoszenie",
+  stepPhotos: "Zdjęcia",
   stepReview: "Sprawdź i wyślij",
+  photoStepTitle: "Dodaj zdjęcia",
+  photoStepDescription:
+    "Dodaj co najmniej jedno zdjęcie portfolio do prywatnej oceny zgłoszenia. Możesz przesłać maksymalnie trzy.",
   detailsHelp:
-    "Imię lub nazwa twórcy, adres e-mail i rynek są wymagane. Wszystkie dane w sekcji Dane opcjonalne podajesz dobrowolnie.",
+    "Imię, email i kraj są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
   detailsHelpKnownMarket:
-    "Imię lub nazwa twórcy oraz adres e-mail są wymagane. Wszystkie dane w sekcji Dane opcjonalne podajesz dobrowolnie.",
-  reviewHelp: "Przed wysłaniem sprawdź dane i opcjonalne załączniki.",
+    "Imię i email są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
+  reviewHelp: "Przed wysłaniem sprawdź dane i zdjęcia.",
   nameLabel: "Imię lub nazwa twórcy",
   emailLabel: "Adres e-mail",
   emailHelp: "Do ewentualnego kontaktu w sprawie zgłoszenia.",
@@ -44,7 +48,7 @@ export default {
     "Wybierz kraj, którego dotyczy zgłoszenie. Lista obejmuje nasze obecne rynki.",
   optional: "(opcjonalnie)",
   optionalTitle: "Dane opcjonalne",
-  optionalSummary: "Twoje cele, link do profilu lub zdjęcia portfolio",
+  optionalSummary: "Twoje cele lub link do profilu",
   messageLabel: "W czym potrzebujesz pomocy?",
   messagePlaceholder:
     "Na przykład: plan treści dopasowany do mojego czasu lub pomoc w organizacji codziennej pracy nad kontem.",
@@ -78,7 +82,7 @@ export default {
     "Prywatne zdjęcia: {count}. Wybierz podgląd, aby obejrzeć zdjęcie.",
   noPhotos: "Nie dodano zdjęć portfolio.",
   privacySummary:
-    "Twoje dane i opcjonalne zdjęcia służą do wewnętrznej oceny zgłoszenia. Nie są publikowane w katalogu.",
+    "Twoje dane i zdjęcia służą do wewnętrznej oceny zgłoszenia. Nie są publikowane w katalogu.",
   privacyInlineTitle: "Jak wykorzystujemy zgłoszenie",
   privacyInlineUse:
     "Onlytop Agency wykorzystuje przesłane informacje, aby poznać twoje cele i ocenić dopasowanie usług. Do ewentualnego kontaktu używa podanych przez ciebie danych kontaktowych.",
@@ -88,8 +92,11 @@ export default {
     "Wysłanie zgłoszenia nie tworzy publicznego profilu ani nie rozpoczyna umowy.",
   privacyFullLink: "Pełna informacja o prywatności zgłoszeń (nowa karta)",
   consentLabel:
-    "Zgadzam się na rozpatrzenie mojego zgłoszenia i wybranych przeze mnie zdjęć przez Onlytop Agency zgodnie z informacją o prywatności zgłoszeń.",
+    "Zgadzam się na ocenę mojego zgłoszenia i przesłanych zdjęć przez Onlytop Agency zgodnie z informacją o prywatności zgłoszeń.",
   reviewButton: "Sprawdź zgłoszenie",
+  continueToPhotos: "Przejdź do zdjęć",
+  continueToReview: "Przejdź do sprawdzenia",
+  editPhotos: "Edytuj zdjęcia",
   returnReview: "Wróć do podsumowania",
   sendButton: "Wyślij zgłoszenie",
   editApplication: "Edytuj zgłoszenie",
@@ -136,7 +143,7 @@ export default {
     "Rozpoczęcie nowego zgłoszenia usuwa zapisany szkic. Pliki zdjęć nigdy nie są częścią przywracanego szkicu.",
   lostPhotosTitle: "Zdjęcia trzeba wybrać ponownie.",
   lostPhotosHelp:
-    "Pliki zdjęć nie są zapisywane w szkicach. Możesz też kontynuować bez nich.",
+    "Zdjęcia nie są zapisywane w szkicach. Przed kontynuowaniem ponownie wybierz co najmniej jedno zdjęcie.",
   leavePhotosConfirm:
     "Opuścić stronę bez wybranych zdjęć? Szkic tekstowy pozostanie w tej karcie, ale zdjęcia trzeba będzie wybrać ponownie.",
   noJavaScript:
@@ -166,14 +173,14 @@ export default {
   receiptNew: "Rozpocznij nowe zgłoszenie",
   photoLabel: "Zdjęcia portfolio",
   photoHelp:
-    "Jeśli chcesz, pokaż przykłady swojej pracy. Zdjęcia służą do wewnętrznej oceny i nie są publikowane w katalogu.",
+    "Zdjęcia służą do prywatnej oceny zgłoszenia i nie są publikowane w katalogu.",
   photoLimits:
-    "Maksymalnie 3 zdjęcia JPG, PNG lub WebP, po 5 MiB każde. Nie dodawaj dokumentów tożsamości ani wrażliwych zdjęć.",
+    "Od 1 do 3 zdjęć JPG, PNG lub WebP, do 5 MiB każde. Nie przesyłaj zdjęć o charakterze seksualnym ani dokumentów tożsamości.",
   photoChoose: "Wybierz zdjęcia",
   photoAdd: "Dodaj zdjęcia",
   photoCount: "Wybrane zdjęcia: {count} z {max}",
   photoMemory:
-    "Pliki zdjęć nie są zapisywane w szkicu. Po opuszczeniu lub odświeżeniu strony wybierz je ponownie albo kontynuuj bez zdjęć.",
+    "Zdjęcia nie są zapisywane w szkicu. Wybierz je ponownie po opuszczeniu lub przeładowaniu strony.",
   photoInspect: "Obejrzyj {name}, zdjęcie {index}",
   photoAlt: "Wybrane zdjęcie portfolio {index}",
   photoFullAlt: "Wybrane zdjęcie portfolio {index} w pełnym rozmiarze",
@@ -195,6 +202,7 @@ export default {
   errorProfileProtocol: "Użyj linku do profilu z http:// lub https://.",
   errorMessage: "Wiadomość musi mieć mniej niż 2000 znaków.",
   errorConsent: "Wysłanie zgłoszenia wymaga zgody.",
+  errorPhotoRequired: "Wybierz co najmniej jedno zdjęcie portfolio.",
   errorPhotoCount:
     "Wybierz łącznie maksymalnie 3 zdjęcia. Usuń wybrane zdjęcie, zanim dodasz kolejne.",
   errorPhotoType:
@@ -202,7 +210,7 @@ export default {
   errorPhotoEmpty: "„{name}” jest pustym plikiem. Wybierz inne zdjęcie.",
   errorPhotoSize: "„{name}” przekracza 5 MiB. Wybierz mniejsze zdjęcie.",
   errorPhotoInvalid:
-    "Sprawdź zdjęcia. Wybierz maksymalnie 3 prawidłowe pliki JPG, PNG lub WebP, po 5 MiB każde.",
+    "Sprawdź zdjęcia. Wybierz od 1 do 3 prawidłowych plików JPG, PNG lub WebP, do 5 MiB każdy.",
   errorField: "Sprawdź tę informację i spróbuj ponownie.",
   breadcrumbAria: "Ścieżka nawigacji",
   home: "Strona główna",
@@ -216,7 +224,7 @@ export default {
     "Zamknij tę kartę, aby wrócić do karty, z której otwarto tę informację. Otwarcie tutaj kolejnego zgłoszenia rozpocznie pracę w osobnej karcie, bez szkicu i wybranych zdjęć z pierwotnej karty.",
   privacyShareTitle: "Co decydujesz się udostępnić",
   privacyShare:
-    "Zgłoszenie wymaga imienia lub nazwy, adresu e-mail i rynku. Cele, link do profilu społecznościowego lub subskrypcyjnego oraz zdjęcia portfolio są opcjonalne. Zapisane zgłoszenie zawiera również zgodę, czas wysłania i numer referencyjny.",
+    "Zgłoszenie wymaga imienia, adresu email, kraju i co najmniej jednego zdjęcia portfolio. Cele i link do profilu społecznościowego lub subskrypcyjnego są opcjonalne. Zapisane zgłoszenie zawiera również zgodę, czas wysłania i numer referencyjny.",
   privacyAvoid:
     "Nie wysyłaj haseł, dokumentów tożsamości ani danych płatniczych. Dołączaj tylko zdjęcia, które masz prawo udostępnić i które chcesz przekazać do oceny zgłoszenia.",
   privacyUseTitle: "Ocena zgłoszenia i ewentualny kontakt",
@@ -252,7 +260,7 @@ export default {
     "Oznaczone przykłady poglądowe pokazują możliwą strukturę pracy; nie są projektami klientów ani dowodem wyników. Fotografie mają charakter ilustracyjny; nie oznaczają, że przedstawione osoby są klientami lub pracownikami agencji albo ją polecają. Nie gwarantujemy określonych przychodów ani wielkości odbiorców.",
   termsInformationTitle: "Informacje w twoim zgłoszeniu",
   termsInformation:
-    "Informacja o prywatności zgłoszeń opisuje wykorzystanie przesłanych danych, opcjonalnych zdjęć i szkiców w przeglądarce. Operatorem jest Onlytop Agency. Monitorowany kontakt w sprawach prywatności, zasady przechowywania danych, sposób składania wniosków o usunięcie i ostateczne publiczne warunki nadal są wymagane przed otwarciem publicznych zgłoszeń.",
+    "Informacja o prywatności zgłoszeń opisuje wykorzystanie przesłanych danych, zdjęć portfolio i szkiców w przeglądarce. Operatorem jest Onlytop Agency. Monitorowany kontakt w sprawach prywatności, zasady przechowywania danych, sposób składania wniosków o usunięcie i ostateczne publiczne warunki nadal są wymagane przed otwarciem publicznych zgłoszeń.",
   termsCloseTab:
     "Te warunki otwarto w nowej karcie? Zamknij ją, aby wrócić do wcześniej czytanej strony.",
 } satisfies ApplicationMessages;

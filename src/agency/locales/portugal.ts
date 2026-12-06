@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "OnlyFans · Portugal",
     title: "Agência para criadores de OnlyFans em Portugal",
-    lead: "Ajudamos-te a planear a marca, os conteúdos e a experiência dos subscritores. Acordamos as prioridades e quem assume cada tarefa.",
+    lead: "Um rumo claro para as tuas ideias, os conteúdos e o trabalho do dia a dia. Fazemos o plano contigo, a pensar nos teus subscritores e nos limites que defines.",
     note: "O apoio apresentado é de planeamento. Produção, edição, publicação e gestão de mensagens só fazem parte do serviço quando forem expressamente acordadas.",
   },
   services: {
@@ -111,7 +111,7 @@ export default {
     steps: [
       {
         title: "Conta-nos o que procuras",
-        text: "Envia uma candidatura com os teus objetivos. O perfil e as fotografias de portefólio são opcionais.",
+        text: "Envia os teus dados e objetivos e junta entre 1 e 3 fotografias privadas em JPEG, PNG ou WebP, até 5 MiB por ficheiro. O link para o perfil é opcional.",
       },
       {
         title: "Clarifica o trabalho",
@@ -148,7 +148,7 @@ export default {
       },
       {
         q: "Tenho de enviar fotografias?",
-        a: "Não. O perfil e as fotografias de portefólio são opcionais na candidatura. Os materiais necessários para um eventual trabalho são definidos na proposta.",
+        a: "Sim. A candidatura exige entre 1 e 3 fotografias privadas em JPEG, PNG ou WebP, até 5 MiB por ficheiro. O link para o perfil é opcional. Podes rever os dados e as fotografias antes de enviar.",
       },
       {
         topic: "applications",

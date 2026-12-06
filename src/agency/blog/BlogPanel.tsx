@@ -8,6 +8,7 @@ import { globalEditorialHref } from "../editorial/global-paths";
 import type { AgencyEditorial } from "../editorial/types";
 import {
   BLOG_MARKETS,
+  SOURCE_GUIDE_COUNT,
   blogMarketSchema,
   emptyBlogDocument,
   publishProblem,
@@ -685,8 +686,8 @@ export default function BlogPanel({
       )}
       <details className="card-base agency-blog-source-library">
         <summary>
-          Existing guide library · 40 native guides and the shared English
-          collection
+          Existing guide library · {SOURCE_GUIDE_COUNT} native guides and the
+          shared English collection
         </summary>
         <p className="copy">
           These established guides keep their current URLs and are maintained in

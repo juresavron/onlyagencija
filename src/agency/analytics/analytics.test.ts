@@ -7,6 +7,12 @@ import {
   analyticsSourceFor,
   trackingAllowed,
 } from "./public";
+import { GUIDE_IDS } from "../editorial/types";
+import { agencyEditorialHref } from "../editorial/paths";
+import { globalEditorialHref } from "../editorial/global-paths";
+import { agencyMarkets } from "../markets";
+import { INDEXABLE_AGENCY_MARKETS } from "../seo-release";
+import { analyticsInput, analyticsPageLabel } from "./contracts";
 
 const origin = "https://onlytop-agency.worldfans.workers.dev";
 const configuration = {
@@ -34,6 +40,20 @@ const api = () =>
   vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 204 }));
 
 describe("anonymous page counters", () => {
+  it.each(GUIDE_IDS)(
+    "accepts registered %s guide counters without URLs or free text",
+    async (id) => {
+      const fetch = api();
+      const response = await handleAgencyEvent(
+        request({ page: `guide:${id}`, source: "direct" }),
+        { configuration, fetch },
+      );
+      expect(response.status).toBe(204);
+      expect(JSON.parse(fetch.mock.calls[0][1]!.body as string)).toMatchObject({
+        p_page: `guide:${id}`,
+      });
+    },
+  );
   it("sends only allowlisted dimensions to the pinned Onlyagency RPC", async () => {
     const fetch = api();
     expect(
@@ -182,6 +202,34 @@ describe("anonymous page counters", () => {
 });
 
 describe("privacy-preserving public instrumentation", () => {
+  it("maps and labels all ten guides across global and every released native site", () => {
+    expect(GUIDE_IDS).toHaveLength(10);
+    for (const id of GUIDE_IDS) {
+      const page = `guide:${id}`;
+      expect(analyticsInput.safeParse({ page, source: "direct" }).success).toBe(
+        true,
+      );
+      expect(analyticsPageLabel(page)).not.toBe("Public page");
+      expect(
+        analyticsPageFor(new URL(globalEditorialHref("article", id)!, origin)),
+      ).toBe(page);
+      for (const market of agencyMarkets.filter((item) =>
+        INDEXABLE_AGENCY_MARKETS.includes(item.id),
+      )) {
+        const path = agencyEditorialHref(market.id, "article", id)!;
+        expect(
+          agencyAnalyticsPayload(
+            new URL(path, `https://${market.directoryDomain}`),
+            "",
+          ),
+        ).toEqual({ page, source: "direct", market: market.id });
+      }
+    }
+    expect(
+      analyticsInput.safeParse({ page: "guide:unregistered", source: "direct" })
+        .success,
+    ).toBe(false);
+  });
   it("never admits private, demo, unknown, inherited or staged pages", () => {
     for (const path of [
       "/agency-admin",

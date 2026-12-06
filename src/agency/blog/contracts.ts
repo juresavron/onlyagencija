@@ -3,6 +3,7 @@ import { MARKET_IDS } from "../markets";
 import { GUIDE_IDS, EDITORIAL_SERVICE_IDS } from "../editorial/types";
 
 export const BLOG_MARKETS = ["global", ...MARKET_IDS] as const;
+export const SOURCE_GUIDE_COUNT = MARKET_IDS.length * GUIDE_IDS.length;
 export const blogMarketSchema = z.enum(BLOG_MARKETS);
 export const blogSlugSchema = z
   .string()
@@ -42,8 +43,10 @@ export const blogDocumentSchema = z
           .strict(),
       )
       .max(12),
-    relatedGuides: z.array(z.enum(GUIDE_IDS)).max(5),
-    relatedServices: z.array(z.enum(EDITORIAL_SERVICE_IDS)).max(4),
+    relatedGuides: z.array(z.enum(GUIDE_IDS)).max(GUIDE_IDS.length),
+    relatedServices: z
+      .array(z.enum(EDITORIAL_SERVICE_IDS))
+      .max(EDITORIAL_SERVICE_IDS.length),
     translationKey: z
       .string()
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)

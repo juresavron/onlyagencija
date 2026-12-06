@@ -14,19 +14,19 @@ The agency site needs no Supabase credentials and no `DEMO_FIXTURES` flag. That 
 
 ## Routes and ownership
 
-| Route                | Purpose                                                     |
-| -------------------- | ----------------------------------------------------------- |
+| Route                | Purpose                                                        |
+| -------------------- | -------------------------------------------------------------- |
 | `/`                  | Compact agency homepage, services, markets and application CTA |
-| `/services`          | Service overview                                            |
-| `/services/$service` | Four service detail pages                                   |
-| `/approach`          | Partnership and process                                     |
-| `/apply`             | Focused creator application                                 |
-| `/markets/$market`   | Agency offering for the selected country                    |
-| `/markets`           | Agency market selection hub                     |
-| `/directory`         | Creator directory country selection                         |
-| `/directory/$market` | Published creator profiles for the selected country         |
-| `/design-language`   | Live design guide; its form is a local demonstration        |
-| `/api/applications`  | Write-only creator application endpoint                     |
+| `/services`          | Service overview                                               |
+| `/services/$service` | Four service detail pages                                      |
+| `/approach`          | Partnership and process                                        |
+| `/apply`             | Focused creator application                                    |
+| `/markets/$market`   | Agency offering for the selected country                       |
+| `/markets`           | Agency market selection hub                                    |
+| `/directory`         | Creator directory country selection                            |
+| `/directory/$market` | Published creator profiles for the selected country            |
+| `/design-language`   | Live design guide; its form is a local demonstration           |
+| `/api/applications`  | Write-only creator application endpoint                        |
 
 The final shared country selection is **Argentina, Spain, Ukraine, Romania, Portugal, Poland, Greece, and the United Kingdom**. Their URL IDs are `argentina`, `spain`, `ukraine`, `romania`, `portugal`, `poland`, `greece`, and `united-kingdom`. Germany is excluded. `MARKET_IDS` in `src/agency/markets.ts` is the central list, imported by the application schema as `APPLICATION_MARKETS`; navigation and the form use the shared market definitions. The market tests check this contract. Unknown country IDs return a not-found response.
 
@@ -36,9 +36,9 @@ Country actions link to `/apply?market=<id>`; service actions also carry `servic
 
 ## Creator applications
 
-`InquiryForm.tsx` has two screens: Your application, then Review & send. Optional profile and photo fields live inside the first screen; review supports inspecting/removing photos and returning directly after edits. It sends JSON to **`POST /api/applications`** when no photos are selected, or multipart data with an `application` JSON part and repeated `photos` files. The form becomes interactive after hydration so an immediate click cannot trigger native submission or lose the selected service brief. Client and server share `applications.schema.ts`, including country and consent. The server acknowledges success only after the complete save.
+`InquiryForm.tsx` has three screens: Your application → Photos → Review & send. Goals and a profile link remain optional on the first screen. The separate Photos screen requires at least one portfolio photo; review supports inspecting/removing photos and returning directly after edits. Removing the last photo returns to the required Photos screen. All submissions use multipart **`POST /api/applications`** with an `application` JSON part and repeated `photos` files. Both client and server reject applications without a photo, including direct JSON requests. The form becomes interactive after hydration so an immediate click cannot trigger native submission or lose the selected service brief. Client and server share `applications.schema.ts`, including country and consent. The server acknowledges success only after the complete save.
 
-Optional portfolio photos are limited to three JPEG/PNG/WebP files, 5 MiB each, with a 16 MiB total multipart request limit. The server checks actual signatures/container structure and rejects dimensions above 12,000 pixels per side or 50 megapixels. These checks do not fully decode or scan image content. SVG, GIF, empty, unsupported and malformed files are rejected. The UI provides previews, removal and immediate selection errors.
+Portfolio photos require one to three JPEG/PNG/WebP files, 5 MiB each, with a 16 MiB total multipart request limit. The server checks actual signatures/container structure and rejects dimensions above 12,000 pixels per side or 50 megapixels. These checks do not fully decode or scan image content. SVG, GIF, empty, unsupported and malformed files are rejected. The UI provides previews, removal and immediate selection errors. Photos stay private and are never saved in browser drafts; restored photo/review steps resume at Photos so files can be selected again.
 
 Written drafts use same-tab `sessionStorage` with a two-hour expiry. One discoverable active draft preserves the current screen; changes of enquiry context offer a choice to keep the draft or start with the new context. Photos and consent are never stored there. A confirmed save clears the draft and keeps only a minimal two-hour receipt (reference, time, photo count). Clear draft requires explicit confirmation. Photos remain in page memory and must be selected again after leaving/reloading. Privacy roundtrips preserve allowlisted enquiry context without putting personal fields in the URL.
 

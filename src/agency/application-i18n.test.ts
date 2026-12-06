@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { agencyMarkets } from "./markets";
 import { applicationEn } from "./locales/application-en";
+import { REQUIRED_APPLICATION_PHOTO_MESSAGE } from "./application-photos";
 import {
   applicationMessages,
   formatApplicationMessage,
@@ -38,6 +39,31 @@ describe("complete native application journeys", () => {
   it("keeps the global English journey when there is no country context", () => {
     expect(applicationMessages()).toBe(applicationEn);
   });
+
+  it.each(agencyMarkets)(
+    "translates the required-photo contract in $locale",
+    (market) => {
+      const messages = applicationMessages(market.id);
+      const t: ApplicationTranslator = (key, values) =>
+        formatApplicationMessage(messages, key, values);
+      expect(applicationEn.errorPhotoRequired).toBe(
+        REQUIRED_APPLICATION_PHOTO_MESSAGE,
+      );
+      expect(
+        localizeApplicationError(
+          REQUIRED_APPLICATION_PHOTO_MESSAGE,
+          "photos",
+          t,
+        ),
+      ).toBe(messages.errorPhotoRequired);
+      expect(messages.errorPhotoRequired).not.toBe(messages.errorPhotoInvalid);
+      if (market.locale !== "en-GB") {
+        expect(messages.errorPhotoRequired).not.toBe(
+          REQUIRED_APPLICATION_PHOTO_MESSAGE,
+        );
+      }
+    },
+  );
 
   it("renders private-file feedback in the selected language without losing the filename", () => {
     const messages = applicationMessages("ukraine");

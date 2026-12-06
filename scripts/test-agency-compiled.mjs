@@ -10,7 +10,10 @@ import {
   agencyEditorialHref,
   agencyEditorialRoutes,
 } from "../src/agency/editorial/paths.ts";
-import { globalEditorialHref } from "../src/agency/editorial/global-paths.ts";
+import {
+  globalEditorialHref,
+  resolveGlobalGuidePath,
+} from "../src/agency/editorial/global-paths.ts";
 import { GUIDE_IDS } from "../src/agency/editorial/types.ts";
 import { applicationEn } from "../src/agency/locales/application-en.ts";
 import { PUBLIC_APPLICATIONS_OPEN } from "../src/agency/application-release.ts";
@@ -533,10 +536,14 @@ function checkMarketFootprint(html, market) {
 
 async function checkGlobalGuidePage(catalog, page) {
   const path = globalEditorialHref(page.kind, page.id);
-  assert.equal(
-    path,
-    page.kind === "blog" ? "/guides" : `/guides/${page.id}`,
+  assert.ok(
+    path?.startsWith("/guides"),
     "Global guide URLs must retain their neutral route contract",
+  );
+  assert.deepEqual(
+    resolveGlobalGuidePath(path),
+    page,
+    "Public slugs resolve to the original guide identity",
   );
   const content =
     page.kind === "blog"
@@ -830,7 +837,7 @@ try {
         agencyEditorialHref(market.id, page.kind, page.id),
       ),
     ];
-    assert.equal(new Set(expectedPaths).size, 13);
+    assert.equal(new Set(expectedPaths).size, 18);
     assert.deepEqual(
       locations,
       active ? expectedPaths.map((path) => origin + path) : [],
@@ -870,7 +877,7 @@ try {
     assert.equal(missing.status, 404);
     assert.ok(missing.headers.get("x-robots-tag")?.includes("noindex"));
     console.log(
-      `PASS ${market.id}: 12 compiled native source pages, 13 sitemap entries, page canonicals/entities, reciprocal alternates, release policy, crawlers and redirects.`,
+      `PASS ${market.id}: ${1 + routes.length} compiled native source pages, ${expectedPaths.length} sitemap entries, page canonicals/entities, reciprocal alternates, release policy, crawlers and redirects.`,
     );
   }
   // The UK has content but no country domain. Its central preview must stay
@@ -908,7 +915,7 @@ try {
     const globalPaths = [];
     for (const page of globalGuidePages)
       globalPaths.push(await checkGlobalGuidePage(ukCatalog, page));
-    assert.equal(globalPaths.length, 6);
+    assert.equal(globalPaths.length, GUIDE_IDS.length + 1);
     const application = await dispatch(`${centralOrigin}/apply`);
     assert.equal(application.status, 200);
     const applicationHtml = await application.text();
@@ -1000,7 +1007,7 @@ try {
       }
     }
     console.log(
-      `PASS global: all 6 compiled English guide pages, neutral links/status context, self-canonicals/noindex, no country hreflang, and ${isolationChecks} country-host isolation checks.`,
+      `PASS global: all ${globalPaths.length} compiled English guide pages, neutral links/status context, self-canonicals/noindex, no country hreflang, and ${isolationChecks} country-host isolation checks.`,
     );
 
     const adminPage = await dispatch(`${centralOrigin}/agency-admin`);
@@ -1075,7 +1082,7 @@ try {
   console.log(
     probe
       ? "Compiled HTTPS harness probe completed."
-      : "All 84 compiled country agency pages and 6 neutral global guide pages passed without external network access.",
+      : `All ${countries.reduce((total, market) => total + 1 + agencyEditorialRoutes(market.id).length, 0)} compiled country agency pages and ${GUIDE_IDS.length + 1} neutral global guide pages passed without external network access.`,
   );
 } finally {
   await mf.dispose();

@@ -242,7 +242,11 @@ describe("dynamic published country sitemaps", () => {
     );
     const xml = await response.text();
     expect(response.status).toBe(200);
-    expect(locations(xml)).toHaveLength(13);
+    expect(locations(xml)).toEqual(
+      agencyCountryPaths("spain").map(
+        (path) => `https://onlytopspain.eu${path}`,
+      ),
+    );
     expect(xml).not.toContain("<lastmod>");
   });
 

@@ -12,15 +12,12 @@ export type CreatorCollageText = {
 };
 
 const gallery = [
-  { file: "portrait-sunlight.webp", width: 1200, height: 800 },
+  { file: "course-poolside.jpg", width: 564, height: 834 },
   { file: "creator-studio.webp", width: 1200, height: 864 },
-  { file: "portrait-color.webp", width: 800, height: 800 },
-  { file: "portrait-blue.webp", width: 800, height: 1141 },
-  { file: "editorial-fashion.jpg", width: 1400, height: 2097 },
-  { file: "portrait-sunlight.webp", width: 1200, height: 800 },
+  { file: "course-creator-room.jpg", width: 1480, height: 1514 },
 ] as const;
 
-/** Decorative creative direction, with a visible stock-image disclosure. */
+/** Decorative creative direction, with a visible illustrative-photo disclosure. */
 export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
   return (
     <figure className="creator-collage" aria-label={text.label}>
@@ -47,10 +44,10 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
         </div>
         <div className="creator-collage-photo creator-collage-photo-three">
           <img
-            {...collagePhotoSources("portrait-blue.webp", "frame")}
+            {...collagePhotoSources("course-creator-room.jpg", "frame")}
             alt=""
-            width="800"
-            height="1141"
+            width="1480"
+            height="1514"
             fetchPriority="low"
             decoding="async"
           />
@@ -67,10 +64,10 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
           </div>
           <div className="creator-collage-cover">
             <img
-              {...collagePhotoSources("editorial-fashion.jpg", "main")}
+              {...collagePhotoSources("course-poolside.jpg", "main")}
               alt=""
-              width="1400"
-              height="2097"
+              width="564"
+              height="834"
               fetchPriority="high"
               decoding="async"
             />
@@ -101,11 +98,11 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
           </span>
           <span className="creator-collage-credit-links">
             <a
-              href="https://unsplash.com/photos/a-woman-in-a-black-dress-posing-for-a-picture-aHJ0hciTzG4"
+              href="/agency/photos/COURSE_ASSETS.html"
               target="_blank"
               rel="noreferrer"
             >
-              Simone Perrone
+              Onlytop Agency
             </a>
             <span aria-hidden="true">/</span>
             <a

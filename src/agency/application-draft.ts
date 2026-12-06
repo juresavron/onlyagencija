@@ -15,11 +15,13 @@ export type ApplicationDraftFields = {
   message: string;
 };
 
+export type ApplicationDraftStep = 0 | 1 | 2;
+
 type Draft = {
   context: string;
   savedAt: number;
   values: ApplicationDraftFields;
-  step?: 0 | 1;
+  step?: ApplicationDraftStep;
   hadPhotos?: boolean;
 };
 type DraftStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -27,9 +29,13 @@ type DraftStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 export type ActiveApplicationDraft = {
   context: string;
   values: ApplicationDraftFields;
-  step: 0 | 1;
+  step: ApplicationDraftStep;
   hadPhotos: boolean;
 };
+
+function storedStep(value: unknown): ApplicationDraftStep {
+  return value === 1 || value === 2 ? value : 0;
+}
 
 /** A reload-safe acknowledgement contains no contact details or photo data. */
 export type ApplicationReceipt = {
@@ -93,7 +99,7 @@ function readDrafts(storage: DraftStorage, now: number): Draft[] {
       context: draft.context,
       savedAt: draft.savedAt,
       values: draftFields(draft.values),
-      step: draft.step === 1 ? (1 as const) : (0 as const),
+      step: storedStep(draft.step),
       hadPhotos: draft.hadPhotos === true,
     }))
     .sort((first, second) => first.savedAt - second.savedAt)
@@ -232,7 +238,9 @@ export function readActiveApplicationDraft(
       ? {
           context: draft.context,
           values: draftFields(draft.values),
-          step: draft.step === 1 ? 1 : 0,
+          // Attachments are memory-only. Both the old review step (1) and the
+          // current review step (2) must resume at Photos before reviewing.
+          step: draft.step === 1 || draft.step === 2 ? 1 : 0,
           hadPhotos: draft.hadPhotos === true,
         }
       : null;
@@ -253,7 +261,7 @@ export function saveActiveApplicationDraft(
       context,
       savedAt: now,
       values: draftFields(values),
-      step: metadata.step === 1 ? 1 : 0,
+      step: storedStep(metadata.step),
       hadPhotos: metadata.hadPhotos === true,
     });
     storage.setItem(APPLICATION_DRAFT_KEY, JSON.stringify([draft]));

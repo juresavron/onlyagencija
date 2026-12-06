@@ -92,6 +92,21 @@ export const STATUS_LABELS: Record<AdminApplicationStatus, string> = {
   contacted: "Contacted",
   closed: "Closed",
 };
+
+/** Availability follows the public release flag, never an old UI snapshot. */
+export function adminIntakeCopy(open: boolean) {
+  return open
+    ? {
+        label: "Applications open",
+        empty:
+          "Applications are open. New submissions will appear here for private review. Use Refresh to check for applications.",
+      }
+    : {
+        label: "Applications closed",
+        empty:
+          "Applications are currently closed. Existing submissions remain available for private review.",
+      };
+}
 export function adminDate(value: string) {
   const date = new Date(value);
   return Number.isNaN(date.getTime())

@@ -6,7 +6,7 @@ The user asked for Onlyworld's design and analytics, then clarified that the pri
 
 ## Publishing
 
-The existing five practical guides in each of the eight market packs remain source-managed, with their original URLs and language. The blog workspace links this inventory and manages new structured articles independently. Country sites use `/insights` and `/insights/<slug>`; central preview contexts use `/markets/<market>/insights`, with a neutral English `/insights`.
+The existing ten practical guides in each of the eight market packs remain source-managed, with their original URLs and language. The blog workspace links this inventory and manages new structured articles independently. Country sites use `/insights` and `/insights/<slug>`; central preview contexts use `/markets/<market>/insights`, with a neutral English `/insights`.
 
 Drafts contain a title, search description, introduction, sections and links to the existing guides/services. Content is plaintext and rendered with escaped React nodes. Draft saving does not publish. Private preview uses the same article body renderer. Publish and unpublish are explicit actions; draft changes stay separate from the public snapshot. Revision comparisons prevent stale edits from replacing newer work. The first publication date is stable; public modification dates reflect real publication changes, never an ordinary draft save.
 
@@ -32,6 +32,6 @@ Application metrics are labelled as **currently retained applications** within t
 
 ## Release and validation
 
-Deploy only to the dedicated `onlytop-agency` Worker using the separate native agency configuration, existing server-only binding and hourly schedule. Apply only the two reviewed new migrations; do not rerun the previous audit or application-retention migrations. Keep the Onlyworld/fans-network project and its live data separate.
+Deploy only to the dedicated `onlytop-agency` Worker using the separate native agency configuration, existing server-only binding and hourly schedule. Apply only the reviewed new blog/analytics migrations (including the additive guide-dimension expansion); do not rerun the previous audit or application-retention migrations. Keep the Onlyworld/fans-network project and its live data separate.
 
 Verification covers Auth before private dispatch, source/private route isolation, published-only reads, revision conflicts, trigger/RLS privileges, country/translation metadata, draft denial, sitemap changes and outage handling, aggregate-only collection and article validation. Browser checks use an isolated local compiled preview with synthetic data and no production requests. After deployment, verify real native pages, published article metadata and sitemaps, private admin denial, aggregate data access and each real publication receipt. Credentials never belong in verification artifacts.

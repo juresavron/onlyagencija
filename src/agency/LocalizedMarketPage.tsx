@@ -115,9 +115,9 @@ export default function LocalizedMarketPage({
     : visual.applicationStatusLabel;
   const hero = global
     ? {
-        eyebrow: "OnlyFans & creator management",
+        eyebrow: "Your talent. Our full focus.",
         title: "OnlyFans management for creators",
-        lead: "Support with content strategy, publishing plans and subscriber communication. We agree the work together, and you keep control of your accounts.",
+        lead: "A clearer plan for your content, audience and everyday work. We set the direction together. You keep control.",
         note: "You keep control of your content and accounts.",
       }
     : content.hero;
@@ -157,7 +157,27 @@ export default function LocalizedMarketPage({
           <div className="visual-container visual-hero-grid">
             <div className="visual-hero-copy">
               <p className="eyebrow visual-kicker">{hero.eyebrow}</p>
-              <h1 id="localized-market-title">{hero.title}</h1>
+              <h1 id="localized-market-title">
+                {global ? (
+                  <>
+                    <span className="visual-hero-line">OnlyFans</span>{" "}
+                    <span className="visual-hero-line">management</span>{" "}
+                    <span className="visual-hero-line visual-hero-emphasis">
+                      for creators
+                    </span>
+                  </>
+                ) : (
+                  hero.title.split(/(OnlyFans)/).map((part, index) =>
+                    part === "OnlyFans" ? (
+                      <span className="visual-hero-emphasis" key={index}>
+                        {part}
+                      </span>
+                    ) : (
+                      part
+                    ),
+                  )
+                )}
+              </h1>
               <p className="lead">{hero.lead}</p>
               <div className="visual-actions">
                 <a

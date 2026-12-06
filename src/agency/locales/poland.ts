@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "Onlytop Agency · Polska",
     title: "Agencja dla twórców OnlyFans w Polsce",
-    lead: "Pomagamy zaplanować markę, treści i kontakt z subskrybentami. Wspólnie ustalamy priorytety i podział zadań.",
+    lead: "Zamieńmy twoje pomysły w jasny plan treści, kontaktu z subskrybentami i codziennej pracy. Układamy go razem z tobą, a ostatnie słowo należy do ciebie.",
     note: "Zgłoszenie pozwala przedstawić potrzeby do rozpatrzenia. Nie oznacza przyjęcia do współpracy ani obietnicy zarobków.",
   },
   services: {
@@ -107,7 +107,7 @@ export default {
     steps: [
       {
         title: "Opisz swoją sytuację",
-        text: "Podaj cele i obszary, w których potrzebujesz wsparcia. Link do profilu i zdjęcia portfolio są opcjonalne. Nie przesyłaj haseł ani dokumentów tożsamości.",
+        text: "Podaj cele i obszary, w których potrzebujesz wsparcia. Dołącz od 1 do 3 prywatnych zdjęć w formacie JPEG, PNG lub WebP, do 5 MiB każde. Link do profilu jest opcjonalny. Nie przesyłaj haseł ani dokumentów tożsamości.",
       },
       {
         title: "Omów potrzeby i granice",

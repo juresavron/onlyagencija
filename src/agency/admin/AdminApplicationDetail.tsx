@@ -125,6 +125,8 @@ export default function AdminApplicationDetailView({
             <dd>{getMarket(application.market)?.label ?? "Unknown market"}</dd>
             <dt>Received</dt>
             <dd>{adminDate(application.createdAt)}</dd>
+            <dt>Reference</dt>
+            <dd className="agency-admin-reference">{application.reference}</dd>
             <dt>Profile</dt>
             <dd>
               {profile ? (
@@ -144,17 +146,6 @@ export default function AdminApplicationDetailView({
               )}
             </dd>
           </dl>
-        </section>
-        <section
-          className="card-base agency-admin-section"
-          aria-labelledby="admin-goals-title"
-        >
-          <h2 className="h3" id="admin-goals-title">
-            Goals and support requested
-          </h2>
-          <p className="copy agency-admin-message">
-            {application.message || "No optional note was provided."}
-          </p>
         </section>
         <section
           className="card-base agency-admin-section"
@@ -188,6 +179,17 @@ export default function AdminApplicationDetailView({
           ) : (
             <p className="copy">No portfolio photos were attached.</p>
           )}
+        </section>
+        <section
+          className="card-base agency-admin-section"
+          aria-labelledby="admin-goals-title"
+        >
+          <h2 className="h3" id="admin-goals-title">
+            Goals and support requested
+          </h2>
+          <p className="copy agency-admin-message">
+            {application.message || "No optional note was provided."}
+          </p>
         </section>
       </div>
       <aside
