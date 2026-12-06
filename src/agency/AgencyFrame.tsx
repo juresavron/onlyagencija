@@ -15,6 +15,7 @@ import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import { visualHomepageCopy } from "./visual/copy";
 import { getRecruitmentCopy } from "./visual/recruitment-copy";
 import { globalEditorialHref } from "./editorial/global-paths";
+import { blogHref, resolveBlogPath } from "./blog/paths";
 import {
   agencyEditorialHref,
   editorialPaths,
@@ -29,7 +30,18 @@ const navigation = [
   { href: "/approach", label: "How we work" },
   { href: "/markets", label: "Markets" },
   { href: globalEditorialHref("blog")!, label: "Guides" },
+  { href: "/insights", label: "Blog" },
 ];
+const blogLabels: Record<string, string> = {
+  argentina: "Blog",
+  spain: "Blog",
+  ukraine: "Блог",
+  romania: "Blog",
+  portugal: "Blog",
+  poland: "Blog",
+  greece: "Άρθρα",
+  "united-kingdom": "Blog",
+};
 
 type AgencyVariant = "marketing" | "application";
 
@@ -81,6 +93,10 @@ function shellLinks(locale?: AgencyLocaleContent) {
               countryHost,
             )!,
             label: editorialPaths[locale.marketId].blogLabel,
+          },
+          {
+            href: blogHref(locale.marketId, undefined, countryHost)!,
+            label: blogLabels[locale.marketId],
           },
         ]
       : navigation,
@@ -152,26 +168,32 @@ export function AgencyHeader({
   const editorialRoute = locale
     ? resolveEditorialPath(locale.marketId, location.pathname)
     : undefined;
-  const activeHref = locale
-    ? editorialRoute
-      ? pageNavigation[
-          editorialRoute.kind === "blog" || editorialRoute.kind === "article"
-            ? 3
-            : 0
-        ].href
-      : location.hash
-        ? `${homeHref}#${location.hash.replace(/^#/, "")}`
-        : ""
-    : location.pathname.startsWith("/services")
-      ? "/services"
-      : location.pathname === "/approach"
-        ? "/approach"
-        : location.pathname.startsWith("/markets")
-          ? "/markets"
-          : location.pathname === "/guides" ||
-              location.pathname.startsWith("/guides/")
-            ? globalEditorialHref("blog")
-            : "";
+  const blogRoute = resolveBlogPath(
+    locale?.marketId ?? "global",
+    location.pathname,
+  );
+  const activeHref = blogRoute
+    ? pageNavigation.find((item) => item.href.includes("/insights"))?.href
+    : locale
+      ? editorialRoute
+        ? pageNavigation[
+            editorialRoute.kind === "blog" || editorialRoute.kind === "article"
+              ? 3
+              : 0
+          ].href
+        : location.hash
+          ? `${homeHref}#${location.hash.replace(/^#/, "")}`
+          : ""
+      : location.pathname.startsWith("/services")
+        ? "/services"
+        : location.pathname === "/approach"
+          ? "/approach"
+          : location.pathname.startsWith("/markets")
+            ? "/markets"
+            : location.pathname === "/guides" ||
+                location.pathname.startsWith("/guides/")
+              ? globalEditorialHref("blog")
+              : "";
 
   function closeWhenFocusLeaves(event: FocusEvent<HTMLElement>) {
     if (open && !event.currentTarget.contains(event.relatedTarget))

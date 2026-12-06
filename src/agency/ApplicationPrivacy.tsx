@@ -10,6 +10,7 @@ import { agencyEditorialHref, editorialPaths } from "./editorial/paths";
 import { globalEditorialHref } from "./editorial/global-paths";
 import { resolveCurrentAgencyHost } from "./host.functions";
 import { getPrivacyPolicyCopy } from "./locales/privacy-policy-copy";
+import { getAnalyticsPrivacyCopy } from "./analytics/privacy-copy";
 
 function applicationReturn(requested: string | null) {
   if (!requested) return null;
@@ -53,6 +54,7 @@ export default function ApplicationPrivacy() {
   let returnTo = applicationReturn(params.get("returnTo"));
   const marketId = agencyCatalog?.marketId;
   const policy = getPrivacyPolicyCopy(marketId);
+  const analyticsPrivacy = getAnalyticsPrivacyCopy(marketId);
   const withdrawalHref = marketId
     ? `/application/withdraw?market=${encodeURIComponent(marketId)}`
     : "/application/withdraw";
@@ -134,6 +136,12 @@ export default function ApplicationPrivacy() {
           </div>
         )}
         <div className="space-y-7">
+          <section aria-labelledby="privacy-analytics">
+            <h2 className="h3" id="privacy-analytics">
+              {analyticsPrivacy.title}
+            </h2>
+            <p className="copy mt-3">{analyticsPrivacy.text}</p>
+          </section>
           {PUBLIC_APPLICATIONS_OPEN && (
             <section aria-labelledby="privacy-operator">
               <h2 className="h3" id="privacy-operator">

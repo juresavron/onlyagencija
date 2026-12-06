@@ -1,0 +1,51 @@
+.agency-blog-body > section {
+  margin-block: 2rem;
+}
+.agency-blog-body p,
+.agency-blog-body ul {
+  margin-top: 1rem;
+}
+.agency-blog-body ul,
+.agency-blog-related ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.agency-blog-body li + li,
+.agency-blog-related li + li {
+  margin-top: 0.65rem;
+}
+.agency-blog-body,
+.agency-blog-cards,
+.agency-blog-related {
+  overflow-wrap: anywhere;
+}
+.agency-blog-cards {
+  display: grid;
+  gap: 1rem;
+}
+.agency-blog-cards > a {
+  display: block;
+  padding: 1.5rem;
+}
+.agency-blog-cards p {
+  margin-block: 0.75rem;
+}
+.agency-blog-byline {
+  margin-block: 1rem 2rem;
+}
+.agency-blog-related {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  margin-block: 2rem;
+}
+.agency-blog-related ul {
+  margin-top: 1rem;
+}
+.agency-blog-related a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.agency-blog-page .btn {
+  margin-right: 0.75rem;
+  margin-bottom: 0.75rem;
+}

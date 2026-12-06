@@ -20,8 +20,8 @@ const idsInterface =
     .split("export interface FileRoutesById {")[1]
     ?.split("export interface")[0] ?? "";
 const routeIds = new Set(
-  [...idsInterface.matchAll(/^ {2}'([^']+)':/gm)]
-    .map((match) => match[1])
+  [...idsInterface.matchAll(/^ {2}(["'])([^"']+)\1:/gm)]
+    .map((match) => match[2])
     .filter((id) => id !== "__root__"),
 );
 

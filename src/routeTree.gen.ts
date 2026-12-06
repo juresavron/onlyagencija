@@ -18,6 +18,7 @@ import { Route as PrivacyRouteImport } from "./routes/privacy";
 import { Route as NewRouteImport } from "./routes/new";
 import { Route as MarketsRouteImport } from "./routes/markets";
 import { Route as LlmsDottxtRouteImport } from "./routes/llms[.]txt";
+import { Route as InsightsRouteImport } from "./routes/insights";
 import { Route as IconDotsvgRouteImport } from "./routes/icon[.]svg";
 import { Route as GuidesRouteImport } from "./routes/guides";
 import { Route as FreeRouteImport } from "./routes/free";
@@ -45,6 +46,7 @@ import { Route as DirectoryIndexRouteImport } from "./routes/directory.index";
 import { Route as AdminIndexRouteImport } from "./routes/admin.index";
 import { Route as ServicesServiceRouteImport } from "./routes/services.$service";
 import { Route as MarketsMarketRouteImport } from "./routes/markets.$market";
+import { Route as InsightsSlugRouteImport } from "./routes/insights_.$slug";
 import { Route as GuidesArticleRouteImport } from "./routes/guides_.$article";
 import { Route as DirectoryMarketRouteImport } from "./routes/directory.$market";
 import { Route as DemoApplyRouteImport } from "./routes/demo_.apply";
@@ -54,6 +56,8 @@ import { Route as BlogSlugRouteImport } from "./routes/blog_.$slug";
 import { Route as ApplicationWithdrawRouteImport } from "./routes/application.withdraw";
 import { Route as ApiApplicationsRouteImport } from "./routes/api.applications";
 import { Route as ApiApplicationWithdrawalRouteImport } from "./routes/api.application-withdrawal";
+import { Route as ApiAgencyEventsRouteImport } from "./routes/api.agency-events";
+import { Route as ApiAgencyBlogRouteImport } from "./routes/api.agency-blog";
 import { Route as AdminTaxonomiesRouteImport } from "./routes/admin.taxonomies";
 import { Route as AdminSitemapRouteImport } from "./routes/admin.sitemap";
 import { Route as AdminRemovalsRouteImport } from "./routes/admin.removals";
@@ -65,11 +69,13 @@ import { Route as AdminLoginRouteImport } from "./routes/admin.login";
 import { Route as AdminImportRouteImport } from "./routes/admin.import";
 import { Route as AdminAnalyticsRouteImport } from "./routes/admin.analytics";
 import { Route as MarketsMarketServicesRouteImport } from "./routes/markets.$market_.services";
+import { Route as MarketsMarketInsightsRouteImport } from "./routes/markets.$market_.insights";
 import { Route as MarketsMarketGuidesRouteImport } from "./routes/markets.$market_.guides";
 import { Route as CreatorSlugChar123SrcChar125RouteImport } from "./routes/creator.$slug.{-$src}";
 import { Route as ApiAgencyAdminSplatRouteImport } from "./routes/api.agency-admin.$";
 import { Route as AdminAnalyticsCreatorIdRouteImport } from "./routes/admin.analytics_.$creatorId";
 import { Route as MarketsMarketServicesServiceRouteImport } from "./routes/markets.$market_.services_.$service";
+import { Route as MarketsMarketInsightsSlugRouteImport } from "./routes/markets.$market_.insights_.$slug";
 import { Route as MarketsMarketGuidesArticleRouteImport } from "./routes/markets.$market_.guides_.$article";
 
 const TermsRoute = TermsRouteImport.update({
@@ -115,6 +121,11 @@ const MarketsRoute = MarketsRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: "/llms.txt",
   path: "/llms.txt",
+  getParentRoute: () => rootRouteImport,
+} as any);
+const InsightsRoute = InsightsRouteImport.update({
+  id: "/insights",
+  path: "/insights",
   getParentRoute: () => rootRouteImport,
 } as any);
 const IconDotsvgRoute = IconDotsvgRouteImport.update({
@@ -252,6 +263,11 @@ const MarketsMarketRoute = MarketsMarketRouteImport.update({
   path: "/$market",
   getParentRoute: () => MarketsRoute,
 } as any);
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: "/insights_/$slug",
+  path: "/insights/$slug",
+  getParentRoute: () => rootRouteImport,
+} as any);
 const GuidesArticleRoute = GuidesArticleRouteImport.update({
   id: "/guides_/$article",
   path: "/guides/$article",
@@ -298,6 +314,16 @@ const ApiApplicationWithdrawalRoute =
     path: "/api/application-withdrawal",
     getParentRoute: () => rootRouteImport,
   } as any);
+const ApiAgencyEventsRoute = ApiAgencyEventsRouteImport.update({
+  id: "/api/agency-events",
+  path: "/api/agency-events",
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ApiAgencyBlogRoute = ApiAgencyBlogRouteImport.update({
+  id: "/api/agency-blog",
+  path: "/api/agency-blog",
+  getParentRoute: () => rootRouteImport,
+} as any);
 const AdminTaxonomiesRoute = AdminTaxonomiesRouteImport.update({
   id: "/taxonomies",
   path: "/taxonomies",
@@ -353,6 +379,11 @@ const MarketsMarketServicesRoute = MarketsMarketServicesRouteImport.update({
   path: "/$market/services",
   getParentRoute: () => MarketsRoute,
 } as any);
+const MarketsMarketInsightsRoute = MarketsMarketInsightsRouteImport.update({
+  id: "/$market_/insights",
+  path: "/$market/insights",
+  getParentRoute: () => MarketsRoute,
+} as any);
 const MarketsMarketGuidesRoute = MarketsMarketGuidesRouteImport.update({
   id: "/$market_/guides",
   path: "/$market/guides",
@@ -378,6 +409,12 @@ const MarketsMarketServicesServiceRoute =
   MarketsMarketServicesServiceRouteImport.update({
     id: "/$market_/services_/$service",
     path: "/$market/services/$service",
+    getParentRoute: () => MarketsRoute,
+  } as any);
+const MarketsMarketInsightsSlugRoute =
+  MarketsMarketInsightsSlugRouteImport.update({
+    id: "/$market_/insights_/$slug",
+    path: "/$market/insights/$slug",
     getParentRoute: () => MarketsRoute,
   } as any);
 const MarketsMarketGuidesArticleRoute =
@@ -409,6 +446,7 @@ export interface FileRoutesByFullPath {
   "/free": typeof FreeRoute;
   "/guides": typeof GuidesRoute;
   "/icon.svg": typeof IconDotsvgRoute;
+  "/insights": typeof InsightsRoute;
   "/llms.txt": typeof LlmsDottxtRoute;
   "/markets": typeof MarketsRouteWithChildren;
   "/new": typeof NewRoute;
@@ -428,6 +466,8 @@ export interface FileRoutesByFullPath {
   "/admin/removals": typeof AdminRemovalsRoute;
   "/admin/sitemap": typeof AdminSitemapRoute;
   "/admin/taxonomies": typeof AdminTaxonomiesRoute;
+  "/api/agency-blog": typeof ApiAgencyBlogRoute;
+  "/api/agency-events": typeof ApiAgencyEventsRoute;
   "/api/application-withdrawal": typeof ApiApplicationWithdrawalRoute;
   "/api/applications": typeof ApiApplicationsRoute;
   "/application/withdraw": typeof ApplicationWithdrawRoute;
@@ -437,6 +477,7 @@ export interface FileRoutesByFullPath {
   "/demo/apply": typeof DemoApplyRoute;
   "/directory/$market": typeof DirectoryMarketRoute;
   "/guides/$article": typeof GuidesArticleRoute;
+  "/insights/$slug": typeof InsightsSlugRoute;
   "/markets/$market": typeof MarketsMarketRoute;
   "/services/$service": typeof ServicesServiceRoute;
   "/admin/": typeof AdminIndexRoute;
@@ -447,8 +488,10 @@ export interface FileRoutesByFullPath {
   "/api/agency-admin/$": typeof ApiAgencyAdminSplatRoute;
   "/creator/$slug/{-$src}": typeof CreatorSlugChar123SrcChar125Route;
   "/markets/$market/guides": typeof MarketsMarketGuidesRoute;
+  "/markets/$market/insights": typeof MarketsMarketInsightsRoute;
   "/markets/$market/services": typeof MarketsMarketServicesRoute;
   "/markets/$market/guides/$article": typeof MarketsMarketGuidesArticleRoute;
+  "/markets/$market/insights/$slug": typeof MarketsMarketInsightsSlugRoute;
   "/markets/$market/services/$service": typeof MarketsMarketServicesServiceRoute;
 }
 export interface FileRoutesByTo {
@@ -471,6 +514,7 @@ export interface FileRoutesByTo {
   "/free": typeof FreeRoute;
   "/guides": typeof GuidesRoute;
   "/icon.svg": typeof IconDotsvgRoute;
+  "/insights": typeof InsightsRoute;
   "/llms.txt": typeof LlmsDottxtRoute;
   "/new": typeof NewRoute;
   "/privacy": typeof PrivacyRoute;
@@ -488,6 +532,8 @@ export interface FileRoutesByTo {
   "/admin/removals": typeof AdminRemovalsRoute;
   "/admin/sitemap": typeof AdminSitemapRoute;
   "/admin/taxonomies": typeof AdminTaxonomiesRoute;
+  "/api/agency-blog": typeof ApiAgencyBlogRoute;
+  "/api/agency-events": typeof ApiAgencyEventsRoute;
   "/api/application-withdrawal": typeof ApiApplicationWithdrawalRoute;
   "/api/applications": typeof ApiApplicationsRoute;
   "/application/withdraw": typeof ApplicationWithdrawRoute;
@@ -497,6 +543,7 @@ export interface FileRoutesByTo {
   "/demo/apply": typeof DemoApplyRoute;
   "/directory/$market": typeof DirectoryMarketRoute;
   "/guides/$article": typeof GuidesArticleRoute;
+  "/insights/$slug": typeof InsightsSlugRoute;
   "/markets/$market": typeof MarketsMarketRoute;
   "/services/$service": typeof ServicesServiceRoute;
   "/admin": typeof AdminIndexRoute;
@@ -507,8 +554,10 @@ export interface FileRoutesByTo {
   "/api/agency-admin/$": typeof ApiAgencyAdminSplatRoute;
   "/creator/$slug/{-$src}": typeof CreatorSlugChar123SrcChar125Route;
   "/markets/$market/guides": typeof MarketsMarketGuidesRoute;
+  "/markets/$market/insights": typeof MarketsMarketInsightsRoute;
   "/markets/$market/services": typeof MarketsMarketServicesRoute;
   "/markets/$market/guides/$article": typeof MarketsMarketGuidesArticleRoute;
+  "/markets/$market/insights/$slug": typeof MarketsMarketInsightsSlugRoute;
   "/markets/$market/services/$service": typeof MarketsMarketServicesServiceRoute;
 }
 export interface FileRoutesById {
@@ -534,6 +583,7 @@ export interface FileRoutesById {
   "/free": typeof FreeRoute;
   "/guides": typeof GuidesRoute;
   "/icon.svg": typeof IconDotsvgRoute;
+  "/insights": typeof InsightsRoute;
   "/llms.txt": typeof LlmsDottxtRoute;
   "/markets": typeof MarketsRouteWithChildren;
   "/new": typeof NewRoute;
@@ -553,6 +603,8 @@ export interface FileRoutesById {
   "/admin/removals": typeof AdminRemovalsRoute;
   "/admin/sitemap": typeof AdminSitemapRoute;
   "/admin/taxonomies": typeof AdminTaxonomiesRoute;
+  "/api/agency-blog": typeof ApiAgencyBlogRoute;
+  "/api/agency-events": typeof ApiAgencyEventsRoute;
   "/api/application-withdrawal": typeof ApiApplicationWithdrawalRoute;
   "/api/applications": typeof ApiApplicationsRoute;
   "/application/withdraw": typeof ApplicationWithdrawRoute;
@@ -562,6 +614,7 @@ export interface FileRoutesById {
   "/demo_/apply": typeof DemoApplyRoute;
   "/directory/$market": typeof DirectoryMarketRoute;
   "/guides_/$article": typeof GuidesArticleRoute;
+  "/insights_/$slug": typeof InsightsSlugRoute;
   "/markets/$market": typeof MarketsMarketRoute;
   "/services/$service": typeof ServicesServiceRoute;
   "/admin/": typeof AdminIndexRoute;
@@ -572,8 +625,10 @@ export interface FileRoutesById {
   "/api/agency-admin/$": typeof ApiAgencyAdminSplatRoute;
   "/creator/$slug/{-$src}": typeof CreatorSlugChar123SrcChar125Route;
   "/markets/$market_/guides": typeof MarketsMarketGuidesRoute;
+  "/markets/$market_/insights": typeof MarketsMarketInsightsRoute;
   "/markets/$market_/services": typeof MarketsMarketServicesRoute;
   "/markets/$market_/guides_/$article": typeof MarketsMarketGuidesArticleRoute;
+  "/markets/$market_/insights_/$slug": typeof MarketsMarketInsightsSlugRoute;
   "/markets/$market_/services_/$service": typeof MarketsMarketServicesServiceRoute;
 }
 export interface FileRouteTypes {
@@ -600,6 +655,7 @@ export interface FileRouteTypes {
     | "/free"
     | "/guides"
     | "/icon.svg"
+    | "/insights"
     | "/llms.txt"
     | "/markets"
     | "/new"
@@ -619,6 +675,8 @@ export interface FileRouteTypes {
     | "/admin/removals"
     | "/admin/sitemap"
     | "/admin/taxonomies"
+    | "/api/agency-blog"
+    | "/api/agency-events"
     | "/api/application-withdrawal"
     | "/api/applications"
     | "/application/withdraw"
@@ -628,6 +686,7 @@ export interface FileRouteTypes {
     | "/demo/apply"
     | "/directory/$market"
     | "/guides/$article"
+    | "/insights/$slug"
     | "/markets/$market"
     | "/services/$service"
     | "/admin/"
@@ -638,8 +697,10 @@ export interface FileRouteTypes {
     | "/api/agency-admin/$"
     | "/creator/$slug/{-$src}"
     | "/markets/$market/guides"
+    | "/markets/$market/insights"
     | "/markets/$market/services"
     | "/markets/$market/guides/$article"
+    | "/markets/$market/insights/$slug"
     | "/markets/$market/services/$service";
   fileRoutesByTo: FileRoutesByTo;
   to:
@@ -662,6 +723,7 @@ export interface FileRouteTypes {
     | "/free"
     | "/guides"
     | "/icon.svg"
+    | "/insights"
     | "/llms.txt"
     | "/new"
     | "/privacy"
@@ -679,6 +741,8 @@ export interface FileRouteTypes {
     | "/admin/removals"
     | "/admin/sitemap"
     | "/admin/taxonomies"
+    | "/api/agency-blog"
+    | "/api/agency-events"
     | "/api/application-withdrawal"
     | "/api/applications"
     | "/application/withdraw"
@@ -688,6 +752,7 @@ export interface FileRouteTypes {
     | "/demo/apply"
     | "/directory/$market"
     | "/guides/$article"
+    | "/insights/$slug"
     | "/markets/$market"
     | "/services/$service"
     | "/admin"
@@ -698,8 +763,10 @@ export interface FileRouteTypes {
     | "/api/agency-admin/$"
     | "/creator/$slug/{-$src}"
     | "/markets/$market/guides"
+    | "/markets/$market/insights"
     | "/markets/$market/services"
     | "/markets/$market/guides/$article"
+    | "/markets/$market/insights/$slug"
     | "/markets/$market/services/$service";
   id:
     | "__root__"
@@ -724,6 +791,7 @@ export interface FileRouteTypes {
     | "/free"
     | "/guides"
     | "/icon.svg"
+    | "/insights"
     | "/llms.txt"
     | "/markets"
     | "/new"
@@ -743,6 +811,8 @@ export interface FileRouteTypes {
     | "/admin/removals"
     | "/admin/sitemap"
     | "/admin/taxonomies"
+    | "/api/agency-blog"
+    | "/api/agency-events"
     | "/api/application-withdrawal"
     | "/api/applications"
     | "/application/withdraw"
@@ -752,6 +822,7 @@ export interface FileRouteTypes {
     | "/demo_/apply"
     | "/directory/$market"
     | "/guides_/$article"
+    | "/insights_/$slug"
     | "/markets/$market"
     | "/services/$service"
     | "/admin/"
@@ -762,8 +833,10 @@ export interface FileRouteTypes {
     | "/api/agency-admin/$"
     | "/creator/$slug/{-$src}"
     | "/markets/$market_/guides"
+    | "/markets/$market_/insights"
     | "/markets/$market_/services"
     | "/markets/$market_/guides_/$article"
+    | "/markets/$market_/insights_/$slug"
     | "/markets/$market_/services_/$service";
   fileRoutesById: FileRoutesById;
 }
@@ -789,6 +862,7 @@ export interface RootRouteChildren {
   FreeRoute: typeof FreeRoute;
   GuidesRoute: typeof GuidesRoute;
   IconDotsvgRoute: typeof IconDotsvgRoute;
+  InsightsRoute: typeof InsightsRoute;
   LlmsDottxtRoute: typeof LlmsDottxtRoute;
   MarketsRoute: typeof MarketsRouteWithChildren;
   NewRoute: typeof NewRoute;
@@ -798,6 +872,8 @@ export interface RootRouteChildren {
   SiteDotwebmanifestRoute: typeof SiteDotwebmanifestRoute;
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute;
   TermsRoute: typeof TermsRoute;
+  ApiAgencyBlogRoute: typeof ApiAgencyBlogRoute;
+  ApiAgencyEventsRoute: typeof ApiAgencyEventsRoute;
   ApiApplicationWithdrawalRoute: typeof ApiApplicationWithdrawalRoute;
   ApiApplicationsRoute: typeof ApiApplicationsRoute;
   ApplicationWithdrawRoute: typeof ApplicationWithdrawRoute;
@@ -806,6 +882,7 @@ export interface RootRouteChildren {
   CityCityRoute: typeof CityCityRoute;
   DemoApplyRoute: typeof DemoApplyRoute;
   GuidesArticleRoute: typeof GuidesArticleRoute;
+  InsightsSlugRoute: typeof InsightsSlugRoute;
   ApiAgencyAdminSplatRoute: typeof ApiAgencyAdminSplatRoute;
   CreatorSlugChar123SrcChar125Route: typeof CreatorSlugChar123SrcChar125Route;
 }
@@ -873,6 +950,13 @@ declare module "@tanstack/react-router" {
       path: "/llms.txt";
       fullPath: "/llms.txt";
       preLoaderRoute: typeof LlmsDottxtRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/insights": {
+      id: "/insights";
+      path: "/insights";
+      fullPath: "/insights";
+      preLoaderRoute: typeof InsightsRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/icon.svg": {
@@ -1064,6 +1148,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof MarketsMarketRouteImport;
       parentRoute: typeof MarketsRoute;
     };
+    "/insights_/$slug": {
+      id: "/insights_/$slug";
+      path: "/insights/$slug";
+      fullPath: "/insights/$slug";
+      preLoaderRoute: typeof InsightsSlugRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/guides_/$article": {
       id: "/guides_/$article";
       path: "/guides/$article";
@@ -1125,6 +1216,20 @@ declare module "@tanstack/react-router" {
       path: "/api/application-withdrawal";
       fullPath: "/api/application-withdrawal";
       preLoaderRoute: typeof ApiApplicationWithdrawalRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/agency-events": {
+      id: "/api/agency-events";
+      path: "/api/agency-events";
+      fullPath: "/api/agency-events";
+      preLoaderRoute: typeof ApiAgencyEventsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/agency-blog": {
+      id: "/api/agency-blog";
+      path: "/api/agency-blog";
+      fullPath: "/api/agency-blog";
+      preLoaderRoute: typeof ApiAgencyBlogRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/admin/taxonomies": {
@@ -1204,6 +1309,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof MarketsMarketServicesRouteImport;
       parentRoute: typeof MarketsRoute;
     };
+    "/markets/$market_/insights": {
+      id: "/markets/$market_/insights";
+      path: "/$market/insights";
+      fullPath: "/markets/$market/insights";
+      preLoaderRoute: typeof MarketsMarketInsightsRouteImport;
+      parentRoute: typeof MarketsRoute;
+    };
     "/markets/$market_/guides": {
       id: "/markets/$market_/guides";
       path: "/$market/guides";
@@ -1237,6 +1349,13 @@ declare module "@tanstack/react-router" {
       path: "/$market/services/$service";
       fullPath: "/markets/$market/services/$service";
       preLoaderRoute: typeof MarketsMarketServicesServiceRouteImport;
+      parentRoute: typeof MarketsRoute;
+    };
+    "/markets/$market_/insights_/$slug": {
+      id: "/markets/$market_/insights_/$slug";
+      path: "/$market/insights/$slug";
+      fullPath: "/markets/$market/insights/$slug";
+      preLoaderRoute: typeof MarketsMarketInsightsSlugRouteImport;
       parentRoute: typeof MarketsRoute;
     };
     "/markets/$market_/guides_/$article": {
@@ -1299,8 +1418,10 @@ interface MarketsRouteChildren {
   MarketsMarketRoute: typeof MarketsMarketRoute;
   MarketsIndexRoute: typeof MarketsIndexRoute;
   MarketsMarketGuidesRoute: typeof MarketsMarketGuidesRoute;
+  MarketsMarketInsightsRoute: typeof MarketsMarketInsightsRoute;
   MarketsMarketServicesRoute: typeof MarketsMarketServicesRoute;
   MarketsMarketGuidesArticleRoute: typeof MarketsMarketGuidesArticleRoute;
+  MarketsMarketInsightsSlugRoute: typeof MarketsMarketInsightsSlugRoute;
   MarketsMarketServicesServiceRoute: typeof MarketsMarketServicesServiceRoute;
 }
 
@@ -1308,8 +1429,10 @@ const MarketsRouteChildren: MarketsRouteChildren = {
   MarketsMarketRoute: MarketsMarketRoute,
   MarketsIndexRoute: MarketsIndexRoute,
   MarketsMarketGuidesRoute: MarketsMarketGuidesRoute,
+  MarketsMarketInsightsRoute: MarketsMarketInsightsRoute,
   MarketsMarketServicesRoute: MarketsMarketServicesRoute,
   MarketsMarketGuidesArticleRoute: MarketsMarketGuidesArticleRoute,
+  MarketsMarketInsightsSlugRoute: MarketsMarketInsightsSlugRoute,
   MarketsMarketServicesServiceRoute: MarketsMarketServicesServiceRoute,
 };
 
@@ -1352,6 +1475,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreeRoute: FreeRoute,
   GuidesRoute: GuidesRoute,
   IconDotsvgRoute: IconDotsvgRoute,
+  InsightsRoute: InsightsRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   MarketsRoute: MarketsRouteWithChildren,
   NewRoute: NewRoute,
@@ -1361,6 +1485,8 @@ const rootRouteChildren: RootRouteChildren = {
   SiteDotwebmanifestRoute: SiteDotwebmanifestRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ApiAgencyBlogRoute: ApiAgencyBlogRoute,
+  ApiAgencyEventsRoute: ApiAgencyEventsRoute,
   ApiApplicationWithdrawalRoute: ApiApplicationWithdrawalRoute,
   ApiApplicationsRoute: ApiApplicationsRoute,
   ApplicationWithdrawRoute: ApplicationWithdrawRoute,
@@ -1369,6 +1495,7 @@ const rootRouteChildren: RootRouteChildren = {
   CityCityRoute: CityCityRoute,
   DemoApplyRoute: DemoApplyRoute,
   GuidesArticleRoute: GuidesArticleRoute,
+  InsightsSlugRoute: InsightsSlugRoute,
   ApiAgencyAdminSplatRoute: ApiAgencyAdminSplatRoute,
   CreatorSlugChar123SrcChar125Route: CreatorSlugChar123SrcChar125Route,
 };

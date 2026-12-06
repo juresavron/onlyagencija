@@ -30,6 +30,17 @@
   min-height: 44px;
   font-size: 1rem;
 }
+.agency-admin-shell-content > .agency-admin-main {
+  padding: 0;
+}
+.agency-admin-shell-content .agency-admin-filter-controls {
+  grid-template-columns: minmax(9rem, 0.6fr) minmax(15rem, 1.6fr);
+}
+@media (max-width: 600px) {
+  .agency-admin-shell-content .agency-admin-filter-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .agency-admin .field-label {
   margin-bottom: 0.4rem;
 }

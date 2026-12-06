@@ -825,11 +825,12 @@ try {
     const routes = agencyEditorialRoutes(market.id);
     const expectedPaths = [
       "/",
+      "/insights",
       ...routes.map((page) =>
         agencyEditorialHref(market.id, page.kind, page.id),
       ),
     ];
-    assert.equal(new Set(expectedPaths).size, 12);
+    assert.equal(new Set(expectedPaths).size, 13);
     assert.deepEqual(
       locations,
       active ? expectedPaths.map((path) => origin + path) : [],
@@ -869,7 +870,7 @@ try {
     assert.equal(missing.status, 404);
     assert.ok(missing.headers.get("x-robots-tag")?.includes("noindex"));
     console.log(
-      `PASS ${market.id}: all 12 compiled native pages, page canonicals/entities, reciprocal alternates, release policy, crawlers and redirects.`,
+      `PASS ${market.id}: 12 compiled native source pages, 13 sitemap entries, page canonicals/entities, reciprocal alternates, release policy, crawlers and redirects.`,
     );
   }
   // The UK has content but no country domain. Its central preview must stay

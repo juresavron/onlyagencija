@@ -15,6 +15,7 @@ import {
   runApplicationRetention,
 } from "./agency/application-privacy.server";
 import type { ApplicationStorageBindings } from "./agency/applications.server";
+import { pruneAgencyAnalytics } from "./agency/analytics/collector.server";
 import {
   isAgencyDeployment,
   serveAgencyRequest,
@@ -126,9 +127,14 @@ export default {
       controller.cron !== APPLICATION_RETENTION_CRON
     )
       return;
-    await runApplicationRetention(env as ApplicationStorageBindings, {
-      now: new Date(controller.scheduledTime),
-    });
+    const cleanup = await Promise.allSettled([
+      runApplicationRetention(env as ApplicationStorageBindings, {
+        now: new Date(controller.scheduledTime),
+      }),
+      pruneAgencyAnalytics(),
+    ]);
+    const failed = cleanup.find((result) => result.status === "rejected");
+    if (failed?.status === "rejected") throw failed.reason;
   },
   async fetch(request: Request, env: unknown, ctx: unknown) {
     if (isAgencyDeployment(env))

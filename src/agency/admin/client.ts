@@ -83,6 +83,8 @@ async function json<T>(path: string, init: RequestInit = {}): Promise<T> {
     return data as T;
   });
 }
+/** Shared transport for agency-only admin modules; credentials stay in cookies. */
+export const adminJson = json;
 const body = (value: unknown) => ({
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(value),

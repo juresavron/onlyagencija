@@ -10,6 +10,8 @@ import {
 } from "./seo";
 import { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
 import { agencyEditorialHref, resolveEditorialPath } from "./editorial/paths";
+import { blogHref, resolveBlogPath } from "./blog/paths";
+import { readPublishedBlogSummaries } from "./blog/public.server";
 
 /** Only this dedicated Worker opts in; the reference network stays unchanged. */
 export function isAgencyDeployment(env: unknown): boolean {
@@ -120,6 +122,20 @@ export async function serveAgencyRequest(
         /^\/agency-admin(?:\/|$)/i.test(boundaryPath)))
   )
     return shield(notFound());
+  // The only country-host APIs are public, bounded analytics writes and
+  // published blog reads. Private admin and inherited APIs remain central-only.
+  if (url.pathname === "/api/agency-events")
+    return renderShielded(request, render);
+  if (url.pathname === "/api/agency-blog") {
+    if (!["GET", "HEAD"].includes(request.method))
+      return shield(
+        new Response(null, {
+          status: 405,
+          headers: { allow: "GET, HEAD" },
+        }),
+      );
+    return renderShielded(request, render);
+  }
   if (host.kind === "country") {
     if (
       url.pathname.startsWith("/api/") ||
@@ -133,6 +149,7 @@ export async function serveAgencyRequest(
     const clean = url.pathname.toLowerCase().replace(/\/+$/, "") || "/";
     const ownMarketPath = clean === `/markets/${host.market.id}`;
     const editorialPage = resolveEditorialPath(host.market.id, clean);
+    const blogPage = resolveBlogPath(host.market.id, clean);
     const editorialPath = editorialPage
       ? agencyEditorialHref(
           host.market.id,
@@ -140,7 +157,12 @@ export async function serveAgencyRequest(
           editorialPage.id,
         )
       : undefined;
-    const canonicalPath = ownMarketPath ? "/" : (editorialPath ?? url.pathname);
+    const canonicalPath = ownMarketPath
+      ? "/"
+      : (editorialPath ??
+        (blogPage
+          ? blogHref(host.market.id, blogPage.slug, true)
+          : url.pathname));
     if (
       url.hostname !== host.canonicalHostname ||
       url.protocol !== "https:" ||
@@ -228,16 +250,29 @@ export async function serveAgencyRequest(
         },
       );
       break;
-    case "/sitemap.xml":
+    case "/sitemap.xml": {
+      let blogPosts: Awaited<ReturnType<typeof readPublishedBlogSummaries>> =
+        [];
+      if (
+        host.kind === "country" &&
+        isIndexableAgencyMarket(host.market, indexableMarkets)
+      ) {
+        try {
+          blogPosts = await readPublishedBlogSummaries(host.market.id);
+        } catch {
+          /* Existing source URLs remain discoverable during a CMS outage. */
+        }
+      }
       machine = new Response(
         host.kind === "country"
-          ? countryAgencySitemap(host.market, indexableMarkets)
+          ? countryAgencySitemap(host.market, indexableMarkets, blogPosts)
           : '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>',
         {
           headers: { "content-type": "application/xml; charset=utf-8" },
         },
       );
       break;
+    }
     case "/llms.txt":
       machine = new Response(
         host.kind === "country"
@@ -275,7 +310,8 @@ export async function serveAgencyRequest(
     if (
       url.pathname !== "/" &&
       !isAsset &&
-      !resolveEditorialPath(host.market.id, url.pathname)
+      !resolveEditorialPath(host.market.id, url.pathname) &&
+      !resolveBlogPath(host.market.id, url.pathname)
     ) {
       const target = countryAgencyRedirect(url, host.market);
       return shield(
@@ -293,7 +329,8 @@ export async function serveAgencyRequest(
     (!isAgencyPath(url.pathname) &&
       !(
         host.kind === "country" &&
-        resolveEditorialPath(host.market.id, url.pathname)
+        (resolveEditorialPath(host.market.id, url.pathname) ||
+          resolveBlogPath(host.market.id, url.pathname))
       )) ||
     url.pathname.startsWith("/_") ||
     url.pathname === "/design-language"
@@ -317,6 +354,21 @@ export async function serveAgencyRequest(
       isCountryAgencyPage(host, url.pathname) &&
       isIndexableAgencyMarket(host.market, indexableMarkets),
   );
+  const blogMarket =
+    host.kind === "country"
+      ? host.market.id
+      : (url.pathname.match(/^\/markets\/([^/]+)\//)?.[1] ?? "global");
+  if (response.status >= 500 && resolveBlogPath(blogMarket, url.pathname)) {
+    return shield(
+      new Response("Articles are temporarily unavailable. Please try again.", {
+        status: 503,
+        headers: {
+          "content-type": "text/plain; charset=utf-8",
+          "retry-after": "60",
+        },
+      }),
+    );
+  }
   if (/^\/agency-admin(?:\/|$)/.test(url.pathname))
     response.headers.set("referrer-policy", "no-referrer");
   return response;

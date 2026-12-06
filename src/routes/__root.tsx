@@ -27,11 +27,13 @@ import { isAgencyPath } from "@/agency/identity";
 import { AgencyFrame } from "@/agency/AgencyFrame";
 import { resolveCurrentAgencyHost } from "@/agency/host.functions";
 import { agencyLocaleMarket } from "@/agency/locale";
+import { resolveBlogPath } from "@/agency/blog/paths";
 import { getAgencyLocale } from "@/agency/locales";
 import { buildAgencyHead } from "@/agency/seo";
 import { loadAgencyEditorial } from "@/agency/editorial";
 import { resolveEditorialPath } from "@/agency/editorial/paths";
 import { resolveGlobalGuidePath } from "@/agency/editorial/global-paths";
+import { AgencyPageViewTracking } from "@/agency/analytics/public";
 
 // Origin of the Supabase image CDN — preconnected so the first LCP creator
 // image doesn't pay TLS setup on top of the fetch.
@@ -229,14 +231,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // this market's native content before either can render, in SSR/client.
       if (
         agencyMarket &&
-        resolveEditorialPath(agencyMarket.id, location.pathname)
+        (resolveEditorialPath(agencyMarket.id, location.pathname) ||
+          resolveBlogPath(agencyMarket.id, location.pathname))
       ) {
         await loadAgencyEditorial(agencyMarket.id);
       }
       const globalGuide =
         agencyHost?.kind === "agency" &&
         resolveGlobalGuidePath(location.pathname);
-      if (globalGuide) await loadAgencyEditorial("united-kingdom");
+      const globalBlog =
+        agencyHost?.kind === "agency" &&
+        resolveBlogPath("global", location.pathname);
+      if (globalGuide || globalBlog)
+        await loadAgencyEditorial("united-kingdom");
       return {
         // The agency does not need the reference directory's tenant record.
         // Omit it from serialized router state as well as visible metadata.
@@ -247,7 +254,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         agencyMarketId: agencyMarket?.id,
         agencyLocale: agencyMarket
           ? getAgencyLocale(agencyMarket.id).locale
-          : globalGuide
+          : globalGuide || globalBlog
             ? "en-GB"
             : "en",
         agencyPathname: location.pathname,
@@ -516,6 +523,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      {agencyPage && <AgencyPageViewTracking />}
       {/* Live-activity toasts (bottom-right, all public pages). Mounted at
           the root so pacing/session caps survive navigation; renders nothing
           for bots, on /admin, or when there is no real recent activity. */}
