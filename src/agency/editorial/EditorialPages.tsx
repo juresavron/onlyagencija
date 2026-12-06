@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { notFound } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
@@ -15,6 +15,8 @@ import type {
 } from "./types";
 import "./editorial.css";
 import { globalEditorialHref } from "./global-paths";
+import { PUBLIC_APPLICATIONS_OPEN } from "../application-release";
+import { getRecruitmentCopy } from "../visual/recruitment-copy";
 
 function useEditorialLinks(marketId: string, global = false) {
   const countryHost = resolveCurrentAgencyHost()?.kind === "country";
@@ -91,7 +93,6 @@ function EditorialList({
           <p className="copy mb-5 mt-3">{item.description}</p>
           <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-foreground">
             {label}
-            <ArrowRight className="arrow-nudge h-4 w-4 shrink-0" aria-hidden />
           </span>
         </a>
       ))}
@@ -186,13 +187,18 @@ function ApplicationStatus({
   if (service) params.set("service", service);
   return (
     <aside className="agency-editorial-application card-base bg-[var(--primary-soft)] p-5 sm:p-6">
-      <p className="copy">{editorial.labels.applicationNote}</p>
+      <p className="copy">
+        {PUBLIC_APPLICATIONS_OPEN
+          ? getRecruitmentCopy(editorial.marketId).description
+          : editorial.labels.applicationNote}
+      </p>
       <a
         href={params.size ? `/apply?${params}` : "/apply"}
         className="btn btn-secondary mt-4"
       >
-        {editorial.labels.apply}
-        <ArrowRight className="arrow-nudge h-4 w-4 shrink-0" aria-hidden />
+        {PUBLIC_APPLICATIONS_OPEN
+          ? getRecruitmentCopy(editorial.marketId).actionLabel
+          : editorial.labels.apply}
       </a>
     </aside>
   );
@@ -244,10 +250,6 @@ function EditorialIndex({
                 {kind === "blog"
                   ? editorial.labels.allServices
                   : editorial.labels.allGuides}
-                <ArrowRight
-                  className="arrow-nudge h-4 w-4 shrink-0"
-                  aria-hidden
-                />
               </a>
             </div>
           </div>

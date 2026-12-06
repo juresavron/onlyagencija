@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check, Plus } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import { SectionHeader } from "@/components/Section";
 import { services } from "./content";
 import {
@@ -23,8 +23,8 @@ export default function SupportPlanner() {
     <div id="support-plan">
       <SectionHeader
         eyebrow="Find your fit"
-        title="What would make your next chapter easier?"
-        subtitle="Choose the support you’re looking for. Start with a clear brief, then agree on a scope that fits."
+        title="What support do you need?"
+        subtitle="Choose the areas you want to discuss. Your selection becomes a starting point for your application."
       />
       <div className="mx-auto grid min-w-0 max-w-5xl gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="min-w-0">
@@ -107,7 +107,6 @@ export default function SupportPlanner() {
               className="btn btn-primary btn-lg w-full"
             >
               Discuss this support plan
-              <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden />
             </a>
             <p className="caption mt-4">
               Your selection becomes an editable application brief. Scope and

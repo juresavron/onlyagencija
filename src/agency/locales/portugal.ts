@@ -24,17 +24,17 @@ export default {
     privacy: "Privacidade da candidatura",
     terms: "Termos do site",
     newTab: "abre num novo separador",
-    tagline: "Planeamento, responsabilidades claras e controlo criativo.",
+    tagline: "Estratégia e planeamento para criadores de OnlyFans.",
   },
   hero: {
     eyebrow: "OnlyFans · Portugal",
     title: "Agência para criadores de OnlyFans em Portugal",
-    lead: "Planeamento para criadoras e criadores de OnlyFans: marca, conteúdos, experiência dos subscritores e organização do trabalho. Define as prioridades e as responsabilidades antes de iniciar uma colaboração.",
+    lead: "Ajudamos-te a planear a marca, os conteúdos e a experiência dos subscritores. Acordamos as prioridades e quem assume cada tarefa.",
     note: "O apoio apresentado é de planeamento. Produção, edição, publicação e gestão de mensagens só fazem parte do serviço quando forem expressamente acordadas.",
   },
   services: {
     eyebrow: "Serviços",
-    title: "O que podes incluir no teu plano",
+    title: "Estratégia, conteúdos e organização",
     lead: "Começa por uma área ou combina várias. A proposta identifica os documentos, as decisões e as responsabilidades de cada pessoa.",
     items: [
       {
@@ -84,10 +84,9 @@ export default {
     ],
   },
   sample: {
-    eyebrow: "Como se estrutura o trabalho",
-    title: "Um exemplo de briefing de conteúdos",
-    disclosure:
-      "Exemplo ilustrativo de planeamento. Não é trabalho de um cliente nem demonstra resultados obtidos.",
+    eyebrow: "Exemplo de planeamento",
+    title: "Um exemplo de plano de conteúdos",
+    disclosure: "Um exemplo de como organizar uma semana de conteúdos.",
     items: [
       {
         label: "Objetivo",
@@ -128,12 +127,12 @@ export default {
     accessTitle: "As contas continuam a ser tuas",
     access:
       "Define os teus limites e o que precisa de aprovação. Acorda apenas as permissões necessárias, quem pode fazer alterações e como retirar o acesso.",
-    exitTitle: "Condições de saída claras",
+    exitTitle: "Como terminar a colaboração",
     exit: "Antes de começar, confirma a duração, os prazos de aviso, eventuais valores pendentes e a entrega dos materiais quando a colaboração terminar.",
   },
   faq: {
     eyebrow: "Perguntas frequentes",
-    title: "Serviços, controlo e condições",
+    title: "O que saber antes de colaborar",
     items: [
       {
         q: "Este apoio inclui a gestão diária da conta?",

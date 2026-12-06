@@ -8,1219 +8,1260 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SiteDotwebmanifestRouteImport } from './routes/site[.]webmanifest'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as NewRouteImport } from './routes/new'
-import { Route as MarketsRouteImport } from './routes/markets'
-import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as IconDotsvgRouteImport } from './routes/icon[.]svg'
-import { Route as GuidesRouteImport } from './routes/guides'
-import { Route as FreeRouteImport } from './routes/free'
-import { Route as FaviconDoticoRouteImport } from './routes/favicon[.]ico'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as DmcaRouteImport } from './routes/dmca'
-import { Route as DirectoryRouteImport } from './routes/directory'
-import { Route as DesignLanguageRouteImport } from './routes/design-language'
-import { Route as DemoRouteImport } from './routes/demo'
-import { Route as CreatorsRouteImport } from './routes/creators'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CitiesRouteImport } from './routes/cities'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as BestRouteImport } from './routes/best'
-import { Route as ApproachRouteImport } from './routes/approach'
-import { Route as ApplyRouteImport } from './routes/apply'
-import { Route as AgencyAdminRouteImport } from './routes/agency-admin'
-import { Route as AdvertiseRouteImport } from './routes/advertise'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AddProfileRouteImport } from './routes/add-profile'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ServicesIndexRouteImport } from './routes/services.index'
-import { Route as MarketsIndexRouteImport } from './routes/markets.index'
-import { Route as DirectoryIndexRouteImport } from './routes/directory.index'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as ServicesServiceRouteImport } from './routes/services.$service'
-import { Route as MarketsMarketRouteImport } from './routes/markets.$market'
-import { Route as GuidesArticleRouteImport } from './routes/guides_.$article'
-import { Route as DirectoryMarketRouteImport } from './routes/directory.$market'
-import { Route as DemoApplyRouteImport } from './routes/demo_.apply'
-import { Route as CityCityRouteImport } from './routes/city.$city'
-import { Route as CategoryCatRouteImport } from './routes/category.$cat'
-import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
-import { Route as ApiApplicationsRouteImport } from './routes/api.applications'
-import { Route as AdminTaxonomiesRouteImport } from './routes/admin.taxonomies'
-import { Route as AdminSitemapRouteImport } from './routes/admin.sitemap'
-import { Route as AdminRemovalsRouteImport } from './routes/admin.removals'
-import { Route as AdminOverviewRouteImport } from './routes/admin.overview'
-import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
-import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
-import { Route as AdminManagedRouteImport } from './routes/admin.managed'
-import { Route as AdminLoginRouteImport } from './routes/admin.login'
-import { Route as AdminImportRouteImport } from './routes/admin.import'
-import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
-import { Route as MarketsMarketServicesRouteImport } from './routes/markets.$market_.services'
-import { Route as MarketsMarketGuidesRouteImport } from './routes/markets.$market_.guides'
-import { Route as CreatorSlugChar123SrcChar125RouteImport } from './routes/creator.$slug.{-$src}'
-import { Route as ApiAgencyAdminSplatRouteImport } from './routes/api.agency-admin.$'
-import { Route as AdminAnalyticsCreatorIdRouteImport } from './routes/admin.analytics_.$creatorId'
-import { Route as MarketsMarketServicesServiceRouteImport } from './routes/markets.$market_.services_.$service'
-import { Route as MarketsMarketGuidesArticleRouteImport } from './routes/markets.$market_.guides_.$article'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as TermsRouteImport } from "./routes/terms";
+import { Route as SitemapDotxmlRouteImport } from "./routes/sitemap[.]xml";
+import { Route as SiteDotwebmanifestRouteImport } from "./routes/site[.]webmanifest";
+import { Route as ServicesRouteImport } from "./routes/services";
+import { Route as RobotsDottxtRouteImport } from "./routes/robots[.]txt";
+import { Route as PrivacyRouteImport } from "./routes/privacy";
+import { Route as NewRouteImport } from "./routes/new";
+import { Route as MarketsRouteImport } from "./routes/markets";
+import { Route as LlmsDottxtRouteImport } from "./routes/llms[.]txt";
+import { Route as IconDotsvgRouteImport } from "./routes/icon[.]svg";
+import { Route as GuidesRouteImport } from "./routes/guides";
+import { Route as FreeRouteImport } from "./routes/free";
+import { Route as FaviconDoticoRouteImport } from "./routes/favicon[.]ico";
+import { Route as FaqRouteImport } from "./routes/faq";
+import { Route as DmcaRouteImport } from "./routes/dmca";
+import { Route as DirectoryRouteImport } from "./routes/directory";
+import { Route as DesignLanguageRouteImport } from "./routes/design-language";
+import { Route as DemoRouteImport } from "./routes/demo";
+import { Route as CreatorsRouteImport } from "./routes/creators";
+import { Route as ContactRouteImport } from "./routes/contact";
+import { Route as CitiesRouteImport } from "./routes/cities";
+import { Route as BlogRouteImport } from "./routes/blog";
+import { Route as BestRouteImport } from "./routes/best";
+import { Route as ApproachRouteImport } from "./routes/approach";
+import { Route as ApplyRouteImport } from "./routes/apply";
+import { Route as AgencyAdminRouteImport } from "./routes/agency-admin";
+import { Route as AdvertiseRouteImport } from "./routes/advertise";
+import { Route as AdminRouteImport } from "./routes/admin";
+import { Route as AddProfileRouteImport } from "./routes/add-profile";
+import { Route as IndexRouteImport } from "./routes/index";
+import { Route as ServicesIndexRouteImport } from "./routes/services.index";
+import { Route as MarketsIndexRouteImport } from "./routes/markets.index";
+import { Route as DirectoryIndexRouteImport } from "./routes/directory.index";
+import { Route as AdminIndexRouteImport } from "./routes/admin.index";
+import { Route as ServicesServiceRouteImport } from "./routes/services.$service";
+import { Route as MarketsMarketRouteImport } from "./routes/markets.$market";
+import { Route as GuidesArticleRouteImport } from "./routes/guides_.$article";
+import { Route as DirectoryMarketRouteImport } from "./routes/directory.$market";
+import { Route as DemoApplyRouteImport } from "./routes/demo_.apply";
+import { Route as CityCityRouteImport } from "./routes/city.$city";
+import { Route as CategoryCatRouteImport } from "./routes/category.$cat";
+import { Route as BlogSlugRouteImport } from "./routes/blog_.$slug";
+import { Route as ApplicationWithdrawRouteImport } from "./routes/application.withdraw";
+import { Route as ApiApplicationsRouteImport } from "./routes/api.applications";
+import { Route as ApiApplicationWithdrawalRouteImport } from "./routes/api.application-withdrawal";
+import { Route as AdminTaxonomiesRouteImport } from "./routes/admin.taxonomies";
+import { Route as AdminSitemapRouteImport } from "./routes/admin.sitemap";
+import { Route as AdminRemovalsRouteImport } from "./routes/admin.removals";
+import { Route as AdminOverviewRouteImport } from "./routes/admin.overview";
+import { Route as AdminOrdersRouteImport } from "./routes/admin.orders";
+import { Route as AdminMessagesRouteImport } from "./routes/admin.messages";
+import { Route as AdminManagedRouteImport } from "./routes/admin.managed";
+import { Route as AdminLoginRouteImport } from "./routes/admin.login";
+import { Route as AdminImportRouteImport } from "./routes/admin.import";
+import { Route as AdminAnalyticsRouteImport } from "./routes/admin.analytics";
+import { Route as MarketsMarketServicesRouteImport } from "./routes/markets.$market_.services";
+import { Route as MarketsMarketGuidesRouteImport } from "./routes/markets.$market_.guides";
+import { Route as CreatorSlugChar123SrcChar125RouteImport } from "./routes/creator.$slug.{-$src}";
+import { Route as ApiAgencyAdminSplatRouteImport } from "./routes/api.agency-admin.$";
+import { Route as AdminAnalyticsCreatorIdRouteImport } from "./routes/admin.analytics_.$creatorId";
+import { Route as MarketsMarketServicesServiceRouteImport } from "./routes/markets.$market_.services_.$service";
+import { Route as MarketsMarketGuidesArticleRouteImport } from "./routes/markets.$market_.guides_.$article";
 
 const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
+  id: "/terms",
+  path: "/terms",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+  id: "/sitemap.xml",
+  path: "/sitemap.xml",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SiteDotwebmanifestRoute = SiteDotwebmanifestRouteImport.update({
-  id: '/site.webmanifest',
-  path: '/site.webmanifest',
+  id: "/site.webmanifest",
+  path: "/site.webmanifest",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
+  id: "/services",
+  path: "/services",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
+  id: "/robots.txt",
+  path: "/robots.txt",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
+  id: "/privacy",
+  path: "/privacy",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const NewRoute = NewRouteImport.update({
-  id: '/new',
-  path: '/new',
+  id: "/new",
+  path: "/new",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const MarketsRoute = MarketsRouteImport.update({
-  id: '/markets',
-  path: '/markets',
+  id: "/markets",
+  path: "/markets",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
-  id: '/llms.txt',
-  path: '/llms.txt',
+  id: "/llms.txt",
+  path: "/llms.txt",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const IconDotsvgRoute = IconDotsvgRouteImport.update({
-  id: '/icon.svg',
-  path: '/icon.svg',
+  id: "/icon.svg",
+  path: "/icon.svg",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const GuidesRoute = GuidesRouteImport.update({
-  id: '/guides',
-  path: '/guides',
+  id: "/guides",
+  path: "/guides",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const FreeRoute = FreeRouteImport.update({
-  id: '/free',
-  path: '/free',
+  id: "/free",
+  path: "/free",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const FaviconDoticoRoute = FaviconDoticoRouteImport.update({
-  id: '/favicon.ico',
-  path: '/favicon.ico',
+  id: "/favicon.ico",
+  path: "/favicon.ico",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
+  id: "/faq",
+  path: "/faq",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DmcaRoute = DmcaRouteImport.update({
-  id: '/dmca',
-  path: '/dmca',
+  id: "/dmca",
+  path: "/dmca",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DirectoryRoute = DirectoryRouteImport.update({
-  id: '/directory',
-  path: '/directory',
+  id: "/directory",
+  path: "/directory",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DesignLanguageRoute = DesignLanguageRouteImport.update({
-  id: '/design-language',
-  path: '/design-language',
+  id: "/design-language",
+  path: "/design-language",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DemoRoute = DemoRouteImport.update({
-  id: '/demo',
-  path: '/demo',
+  id: "/demo",
+  path: "/demo",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const CreatorsRoute = CreatorsRouteImport.update({
-  id: '/creators',
-  path: '/creators',
+  id: "/creators",
+  path: "/creators",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+  id: "/contact",
+  path: "/contact",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const CitiesRoute = CitiesRouteImport.update({
-  id: '/cities',
-  path: '/cities',
+  id: "/cities",
+  path: "/cities",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
+  id: "/blog",
+  path: "/blog",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const BestRoute = BestRouteImport.update({
-  id: '/best',
-  path: '/best',
+  id: "/best",
+  path: "/best",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ApproachRoute = ApproachRouteImport.update({
-  id: '/approach',
-  path: '/approach',
+  id: "/approach",
+  path: "/approach",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ApplyRoute = ApplyRouteImport.update({
-  id: '/apply',
-  path: '/apply',
+  id: "/apply",
+  path: "/apply",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AgencyAdminRoute = AgencyAdminRouteImport.update({
-  id: '/agency-admin',
-  path: '/agency-admin',
+  id: "/agency-admin",
+  path: "/agency-admin",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AdvertiseRoute = AdvertiseRouteImport.update({
-  id: '/advertise',
-  path: '/advertise',
+  id: "/advertise",
+  path: "/advertise",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+  id: "/admin",
+  path: "/admin",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AddProfileRoute = AddProfileRouteImport.update({
-  id: '/add-profile',
-  path: '/add-profile',
+  id: "/add-profile",
+  path: "/add-profile",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => ServicesRoute,
-} as any)
+} as any);
 const MarketsIndexRoute = MarketsIndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => MarketsRoute,
-} as any)
+} as any);
 const DirectoryIndexRoute = DirectoryIndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => DirectoryRoute,
-} as any)
+} as any);
 const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const ServicesServiceRoute = ServicesServiceRouteImport.update({
-  id: '/$service',
-  path: '/$service',
+  id: "/$service",
+  path: "/$service",
   getParentRoute: () => ServicesRoute,
-} as any)
+} as any);
 const MarketsMarketRoute = MarketsMarketRouteImport.update({
-  id: '/$market',
-  path: '/$market',
+  id: "/$market",
+  path: "/$market",
   getParentRoute: () => MarketsRoute,
-} as any)
+} as any);
 const GuidesArticleRoute = GuidesArticleRouteImport.update({
-  id: '/guides_/$article',
-  path: '/guides/$article',
+  id: "/guides_/$article",
+  path: "/guides/$article",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DirectoryMarketRoute = DirectoryMarketRouteImport.update({
-  id: '/$market',
-  path: '/$market',
+  id: "/$market",
+  path: "/$market",
   getParentRoute: () => DirectoryRoute,
-} as any)
+} as any);
 const DemoApplyRoute = DemoApplyRouteImport.update({
-  id: '/demo_/apply',
-  path: '/demo/apply',
+  id: "/demo_/apply",
+  path: "/demo/apply",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const CityCityRoute = CityCityRouteImport.update({
-  id: '/city/$city',
-  path: '/city/$city',
+  id: "/city/$city",
+  path: "/city/$city",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const CategoryCatRoute = CategoryCatRouteImport.update({
-  id: '/category/$cat',
-  path: '/category/$cat',
+  id: "/category/$cat",
+  path: "/category/$cat",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/blog_/$slug',
-  path: '/blog/$slug',
+  id: "/blog_/$slug",
+  path: "/blog/$slug",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
+const ApplicationWithdrawRoute = ApplicationWithdrawRouteImport.update({
+  id: "/application/withdraw",
+  path: "/application/withdraw",
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ApiApplicationsRoute = ApiApplicationsRouteImport.update({
-  id: '/api/applications',
-  path: '/api/applications',
+  id: "/api/applications",
+  path: "/api/applications",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
+const ApiApplicationWithdrawalRoute =
+  ApiApplicationWithdrawalRouteImport.update({
+    id: "/api/application-withdrawal",
+    path: "/api/application-withdrawal",
+    getParentRoute: () => rootRouteImport,
+  } as any);
 const AdminTaxonomiesRoute = AdminTaxonomiesRouteImport.update({
-  id: '/taxonomies',
-  path: '/taxonomies',
+  id: "/taxonomies",
+  path: "/taxonomies",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const AdminSitemapRoute = AdminSitemapRouteImport.update({
-  id: '/sitemap',
-  path: '/sitemap',
+  id: "/sitemap",
+  path: "/sitemap",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const AdminRemovalsRoute = AdminRemovalsRouteImport.update({
-  id: '/removals',
-  path: '/removals',
+  id: "/removals",
+  path: "/removals",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const AdminOverviewRoute = AdminOverviewRouteImport.update({
-  id: '/overview',
-  path: '/overview',
+  id: "/overview",
+  path: "/overview",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const AdminOrdersRoute = AdminOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
+  id: "/orders",
+  path: "/orders",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const AdminMessagesRoute = AdminMessagesRouteImport.update({
-  id: '/messages',
-  path: '/messages',
+  id: "/messages",
+  path: "/messages",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const AdminManagedRoute = AdminManagedRouteImport.update({
-  id: '/managed',
-  path: '/managed',
+  id: "/managed",
+  path: "/managed",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const AdminLoginRoute = AdminLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+  id: "/login",
+  path: "/login",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const AdminImportRoute = AdminImportRouteImport.update({
-  id: '/import',
-  path: '/import',
+  id: "/import",
+  path: "/import",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
+  id: "/analytics",
+  path: "/analytics",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const MarketsMarketServicesRoute = MarketsMarketServicesRouteImport.update({
-  id: '/$market_/services',
-  path: '/$market/services',
+  id: "/$market_/services",
+  path: "/$market/services",
   getParentRoute: () => MarketsRoute,
-} as any)
+} as any);
 const MarketsMarketGuidesRoute = MarketsMarketGuidesRouteImport.update({
-  id: '/$market_/guides',
-  path: '/$market/guides',
+  id: "/$market_/guides",
+  path: "/$market/guides",
   getParentRoute: () => MarketsRoute,
-} as any)
+} as any);
 const CreatorSlugChar123SrcChar125Route =
   CreatorSlugChar123SrcChar125RouteImport.update({
-    id: '/creator/$slug/{-$src}',
-    path: '/creator/$slug/{-$src}',
+    id: "/creator/$slug/{-$src}",
+    path: "/creator/$slug/{-$src}",
     getParentRoute: () => rootRouteImport,
-  } as any)
+  } as any);
 const ApiAgencyAdminSplatRoute = ApiAgencyAdminSplatRouteImport.update({
-  id: '/api/agency-admin/$',
-  path: '/api/agency-admin/$',
+  id: "/api/agency-admin/$",
+  path: "/api/agency-admin/$",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AdminAnalyticsCreatorIdRoute = AdminAnalyticsCreatorIdRouteImport.update({
-  id: '/analytics_/$creatorId',
-  path: '/analytics/$creatorId',
+  id: "/analytics_/$creatorId",
+  path: "/analytics/$creatorId",
   getParentRoute: () => AdminRoute,
-} as any)
+} as any);
 const MarketsMarketServicesServiceRoute =
   MarketsMarketServicesServiceRouteImport.update({
-    id: '/$market_/services_/$service',
-    path: '/$market/services/$service',
+    id: "/$market_/services_/$service",
+    path: "/$market/services/$service",
     getParentRoute: () => MarketsRoute,
-  } as any)
+  } as any);
 const MarketsMarketGuidesArticleRoute =
   MarketsMarketGuidesArticleRouteImport.update({
-    id: '/$market_/guides_/$article',
-    path: '/$market/guides/$article',
+    id: "/$market_/guides_/$article",
+    path: "/$market/guides/$article",
     getParentRoute: () => MarketsRoute,
-  } as any)
+  } as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/add-profile': typeof AddProfileRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/advertise': typeof AdvertiseRoute
-  '/agency-admin': typeof AgencyAdminRoute
-  '/apply': typeof ApplyRoute
-  '/approach': typeof ApproachRoute
-  '/best': typeof BestRoute
-  '/blog': typeof BlogRoute
-  '/cities': typeof CitiesRoute
-  '/contact': typeof ContactRoute
-  '/creators': typeof CreatorsRoute
-  '/demo': typeof DemoRoute
-  '/design-language': typeof DesignLanguageRoute
-  '/directory': typeof DirectoryRouteWithChildren
-  '/dmca': typeof DmcaRoute
-  '/faq': typeof FaqRoute
-  '/favicon.ico': typeof FaviconDoticoRoute
-  '/free': typeof FreeRoute
-  '/guides': typeof GuidesRoute
-  '/icon.svg': typeof IconDotsvgRoute
-  '/llms.txt': typeof LlmsDottxtRoute
-  '/markets': typeof MarketsRouteWithChildren
-  '/new': typeof NewRoute
-  '/privacy': typeof PrivacyRoute
-  '/robots.txt': typeof RobotsDottxtRoute
-  '/services': typeof ServicesRouteWithChildren
-  '/site.webmanifest': typeof SiteDotwebmanifestRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/terms': typeof TermsRoute
-  '/admin/analytics': typeof AdminAnalyticsRoute
-  '/admin/import': typeof AdminImportRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/managed': typeof AdminManagedRoute
-  '/admin/messages': typeof AdminMessagesRoute
-  '/admin/orders': typeof AdminOrdersRoute
-  '/admin/overview': typeof AdminOverviewRoute
-  '/admin/removals': typeof AdminRemovalsRoute
-  '/admin/sitemap': typeof AdminSitemapRoute
-  '/admin/taxonomies': typeof AdminTaxonomiesRoute
-  '/api/applications': typeof ApiApplicationsRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/category/$cat': typeof CategoryCatRoute
-  '/city/$city': typeof CityCityRoute
-  '/demo/apply': typeof DemoApplyRoute
-  '/directory/$market': typeof DirectoryMarketRoute
-  '/guides/$article': typeof GuidesArticleRoute
-  '/markets/$market': typeof MarketsMarketRoute
-  '/services/$service': typeof ServicesServiceRoute
-  '/admin/': typeof AdminIndexRoute
-  '/directory/': typeof DirectoryIndexRoute
-  '/markets/': typeof MarketsIndexRoute
-  '/services/': typeof ServicesIndexRoute
-  '/admin/analytics/$creatorId': typeof AdminAnalyticsCreatorIdRoute
-  '/api/agency-admin/$': typeof ApiAgencyAdminSplatRoute
-  '/creator/$slug/{-$src}': typeof CreatorSlugChar123SrcChar125Route
-  '/markets/$market/guides': typeof MarketsMarketGuidesRoute
-  '/markets/$market/services': typeof MarketsMarketServicesRoute
-  '/markets/$market/guides/$article': typeof MarketsMarketGuidesArticleRoute
-  '/markets/$market/services/$service': typeof MarketsMarketServicesServiceRoute
+  "/": typeof IndexRoute;
+  "/add-profile": typeof AddProfileRoute;
+  "/admin": typeof AdminRouteWithChildren;
+  "/advertise": typeof AdvertiseRoute;
+  "/agency-admin": typeof AgencyAdminRoute;
+  "/apply": typeof ApplyRoute;
+  "/approach": typeof ApproachRoute;
+  "/best": typeof BestRoute;
+  "/blog": typeof BlogRoute;
+  "/cities": typeof CitiesRoute;
+  "/contact": typeof ContactRoute;
+  "/creators": typeof CreatorsRoute;
+  "/demo": typeof DemoRoute;
+  "/design-language": typeof DesignLanguageRoute;
+  "/directory": typeof DirectoryRouteWithChildren;
+  "/dmca": typeof DmcaRoute;
+  "/faq": typeof FaqRoute;
+  "/favicon.ico": typeof FaviconDoticoRoute;
+  "/free": typeof FreeRoute;
+  "/guides": typeof GuidesRoute;
+  "/icon.svg": typeof IconDotsvgRoute;
+  "/llms.txt": typeof LlmsDottxtRoute;
+  "/markets": typeof MarketsRouteWithChildren;
+  "/new": typeof NewRoute;
+  "/privacy": typeof PrivacyRoute;
+  "/robots.txt": typeof RobotsDottxtRoute;
+  "/services": typeof ServicesRouteWithChildren;
+  "/site.webmanifest": typeof SiteDotwebmanifestRoute;
+  "/sitemap.xml": typeof SitemapDotxmlRoute;
+  "/terms": typeof TermsRoute;
+  "/admin/analytics": typeof AdminAnalyticsRoute;
+  "/admin/import": typeof AdminImportRoute;
+  "/admin/login": typeof AdminLoginRoute;
+  "/admin/managed": typeof AdminManagedRoute;
+  "/admin/messages": typeof AdminMessagesRoute;
+  "/admin/orders": typeof AdminOrdersRoute;
+  "/admin/overview": typeof AdminOverviewRoute;
+  "/admin/removals": typeof AdminRemovalsRoute;
+  "/admin/sitemap": typeof AdminSitemapRoute;
+  "/admin/taxonomies": typeof AdminTaxonomiesRoute;
+  "/api/application-withdrawal": typeof ApiApplicationWithdrawalRoute;
+  "/api/applications": typeof ApiApplicationsRoute;
+  "/application/withdraw": typeof ApplicationWithdrawRoute;
+  "/blog/$slug": typeof BlogSlugRoute;
+  "/category/$cat": typeof CategoryCatRoute;
+  "/city/$city": typeof CityCityRoute;
+  "/demo/apply": typeof DemoApplyRoute;
+  "/directory/$market": typeof DirectoryMarketRoute;
+  "/guides/$article": typeof GuidesArticleRoute;
+  "/markets/$market": typeof MarketsMarketRoute;
+  "/services/$service": typeof ServicesServiceRoute;
+  "/admin/": typeof AdminIndexRoute;
+  "/directory/": typeof DirectoryIndexRoute;
+  "/markets/": typeof MarketsIndexRoute;
+  "/services/": typeof ServicesIndexRoute;
+  "/admin/analytics/$creatorId": typeof AdminAnalyticsCreatorIdRoute;
+  "/api/agency-admin/$": typeof ApiAgencyAdminSplatRoute;
+  "/creator/$slug/{-$src}": typeof CreatorSlugChar123SrcChar125Route;
+  "/markets/$market/guides": typeof MarketsMarketGuidesRoute;
+  "/markets/$market/services": typeof MarketsMarketServicesRoute;
+  "/markets/$market/guides/$article": typeof MarketsMarketGuidesArticleRoute;
+  "/markets/$market/services/$service": typeof MarketsMarketServicesServiceRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/add-profile': typeof AddProfileRoute
-  '/advertise': typeof AdvertiseRoute
-  '/agency-admin': typeof AgencyAdminRoute
-  '/apply': typeof ApplyRoute
-  '/approach': typeof ApproachRoute
-  '/best': typeof BestRoute
-  '/blog': typeof BlogRoute
-  '/cities': typeof CitiesRoute
-  '/contact': typeof ContactRoute
-  '/creators': typeof CreatorsRoute
-  '/demo': typeof DemoRoute
-  '/design-language': typeof DesignLanguageRoute
-  '/dmca': typeof DmcaRoute
-  '/faq': typeof FaqRoute
-  '/favicon.ico': typeof FaviconDoticoRoute
-  '/free': typeof FreeRoute
-  '/guides': typeof GuidesRoute
-  '/icon.svg': typeof IconDotsvgRoute
-  '/llms.txt': typeof LlmsDottxtRoute
-  '/new': typeof NewRoute
-  '/privacy': typeof PrivacyRoute
-  '/robots.txt': typeof RobotsDottxtRoute
-  '/site.webmanifest': typeof SiteDotwebmanifestRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/terms': typeof TermsRoute
-  '/admin/analytics': typeof AdminAnalyticsRoute
-  '/admin/import': typeof AdminImportRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/managed': typeof AdminManagedRoute
-  '/admin/messages': typeof AdminMessagesRoute
-  '/admin/orders': typeof AdminOrdersRoute
-  '/admin/overview': typeof AdminOverviewRoute
-  '/admin/removals': typeof AdminRemovalsRoute
-  '/admin/sitemap': typeof AdminSitemapRoute
-  '/admin/taxonomies': typeof AdminTaxonomiesRoute
-  '/api/applications': typeof ApiApplicationsRoute
-  '/blog/$slug': typeof BlogSlugRoute
-  '/category/$cat': typeof CategoryCatRoute
-  '/city/$city': typeof CityCityRoute
-  '/demo/apply': typeof DemoApplyRoute
-  '/directory/$market': typeof DirectoryMarketRoute
-  '/guides/$article': typeof GuidesArticleRoute
-  '/markets/$market': typeof MarketsMarketRoute
-  '/services/$service': typeof ServicesServiceRoute
-  '/admin': typeof AdminIndexRoute
-  '/directory': typeof DirectoryIndexRoute
-  '/markets': typeof MarketsIndexRoute
-  '/services': typeof ServicesIndexRoute
-  '/admin/analytics/$creatorId': typeof AdminAnalyticsCreatorIdRoute
-  '/api/agency-admin/$': typeof ApiAgencyAdminSplatRoute
-  '/creator/$slug/{-$src}': typeof CreatorSlugChar123SrcChar125Route
-  '/markets/$market/guides': typeof MarketsMarketGuidesRoute
-  '/markets/$market/services': typeof MarketsMarketServicesRoute
-  '/markets/$market/guides/$article': typeof MarketsMarketGuidesArticleRoute
-  '/markets/$market/services/$service': typeof MarketsMarketServicesServiceRoute
+  "/": typeof IndexRoute;
+  "/add-profile": typeof AddProfileRoute;
+  "/advertise": typeof AdvertiseRoute;
+  "/agency-admin": typeof AgencyAdminRoute;
+  "/apply": typeof ApplyRoute;
+  "/approach": typeof ApproachRoute;
+  "/best": typeof BestRoute;
+  "/blog": typeof BlogRoute;
+  "/cities": typeof CitiesRoute;
+  "/contact": typeof ContactRoute;
+  "/creators": typeof CreatorsRoute;
+  "/demo": typeof DemoRoute;
+  "/design-language": typeof DesignLanguageRoute;
+  "/dmca": typeof DmcaRoute;
+  "/faq": typeof FaqRoute;
+  "/favicon.ico": typeof FaviconDoticoRoute;
+  "/free": typeof FreeRoute;
+  "/guides": typeof GuidesRoute;
+  "/icon.svg": typeof IconDotsvgRoute;
+  "/llms.txt": typeof LlmsDottxtRoute;
+  "/new": typeof NewRoute;
+  "/privacy": typeof PrivacyRoute;
+  "/robots.txt": typeof RobotsDottxtRoute;
+  "/site.webmanifest": typeof SiteDotwebmanifestRoute;
+  "/sitemap.xml": typeof SitemapDotxmlRoute;
+  "/terms": typeof TermsRoute;
+  "/admin/analytics": typeof AdminAnalyticsRoute;
+  "/admin/import": typeof AdminImportRoute;
+  "/admin/login": typeof AdminLoginRoute;
+  "/admin/managed": typeof AdminManagedRoute;
+  "/admin/messages": typeof AdminMessagesRoute;
+  "/admin/orders": typeof AdminOrdersRoute;
+  "/admin/overview": typeof AdminOverviewRoute;
+  "/admin/removals": typeof AdminRemovalsRoute;
+  "/admin/sitemap": typeof AdminSitemapRoute;
+  "/admin/taxonomies": typeof AdminTaxonomiesRoute;
+  "/api/application-withdrawal": typeof ApiApplicationWithdrawalRoute;
+  "/api/applications": typeof ApiApplicationsRoute;
+  "/application/withdraw": typeof ApplicationWithdrawRoute;
+  "/blog/$slug": typeof BlogSlugRoute;
+  "/category/$cat": typeof CategoryCatRoute;
+  "/city/$city": typeof CityCityRoute;
+  "/demo/apply": typeof DemoApplyRoute;
+  "/directory/$market": typeof DirectoryMarketRoute;
+  "/guides/$article": typeof GuidesArticleRoute;
+  "/markets/$market": typeof MarketsMarketRoute;
+  "/services/$service": typeof ServicesServiceRoute;
+  "/admin": typeof AdminIndexRoute;
+  "/directory": typeof DirectoryIndexRoute;
+  "/markets": typeof MarketsIndexRoute;
+  "/services": typeof ServicesIndexRoute;
+  "/admin/analytics/$creatorId": typeof AdminAnalyticsCreatorIdRoute;
+  "/api/agency-admin/$": typeof ApiAgencyAdminSplatRoute;
+  "/creator/$slug/{-$src}": typeof CreatorSlugChar123SrcChar125Route;
+  "/markets/$market/guides": typeof MarketsMarketGuidesRoute;
+  "/markets/$market/services": typeof MarketsMarketServicesRoute;
+  "/markets/$market/guides/$article": typeof MarketsMarketGuidesArticleRoute;
+  "/markets/$market/services/$service": typeof MarketsMarketServicesServiceRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/add-profile': typeof AddProfileRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/advertise': typeof AdvertiseRoute
-  '/agency-admin': typeof AgencyAdminRoute
-  '/apply': typeof ApplyRoute
-  '/approach': typeof ApproachRoute
-  '/best': typeof BestRoute
-  '/blog': typeof BlogRoute
-  '/cities': typeof CitiesRoute
-  '/contact': typeof ContactRoute
-  '/creators': typeof CreatorsRoute
-  '/demo': typeof DemoRoute
-  '/design-language': typeof DesignLanguageRoute
-  '/directory': typeof DirectoryRouteWithChildren
-  '/dmca': typeof DmcaRoute
-  '/faq': typeof FaqRoute
-  '/favicon.ico': typeof FaviconDoticoRoute
-  '/free': typeof FreeRoute
-  '/guides': typeof GuidesRoute
-  '/icon.svg': typeof IconDotsvgRoute
-  '/llms.txt': typeof LlmsDottxtRoute
-  '/markets': typeof MarketsRouteWithChildren
-  '/new': typeof NewRoute
-  '/privacy': typeof PrivacyRoute
-  '/robots.txt': typeof RobotsDottxtRoute
-  '/services': typeof ServicesRouteWithChildren
-  '/site.webmanifest': typeof SiteDotwebmanifestRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/terms': typeof TermsRoute
-  '/admin/analytics': typeof AdminAnalyticsRoute
-  '/admin/import': typeof AdminImportRoute
-  '/admin/login': typeof AdminLoginRoute
-  '/admin/managed': typeof AdminManagedRoute
-  '/admin/messages': typeof AdminMessagesRoute
-  '/admin/orders': typeof AdminOrdersRoute
-  '/admin/overview': typeof AdminOverviewRoute
-  '/admin/removals': typeof AdminRemovalsRoute
-  '/admin/sitemap': typeof AdminSitemapRoute
-  '/admin/taxonomies': typeof AdminTaxonomiesRoute
-  '/api/applications': typeof ApiApplicationsRoute
-  '/blog_/$slug': typeof BlogSlugRoute
-  '/category/$cat': typeof CategoryCatRoute
-  '/city/$city': typeof CityCityRoute
-  '/demo_/apply': typeof DemoApplyRoute
-  '/directory/$market': typeof DirectoryMarketRoute
-  '/guides_/$article': typeof GuidesArticleRoute
-  '/markets/$market': typeof MarketsMarketRoute
-  '/services/$service': typeof ServicesServiceRoute
-  '/admin/': typeof AdminIndexRoute
-  '/directory/': typeof DirectoryIndexRoute
-  '/markets/': typeof MarketsIndexRoute
-  '/services/': typeof ServicesIndexRoute
-  '/admin/analytics_/$creatorId': typeof AdminAnalyticsCreatorIdRoute
-  '/api/agency-admin/$': typeof ApiAgencyAdminSplatRoute
-  '/creator/$slug/{-$src}': typeof CreatorSlugChar123SrcChar125Route
-  '/markets/$market_/guides': typeof MarketsMarketGuidesRoute
-  '/markets/$market_/services': typeof MarketsMarketServicesRoute
-  '/markets/$market_/guides_/$article': typeof MarketsMarketGuidesArticleRoute
-  '/markets/$market_/services_/$service': typeof MarketsMarketServicesServiceRoute
+  __root__: typeof rootRouteImport;
+  "/": typeof IndexRoute;
+  "/add-profile": typeof AddProfileRoute;
+  "/admin": typeof AdminRouteWithChildren;
+  "/advertise": typeof AdvertiseRoute;
+  "/agency-admin": typeof AgencyAdminRoute;
+  "/apply": typeof ApplyRoute;
+  "/approach": typeof ApproachRoute;
+  "/best": typeof BestRoute;
+  "/blog": typeof BlogRoute;
+  "/cities": typeof CitiesRoute;
+  "/contact": typeof ContactRoute;
+  "/creators": typeof CreatorsRoute;
+  "/demo": typeof DemoRoute;
+  "/design-language": typeof DesignLanguageRoute;
+  "/directory": typeof DirectoryRouteWithChildren;
+  "/dmca": typeof DmcaRoute;
+  "/faq": typeof FaqRoute;
+  "/favicon.ico": typeof FaviconDoticoRoute;
+  "/free": typeof FreeRoute;
+  "/guides": typeof GuidesRoute;
+  "/icon.svg": typeof IconDotsvgRoute;
+  "/llms.txt": typeof LlmsDottxtRoute;
+  "/markets": typeof MarketsRouteWithChildren;
+  "/new": typeof NewRoute;
+  "/privacy": typeof PrivacyRoute;
+  "/robots.txt": typeof RobotsDottxtRoute;
+  "/services": typeof ServicesRouteWithChildren;
+  "/site.webmanifest": typeof SiteDotwebmanifestRoute;
+  "/sitemap.xml": typeof SitemapDotxmlRoute;
+  "/terms": typeof TermsRoute;
+  "/admin/analytics": typeof AdminAnalyticsRoute;
+  "/admin/import": typeof AdminImportRoute;
+  "/admin/login": typeof AdminLoginRoute;
+  "/admin/managed": typeof AdminManagedRoute;
+  "/admin/messages": typeof AdminMessagesRoute;
+  "/admin/orders": typeof AdminOrdersRoute;
+  "/admin/overview": typeof AdminOverviewRoute;
+  "/admin/removals": typeof AdminRemovalsRoute;
+  "/admin/sitemap": typeof AdminSitemapRoute;
+  "/admin/taxonomies": typeof AdminTaxonomiesRoute;
+  "/api/application-withdrawal": typeof ApiApplicationWithdrawalRoute;
+  "/api/applications": typeof ApiApplicationsRoute;
+  "/application/withdraw": typeof ApplicationWithdrawRoute;
+  "/blog_/$slug": typeof BlogSlugRoute;
+  "/category/$cat": typeof CategoryCatRoute;
+  "/city/$city": typeof CityCityRoute;
+  "/demo_/apply": typeof DemoApplyRoute;
+  "/directory/$market": typeof DirectoryMarketRoute;
+  "/guides_/$article": typeof GuidesArticleRoute;
+  "/markets/$market": typeof MarketsMarketRoute;
+  "/services/$service": typeof ServicesServiceRoute;
+  "/admin/": typeof AdminIndexRoute;
+  "/directory/": typeof DirectoryIndexRoute;
+  "/markets/": typeof MarketsIndexRoute;
+  "/services/": typeof ServicesIndexRoute;
+  "/admin/analytics_/$creatorId": typeof AdminAnalyticsCreatorIdRoute;
+  "/api/agency-admin/$": typeof ApiAgencyAdminSplatRoute;
+  "/creator/$slug/{-$src}": typeof CreatorSlugChar123SrcChar125Route;
+  "/markets/$market_/guides": typeof MarketsMarketGuidesRoute;
+  "/markets/$market_/services": typeof MarketsMarketServicesRoute;
+  "/markets/$market_/guides_/$article": typeof MarketsMarketGuidesArticleRoute;
+  "/markets/$market_/services_/$service": typeof MarketsMarketServicesServiceRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/'
-    | '/add-profile'
-    | '/admin'
-    | '/advertise'
-    | '/agency-admin'
-    | '/apply'
-    | '/approach'
-    | '/best'
-    | '/blog'
-    | '/cities'
-    | '/contact'
-    | '/creators'
-    | '/demo'
-    | '/design-language'
-    | '/directory'
-    | '/dmca'
-    | '/faq'
-    | '/favicon.ico'
-    | '/free'
-    | '/guides'
-    | '/icon.svg'
-    | '/llms.txt'
-    | '/markets'
-    | '/new'
-    | '/privacy'
-    | '/robots.txt'
-    | '/services'
-    | '/site.webmanifest'
-    | '/sitemap.xml'
-    | '/terms'
-    | '/admin/analytics'
-    | '/admin/import'
-    | '/admin/login'
-    | '/admin/managed'
-    | '/admin/messages'
-    | '/admin/orders'
-    | '/admin/overview'
-    | '/admin/removals'
-    | '/admin/sitemap'
-    | '/admin/taxonomies'
-    | '/api/applications'
-    | '/blog/$slug'
-    | '/category/$cat'
-    | '/city/$city'
-    | '/demo/apply'
-    | '/directory/$market'
-    | '/guides/$article'
-    | '/markets/$market'
-    | '/services/$service'
-    | '/admin/'
-    | '/directory/'
-    | '/markets/'
-    | '/services/'
-    | '/admin/analytics/$creatorId'
-    | '/api/agency-admin/$'
-    | '/creator/$slug/{-$src}'
-    | '/markets/$market/guides'
-    | '/markets/$market/services'
-    | '/markets/$market/guides/$article'
-    | '/markets/$market/services/$service'
-  fileRoutesByTo: FileRoutesByTo
+    | "/"
+    | "/add-profile"
+    | "/admin"
+    | "/advertise"
+    | "/agency-admin"
+    | "/apply"
+    | "/approach"
+    | "/best"
+    | "/blog"
+    | "/cities"
+    | "/contact"
+    | "/creators"
+    | "/demo"
+    | "/design-language"
+    | "/directory"
+    | "/dmca"
+    | "/faq"
+    | "/favicon.ico"
+    | "/free"
+    | "/guides"
+    | "/icon.svg"
+    | "/llms.txt"
+    | "/markets"
+    | "/new"
+    | "/privacy"
+    | "/robots.txt"
+    | "/services"
+    | "/site.webmanifest"
+    | "/sitemap.xml"
+    | "/terms"
+    | "/admin/analytics"
+    | "/admin/import"
+    | "/admin/login"
+    | "/admin/managed"
+    | "/admin/messages"
+    | "/admin/orders"
+    | "/admin/overview"
+    | "/admin/removals"
+    | "/admin/sitemap"
+    | "/admin/taxonomies"
+    | "/api/application-withdrawal"
+    | "/api/applications"
+    | "/application/withdraw"
+    | "/blog/$slug"
+    | "/category/$cat"
+    | "/city/$city"
+    | "/demo/apply"
+    | "/directory/$market"
+    | "/guides/$article"
+    | "/markets/$market"
+    | "/services/$service"
+    | "/admin/"
+    | "/directory/"
+    | "/markets/"
+    | "/services/"
+    | "/admin/analytics/$creatorId"
+    | "/api/agency-admin/$"
+    | "/creator/$slug/{-$src}"
+    | "/markets/$market/guides"
+    | "/markets/$market/services"
+    | "/markets/$market/guides/$article"
+    | "/markets/$market/services/$service";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/'
-    | '/add-profile'
-    | '/advertise'
-    | '/agency-admin'
-    | '/apply'
-    | '/approach'
-    | '/best'
-    | '/blog'
-    | '/cities'
-    | '/contact'
-    | '/creators'
-    | '/demo'
-    | '/design-language'
-    | '/dmca'
-    | '/faq'
-    | '/favicon.ico'
-    | '/free'
-    | '/guides'
-    | '/icon.svg'
-    | '/llms.txt'
-    | '/new'
-    | '/privacy'
-    | '/robots.txt'
-    | '/site.webmanifest'
-    | '/sitemap.xml'
-    | '/terms'
-    | '/admin/analytics'
-    | '/admin/import'
-    | '/admin/login'
-    | '/admin/managed'
-    | '/admin/messages'
-    | '/admin/orders'
-    | '/admin/overview'
-    | '/admin/removals'
-    | '/admin/sitemap'
-    | '/admin/taxonomies'
-    | '/api/applications'
-    | '/blog/$slug'
-    | '/category/$cat'
-    | '/city/$city'
-    | '/demo/apply'
-    | '/directory/$market'
-    | '/guides/$article'
-    | '/markets/$market'
-    | '/services/$service'
-    | '/admin'
-    | '/directory'
-    | '/markets'
-    | '/services'
-    | '/admin/analytics/$creatorId'
-    | '/api/agency-admin/$'
-    | '/creator/$slug/{-$src}'
-    | '/markets/$market/guides'
-    | '/markets/$market/services'
-    | '/markets/$market/guides/$article'
-    | '/markets/$market/services/$service'
+    | "/"
+    | "/add-profile"
+    | "/advertise"
+    | "/agency-admin"
+    | "/apply"
+    | "/approach"
+    | "/best"
+    | "/blog"
+    | "/cities"
+    | "/contact"
+    | "/creators"
+    | "/demo"
+    | "/design-language"
+    | "/dmca"
+    | "/faq"
+    | "/favicon.ico"
+    | "/free"
+    | "/guides"
+    | "/icon.svg"
+    | "/llms.txt"
+    | "/new"
+    | "/privacy"
+    | "/robots.txt"
+    | "/site.webmanifest"
+    | "/sitemap.xml"
+    | "/terms"
+    | "/admin/analytics"
+    | "/admin/import"
+    | "/admin/login"
+    | "/admin/managed"
+    | "/admin/messages"
+    | "/admin/orders"
+    | "/admin/overview"
+    | "/admin/removals"
+    | "/admin/sitemap"
+    | "/admin/taxonomies"
+    | "/api/application-withdrawal"
+    | "/api/applications"
+    | "/application/withdraw"
+    | "/blog/$slug"
+    | "/category/$cat"
+    | "/city/$city"
+    | "/demo/apply"
+    | "/directory/$market"
+    | "/guides/$article"
+    | "/markets/$market"
+    | "/services/$service"
+    | "/admin"
+    | "/directory"
+    | "/markets"
+    | "/services"
+    | "/admin/analytics/$creatorId"
+    | "/api/agency-admin/$"
+    | "/creator/$slug/{-$src}"
+    | "/markets/$market/guides"
+    | "/markets/$market/services"
+    | "/markets/$market/guides/$article"
+    | "/markets/$market/services/$service";
   id:
-    | '__root__'
-    | '/'
-    | '/add-profile'
-    | '/admin'
-    | '/advertise'
-    | '/agency-admin'
-    | '/apply'
-    | '/approach'
-    | '/best'
-    | '/blog'
-    | '/cities'
-    | '/contact'
-    | '/creators'
-    | '/demo'
-    | '/design-language'
-    | '/directory'
-    | '/dmca'
-    | '/faq'
-    | '/favicon.ico'
-    | '/free'
-    | '/guides'
-    | '/icon.svg'
-    | '/llms.txt'
-    | '/markets'
-    | '/new'
-    | '/privacy'
-    | '/robots.txt'
-    | '/services'
-    | '/site.webmanifest'
-    | '/sitemap.xml'
-    | '/terms'
-    | '/admin/analytics'
-    | '/admin/import'
-    | '/admin/login'
-    | '/admin/managed'
-    | '/admin/messages'
-    | '/admin/orders'
-    | '/admin/overview'
-    | '/admin/removals'
-    | '/admin/sitemap'
-    | '/admin/taxonomies'
-    | '/api/applications'
-    | '/blog_/$slug'
-    | '/category/$cat'
-    | '/city/$city'
-    | '/demo_/apply'
-    | '/directory/$market'
-    | '/guides_/$article'
-    | '/markets/$market'
-    | '/services/$service'
-    | '/admin/'
-    | '/directory/'
-    | '/markets/'
-    | '/services/'
-    | '/admin/analytics_/$creatorId'
-    | '/api/agency-admin/$'
-    | '/creator/$slug/{-$src}'
-    | '/markets/$market_/guides'
-    | '/markets/$market_/services'
-    | '/markets/$market_/guides_/$article'
-    | '/markets/$market_/services_/$service'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/"
+    | "/add-profile"
+    | "/admin"
+    | "/advertise"
+    | "/agency-admin"
+    | "/apply"
+    | "/approach"
+    | "/best"
+    | "/blog"
+    | "/cities"
+    | "/contact"
+    | "/creators"
+    | "/demo"
+    | "/design-language"
+    | "/directory"
+    | "/dmca"
+    | "/faq"
+    | "/favicon.ico"
+    | "/free"
+    | "/guides"
+    | "/icon.svg"
+    | "/llms.txt"
+    | "/markets"
+    | "/new"
+    | "/privacy"
+    | "/robots.txt"
+    | "/services"
+    | "/site.webmanifest"
+    | "/sitemap.xml"
+    | "/terms"
+    | "/admin/analytics"
+    | "/admin/import"
+    | "/admin/login"
+    | "/admin/managed"
+    | "/admin/messages"
+    | "/admin/orders"
+    | "/admin/overview"
+    | "/admin/removals"
+    | "/admin/sitemap"
+    | "/admin/taxonomies"
+    | "/api/application-withdrawal"
+    | "/api/applications"
+    | "/application/withdraw"
+    | "/blog_/$slug"
+    | "/category/$cat"
+    | "/city/$city"
+    | "/demo_/apply"
+    | "/directory/$market"
+    | "/guides_/$article"
+    | "/markets/$market"
+    | "/services/$service"
+    | "/admin/"
+    | "/directory/"
+    | "/markets/"
+    | "/services/"
+    | "/admin/analytics_/$creatorId"
+    | "/api/agency-admin/$"
+    | "/creator/$slug/{-$src}"
+    | "/markets/$market_/guides"
+    | "/markets/$market_/services"
+    | "/markets/$market_/guides_/$article"
+    | "/markets/$market_/services_/$service";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AddProfileRoute: typeof AddProfileRoute
-  AdminRoute: typeof AdminRouteWithChildren
-  AdvertiseRoute: typeof AdvertiseRoute
-  AgencyAdminRoute: typeof AgencyAdminRoute
-  ApplyRoute: typeof ApplyRoute
-  ApproachRoute: typeof ApproachRoute
-  BestRoute: typeof BestRoute
-  BlogRoute: typeof BlogRoute
-  CitiesRoute: typeof CitiesRoute
-  ContactRoute: typeof ContactRoute
-  CreatorsRoute: typeof CreatorsRoute
-  DemoRoute: typeof DemoRoute
-  DesignLanguageRoute: typeof DesignLanguageRoute
-  DirectoryRoute: typeof DirectoryRouteWithChildren
-  DmcaRoute: typeof DmcaRoute
-  FaqRoute: typeof FaqRoute
-  FaviconDoticoRoute: typeof FaviconDoticoRoute
-  FreeRoute: typeof FreeRoute
-  GuidesRoute: typeof GuidesRoute
-  IconDotsvgRoute: typeof IconDotsvgRoute
-  LlmsDottxtRoute: typeof LlmsDottxtRoute
-  MarketsRoute: typeof MarketsRouteWithChildren
-  NewRoute: typeof NewRoute
-  PrivacyRoute: typeof PrivacyRoute
-  RobotsDottxtRoute: typeof RobotsDottxtRoute
-  ServicesRoute: typeof ServicesRouteWithChildren
-  SiteDotwebmanifestRoute: typeof SiteDotwebmanifestRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  TermsRoute: typeof TermsRoute
-  ApiApplicationsRoute: typeof ApiApplicationsRoute
-  BlogSlugRoute: typeof BlogSlugRoute
-  CategoryCatRoute: typeof CategoryCatRoute
-  CityCityRoute: typeof CityCityRoute
-  DemoApplyRoute: typeof DemoApplyRoute
-  GuidesArticleRoute: typeof GuidesArticleRoute
-  ApiAgencyAdminSplatRoute: typeof ApiAgencyAdminSplatRoute
-  CreatorSlugChar123SrcChar125Route: typeof CreatorSlugChar123SrcChar125Route
+  IndexRoute: typeof IndexRoute;
+  AddProfileRoute: typeof AddProfileRoute;
+  AdminRoute: typeof AdminRouteWithChildren;
+  AdvertiseRoute: typeof AdvertiseRoute;
+  AgencyAdminRoute: typeof AgencyAdminRoute;
+  ApplyRoute: typeof ApplyRoute;
+  ApproachRoute: typeof ApproachRoute;
+  BestRoute: typeof BestRoute;
+  BlogRoute: typeof BlogRoute;
+  CitiesRoute: typeof CitiesRoute;
+  ContactRoute: typeof ContactRoute;
+  CreatorsRoute: typeof CreatorsRoute;
+  DemoRoute: typeof DemoRoute;
+  DesignLanguageRoute: typeof DesignLanguageRoute;
+  DirectoryRoute: typeof DirectoryRouteWithChildren;
+  DmcaRoute: typeof DmcaRoute;
+  FaqRoute: typeof FaqRoute;
+  FaviconDoticoRoute: typeof FaviconDoticoRoute;
+  FreeRoute: typeof FreeRoute;
+  GuidesRoute: typeof GuidesRoute;
+  IconDotsvgRoute: typeof IconDotsvgRoute;
+  LlmsDottxtRoute: typeof LlmsDottxtRoute;
+  MarketsRoute: typeof MarketsRouteWithChildren;
+  NewRoute: typeof NewRoute;
+  PrivacyRoute: typeof PrivacyRoute;
+  RobotsDottxtRoute: typeof RobotsDottxtRoute;
+  ServicesRoute: typeof ServicesRouteWithChildren;
+  SiteDotwebmanifestRoute: typeof SiteDotwebmanifestRoute;
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute;
+  TermsRoute: typeof TermsRoute;
+  ApiApplicationWithdrawalRoute: typeof ApiApplicationWithdrawalRoute;
+  ApiApplicationsRoute: typeof ApiApplicationsRoute;
+  ApplicationWithdrawRoute: typeof ApplicationWithdrawRoute;
+  BlogSlugRoute: typeof BlogSlugRoute;
+  CategoryCatRoute: typeof CategoryCatRoute;
+  CityCityRoute: typeof CityCityRoute;
+  DemoApplyRoute: typeof DemoApplyRoute;
+  GuidesArticleRoute: typeof GuidesArticleRoute;
+  ApiAgencyAdminSplatRoute: typeof ApiAgencyAdminSplatRoute;
+  CreatorSlugChar123SrcChar125Route: typeof CreatorSlugChar123SrcChar125Route;
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/site.webmanifest': {
-      id: '/site.webmanifest'
-      path: '/site.webmanifest'
-      fullPath: '/site.webmanifest'
-      preLoaderRoute: typeof SiteDotwebmanifestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/new': {
-      id: '/new'
-      path: '/new'
-      fullPath: '/new'
-      preLoaderRoute: typeof NewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/markets': {
-      id: '/markets'
-      path: '/markets'
-      fullPath: '/markets'
-      preLoaderRoute: typeof MarketsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/llms.txt': {
-      id: '/llms.txt'
-      path: '/llms.txt'
-      fullPath: '/llms.txt'
-      preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/icon.svg': {
-      id: '/icon.svg'
-      path: '/icon.svg'
-      fullPath: '/icon.svg'
-      preLoaderRoute: typeof IconDotsvgRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/guides': {
-      id: '/guides'
-      path: '/guides'
-      fullPath: '/guides'
-      preLoaderRoute: typeof GuidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/free': {
-      id: '/free'
-      path: '/free'
-      fullPath: '/free'
-      preLoaderRoute: typeof FreeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/favicon.ico': {
-      id: '/favicon.ico'
-      path: '/favicon.ico'
-      fullPath: '/favicon.ico'
-      preLoaderRoute: typeof FaviconDoticoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dmca': {
-      id: '/dmca'
-      path: '/dmca'
-      fullPath: '/dmca'
-      preLoaderRoute: typeof DmcaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/directory': {
-      id: '/directory'
-      path: '/directory'
-      fullPath: '/directory'
-      preLoaderRoute: typeof DirectoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/design-language': {
-      id: '/design-language'
-      path: '/design-language'
-      fullPath: '/design-language'
-      preLoaderRoute: typeof DesignLanguageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo': {
-      id: '/demo'
-      path: '/demo'
-      fullPath: '/demo'
-      preLoaderRoute: typeof DemoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/creators': {
-      id: '/creators'
-      path: '/creators'
-      fullPath: '/creators'
-      preLoaderRoute: typeof CreatorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cities': {
-      id: '/cities'
-      path: '/cities'
-      fullPath: '/cities'
-      preLoaderRoute: typeof CitiesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/best': {
-      id: '/best'
-      path: '/best'
-      fullPath: '/best'
-      preLoaderRoute: typeof BestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/approach': {
-      id: '/approach'
-      path: '/approach'
-      fullPath: '/approach'
-      preLoaderRoute: typeof ApproachRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/apply': {
-      id: '/apply'
-      path: '/apply'
-      fullPath: '/apply'
-      preLoaderRoute: typeof ApplyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agency-admin': {
-      id: '/agency-admin'
-      path: '/agency-admin'
-      fullPath: '/agency-admin'
-      preLoaderRoute: typeof AgencyAdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/advertise': {
-      id: '/advertise'
-      path: '/advertise'
-      fullPath: '/advertise'
-      preLoaderRoute: typeof AdvertiseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/add-profile': {
-      id: '/add-profile'
-      path: '/add-profile'
-      fullPath: '/add-profile'
-      preLoaderRoute: typeof AddProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services/': {
-      id: '/services/'
-      path: '/'
-      fullPath: '/services/'
-      preLoaderRoute: typeof ServicesIndexRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/markets/': {
-      id: '/markets/'
-      path: '/'
-      fullPath: '/markets/'
-      preLoaderRoute: typeof MarketsIndexRouteImport
-      parentRoute: typeof MarketsRoute
-    }
-    '/directory/': {
-      id: '/directory/'
-      path: '/'
-      fullPath: '/directory/'
-      preLoaderRoute: typeof DirectoryIndexRouteImport
-      parentRoute: typeof DirectoryRoute
-    }
-    '/admin/': {
-      id: '/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/services/$service': {
-      id: '/services/$service'
-      path: '/$service'
-      fullPath: '/services/$service'
-      preLoaderRoute: typeof ServicesServiceRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/markets/$market': {
-      id: '/markets/$market'
-      path: '/$market'
-      fullPath: '/markets/$market'
-      preLoaderRoute: typeof MarketsMarketRouteImport
-      parentRoute: typeof MarketsRoute
-    }
-    '/guides_/$article': {
-      id: '/guides_/$article'
-      path: '/guides/$article'
-      fullPath: '/guides/$article'
-      preLoaderRoute: typeof GuidesArticleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/directory/$market': {
-      id: '/directory/$market'
-      path: '/$market'
-      fullPath: '/directory/$market'
-      preLoaderRoute: typeof DirectoryMarketRouteImport
-      parentRoute: typeof DirectoryRoute
-    }
-    '/demo_/apply': {
-      id: '/demo_/apply'
-      path: '/demo/apply'
-      fullPath: '/demo/apply'
-      preLoaderRoute: typeof DemoApplyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/city/$city': {
-      id: '/city/$city'
-      path: '/city/$city'
-      fullPath: '/city/$city'
-      preLoaderRoute: typeof CityCityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/category/$cat': {
-      id: '/category/$cat'
-      path: '/category/$cat'
-      fullPath: '/category/$cat'
-      preLoaderRoute: typeof CategoryCatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog_/$slug': {
-      id: '/blog_/$slug'
-      path: '/blog/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/applications': {
-      id: '/api/applications'
-      path: '/api/applications'
-      fullPath: '/api/applications'
-      preLoaderRoute: typeof ApiApplicationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/taxonomies': {
-      id: '/admin/taxonomies'
-      path: '/taxonomies'
-      fullPath: '/admin/taxonomies'
-      preLoaderRoute: typeof AdminTaxonomiesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/sitemap': {
-      id: '/admin/sitemap'
-      path: '/sitemap'
-      fullPath: '/admin/sitemap'
-      preLoaderRoute: typeof AdminSitemapRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/removals': {
-      id: '/admin/removals'
-      path: '/removals'
-      fullPath: '/admin/removals'
-      preLoaderRoute: typeof AdminRemovalsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/overview': {
-      id: '/admin/overview'
-      path: '/overview'
-      fullPath: '/admin/overview'
-      preLoaderRoute: typeof AdminOverviewRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/orders': {
-      id: '/admin/orders'
-      path: '/orders'
-      fullPath: '/admin/orders'
-      preLoaderRoute: typeof AdminOrdersRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/messages': {
-      id: '/admin/messages'
-      path: '/messages'
-      fullPath: '/admin/messages'
-      preLoaderRoute: typeof AdminMessagesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/managed': {
-      id: '/admin/managed'
-      path: '/managed'
-      fullPath: '/admin/managed'
-      preLoaderRoute: typeof AdminManagedRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/login': {
-      id: '/admin/login'
-      path: '/login'
-      fullPath: '/admin/login'
-      preLoaderRoute: typeof AdminLoginRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/import': {
-      id: '/admin/import'
-      path: '/import'
-      fullPath: '/admin/import'
-      preLoaderRoute: typeof AdminImportRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/analytics': {
-      id: '/admin/analytics'
-      path: '/analytics'
-      fullPath: '/admin/analytics'
-      preLoaderRoute: typeof AdminAnalyticsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/markets/$market_/services': {
-      id: '/markets/$market_/services'
-      path: '/$market/services'
-      fullPath: '/markets/$market/services'
-      preLoaderRoute: typeof MarketsMarketServicesRouteImport
-      parentRoute: typeof MarketsRoute
-    }
-    '/markets/$market_/guides': {
-      id: '/markets/$market_/guides'
-      path: '/$market/guides'
-      fullPath: '/markets/$market/guides'
-      preLoaderRoute: typeof MarketsMarketGuidesRouteImport
-      parentRoute: typeof MarketsRoute
-    }
-    '/creator/$slug/{-$src}': {
-      id: '/creator/$slug/{-$src}'
-      path: '/creator/$slug/{-$src}'
-      fullPath: '/creator/$slug/{-$src}'
-      preLoaderRoute: typeof CreatorSlugChar123SrcChar125RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/agency-admin/$': {
-      id: '/api/agency-admin/$'
-      path: '/api/agency-admin/$'
-      fullPath: '/api/agency-admin/$'
-      preLoaderRoute: typeof ApiAgencyAdminSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/analytics_/$creatorId': {
-      id: '/admin/analytics_/$creatorId'
-      path: '/analytics/$creatorId'
-      fullPath: '/admin/analytics/$creatorId'
-      preLoaderRoute: typeof AdminAnalyticsCreatorIdRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/markets/$market_/services_/$service': {
-      id: '/markets/$market_/services_/$service'
-      path: '/$market/services/$service'
-      fullPath: '/markets/$market/services/$service'
-      preLoaderRoute: typeof MarketsMarketServicesServiceRouteImport
-      parentRoute: typeof MarketsRoute
-    }
-    '/markets/$market_/guides_/$article': {
-      id: '/markets/$market_/guides_/$article'
-      path: '/$market/guides/$article'
-      fullPath: '/markets/$market/guides/$article'
-      preLoaderRoute: typeof MarketsMarketGuidesArticleRouteImport
-      parentRoute: typeof MarketsRoute
-    }
+    "/terms": {
+      id: "/terms";
+      path: "/terms";
+      fullPath: "/terms";
+      preLoaderRoute: typeof TermsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/sitemap.xml": {
+      id: "/sitemap.xml";
+      path: "/sitemap.xml";
+      fullPath: "/sitemap.xml";
+      preLoaderRoute: typeof SitemapDotxmlRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/site.webmanifest": {
+      id: "/site.webmanifest";
+      path: "/site.webmanifest";
+      fullPath: "/site.webmanifest";
+      preLoaderRoute: typeof SiteDotwebmanifestRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/services": {
+      id: "/services";
+      path: "/services";
+      fullPath: "/services";
+      preLoaderRoute: typeof ServicesRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/robots.txt": {
+      id: "/robots.txt";
+      path: "/robots.txt";
+      fullPath: "/robots.txt";
+      preLoaderRoute: typeof RobotsDottxtRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/privacy": {
+      id: "/privacy";
+      path: "/privacy";
+      fullPath: "/privacy";
+      preLoaderRoute: typeof PrivacyRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/new": {
+      id: "/new";
+      path: "/new";
+      fullPath: "/new";
+      preLoaderRoute: typeof NewRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/markets": {
+      id: "/markets";
+      path: "/markets";
+      fullPath: "/markets";
+      preLoaderRoute: typeof MarketsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/llms.txt": {
+      id: "/llms.txt";
+      path: "/llms.txt";
+      fullPath: "/llms.txt";
+      preLoaderRoute: typeof LlmsDottxtRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/icon.svg": {
+      id: "/icon.svg";
+      path: "/icon.svg";
+      fullPath: "/icon.svg";
+      preLoaderRoute: typeof IconDotsvgRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/guides": {
+      id: "/guides";
+      path: "/guides";
+      fullPath: "/guides";
+      preLoaderRoute: typeof GuidesRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/free": {
+      id: "/free";
+      path: "/free";
+      fullPath: "/free";
+      preLoaderRoute: typeof FreeRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/favicon.ico": {
+      id: "/favicon.ico";
+      path: "/favicon.ico";
+      fullPath: "/favicon.ico";
+      preLoaderRoute: typeof FaviconDoticoRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/faq": {
+      id: "/faq";
+      path: "/faq";
+      fullPath: "/faq";
+      preLoaderRoute: typeof FaqRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/dmca": {
+      id: "/dmca";
+      path: "/dmca";
+      fullPath: "/dmca";
+      preLoaderRoute: typeof DmcaRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/directory": {
+      id: "/directory";
+      path: "/directory";
+      fullPath: "/directory";
+      preLoaderRoute: typeof DirectoryRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/design-language": {
+      id: "/design-language";
+      path: "/design-language";
+      fullPath: "/design-language";
+      preLoaderRoute: typeof DesignLanguageRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/demo": {
+      id: "/demo";
+      path: "/demo";
+      fullPath: "/demo";
+      preLoaderRoute: typeof DemoRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/creators": {
+      id: "/creators";
+      path: "/creators";
+      fullPath: "/creators";
+      preLoaderRoute: typeof CreatorsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/contact": {
+      id: "/contact";
+      path: "/contact";
+      fullPath: "/contact";
+      preLoaderRoute: typeof ContactRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/cities": {
+      id: "/cities";
+      path: "/cities";
+      fullPath: "/cities";
+      preLoaderRoute: typeof CitiesRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/blog": {
+      id: "/blog";
+      path: "/blog";
+      fullPath: "/blog";
+      preLoaderRoute: typeof BlogRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/best": {
+      id: "/best";
+      path: "/best";
+      fullPath: "/best";
+      preLoaderRoute: typeof BestRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/approach": {
+      id: "/approach";
+      path: "/approach";
+      fullPath: "/approach";
+      preLoaderRoute: typeof ApproachRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/apply": {
+      id: "/apply";
+      path: "/apply";
+      fullPath: "/apply";
+      preLoaderRoute: typeof ApplyRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/agency-admin": {
+      id: "/agency-admin";
+      path: "/agency-admin";
+      fullPath: "/agency-admin";
+      preLoaderRoute: typeof AgencyAdminRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/advertise": {
+      id: "/advertise";
+      path: "/advertise";
+      fullPath: "/advertise";
+      preLoaderRoute: typeof AdvertiseRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/admin": {
+      id: "/admin";
+      path: "/admin";
+      fullPath: "/admin";
+      preLoaderRoute: typeof AdminRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/add-profile": {
+      id: "/add-profile";
+      path: "/add-profile";
+      fullPath: "/add-profile";
+      preLoaderRoute: typeof AddProfileRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/": {
+      id: "/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/services/": {
+      id: "/services/";
+      path: "/";
+      fullPath: "/services/";
+      preLoaderRoute: typeof ServicesIndexRouteImport;
+      parentRoute: typeof ServicesRoute;
+    };
+    "/markets/": {
+      id: "/markets/";
+      path: "/";
+      fullPath: "/markets/";
+      preLoaderRoute: typeof MarketsIndexRouteImport;
+      parentRoute: typeof MarketsRoute;
+    };
+    "/directory/": {
+      id: "/directory/";
+      path: "/";
+      fullPath: "/directory/";
+      preLoaderRoute: typeof DirectoryIndexRouteImport;
+      parentRoute: typeof DirectoryRoute;
+    };
+    "/admin/": {
+      id: "/admin/";
+      path: "/";
+      fullPath: "/admin/";
+      preLoaderRoute: typeof AdminIndexRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/services/$service": {
+      id: "/services/$service";
+      path: "/$service";
+      fullPath: "/services/$service";
+      preLoaderRoute: typeof ServicesServiceRouteImport;
+      parentRoute: typeof ServicesRoute;
+    };
+    "/markets/$market": {
+      id: "/markets/$market";
+      path: "/$market";
+      fullPath: "/markets/$market";
+      preLoaderRoute: typeof MarketsMarketRouteImport;
+      parentRoute: typeof MarketsRoute;
+    };
+    "/guides_/$article": {
+      id: "/guides_/$article";
+      path: "/guides/$article";
+      fullPath: "/guides/$article";
+      preLoaderRoute: typeof GuidesArticleRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/directory/$market": {
+      id: "/directory/$market";
+      path: "/$market";
+      fullPath: "/directory/$market";
+      preLoaderRoute: typeof DirectoryMarketRouteImport;
+      parentRoute: typeof DirectoryRoute;
+    };
+    "/demo_/apply": {
+      id: "/demo_/apply";
+      path: "/demo/apply";
+      fullPath: "/demo/apply";
+      preLoaderRoute: typeof DemoApplyRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/city/$city": {
+      id: "/city/$city";
+      path: "/city/$city";
+      fullPath: "/city/$city";
+      preLoaderRoute: typeof CityCityRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/category/$cat": {
+      id: "/category/$cat";
+      path: "/category/$cat";
+      fullPath: "/category/$cat";
+      preLoaderRoute: typeof CategoryCatRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/blog_/$slug": {
+      id: "/blog_/$slug";
+      path: "/blog/$slug";
+      fullPath: "/blog/$slug";
+      preLoaderRoute: typeof BlogSlugRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/application/withdraw": {
+      id: "/application/withdraw";
+      path: "/application/withdraw";
+      fullPath: "/application/withdraw";
+      preLoaderRoute: typeof ApplicationWithdrawRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/applications": {
+      id: "/api/applications";
+      path: "/api/applications";
+      fullPath: "/api/applications";
+      preLoaderRoute: typeof ApiApplicationsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/application-withdrawal": {
+      id: "/api/application-withdrawal";
+      path: "/api/application-withdrawal";
+      fullPath: "/api/application-withdrawal";
+      preLoaderRoute: typeof ApiApplicationWithdrawalRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/admin/taxonomies": {
+      id: "/admin/taxonomies";
+      path: "/taxonomies";
+      fullPath: "/admin/taxonomies";
+      preLoaderRoute: typeof AdminTaxonomiesRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/admin/sitemap": {
+      id: "/admin/sitemap";
+      path: "/sitemap";
+      fullPath: "/admin/sitemap";
+      preLoaderRoute: typeof AdminSitemapRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/admin/removals": {
+      id: "/admin/removals";
+      path: "/removals";
+      fullPath: "/admin/removals";
+      preLoaderRoute: typeof AdminRemovalsRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/admin/overview": {
+      id: "/admin/overview";
+      path: "/overview";
+      fullPath: "/admin/overview";
+      preLoaderRoute: typeof AdminOverviewRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/admin/orders": {
+      id: "/admin/orders";
+      path: "/orders";
+      fullPath: "/admin/orders";
+      preLoaderRoute: typeof AdminOrdersRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/admin/messages": {
+      id: "/admin/messages";
+      path: "/messages";
+      fullPath: "/admin/messages";
+      preLoaderRoute: typeof AdminMessagesRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/admin/managed": {
+      id: "/admin/managed";
+      path: "/managed";
+      fullPath: "/admin/managed";
+      preLoaderRoute: typeof AdminManagedRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/admin/login": {
+      id: "/admin/login";
+      path: "/login";
+      fullPath: "/admin/login";
+      preLoaderRoute: typeof AdminLoginRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/admin/import": {
+      id: "/admin/import";
+      path: "/import";
+      fullPath: "/admin/import";
+      preLoaderRoute: typeof AdminImportRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/admin/analytics": {
+      id: "/admin/analytics";
+      path: "/analytics";
+      fullPath: "/admin/analytics";
+      preLoaderRoute: typeof AdminAnalyticsRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/markets/$market_/services": {
+      id: "/markets/$market_/services";
+      path: "/$market/services";
+      fullPath: "/markets/$market/services";
+      preLoaderRoute: typeof MarketsMarketServicesRouteImport;
+      parentRoute: typeof MarketsRoute;
+    };
+    "/markets/$market_/guides": {
+      id: "/markets/$market_/guides";
+      path: "/$market/guides";
+      fullPath: "/markets/$market/guides";
+      preLoaderRoute: typeof MarketsMarketGuidesRouteImport;
+      parentRoute: typeof MarketsRoute;
+    };
+    "/creator/$slug/{-$src}": {
+      id: "/creator/$slug/{-$src}";
+      path: "/creator/$slug/{-$src}";
+      fullPath: "/creator/$slug/{-$src}";
+      preLoaderRoute: typeof CreatorSlugChar123SrcChar125RouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/api/agency-admin/$": {
+      id: "/api/agency-admin/$";
+      path: "/api/agency-admin/$";
+      fullPath: "/api/agency-admin/$";
+      preLoaderRoute: typeof ApiAgencyAdminSplatRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/admin/analytics_/$creatorId": {
+      id: "/admin/analytics_/$creatorId";
+      path: "/analytics/$creatorId";
+      fullPath: "/admin/analytics/$creatorId";
+      preLoaderRoute: typeof AdminAnalyticsCreatorIdRouteImport;
+      parentRoute: typeof AdminRoute;
+    };
+    "/markets/$market_/services_/$service": {
+      id: "/markets/$market_/services_/$service";
+      path: "/$market/services/$service";
+      fullPath: "/markets/$market/services/$service";
+      preLoaderRoute: typeof MarketsMarketServicesServiceRouteImport;
+      parentRoute: typeof MarketsRoute;
+    };
+    "/markets/$market_/guides_/$article": {
+      id: "/markets/$market_/guides_/$article";
+      path: "/$market/guides/$article";
+      fullPath: "/markets/$market/guides/$article";
+      preLoaderRoute: typeof MarketsMarketGuidesArticleRouteImport;
+      parentRoute: typeof MarketsRoute;
+    };
   }
 }
 
 interface AdminRouteChildren {
-  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
-  AdminImportRoute: typeof AdminImportRoute
-  AdminLoginRoute: typeof AdminLoginRoute
-  AdminManagedRoute: typeof AdminManagedRoute
-  AdminMessagesRoute: typeof AdminMessagesRoute
-  AdminOrdersRoute: typeof AdminOrdersRoute
-  AdminOverviewRoute: typeof AdminOverviewRoute
-  AdminRemovalsRoute: typeof AdminRemovalsRoute
-  AdminSitemapRoute: typeof AdminSitemapRoute
-  AdminTaxonomiesRoute: typeof AdminTaxonomiesRoute
-  AdminIndexRoute: typeof AdminIndexRoute
-  AdminAnalyticsCreatorIdRoute: typeof AdminAnalyticsCreatorIdRoute
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute;
+  AdminImportRoute: typeof AdminImportRoute;
+  AdminLoginRoute: typeof AdminLoginRoute;
+  AdminManagedRoute: typeof AdminManagedRoute;
+  AdminMessagesRoute: typeof AdminMessagesRoute;
+  AdminOrdersRoute: typeof AdminOrdersRoute;
+  AdminOverviewRoute: typeof AdminOverviewRoute;
+  AdminRemovalsRoute: typeof AdminRemovalsRoute;
+  AdminSitemapRoute: typeof AdminSitemapRoute;
+  AdminTaxonomiesRoute: typeof AdminTaxonomiesRoute;
+  AdminIndexRoute: typeof AdminIndexRoute;
+  AdminAnalyticsCreatorIdRoute: typeof AdminAnalyticsCreatorIdRoute;
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -1236,31 +1277,31 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminTaxonomiesRoute: AdminTaxonomiesRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminAnalyticsCreatorIdRoute: AdminAnalyticsCreatorIdRoute,
-}
+};
 
-const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren);
 
 interface DirectoryRouteChildren {
-  DirectoryMarketRoute: typeof DirectoryMarketRoute
-  DirectoryIndexRoute: typeof DirectoryIndexRoute
+  DirectoryMarketRoute: typeof DirectoryMarketRoute;
+  DirectoryIndexRoute: typeof DirectoryIndexRoute;
 }
 
 const DirectoryRouteChildren: DirectoryRouteChildren = {
   DirectoryMarketRoute: DirectoryMarketRoute,
   DirectoryIndexRoute: DirectoryIndexRoute,
-}
+};
 
 const DirectoryRouteWithChildren = DirectoryRoute._addFileChildren(
   DirectoryRouteChildren,
-)
+);
 
 interface MarketsRouteChildren {
-  MarketsMarketRoute: typeof MarketsMarketRoute
-  MarketsIndexRoute: typeof MarketsIndexRoute
-  MarketsMarketGuidesRoute: typeof MarketsMarketGuidesRoute
-  MarketsMarketServicesRoute: typeof MarketsMarketServicesRoute
-  MarketsMarketGuidesArticleRoute: typeof MarketsMarketGuidesArticleRoute
-  MarketsMarketServicesServiceRoute: typeof MarketsMarketServicesServiceRoute
+  MarketsMarketRoute: typeof MarketsMarketRoute;
+  MarketsIndexRoute: typeof MarketsIndexRoute;
+  MarketsMarketGuidesRoute: typeof MarketsMarketGuidesRoute;
+  MarketsMarketServicesRoute: typeof MarketsMarketServicesRoute;
+  MarketsMarketGuidesArticleRoute: typeof MarketsMarketGuidesArticleRoute;
+  MarketsMarketServicesServiceRoute: typeof MarketsMarketServicesServiceRoute;
 }
 
 const MarketsRouteChildren: MarketsRouteChildren = {
@@ -1270,24 +1311,24 @@ const MarketsRouteChildren: MarketsRouteChildren = {
   MarketsMarketServicesRoute: MarketsMarketServicesRoute,
   MarketsMarketGuidesArticleRoute: MarketsMarketGuidesArticleRoute,
   MarketsMarketServicesServiceRoute: MarketsMarketServicesServiceRoute,
-}
+};
 
 const MarketsRouteWithChildren =
-  MarketsRoute._addFileChildren(MarketsRouteChildren)
+  MarketsRoute._addFileChildren(MarketsRouteChildren);
 
 interface ServicesRouteChildren {
-  ServicesServiceRoute: typeof ServicesServiceRoute
-  ServicesIndexRoute: typeof ServicesIndexRoute
+  ServicesServiceRoute: typeof ServicesServiceRoute;
+  ServicesIndexRoute: typeof ServicesIndexRoute;
 }
 
 const ServicesRouteChildren: ServicesRouteChildren = {
   ServicesServiceRoute: ServicesServiceRoute,
   ServicesIndexRoute: ServicesIndexRoute,
-}
+};
 
 const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
   ServicesRouteChildren,
-)
+);
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -1320,7 +1361,9 @@ const rootRouteChildren: RootRouteChildren = {
   SiteDotwebmanifestRoute: SiteDotwebmanifestRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ApiApplicationWithdrawalRoute: ApiApplicationWithdrawalRoute,
   ApiApplicationsRoute: ApiApplicationsRoute,
+  ApplicationWithdrawRoute: ApplicationWithdrawRoute,
   BlogSlugRoute: BlogSlugRoute,
   CategoryCatRoute: CategoryCatRoute,
   CityCityRoute: CityCityRoute,
@@ -1328,17 +1371,17 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesArticleRoute: GuidesArticleRoute,
   ApiAgencyAdminSplatRoute: ApiAgencyAdminSplatRoute,
   CreatorSlugChar123SrcChar125Route: CreatorSlugChar123SrcChar125Route,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
 
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
+import type { getRouter } from "./router.tsx";
+import type { startInstance } from "./start.ts";
+declare module "@tanstack/react-start" {
   interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+    ssr: true;
+    router: Awaited<ReturnType<typeof getRouter>>;
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>;
   }
 }

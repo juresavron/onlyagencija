@@ -47,7 +47,7 @@
 
 .agency-reach-link {
   display: grid;
-  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
   min-height: 4rem;
@@ -62,11 +62,6 @@
   transition:
     background-color 120ms,
     border-color 120ms;
-}
-
-.agency-reach-flag {
-  font-size: 1.25rem;
-  line-height: 1;
 }
 
 .agency-reach-name {
@@ -112,7 +107,7 @@
 
 @container (max-width: 20rem) {
   .agency-reach-link {
-    grid-template-columns: 1.5rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .agency-reach-link > svg {
@@ -126,12 +121,8 @@
   }
 
   .agency-reach-link {
-    grid-template-columns: 1.25rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     column-gap: 0.25rem;
-  }
-
-  .agency-reach-flag {
-    font-size: 1rem;
   }
 
   .visual-home .agency-reach-heading .h2 {

@@ -16,7 +16,9 @@ export function agencyLocaleMarket(
   const editorialMarket = pathname.match(/^\/markets\/([^/]+)\//)?.[1];
   if (editorialMarket && resolveEditorialPath(editorialMarket, pathname))
     return getMarket(editorialMarket);
-  if (["/apply", "/privacy", "/terms"].includes(pathname))
+  if (
+    ["/apply", "/privacy", "/terms", "/application/withdraw"].includes(pathname)
+  )
     return getMarket(new URLSearchParams(search).get("market") ?? "");
   return undefined;
 }

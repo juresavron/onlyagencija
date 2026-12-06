@@ -13,8 +13,8 @@ export type AgencyReachCopy = {
 export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
   argentina: {
     eyebrow: "Nuestros mercados",
-    title: "Una agencia. Ocho mercados.",
-    description: "Explorá los servicios y las guías para tu mercado.",
+    title: "Elegí tu país",
+    description: "Conocé los servicios y leé las guías en tu idioma.",
     navLabel: "Mercados de la agencia",
     marketLabels: {
       argentina: "Argentina",
@@ -30,8 +30,8 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
   },
   spain: {
     eyebrow: "Nuestros mercados",
-    title: "Una agencia. Ocho mercados.",
-    description: "Explora los servicios y las guías para tu mercado.",
+    title: "Elige tu país",
+    description: "Conoce los servicios y lee las guías en tu idioma.",
     navLabel: "Mercados de la agencia",
     marketLabels: {
       argentina: "Argentina",
@@ -47,8 +47,8 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
   },
   ukraine: {
     eyebrow: "Наші ринки",
-    title: "Одна агенція. Вісім ринків.",
-    description: "Перегляньте послуги й матеріали для вашого ринку.",
+    title: "Оберіть свою країну",
+    description: "Дізнайтеся про послуги та читайте матеріали своєю мовою.",
     navLabel: "Ринки агенції",
     marketLabels: {
       argentina: "Аргентина",
@@ -64,8 +64,9 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
   },
   romania: {
     eyebrow: "Piețele noastre",
-    title: "O agenție. Opt piețe.",
-    description: "Explorează serviciile și ghidurile pentru țara ta.",
+    title: "Alege țara ta",
+    description:
+      "Află mai multe despre servicii și citește ghidurile în limba ta.",
     navLabel: "Piețele agenției",
     marketLabels: {
       argentina: "Argentina",
@@ -81,8 +82,8 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
   },
   portugal: {
     eyebrow: "Os nossos mercados",
-    title: "Uma agência. Oito mercados.",
-    description: "Explora os serviços e os guias para o teu mercado.",
+    title: "Escolhe o teu país",
+    description: "Conhece os serviços e lê os guias na tua língua.",
     navLabel: "Mercados da agência",
     marketLabels: {
       argentina: "Argentina",
@@ -98,8 +99,8 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
   },
   poland: {
     eyebrow: "Nasze rynki",
-    title: "Jedna agencja. Osiem rynków.",
-    description: "Poznaj usługi i poradniki dla swojego rynku.",
+    title: "Wybierz swój kraj",
+    description: "Poznaj usługi i przeczytaj poradniki w swoim języku.",
     navLabel: "Rynki agencji",
     marketLabels: {
       argentina: "Argentyna",
@@ -115,8 +116,9 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
   },
   greece: {
     eyebrow: "Οι αγορές μας",
-    title: "Ένα agency. Οκτώ αγορές.",
-    description: "Δες τις υπηρεσίες και τους οδηγούς για τη χώρα σου.",
+    title: "Επίλεξε τη χώρα σου",
+    description:
+      "Μάθε για τις υπηρεσίες μας και διάβασε τους οδηγούς στη γλώσσα σου.",
     navLabel: "Αγορές του agency",
     marketLabels: {
       argentina: "Αργεντινή",
@@ -132,8 +134,8 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
   },
   "united-kingdom": {
     eyebrow: "Our markets",
-    title: "One agency. Eight markets.",
-    description: "Explore our services and guides in your market.",
+    title: "Choose your country",
+    description: "Read about our services and find guides in your language.",
     navLabel: "Agency markets",
     marketLabels: {
       argentina: "Argentina",

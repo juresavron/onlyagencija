@@ -24,17 +24,17 @@ export default {
     privacy: "Informații despre confidențialitate",
     terms: "Condiții de utilizare",
     newTab: "Se deschide într-o filă nouă",
-    tagline: "Conținutul tău. Limitele tale. Un plan de lucru clar.",
+    tagline: "Strategie și planificare pentru creatori OnlyFans.",
   },
   hero: {
-    eyebrow: "Onlytop Agency / Sprijin pentru creatori",
+    eyebrow: "Onlytop Agency · România",
     title: "Agenție pentru creatori OnlyFans din România",
-    lead: "Sprijin pentru creatoare și creatori OnlyFans în planificarea brandului, conținutului, experienței abonaților și organizarea muncii. Stabilește prioritățile, materialele de pregătit și responsabilitățile înainte de colaborare.",
+    lead: "Te ajutăm să îți planifici brandul, conținutul și experiența abonaților. Stabilim prioritățile și cine se ocupă de fiecare sarcină.",
     note: "Îți păstrezi conturile și limitele creative. Cererea solicită o evaluare, fără să confirme acceptarea sau începutul colaborării.",
   },
   services: {
-    eyebrow: "De la idei la sarcini clare",
-    title: "Ce include planificarea",
+    eyebrow: "Servicii",
+    title: "Strategie, conținut și organizare",
     lead: "Poți discuta un singur domeniu sau mai multe împreună. Rezultatele propuse, contribuția ta și responsabilitățile se stabilesc înainte de lucru.",
     items: [
       {
@@ -84,10 +84,10 @@ export default {
     ],
   },
   sample: {
-    eyebrow: "Planul, în practică",
-    title: "Un exemplu de brief și calendar de conținut",
+    eyebrow: "Exemplu de planificare",
+    title: "Un exemplu de plan de conținut",
     disclosure:
-      "Exemplu ilustrativ, nu proiect pentru un client sau dovadă a unor rezultate. Structura arată un posibil brief; serviciile concrete se agreează separat.",
+      "Un exemplu de document pentru planificarea unei săptămâni de conținut.",
     items: [
       {
         label: "Obiectiv",
@@ -111,15 +111,15 @@ export default {
     ],
   },
   process: {
-    eyebrow: "O decizie informată",
-    title: "Responsabilități, acces la cont și onorarii",
+    eyebrow: "Cum lucrăm",
+    title: "Înainte de începerea colaborării",
     steps: [
       {
         title: "Spune-ne ce cauți",
         text: "Descrie conținutul, obiectivele și ajutorul dorit. O explicație scurtă este suficientă; linkul profilului și exemplele de lucru sunt opționale.",
       },
       {
-        title: "Discută dacă serviciile se potrivesc",
+        title: "Discută serviciile de care ai nevoie",
         text: "Clarifică rezultatele propuse, contribuția ta și limitele sprijinului. Cererea este pentru evaluare, nu o confirmare a colaborării.",
       },
       {

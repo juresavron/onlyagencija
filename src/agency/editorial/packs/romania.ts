@@ -49,7 +49,7 @@ export default {
           ],
         },
         {
-          heading: "Cere rezultate explicate, nu etichete de pachet",
+          heading: "Cere o listă scrisă a serviciilor",
           paragraphs: [
             "Întreabă ce vei primi efectiv: note de poziționare, un brief, o propunere de calendar sau o hartă a responsabilităților. Clarifică formatul, pregătirea, reviziile și materialele necesare de la tine. „Sprijin complet” rămâne neclar dacă nu poate fi transformat într-o listă de sarcini și persoane responsabile.",
             "Cere descrierea unui exemplu de sarcină, de la solicitare până la aprobare. Observă ce întrebări apar despre timpul, materialele și limitele tale. Dacă sunt implicați colaboratori externi, clarifică rolul și accesul lor. O pagină în limba română sau un domeniu de țară nu dovedesc singure existența unui birou ori a unei echipe locale.",
@@ -63,7 +63,7 @@ export default {
           ],
         },
         {
-          heading: "Păstrează timp pentru o decizie informată",
+          heading: "Verifică oferta înainte să decizi",
           paragraphs: [
             "Compară în același document serviciile, calculul costurilor, responsabilitățile și încheierea colaborării. Notează întrebările rămase și cere răspunsuri scrise. O explicație realistă, fără garanții de câștig, este mai utilă decât cifre fără context verificabil. Contează și ce decizii îți aparțin, nu doar ceea ce agenția promite că va pregăti.",
             "Nu accepta o propunere doar pentru că discuția a fost plăcută sau oferta pare urgentă. Drepturile asupra materialelor, răspunderea și relația dintre părți din țări diferite pot necesita analiză. Când nu înțelegi condițiile, cere ajutor unui consilier local potrivit situației. Acest ghid nu stabilește ce reguli juridice ți se aplică.",
@@ -102,14 +102,14 @@ export default {
           ],
         },
         {
-          heading: "Verifică plățile și modul de reconciliere",
+          heading: "Verifică facturile și calculul plăților",
           paragraphs: [
             "Clarifică termenele, moneda, documentele și modalitatea de plată propuse de părți. Întreabă cine primește banii și ce legătură are plata cu etapa convenită. Dacă suma depinde de date variabile, cere modul de verificare și corectare a diferențelor. Această explicație privește transparența, nu confirmă un anumit model comercial.",
             "Păstrează propunerea, modificările acceptate și propriile evidențe de plată. Verifică cum sunt consemnate rezultatele livrate și eventualele observații. Aspectele fiscale și documentele necesare pot depinde de situația ta; discută cu un contabil local sau alt specialist potrivit. Nu trata o afirmație generală dintr-o prezentare comercială drept răspuns fiscal personalizat.",
           ],
         },
         {
-          heading: "Citește costurile împreună cu încheierea",
+          heading: "Verifică plățile finale și anularea",
           paragraphs: [
             "Înainte să începi, află ce se plătește la încheiere: rezultate convenite, sarcini neterminate sau alte obligații menționate explicit. Cere explicarea legăturii dintre notificare și calculul final. Nu presupune anulare gratuită ori o durată minimă fără să citești condițiile. O promisiune verbală nu clarifică singură formularea unei obligații scrise.",
             "Întreabă cum semnalezi că un rezultat nu corespunde sarcinii agreate și cum se consemnează soluția. Plata nu înlocuiește claritatea despre materiale, acces și predarea rezultatelor. Dacă suma sau condițiile rămân neclare, cere o explicație aplicată propunerii tale ori consultanță independentă înainte să decizi. Nu baza decizia pe un venit viitor presupus.",
@@ -155,7 +155,7 @@ export default {
           ],
         },
         {
-          heading: "Verifică încheierea împreună cu plata",
+          heading: "Verifică încheierea colaborării și plățile finale",
           paragraphs: [
             "Înainte de începere, trebuie să înțelegi notificarea, sarcinile neterminate, plățile finale, predarea materialelor și retragerea accesului. Verifică dacă punctele din document sunt consecvente. Cere un exemplu simplu despre încheiere în serviciile propuse pentru tine. Nu inventa un termen care nu apare în înțelegere și nu presupune că toate sarcinile dispar automat.",
             "Răspunderea, soluționarea neînțelegerilor și relațiile dintre părți din țări diferite pot necesita analiză individuală. Cere unui consilier juridic local să explice clauzele neclare și aplicabilitatea lor. Nu accepta un text pe care nu îl poți lega de organizarea reală a muncii sau de responsabilitățile discutate. O verificare informată precedă decizia, nu o înlocuiește.",
@@ -233,7 +233,7 @@ export default {
           ],
         },
         {
-          heading: "Pregătește o descriere și un plan mic",
+          heading: "Pregătește o descriere și un prim plan de conținut",
           paragraphs: [
             "Încearcă să explici oferta abonamentului în câteva propoziții: cui se adresează, ce formate sunt posibile și ce nu trebuie așteptat. Separă conținutul public, prin care oamenii te descoperă, de materialele pentru abonați. Evită promisiuni de disponibilitate sau rezultate pe care nu le poți susține prin organizarea actuală a activității.",
             "Alege câteva teme și notează pentru fiecare ideea, materialele necesare și decizia de luat înainte de publicare. Calendarul poate începe ca o ciornă pe care o revizuiești după experiența practică. Un model de plan este un instrument educativ, nu o dovadă că un anumit format va deveni popular sau va aduce venit.",
@@ -247,7 +247,7 @@ export default {
           ],
         },
         {
-          heading: "Pregătește decizia, fără să grăbești angajamentul",
+          heading: "Verifică oferta înainte să accepți",
           paragraphs: [
             "O primă discuție poate porni de la un rezumat al obiectivelor, materialelor și întrebărilor. Nu trimite parole sau acte ca să primești o explicație generală. Dacă analizezi un contract, verifică plata, drepturile asupra materialelor, accesul și încheierea. Completarea unei cereri nu înseamnă acceptarea sau începerea administrării contului.",
             "Statutul personal, evidența veniturilor și obligațiile juridice pot necesita consultanță locală individuală. Ghidul nu stabilește reguli naționale ori cerințe ale platformei. Consultă sursele oficiale actuale și adresează specialistului întrebări despre situația ta. Păstrează posibilitatea de a schimba ritmul sau formatul dacă experiența practică arată că planul nu este potrivit.",
@@ -274,19 +274,19 @@ export default {
       lead: "Strategia te ajută să explici ce creezi, pentru cine și în ce limite. Este o muncă de clarificare a direcției și deciziilor, nu o identitate împrumutată ori o promisiune de rezultat comercial.",
       sections: [
         {
-          heading: "Când este utilă o direcție mai clară",
+          heading: "Stabilește prioritățile brandului",
           paragraphs: [
             "Acest sprijin poate fi relevant dacă descrierea abonamentului, temele prioritare sau tonul comunicării sunt neclare. Punctul de pornire poate fi profilul existent și obiectivele tale. Separă formatele pe care vrei să le încerci de promisiunile pe care nu le poți susține. Limitele personale fac parte din datele de lucru, nu sunt un detaliu secundar.",
           ],
         },
         {
-          heading: "Ce poate cuprinde rezultatul convenit",
+          heading: "Ce materiale primești",
           paragraphs: [
             "Rezultatul poate include note despre public, o formulare a ofertei și o ordine a următorilor pași. Formatul și materialele necesare depind de sarcina agreată. Un document ilustrativ arată structura, fără să confirme un proiect pentru client sau cererea viitoare. Cere să înțelegi cum se folosește fiecare recomandare când pregătești efectiv conținutul.",
           ],
         },
         {
-          heading: "Cum verifici utilitatea recomandărilor",
+          heading: "Cum revizuim recomandările",
           paragraphs: [
             "Compară direcția propusă cu timpul, resursele și felul tău de comunicare. Semnalează formulările neclare ori nepotrivite și stabilește corecturile. O prioritate trebuie să fie suficient de concretă încât să știi ce decizie urmează. Revizuirea ulterioară, responsabilitățile și plata se discută înainte de lucru; pagina nu stabilește o frecvență sau un tarif de pachet.",
             "Ca verificare practică, încearcă să explici abonamentul folosind notele propuse. Dacă explicația promite mai mult decât poți oferi, cere ajustarea ei înainte de utilizare. Direcția trebuie să rămână recognoscibilă pentru tine, nu doar să sune convingător într-o prezentare.",
@@ -327,7 +327,7 @@ export default {
           ],
         },
         {
-          heading: "Aprobări și schimbări explicite",
+          heading: "Cum aprobi materialele și modificările",
           paragraphs: [
             "Tu verifici dacă ideile respectă vocea și limitele tale. Dacă se schimbă timpul, materialele sau prioritățile, planul trebuie revizuit. Clarifică dinainte corecturile incluse și aprobarea sarcinilor suplimentare. Nu lăsa neclar cine pregătește fișierele, cine verifică materialul final și cine poate decide că o postare este gata pentru publicare.",
             "Verifică planul pe un material concret: identifică ideea, fișierele lipsă și decizia de aprobare. Dacă nu poți urma pașii fără explicații suplimentare, cere completarea documentului. Un document util face pregătirea mai clară, fără să presupună că ai deja resursele necesare.",
@@ -397,7 +397,7 @@ export default {
       lead: "Sprijinul de organizare este util când sarcinile există, dar persoanele responsabile și deciziile sunt neclare. Scopul este descrierea muncii și a contribuțiilor, fără transferarea implicită a controlului asupra contului sau a finanțelor.",
       sections: [
         {
-          heading: "Construiește o hartă a muncii recurente",
+          heading: "Organizează sarcinile obișnuite",
           paragraphs: [
             "Listează pregătirea ideilor, materialelor, aprobărilor și revizuirilor. Pentru fiecare sarcină, notează rezultatul, responsabilul și informațiile necesare. Arată dependențele: un pas poate necesita întâi decizia ta. Harta trebuie să țină cont de timpul real al părților, nu doar de un ritm dorit de publicare sau de o listă lungă de activități.",
           ],

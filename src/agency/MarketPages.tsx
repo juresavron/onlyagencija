@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { AgencyFrame } from "./AgencyFrame";
 import {
@@ -44,7 +44,7 @@ function MarketSwitcher({
               href={`/${directory ? "directory" : "markets"}/${item.id}`}
               aria-current={item.id === market.id ? "page" : undefined}
             >
-              <span aria-hidden="true">{item.flag}</span> {item.label}
+              {item.label}
             </a>
           </li>
         ))}
@@ -61,7 +61,7 @@ export function MarketsPage() {
         <PageHeader
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Markets" }]}
           eyebrow="Onlytop Agency / Markets"
-          title="Choose your market."
+          title="Choose your country"
           lead={
             PUBLIC_APPLICATIONS_OPEN
               ? "Creator support across eight markets. Select your country to explore the services and carry your market into your application."
@@ -76,14 +76,7 @@ export function MarketsPage() {
                   href={`/markets/${market.id}`}
                   className="agency-market-card card-base card-hover flex h-full items-center gap-3 p-5"
                 >
-                  <span className="text-2xl" aria-hidden="true">
-                    {market.flag}
-                  </span>
                   <span className="flex-1 font-semibold">{market.label}</span>
-                  <ArrowRight
-                    className="arrow-nudge h-4 w-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
                 </a>
               </li>
             ))}
@@ -209,10 +202,6 @@ export function DirectoryMarketPage({ market }: { market: Market }) {
                         <p className="copy mt-3">{profile.description}</p>
                         <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
                           View profile{" "}
-                          <ArrowRight
-                            className="h-4 w-4 text-primary"
-                            aria-hidden="true"
-                          />
                         </span>
                       </a>
                     </li>
@@ -254,10 +243,6 @@ export function DirectoryMarketPage({ market }: { market: Market }) {
               {PUBLIC_APPLICATIONS_OPEN
                 ? "Request listing consideration"
                 : "Application status"}{" "}
-              <ArrowRight
-                className="arrow-nudge h-4 w-4 shrink-0"
-                aria-hidden="true"
-              />
             </a>
           </section>
         )}

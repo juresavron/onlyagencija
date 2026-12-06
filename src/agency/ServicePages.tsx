@@ -1,4 +1,4 @@
-import { ArrowRight, Check, FileText } from "lucide-react";
+import { Check, FileText } from "lucide-react";
 import { Section } from "@/components/Section";
 import { PageHeader } from "@/components/PageHeader";
 import { AgencyFrame } from "./AgencyFrame";
@@ -131,11 +131,8 @@ const serviceDetails: Record<string, ServiceDetail> = {
 function ServiceOptions() {
   return (
     <div className="service-options">
-      {services.map((service, index) => (
+      {services.map((service) => (
         <article key={service.id} className="service-option">
-          <span className="eyebrow text-primary" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
           <div>
             <h2 className="h3">{service.title}</h2>
             <p className="copy mt-2">{service.description}</p>
@@ -156,7 +153,6 @@ function ServiceOptions() {
             className="btn btn-secondary btn-sm"
           >
             View service
-            <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
           </a>
         </article>
       ))}
@@ -218,12 +214,10 @@ function ServiceCallToAction({ service }: { service?: Service }) {
                 ? "Apply with this service"
                 : "Start application"
               : "Read the guides"}
-            <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
           </a>
           {!PUBLIC_APPLICATIONS_OPEN && (
             <a href={statusHref} className="btn btn-secondary">
               Application status
-              <ArrowRight className="arrow-nudge h-4 w-4" aria-hidden="true" />
             </a>
           )}
         </div>
@@ -239,7 +233,7 @@ export function ServicesPage() {
         <PageHeader
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Services" }]}
           eyebrow="Our services"
-          title="The work behind your creator business"
+          title="OnlyFans management services"
           lead="Brand direction, content planning, subscriber experience and workflows. Choose one area or combine them in a proposed scope."
         />
         <ServiceOptions />
@@ -256,7 +250,6 @@ export function ServicesPage() {
             className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline mt-3"
           >
             Review how responsibilities are agreed
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -288,9 +281,6 @@ export function ServicePage({ service }: { service: Service }) {
             <ol className="service-detail-outputs mt-5">
               {service.details.map((output, index) => (
                 <li key={output}>
-                  <span className="eyebrow text-primary" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <div>
                     <h3 className="text-base font-semibold">{output}</h3>
                     <p className="copy mt-2">{detail.scope[index]}</p>
@@ -337,7 +327,6 @@ export function ServicePage({ service }: { service: Service }) {
               className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline mt-3"
             >
               Ownership, access and working terms
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </section>
         </div>

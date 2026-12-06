@@ -201,6 +201,16 @@ export async function serveAgencyRequest(
       );
     return renderShielded(request, render);
   }
+  if (url.pathname === "/api/application-withdrawal") {
+    const response =
+      request.method === "POST"
+        ? await renderShielded(request, render)
+        : shield(
+            new Response(null, { status: 405, headers: { allow: "POST" } }),
+          );
+    response.headers.set("referrer-policy", "no-referrer");
+    return response;
+  }
   if (!["GET", "HEAD"].includes(request.method))
     return shield(
       new Response(null, { status: 405, headers: { allow: "GET, HEAD" } }),

@@ -24,17 +24,17 @@ export default {
     privacy: "Prywatność zgłoszeń",
     terms: "Warunki korzystania",
     newTab: "Otwiera się w nowej karcie",
-    tagline: "Twoja twórczość. Przemyślany plan działania.",
+    tagline: "Strategia i planowanie dla twórców OnlyFans.",
   },
   hero: {
     eyebrow: "Onlytop Agency · Polska",
     title: "Agencja dla twórców OnlyFans w Polsce",
-    lead: "Pomagamy twórczyniom i twórcom OnlyFans zaplanować markę, treści, relacje z subskrybentami i organizację pracy. Punktem wyjścia są twoje cele i granice, a zakres określa materiały oraz podział odpowiedzialności.",
+    lead: "Pomagamy zaplanować markę, treści i kontakt z subskrybentami. Wspólnie ustalamy priorytety i podział zadań.",
     note: "Zgłoszenie pozwala przedstawić potrzeby do rozpatrzenia. Nie oznacza przyjęcia do współpracy ani obietnicy zarobków.",
   },
   services: {
-    eyebrow: "Konkretny zakres",
-    title: "Co obejmuje wsparcie w planowaniu",
+    eyebrow: "Usługi",
+    title: "Strategia, treści i organizacja pracy",
     lead: "Możesz szukać pomocy w jednym obszarze lub uporządkować kilka powiązanych zadań. Najpierw ustalamy priorytety, a następnie opisujemy oczekiwane materiały i odpowiedzialność każdej strony.",
     items: [
       {
@@ -81,9 +81,8 @@ export default {
   },
   sample: {
     eyebrow: "Przykład poglądowy",
-    title: "Przykładowy brief i plan treści",
-    disclosure:
-      "To ilustracja możliwego dokumentu planistycznego, a nie projekt klientki, studium przypadku ani dowód wyników. Ostateczny zakres ustalamy indywidualnie.",
+    title: "Przykładowy plan treści",
+    disclosure: "Przykład planowania treści na jeden tydzień.",
     items: [
       {
         label: "Cel",
@@ -128,8 +127,8 @@ export default {
     exit: "Przed rozpoczęciem należy uzgodnić sposób zakończenia współpracy, przekazania materiałów i odebrania uprawnień. Nie zakładaj konkretnego okresu wypowiedzenia ani warunków, których nie zapisano w ustaleniach.",
   },
   faq: {
-    eyebrow: "Najważniejsze pytania",
-    title: "Zakres, opłaty i kontrola nad treściami",
+    eyebrow: "Pytania",
+    title: "Co warto wiedzieć przed współpracą",
     items: [
       {
         q: "Czy wsparcie obejmuje prowadzenie konta?",

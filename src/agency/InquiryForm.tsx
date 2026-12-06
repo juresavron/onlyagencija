@@ -40,6 +40,7 @@ import {
   type ApplicationReceipt,
 } from "./application-draft";
 import "./application-form.css";
+import { getPrivacyPolicyCopy } from "./locales/privacy-policy-copy";
 const FIELD_NAMES = [
   "name",
   "email",
@@ -174,6 +175,10 @@ export default function InquiryForm() {
     (stage) => stage.id === query.get("stage"),
   );
   const privacyMarket = knownMarketId ?? getMarket(values.market)?.id;
+  const policy = getPrivacyPolicyCopy(privacyMarket);
+  const withdrawalHref = privacyMarket
+    ? `/application/withdraw?market=${encodeURIComponent(privacyMarket)}`
+    : "/application/withdraw";
   const returnQuery = queryForContext(activeContext);
   if (privacyMarket) returnQuery.set("market", privacyMarket);
   const privacyParams = new URLSearchParams({
@@ -710,6 +715,9 @@ export default function InquiryForm() {
           <button type="button" className="btn btn-ghost" onClick={startNew}>
             {t("receiptNew")}
           </button>
+          <a className="btn btn-ghost" href={withdrawalHref}>
+            {policy.withdrawalNav}
+          </a>
         </div>
       </div>
     );
@@ -1112,6 +1120,9 @@ export default function InquiryForm() {
                   <summary>{t("privacyInlineTitle")}</summary>
                   <div className="caption">
                     <p>{t("privacyInlineUse")}</p>
+                    <p>
+                      {policy.operator} {policy.retention}
+                    </p>
                     <p>{t("privacyInlineDraft")}</p>
                     <p>{t("privacyInlineAgreement")}</p>
                     <a
@@ -1121,6 +1132,12 @@ export default function InquiryForm() {
                       className="application-privacy-link"
                     >
                       {t("privacyFullLink")}
+                    </a>
+                    <a
+                      href={withdrawalHref}
+                      className="application-privacy-link"
+                    >
+                      {policy.withdrawalNav}
                     </a>
                   </div>
                 </details>

@@ -10,6 +10,7 @@ import { globalEditorialHref } from "./editorial/global-paths";
 import { selectedSupport } from "./support-plan";
 import { resolveCurrentAgencyHost } from "./host.functions";
 import { getVisualHomepageCopy } from "./visual/copy";
+import { getRecruitmentCopy } from "./visual/recruitment-copy";
 import "./approach-page.css";
 export default function ApplyPage() {
   const { t, agencyCatalog, serviceTitle } = useApplicationI18n();
@@ -24,6 +25,7 @@ export default function ApplyPage() {
   const selectedService = selected.length === 1 ? selected[0] : undefined;
   const marketId = agencyCatalog?.marketId ?? "united-kingdom";
   const copy = getVisualHomepageCopy(marketId);
+  const recruitment = getRecruitmentCopy(marketId);
   const paths = editorialPaths[marketId];
   const countryHost = resolveCurrentAgencyHost()?.kind === "country";
   const servicesHref = agencyCatalog
@@ -45,9 +47,11 @@ export default function ApplyPage() {
         {PUBLIC_APPLICATIONS_OPEN ? (
           <>
             <PageHeader
-              eyebrow={isDirectory ? t("pageDirectory") : t("pageSupport")}
-              title={isDirectory ? t("pageDirectoryTitle") : t("pageTitle")}
-              lead={isDirectory ? t("pageDirectoryLead") : t("pageLead")}
+              eyebrow={isDirectory ? t("pageDirectory") : recruitment.eyebrow}
+              title={isDirectory ? t("pageDirectoryTitle") : recruitment.title}
+              lead={
+                isDirectory ? t("pageDirectoryLead") : recruitment.description
+              }
             />
             <section
               className="agency-apply-panel card-base"

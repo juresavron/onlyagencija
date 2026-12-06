@@ -70,7 +70,7 @@ export default {
           ],
         },
         {
-          heading: "Decidí con el alcance y la salida claros",
+          heading: "Revisá el trabajo y las condiciones de salida",
           paragraphs: [
             "Antes de avanzar, revisá honorarios, pagos, duración, cambios y finalización. Preguntá qué se entrega si el trabajo termina y cómo se retiran los accesos. Si una cláusula sobre derechos, responsabilidad o jurisdicción no te resulta clara, consultá a un profesional que pueda revisar tu situación.",
             "No necesitás una promesa de ingresos para valorar un servicio. Evaluá si el trabajo propuesto responde a tu necesidad, si podés cumplir tu parte y si las condiciones son comprensibles. Una duda pendiente merece una respuesta antes de firmar.",
@@ -102,7 +102,7 @@ export default {
           ],
         },
         {
-          heading: "Aclarar una comisión exige definir la base",
+          heading: "Preguntá cómo se calcula la comisión",
           paragraphs: [
             "Si hay comisión, preguntá sobre qué importe se calcula y durante qué período. Pedí que se explique el tratamiento de descuentos, devoluciones, cargos de plataforma y otros conceptos que puedan afectar esa base. No des por hecho que dos propuestas usan la misma definición de ingreso.",
             "También necesitás saber qué información permite comprobar el cálculo y cómo se corrige una diferencia. Un ejemplo de liquidación puede facilitar la conversación si está marcado como ilustrativo. Revisá las implicancias contables o fiscales con una persona capacitada cuando tu situación lo requiera.",
@@ -123,7 +123,7 @@ export default {
           ],
         },
         {
-          heading: "Incluí la finalización en la comparación",
+          heading: "Revisá los pagos finales y la cancelación",
           paragraphs: [
             "Preguntá qué ocurre con trabajos pendientes, importes ya pagados y posibles comisiones cuando termina la colaboración. No supongas que dejar de usar un servicio cierra por sí solo todas las obligaciones. La propuesta debe permitirte identificar las condiciones que seguirían aplicándose.",
             "Onlytop Agency no publica una tarifa ni un modelo de comisión cerrado. Antes de decidir, el trabajo y las condiciones económicas deben quedar por escrito. Si no podés explicar con tus palabras cómo se calcula un cobro, pedí una aclaración.",
@@ -142,7 +142,7 @@ export default {
     },
     {
       id: "contracts",
-      title: "Qué revisar en un acuerdo con una agencia de OnlyFans",
+      title: "Contrato con una agencia de OnlyFans: qué revisar",
       description:
         "Una guía para revisar servicios, aprobaciones, honorarios, derechos y condiciones de salida antes de firmar.",
       lead: "Un acuerdo escrito sirve para saber qué acepta cada parte y cómo se resuelven los cambios. No alcanza con que el documento diga gestión integral. Si estás evaluando una agencia, usá estas preguntas para convertir esa descripción en tareas y condiciones que puedas entender.",
@@ -155,7 +155,7 @@ export default {
           ],
         },
         {
-          heading: "Convertí el alcance en responsabilidades",
+          heading: "Acordá quién se ocupa de cada tarea",
           paragraphs: [
             "Buscá una descripción de entregables, plazos y participación de cada persona. Si se propone un plan de contenido, preguntá quién lo prepara, quién aporta materiales, quién revisa y quién publica. Nombrar una actividad no determina quién debe realizarla ni con qué recursos cuenta.",
             "Definí cómo se aprueban las piezas y los cambios. Una cláusula que permite modificar el trabajo necesita un procedimiento comprensible: qué se solicita, cómo se estima el impacto y cuándo se considera aceptado. Incluí cómo se registran decisiones que alteran el calendario o los honorarios.",
@@ -169,7 +169,7 @@ export default {
           ],
         },
         {
-          heading: "Leé la duración y la salida con el mismo cuidado",
+          heading: "Revisá la duración y las condiciones de salida",
           paragraphs: [
             "Identificá inicio, duración, posibles renovaciones, plazos de aviso y forma de comunicar una finalización. Preguntá qué sucede con tareas sin terminar, materiales, pagos y permisos. Es mejor conocer el procedimiento mientras la relación se está definiendo que reconstruirlo cuando ya querés cerrar.",
             "Separá el fin del trabajo de la retirada de acceso. El cierre puede requerir una entrega de archivos, un repaso de tareas pendientes y cambios en las personas autorizadas. Dejá establecido quién confirma cada paso y qué información necesita recibir la otra parte.",
@@ -215,7 +215,7 @@ export default {
           ],
         },
         {
-          heading: "Dejá visibles los límites y las aprobaciones",
+          heading: "Acordá los límites y cómo se aprueba el contenido",
           paragraphs: [
             "Tu comodidad con un tema, un formato o una conversación no se deduce de publicaciones anteriores. Explicá qué no querés mostrar y qué decisiones preferís revisar. Por ejemplo, un límite sobre ubicaciones personales puede convertirse en una revisión del fondo y de los datos visibles antes de publicar.",
             "Definí qué pasa si una pieza no está aprobada, si aparece una consulta delicada o si querés cambiar una indicación. Un flujo útil identifica a quién se consulta y qué se detiene mientras tanto. No confundas una guía de tono con permiso para responder cualquier mensaje en tu nombre.",
@@ -269,14 +269,14 @@ export default {
           ],
         },
         {
-          heading: "Prepará un ejemplo pequeño y revisable",
+          heading: "Prepará un ejemplo de contenido",
           paragraphs: [
             "Un ejercicio de planificación puede partir de una serie: presentar tu enfoque, responder una pregunta y explicar qué contenido querés desarrollar. Usalo para discutir formato, preparación y aprobación. Es un ejemplo de estructura, no una receta de rendimiento ni un caso de una creadora concreta.",
             "Pedí que se distinga el brief de la producción. Saber qué querés grabar no resuelve quién filma, edita o publica. Si todavía no hay materiales, la propuesta puede indicar qué información necesitás aportar antes de cerrar un calendario útil.",
           ],
         },
         {
-          heading: "Elegí qué decisiones querés acompañar",
+          heading: "Decidí en qué necesitás ayuda",
           paragraphs: [
             "En vez de pedir ayuda con todo, señalá dónde aparece la dificultad principal: presentar el perfil, convertir ideas en un plan, organizar la experiencia de suscripción o repartir tareas. Una necesidad delimitada facilita comparar servicios y entender qué parte del trabajo sigue siendo tuya.",
             "Revisá qué herramientas ya usás y qué documentación podés compartir sin entregar accesos innecesarios. No compres servicios adicionales solo para que una propuesta parezca completa. Preguntá qué es imprescindible, qué es opcional y qué podría evaluarse más adelante.",
@@ -392,7 +392,7 @@ export default {
       lead: "Este trabajo relaciona cómo te descubre una persona con la experiencia que encuentra después de suscribirse. Se centra en prioridades y criterios de comunicación, sin implicar atención diaria de mensajes ni prometer crecimiento.",
       sections: [
         {
-          heading: "Conectar descubrimiento y propuesta",
+          heading: "Planificar cómo te encuentran los suscriptores",
           paragraphs: [
             "El plan revisa qué canales y formatos querés explorar y cómo explican tu contenido. No se trata de abrir cuentas en todos lados, sino de identificar opciones que puedas sostener y decisiones que necesiten más información antes de avanzar.",
             "La bienvenida, las series recurrentes y las indicaciones sobre lo que ofrecés forman parte de la experiencia de suscripción. Documentar esos puntos ayuda a revisar si lo que se comunica coincide con lo que querés crear, sin convertirlo en una promesa de retención.",
@@ -433,7 +433,7 @@ export default {
       lead: "La planificación operativa hace visible quién prepara, aprueba y publica, y qué información necesita cada tarea. Su resultado es una estructura de trabajo que puedas revisar, no una transferencia de la propiedad de tus cuentas.",
       sections: [
         {
-          heading: "Mapear el trabajo que se repite",
+          heading: "Organizar las tareas habituales",
           paragraphs: [
             "El primer paso es identificar tareas recurrentes, materiales y decisiones pendientes. A partir de tus rutinas, el mapa distingue responsables y dependencias: qué necesita estar listo antes de revisar una pieza y quién confirma que puede avanzar.",
             "Esta organización también muestra lo que sigue a tu cargo. Si una tarea no tiene responsable o requiere más tiempo del disponible, conviene resolverlo en el alcance. Una lista de actividades no demuestra que exista cobertura para ejecutarlas.",

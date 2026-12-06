@@ -36,7 +36,7 @@ export default {
   guides: [
     {
       id: "choose-agency",
-      title: "Jak wybrać agencję OnlyFans i porównać zakres wsparcia",
+      title: "Jak wybrać agencję OnlyFans",
       description:
         "Pytania o konkretne materiały, odpowiedzialność, dostęp do konta i warunki współpracy. Sposób porównania agencji bez opierania decyzji na obietnicach zarobków.",
       lead: "Szukając agencji OnlyFans w Polsce, zacznij od problemu, który chcesz rozwiązać. Twórczyni potrzebująca kalendarza treści może potrzebować innego wsparcia niż osoba z gotowym materiałem i chaosem organizacyjnym. Nazwa usługi sama w sobie nie wyjaśnia, kto co zrobi.",
@@ -48,7 +48,7 @@ export default {
           ],
         },
         {
-          heading: "Porównuj materiały i decyzje, nie nazwy pakietów",
+          heading: "Poproś o pisemną listę usług",
           paragraphs: [
             "Poproś o opis tego, co ma powstać: brief marki, kalendarz tematów, lista zadań czy wytyczne komunikacji. Zapytaj o format, sposób przekazania, liczbę omówień i to, kto zatwierdza zmiany. Przykładowy dokument może pokazać strukturę pracy, ale powinien być wyraźnie oznaczony jako ilustracja, jeżeli nie jest rzeczywistym projektem. Porównując oferty, użyj tych samych pytań. Dzięki temu różnica w cenie nie zasłoni różnicy w odpowiedzialności i ilości uzgodnionej pracy. Przygotuj prostą tabelę z osobnymi kolumnami na materiały, wykonawcę, twoją rolę i kwestie do potwierdzenia. Puste pole traktuj jako pytanie, nie jako domyślną zgodę.",
           ],
@@ -66,7 +66,7 @@ export default {
           ],
         },
         {
-          heading: "Daj sobie przestrzeń na świadomą decyzję",
+          heading: "Sprawdź ofertę przed podjęciem decyzji",
           paragraphs: [
             "Przeczytaj razem opis pracy, zasady rozliczenia i warunki zakończenia współpracy. Wypisz niejasności i poproś o ich doprecyzowanie na piśmie przed rozpoczęciem. Zapytaj, jak sprawdzicie wykonanie planu bez utożsamiania go z obietnicą wzrostu przychodów. Jeżeli zapisy dotyczą praw do materiałów, odpowiedzialności albo ograniczenia dalszej działalności, skonsultuj konkretną propozycję z niezależnym doradcą. Celem porównania jest zrozumiały zakres dopasowany do twoich granic, a nie znalezienie najbardziej efektownego hasła.",
           ],
@@ -83,7 +83,7 @@ export default {
     },
     {
       id: "fees",
-      title: "Opłaty agencji OnlyFans: o co zapytać przed porównaniem ofert",
+      title: "Opłaty agencji OnlyFans: co porównać",
       description:
         "Jak ustalić podstawę rozliczenia, koszty dodatkowe, zakres i sposób weryfikacji rachunku. Bez wymyślonych stawek, prowizji i obietnic zwrotu.",
       lead: "Sama kwota lub procent nie wystarczą do porównania ofert agencji OnlyFans. Znaczenie ma to, za jaką pracę płacisz, jak oblicza się należność i które koszty pozostają poza propozycją. Przygotuj wspólną listę pytań zamiast zakładać jeden standardowy model rynku.",
@@ -131,7 +131,7 @@ export default {
     },
     {
       id: "contracts",
-      title: "Umowa z agencją OnlyFans: pytania przed podpisaniem",
+      title: "Umowa z agencją OnlyFans: co sprawdzić",
       description:
         "Praktyczne obszary do wyjaśnienia: strony, zakres, akceptacja, materiały, opłaty, dostęp i zakończenie. Poradnik nie zastępuje oceny konkretnej umowy.",
       lead: "Umowa ma przełożyć rozmowę o wsparciu na zrozumiałe obowiązki. Nie wystarczy, że dokument nazywa usługę zarządzaniem. Jako twórczyni lub twórca potrzebujesz wiedzieć, co oddajesz do realizacji, co zatwierdzasz i jakie decyzje nadal należą do ciebie.",
@@ -161,7 +161,7 @@ export default {
           ],
         },
         {
-          heading: "Ustal zakończenie zanim rozpoczniesz",
+          heading: "Ustal zasady zakończenia współpracy",
           paragraphs: [
             "Poproś o jasny opis zawiadomienia o zakończeniu, rozliczenia prac w toku, przekazania materiałów i odebrania dostępu. Wyjaśnij, co stanie się z kopiami plików i otwartymi zadaniami oraz kto potwierdzi wykonanie tych czynności. Nie przyjmuj, że określony okres wypowiedzenia, zwrot lub procedura usunięcia danych istnieją, jeśli nie zostały ustalone. Przy wątpliwościach dotyczących odpowiedzialności, prawa właściwego lub skutków podpisu skorzystaj z niezależnego doradcy znającego sytuację. Gotowa lista pytań wspiera rozmowę, ale nie jest wzorem umowy ani poradą prawną.",
           ],
@@ -244,7 +244,7 @@ export default {
           ],
         },
         {
-          heading: "Policz dostępny czas i przygotuj mały zakres",
+          heading: "Ustal czas na pracę i przygotuj pierwszy plan",
           paragraphs: [
             "Uwzględnij nie tylko samo nagranie, lecz także przygotowanie, wybór materiałów, poprawki i odpoczynek. Zacznij od krótkiego okresu planistycznego, który potrafisz realnie opisać, zamiast deklarować częstotliwość na wiele miesięcy. Oddziel rzeczy już dostępne od tych, które wymagają dodatkowych zakupów lub umiejętności. Nie musisz od razu tworzyć kosztownego zaplecza. Porównaj propozycję planu z własnym kalendarzem i zadaj pytanie, co można uprościć, gdy pojawi się opóźnienie. Plan powinien umożliwiać zmianę priorytetów w uzgodniony sposób.",
           ],
@@ -326,13 +326,13 @@ export default {
           ],
         },
         {
-          heading: "Brief z miejscem na decyzje",
+          heading: "Brief, który możesz przejrzeć i zatwierdzić",
           paragraphs: [
             "Brief opisuje pomysł, listę potrzebnych materiałów i granice, które trzeba respektować. Można wskazać propozycje ujęć lub tematów, ale ich użycie wymaga twojego zatwierdzenia. Zakres współpracy powinien określać liczbę przygotowywanych briefów, sposób omówienia i aktualizacji. Nie zakładamy, że każdy pomysł musi zostać zrealizowany; odrzucenie lub zmiana tematu powinny mieć czytelny wpływ na kalendarz.",
           ],
         },
         {
-          heading: "Aktualizacja zamiast sztywnej obietnicy",
+          heading: "Uzgodnij sposób aktualizacji planu",
           paragraphs: [
             "W planie warto zaznaczyć zależności i sposób postępowania przy opóźnieniu lub zmianie granic. Omówienie może dotyczyć wykonalności i jakości przygotowania, a nie obiecanego wyniku finansowego. Twórczyni lub twórca nadal decyduje, jakie materiały powstaną i zostaną wykorzystane. Przy przeglądzie zaznacz, co jest gotowe, co czeka na decyzję i co wymaga zmiany zakresu, zamiast przesuwać wszystko bez wyjaśnienia. Zgłoszenia nie są jeszcze otwarte, więc na razie możesz uporządkować własny kalendarz i sprawdzić pytania z poradników.",
           ],
@@ -365,7 +365,7 @@ export default {
           ],
         },
         {
-          heading: "Opinie jako materiał do przeglądu",
+          heading: "Jak korzystać z opinii subskrybentów",
           paragraphs: [
             "Plan może obejmować kategorie pytań oraz sposób zbierania ogólnych obserwacji bez niepotrzebnego ujawniania danych. Uzgadniamy, co warto podsumować i jak wykorzystać wnioski do kolejnych tematów. Opinie nie muszą prowadzić do każdej sugerowanej zmiany: to ty decydujesz, czy propozycja pasuje do kierunku twórczości. Sam przegląd nie stanowi prognozy utrzymania subskrypcji ani obietnicy nowych odbiorców.",
           ],
@@ -398,13 +398,13 @@ export default {
       lead: "Wsparcie organizacyjne pomaga zobaczyć, co ma powstać, kto odpowiada za kolejny krok i kiedy potrzebna jest twoja decyzja. Celem jest czytelna praca, a nie dokładanie procedur dla samej procedury.",
       sections: [
         {
-          heading: "Mapa aktualnych zadań",
+          heading: "Lista bieżących zadań",
           paragraphs: [
             "Zaczynamy od opisania powtarzalnej pracy i miejsc, w których zadania tracą właściciela. Może chodzić o przygotowanie briefu, sprawdzenie pliku albo zmianę terminu po odrzuconym pomyśle. Lista powinna oddzielać propozycję od zatwierdzonego zadania oraz wskazywać zależności. Nie trzeba przenosić do niej wrażliwych danych, haseł czy całego archiwum rozmów, aby zrozumieć organizacyjny problem.",
           ],
         },
         {
-          heading: "Prosty obieg i zasady zmian",
+          heading: "Podział pracy i zasady zmian",
           paragraphs: [
             "Możliwym rezultatem jest lista etapów: przygotowanie, sprawdzenie, akceptacja i przekazanie do uzgodnionej realizacji. Ustalamy sposób zaznaczania statusu oraz kto potwierdza zmianę priorytetu. Proces powinien uwzględniać twoją dostępność i możliwość zatrzymania materiału. Nie narzuca jednego narzędzia ani nie oznacza, że agencja automatycznie wykonuje wszystkie zadania widoczne na liście; odpowiedzialność trzeba nazwać oddzielnie.",
           ],

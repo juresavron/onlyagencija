@@ -6,7 +6,7 @@ export default {
   countryName: "España",
   title: "Agencia OnlyFans en España | Onlytop Agency",
   description:
-    "Planificación de marca, contenido y experiencia de suscripción para creadores de OnlyFans en España. Conoce los servicios, las responsabilidades y los materiales propuestos.",
+    "Estrategia de marca, planificación de contenido y organización para creadores de OnlyFans en España. Conoce los servicios y cómo trabajamos.",
   nav: {
     skip: "Saltar al contenido",
     homeLabel: "Onlytop Agency — Inicio en España",
@@ -24,17 +24,17 @@ export default {
     privacy: "Privacidad de la solicitud",
     terms: "Condiciones de uso",
     newTab: "Se abre en una pestaña nueva",
-    tagline: "Tu contenido, tus límites y un trabajo definido por escrito.",
+    tagline: "Estrategia y planificación para creadores de OnlyFans.",
   },
   hero: {
     eyebrow: "Onlytop Agency · España",
     title: "Agencia para creadores de OnlyFans en España",
-    lead: "Planificación para creadoras y creadores de OnlyFans: dirección de marca, contenidos, experiencia de suscripción y organización del trabajo. Define las prioridades y las responsabilidades antes de empezar.",
+    lead: "Te ayudamos a planificar tu marca, tus contenidos y la experiencia de tus suscriptores. Acordamos las prioridades y quién se ocupa de cada tarea.",
     note: "Enviar una solicitud no inicia un acuerdo de gestión.",
   },
   services: {
-    eyebrow: "Qué podemos planificar",
-    title: "Cuatro áreas, con entregables concretos",
+    eyebrow: "Servicios",
+    title: "Estrategia, contenido y organización",
     lead: "Puedes consultar por un área o combinar varias. El alcance distingue el trabajo de planificación de la grabación, edición, publicación o gestión de mensajes; estas tareas necesitan un acuerdo específico.",
     items: [
       {
@@ -85,9 +85,8 @@ export default {
   },
   sample: {
     eyebrow: "Ejemplo de planificación",
-    title: "Una serie de contenido, antes de grabar",
-    disclosure:
-      "Ejemplo ilustrativo para explicar la estructura de un encargo. No es trabajo de un cliente ni una prueba de resultados.",
+    title: "Un ejemplo de plan de contenido",
+    disclosure: "Un ejemplo de cómo organizar una semana de contenido.",
     items: [
       {
         label: "Objetivo",
@@ -112,8 +111,8 @@ export default {
     ],
   },
   process: {
-    eyebrow: "Antes de decidir",
-    title: "Prioridades, responsabilidades y condiciones claras",
+    eyebrow: "Cómo trabajamos",
+    title: "Antes de empezar a trabajar juntos",
     steps: [
       {
         title: "Cuéntanos qué necesitas",
@@ -128,17 +127,17 @@ export default {
         text: "Valora los servicios, las responsabilidades y las condiciones por escrito antes de aceptar. La solicitud no equivale a una aceptación automática.",
       },
     ],
-    feesTitle: "Honorarios antes del compromiso",
+    feesTitle: "Honorarios y pagos",
     fees: "No hay una tarifa publicada. Revisa en la propuesta el trabajo incluido, los honorarios, las condiciones de pago y cualquier comisión antes de decidir.",
     accessTitle: "Tus cuentas y tus aprobaciones",
     access:
       "Conservas la titularidad de tus cuentas. Acuerda los permisos para cada tarea, quién puede hacer cambios y qué necesita tu aprobación; no envíes contraseñas en la solicitud.",
-    exitTitle: "Acordar también la salida",
+    exitTitle: "Cómo terminar la colaboración",
     exit: "Revisa antes de empezar la duración, cómo cambiar o terminar la colaboración y cómo retirar accesos. Esas condiciones se concretan por escrito.",
   },
   faq: {
     eyebrow: "Preguntas frecuentes",
-    title: "Servicios, control creativo y condiciones",
+    title: "Qué necesitas saber antes de colaborar",
     items: [
       {
         q: "¿Para quién es este apoyo?",
