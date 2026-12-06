@@ -37,7 +37,7 @@ export default {
   photoStepDescription:
     "Adiciona pelo menos uma fotografia de portefólio para a análise privada da candidatura. Podes carregar até três.",
   detailsHelp:
-    "O nome, o email e o país são obrigatórios. Os objetivos e o link do perfil são opcionais. É necessária pelo menos uma fotografia antes do envio.",
+    "O nome e o email são obrigatórios. Os objetivos e o link do perfil são opcionais. É necessária pelo menos uma fotografia antes do envio.",
   detailsHelpKnownMarket:
     "O nome e o email são obrigatórios. Os objetivos e o link do perfil são opcionais. É necessária pelo menos uma fotografia antes do envio.",
   reviewHelp: "Revê os teus dados e as fotografias antes de enviar.",
@@ -169,14 +169,14 @@ export default {
     "Este comprovativo fica neste separador por um máximo de 2 horas. Também podes guardar uma cópia.",
   receiptSaveBeforeLeave: "Guarda este comprovativo antes de sair da página.",
   receiptDisclaimer:
-    "Enviar uma candidatura não confirma a aceitação, não cria um perfil no diretório nem inicia um acordo.",
+    "A candidatura é um pedido privado de apoio à agência. Não publica um perfil, não confirma aceitação nem inicia um acordo de gestão.",
   receiptFileDisclaimer:
     "Isto confirma uma candidatura guardada, não a aceitação ou um acordo.",
   receiptBack: "Voltar à agência",
   receiptNew: "Iniciar uma nova candidatura",
   photoLabel: "Fotografias de portefólio",
   photoHelp:
-    "As fotografias destinam-se à análise privada da candidatura e não são publicadas no diretório.",
+    "As fotografias são usadas apenas na avaliação privada da candidatura. Não são publicadas como perfil, testemunho ou material promocional.",
   photoLimits:
     "Entre 1 e 3 fotografias JPG, PNG ou WebP, até 5 MiB cada. Não carregues imagens explícitas nem documentos de identificação.",
   photoChoose: "Escolher fotografias",
@@ -232,7 +232,7 @@ export default {
     "Fecha este separador para continuar naquele em que abriste este aviso. Abrir outra candidatura aqui iniciaria um separador independente, sem o rascunho nem as fotografias do separador original.",
   privacyShareTitle: "O que decides partilhar",
   privacyShare:
-    "A candidatura requer o teu nome, email, país e pelo menos uma fotografia de portefólio. Os teus objetivos e um link para um perfil social ou de subscrição são opcionais. A candidatura guardada regista também o consentimento, a data de envio e o número de referência.",
+    "A candidatura requer o teu nome, email e entre uma e três fotografias de portefólio para avaliação interna. Os teus objetivos e um link para um perfil social ou de subscrição são opcionais. Se a página de candidatura corresponder a um país, esse contexto é registado automaticamente; não precisas de escolher um país. A candidatura guardada regista também o consentimento, a data de envio e o número de referência.",
   privacyAvoid:
     "Não envies palavras-passe, documentos de identificação ou dados de pagamento. Anexa apenas fotografias que tenhas o direito de partilhar e que queiras fornecer para a análise da candidatura.",
   privacyUseTitle: "Análise da candidatura e contactos posteriores",

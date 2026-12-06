@@ -216,7 +216,6 @@ export default function LocalizedMarketPage({
         </section>
 
         <AgencyMetrics marketId={market.id} />
-        <AgencyResults marketId={market.id} />
 
         <Section className="localized-market-section visual-services">
           <div id="services" className="localized-market-anchor">
@@ -300,6 +299,7 @@ export default function LocalizedMarketPage({
         </Section>
 
         <AgencyTestimonials marketId={market.id} />
+        <AgencyResults marketId={market.id} />
 
         <AgencyReach marketId={market.id} global={global} />
 

@@ -276,7 +276,7 @@ export default {
         {
           heading: "Sprawdź warunki zanim zlecisz wsparcie",
           paragraphs: [
-            "Zapytaj o konkretne materiały, opłaty, własność konta, akceptację oraz zasady zakończenia. Rozróżnij przygotowanie kalendarza od wykonania nagrań, publikacji i obsługi wiadomości. Kwestie umowy, rozliczeń i obowiązków wynikających z twojej sytuacji omów z odpowiednim niezależnym doradcą; nie zakładaj jednej zasady dla wszystkich twórców. Sprawdź też aktualne wymagania wybranej platformy w jej oficjalnych materiałach. Zgłoszenia do Onlytop Agency nie są jeszcze otwarte, więc możesz teraz wykorzystać poradniki do przygotowania pytań i własnego briefu, bez wysyłania danych.",
+            "Zapytaj o konkretne materiały, opłaty, własność konta, akceptację oraz zasady zakończenia. Rozróżnij przygotowanie kalendarza od wykonania nagrań, publikacji i obsługi wiadomości. Kwestie umowy, rozliczeń i obowiązków wynikających z twojej sytuacji omów z odpowiednim niezależnym doradcą; nie zakładaj jednej zasady dla wszystkich twórców. Sprawdź też aktualne wymagania wybranej platformy w jej oficjalnych materiałach. Aktualną dostępność i wymagania znajdziesz na stronie zgłoszenia Onlytop Agency. Wykorzystaj poradniki do przygotowania pytań i własnego briefu, a dane przesyłaj tylko opublikowanymi kanałami.",
           ],
         },
       ],
@@ -313,7 +313,7 @@ export default {
         {
           heading: "Akceptacja i dalszy krok",
           paragraphs: [
-            "To ty określasz granice i zatwierdzasz kierunek. Jeśli pojawia się nowa potrzeba, ustalamy jej miejsce w zakresie przed rozpoczęciem dodatkowej pracy. Strategia może być podstawą kalendarza treści, lecz jego przygotowanie oraz ewentualne zadania wykonawcze wymagają wskazania odpowiedzialności. Do rozmowy warto wypisać również pomysły, których nie chcesz rozwijać, aby priorytety nie opierały się wyłącznie na pozytywnych przykładach. Zgłoszenia nie są jeszcze otwarte; możesz przygotować opis sytuacji i listę pytań bez przesyłania danych.",
+            "To ty określasz granice i zatwierdzasz kierunek. Jeśli pojawia się nowa potrzeba, ustalamy jej miejsce w zakresie przed rozpoczęciem dodatkowej pracy. Strategia może być podstawą kalendarza treści, lecz jego przygotowanie oraz ewentualne zadania wykonawcze wymagają wskazania odpowiedzialności. Do rozmowy warto wypisać również pomysły, których nie chcesz rozwijać, aby priorytety nie opierały się wyłącznie na pozytywnych przykładach. Przygotuj opis swojej sytuacji i listę pytań, a aktualną dostępność i wymagania sprawdź na stronie zgłoszenia.",
           ],
         },
       ],
@@ -352,7 +352,7 @@ export default {
         {
           heading: "Uzgodnij sposób aktualizacji planu",
           paragraphs: [
-            "W planie warto zaznaczyć zależności i sposób postępowania przy opóźnieniu lub zmianie granic. Omówienie może dotyczyć wykonalności i jakości przygotowania, a nie obiecanego wyniku finansowego. Twórczyni lub twórca nadal decyduje, jakie materiały powstaną i zostaną wykorzystane. Przy przeglądzie zaznacz, co jest gotowe, co czeka na decyzję i co wymaga zmiany zakresu, zamiast przesuwać wszystko bez wyjaśnienia. Zgłoszenia nie są jeszcze otwarte, więc na razie możesz uporządkować własny kalendarz i sprawdzić pytania z poradników.",
+            "W planie warto zaznaczyć zależności i sposób postępowania przy opóźnieniu lub zmianie granic. Omówienie może dotyczyć wykonalności i jakości przygotowania, a nie obiecanego wyniku finansowego. Twórczyni lub twórca nadal decyduje, jakie materiały powstaną i zostaną wykorzystane. Przy przeglądzie zaznacz, co jest gotowe, co czeka na decyzję i co wymaga zmiany zakresu, zamiast przesuwać wszystko bez wyjaśnienia. Przygotuj własny kalendarz i pytania z poradników. Aktualną dostępność i wymagania sprawdzisz na stronie zgłoszenia.",
           ],
         },
       ],
@@ -430,7 +430,7 @@ export default {
         {
           heading: "Przegląd i przekazanie",
           paragraphs: [
-            "Okresowy przegląd może służyć sprawdzeniu zaległych decyzji i dostosowaniu planu do realnego czasu. Już w uzgodnieniach warto opisać format przekazania dokumentów oraz postępowanie z uprawnieniami po zakończeniu. Warunki finansowe i ewentualne terminy wymagają osobnej umowy. Zgłoszenia nie są jeszcze otwarte; możesz przygotować własną mapę pracy i zaznaczyć punkty, o które chcesz zapytać później.",
+            "Okresowy przegląd może służyć sprawdzeniu zaległych decyzji i dostosowaniu planu do realnego czasu. Już w uzgodnieniach warto opisać format przekazania dokumentów oraz postępowanie z uprawnieniami po zakończeniu. Warunki finansowe i ewentualne terminy wymagają osobnej umowy. Przygotuj własną mapę pracy i zaznacz punkty do omówienia. Aktualną dostępność i wymagania sprawdź na stronie zgłoszenia.",
           ],
         },
       ],

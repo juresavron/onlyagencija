@@ -391,7 +391,7 @@ describe("native guide and service SEO", () => {
   });
 
   it.each(countries)(
-    "lists exactly eighteen source canonical URLs for active $label and no URLs while staged",
+    "lists seventeen indexable source URLs for active $label without an empty blog collection",
     (market) => {
       const xml = countryAgencySitemap(market);
       const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(
@@ -399,9 +399,9 @@ describe("native guide and service SEO", () => {
       );
       expect(locations).toEqual(
         isIndexableAgencyMarket(market)
-          ? agencyCountryPaths(market.id).map(
-              (path) => `https://${market.directoryDomain}${path}`,
-            )
+          ? agencyCountryPaths(market.id)
+              .filter((path) => path !== "/insights")
+              .map((path) => `https://${market.directoryDomain}${path}`)
           : [],
       );
       expect(xml).not.toMatch(
@@ -413,6 +413,45 @@ describe("native guide and service SEO", () => {
       }
     },
   );
+
+  it("advertises a country blog collection only with a valid published article in that market", () => {
+    const market = getMarket("ukraine")!;
+    const post = {
+      market: "ukraine" as const,
+      slug: "content-calendar",
+      title: "A practical content calendar",
+      description: "An original published planning example for creators.",
+      excerpt: "An original published planning example for creators.",
+      translationKey: null,
+      publishedAt: "2026-12-01T10:00:00.000Z",
+      updatedAt: "2026-12-02T10:00:00.000Z",
+    };
+    const empty = countryAgencySitemap(market);
+    expect(empty.match(/<loc>/g)).toHaveLength(17);
+    expect(empty).not.toContain("/insights");
+    const published = countryAgencySitemap(market, INDEXABLE_AGENCY_MARKETS, [
+      post,
+    ]);
+    expect(published.match(/<loc>/g)).toHaveLength(19);
+    expect(published).toContain(
+      `<loc>https://${market.directoryDomain}/insights</loc>`,
+    );
+    expect(published).toContain(
+      `<loc>https://${market.directoryDomain}/insights/${post.slug}</loc>`,
+    );
+    expect(
+      countryAgencySitemap(market, INDEXABLE_AGENCY_MARKETS, [
+        { ...post, market: "poland" as const },
+      ]),
+    ).not.toContain("/insights");
+    expect(
+      countryAgencySitemap(market, INDEXABLE_AGENCY_MARKETS, [
+        { ...post, updatedAt: "invalid" },
+      ]),
+    ).not.toContain("/insights");
+    // Routing remains available even when search discovery omits the empty index.
+    expect(agencyCountryPaths(market.id)).toContain("/insights");
+  });
 
   it("models article authorship and breadcrumbs without inventing people, dates, offices or ratings", () => {
     const market = getMarket("argentina")!;

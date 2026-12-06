@@ -33,6 +33,38 @@
 .agency-blog-byline {
   margin-block: 1rem 2rem;
 }
+.agency-blog-contents {
+  margin-bottom: 2rem;
+  padding: min(1.25rem, 4vw);
+}
+.agency-blog-contents ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.agency-blog-contents li {
+  min-width: 0;
+}
+.agency-blog-contents a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 48rem) {
+  .agency-blog-contents ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .agency-blog-related {
   border-top: 1px solid var(--border);
   padding-top: 1.5rem;
@@ -54,6 +86,15 @@
    mobile breadcrumb compact without removing its accessible current item or
    the Home/Blog navigation links. */
 @media (max-width: 47.999rem) {
+  .agency-blog-page > header h1.h1 {
+    font-size: min(clamp(2rem, 1.55rem + 2.2vw, 3rem), max(1.125rem, 11cqw));
+  }
+  .agency-blog-page .agency-blog-body {
+    container-type: inline-size;
+  }
+  .agency-blog-page .agency-blog-body h2.h2 {
+    font-size: min(clamp(1.5rem, 1.32rem + 0.9vw, 1.875rem), max(1rem, 9cqw));
+  }
   .agency-blog-page > header > nav > span:last-child,
   .agency-blog-page > header > nav > span:nth-last-child(2) > span:last-child {
     position: absolute;

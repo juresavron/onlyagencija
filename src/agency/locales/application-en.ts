@@ -35,7 +35,7 @@ export const applicationEn = {
   photoStepDescription:
     "Add at least one portfolio photo for private application review. You can upload up to three.",
   detailsHelp:
-    "Name, email and market are required. Goals and a profile link are optional. At least one photo is required before sending.",
+    "Name and email are required. Goals and a profile link are optional. At least one photo is required before sending.",
   detailsHelpKnownMarket:
     "Name and email are required. Goals and a profile link are optional. At least one photo is required before sending.",
   reviewHelp: "Check your details and photos before sending.",
@@ -163,14 +163,14 @@ export const applicationEn = {
     "This confirmation stays in this tab for up to 2 hours. You can also save a copy.",
   receiptSaveBeforeLeave: "Save this confirmation before leaving this page.",
   receiptDisclaimer:
-    "Sending an application does not confirm acceptance, create a directory listing, or start an agreement.",
+    "Your application is a private request for agency support. It does not publish a profile, confirm acceptance or start a management agreement.",
   receiptFileDisclaimer:
     "This confirms a saved application, not acceptance or an agreement.",
   receiptBack: "Back to the agency",
   receiptNew: "Start a new application",
   photoLabel: "Portfolio photos",
   photoHelp:
-    "Photos are used for private application review and are not published in the directory.",
+    "Photos are used only for private application review. They are not published as a profile, testimonial or marketing material.",
   photoLimits:
     "1–3 JPG, PNG or WebP photos, up to 5 MiB each. Do not upload explicit images or identity documents.",
   photoChoose: "Choose photos",
@@ -221,7 +221,7 @@ export const applicationEn = {
     "Close this tab to continue in the tab where you opened this notice. Opening another application here would start a separate tab, without the original tab’s draft or selected photos.",
   privacyShareTitle: "What you choose to share",
   privacyShare:
-    "The application requires your name, email address, market and at least one portfolio photo. Your goals and a social or subscription profile link are optional. A saved application also records your consent, submission time and reference number.",
+    "The application requires your name, email address and one to three portfolio photos for private review. Your goals and a social or subscription profile link are optional. If the application page is for a particular country, that context is recorded automatically; you do not need to choose a country. A saved application also records your consent, submission time and reference number.",
   privacyAvoid:
     "Do not send passwords, identity documents or payment details. Only attach photos you are entitled to share and comfortable providing for application review.",
   privacyUseTitle: "Application review and follow-up",

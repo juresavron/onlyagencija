@@ -37,7 +37,7 @@ export default {
   photoStepDescription:
     "Adaugă cel puțin o fotografie de portofoliu pentru evaluarea privată a cererii. Poți încărca până la trei.",
   detailsHelp:
-    "Numele, adresa de email și țara sunt obligatorii. Obiectivele și linkul profilului sunt opționale. Este necesară cel puțin o fotografie înainte de trimitere.",
+    "Numele și adresa de email sunt obligatorii. Obiectivele și linkul profilului sunt opționale. Este necesară cel puțin o fotografie înainte de trimitere.",
   detailsHelpKnownMarket:
     "Numele și adresa de email sunt obligatorii. Obiectivele și linkul profilului sunt opționale. Este necesară cel puțin o fotografie înainte de trimitere.",
   reviewHelp: "Verifică datele și fotografiile înainte de trimitere.",
@@ -169,14 +169,14 @@ export default {
     "Această confirmare rămâne în filă cel mult 2 ore. Poți salva și o copie.",
   receiptSaveBeforeLeave: "Salvează confirmarea înainte de a părăsi pagina.",
   receiptDisclaimer:
-    "Trimiterea cererii nu confirmă acceptarea, nu creează o listare în catalog și nu începe un acord.",
+    "Cererea este o solicitare privată de sprijin din partea agenției. Trimiterea ei nu publică un profil, nu confirmă acceptarea și nu încheie un acord de management.",
   receiptFileDisclaimer:
     "Aceasta confirmă o cerere salvată, nu acceptarea sau încheierea unui acord.",
   receiptBack: "Înapoi la agenție",
   receiptNew: "Începe o cerere nouă",
   photoLabel: "Fotografii de portofoliu",
   photoHelp:
-    "Fotografiile sunt folosite pentru evaluarea privată a cererii și nu sunt publicate în director.",
+    "Fotografiile sunt folosite doar pentru evaluarea privată a cererii. Nu sunt publicate ca profil, recomandare sau material de promovare.",
   photoLimits:
     "Între 1 și 3 fotografii JPG, PNG sau WebP, de maximum 5 MiB fiecare. Nu încărca imagini explicite sau documente de identitate.",
   photoChoose: "Alege fotografii",
@@ -229,7 +229,7 @@ export default {
     "Închide această filă pentru a continua în cea din care ai deschis informarea. O altă cerere deschisă aici ar începe într-o filă separată, fără ciorna sau fotografiile selectate în fila inițială.",
   privacyShareTitle: "Ce alegi să trimiți",
   privacyShare:
-    "Cererea necesită numele, adresa de email, țara și cel puțin o fotografie de portofoliu. Obiectivele și un link către un profil social sau de abonament sunt opționale. Cererea salvată înregistrează și consimțământul, momentul trimiterii și numărul de referință.",
+    "Cererea necesită numele, adresa de email și între una și trei fotografii de portofoliu pentru evaluare internă. Obiectivele și un link către un profil social sau de abonament sunt opționale. Dacă pagina cererii este pentru o anumită țară, acest context se înregistrează automat; nu trebuie să alegi o țară. Cererea salvată înregistrează și consimțământul, momentul trimiterii și numărul de referință.",
   privacyAvoid:
     "Nu trimite parole, acte de identitate sau date de plată. Atașează doar fotografii pe care ai dreptul să le furnizezi și pe care te simți confortabil să le oferi pentru evaluarea cererii.",
   privacyUseTitle: "Evaluarea cererii și discuțiile ulterioare",

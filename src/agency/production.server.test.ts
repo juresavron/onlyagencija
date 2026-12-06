@@ -539,7 +539,7 @@ describe("country indexing release policy", () => {
     }
   });
 
-  it("keeps seventeen source pages and the blog index discoverable when CMS configuration is unavailable", async () => {
+  it("keeps seventeen source pages discoverable without advertising an unavailable blog collection", async () => {
     const render = vi.fn(() => {
       throw new Error("Machine routes must not render");
     });
@@ -558,8 +558,8 @@ describe("country indexing release policy", () => {
     );
     const xml = await sitemap.text();
     expect(sitemap.headers.get("content-type")).toContain("application/xml");
-    expect(xml.match(/<loc>/g)).toHaveLength(18);
-    expect(xml).toContain(
+    expect(xml.match(/<loc>/g)).toHaveLength(17);
+    expect(xml).not.toContain(
       "<loc>https://onlytopagencyargentina.com/insights</loc>",
     );
     expect(xml).toContain("<loc>https://onlytopagencyargentina.com/</loc>");

@@ -247,9 +247,9 @@ describe("dynamic published country sitemaps", () => {
     const xml = await response.text();
     expect(response.status).toBe(200);
     expect(locations(xml)).toEqual(
-      agencyCountryPaths("argentina").map(
-        (path) => `https://onlytopagencyargentina.com${path}`,
-      ),
+      agencyCountryPaths("argentina")
+        .filter((path) => path !== "/insights")
+        .map((path) => `https://onlytopagencyargentina.com${path}`),
     );
     expect(xml).not.toContain("<lastmod>");
   });
@@ -264,9 +264,9 @@ describe("dynamic published country sitemaps", () => {
     expect(response.status).toBe(200);
     expect(publishedRead).toHaveBeenCalledExactlyOnceWith("ukraine");
     expect(locations(xml)).toEqual(
-      agencyCountryPaths("ukraine").map(
-        (path) => `https://onlytopagencyukraine.com${path}`,
-      ),
+      agencyCountryPaths("ukraine")
+        .filter((path) => path !== "/insights")
+        .map((path) => `https://onlytopagencyukraine.com${path}`),
     );
     expect(xml).not.toContain("<lastmod>");
   });

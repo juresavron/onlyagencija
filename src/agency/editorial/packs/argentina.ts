@@ -289,7 +289,7 @@ export default {
           heading: "Evaluá una propuesta antes de comprometerte",
           paragraphs: [
             "Comprobá entregables, responsabilidades, honorarios, condiciones de pago y salida. Acordá qué se revisa y cómo se plantean cambios. Si hay cláusulas que no entendés, buscá asesoramiento antes de aceptar; empezar no te obliga a resolver cuestiones contractuales por intuición.",
-            "Para Onlytop Agency, el alcance descrito es de planificación. La creación, edición, publicación y gestión de mensajes requieren responsabilidades expresas. Las solicitudes todavía no están abiertas, por lo que esta guía sirve para preparar tus preguntas, no para enviar datos por una vía alternativa.",
+            "Para Onlytop Agency, el alcance descrito es de planificación. La creación, edición, publicación y gestión de mensajes requieren responsabilidades expresas. En la página de solicitud podés consultar la disponibilidad actual y los requisitos. Usá esta guía para preparar tus preguntas y enviá información solo por los canales publicados.",
           ],
         },
 

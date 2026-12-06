@@ -36,7 +36,7 @@ export default {
   photoStepDescription:
     "Añade al menos una foto de portfolio para la revisión privada de la solicitud. Puedes subir hasta tres.",
   detailsHelp:
-    "El nombre, el correo y el país son obligatorios. Los objetivos y el enlace al perfil son opcionales. Se requiere al menos una foto antes de enviar.",
+    "El nombre y el correo son obligatorios. Los objetivos y el enlace al perfil son opcionales. Se requiere al menos una foto antes de enviar.",
   detailsHelpKnownMarket:
     "El nombre y el correo son obligatorios. Los objetivos y el enlace al perfil son opcionales. Se requiere al menos una foto antes de enviar.",
   reviewHelp: "Revisa tus datos y las fotos antes de enviar.",
@@ -169,14 +169,14 @@ export default {
   receiptSaveBeforeLeave:
     "Guarda este comprobante antes de salir de la página.",
   receiptDisclaimer:
-    "Enviar una solicitud no confirma aceptación, no crea un perfil en el directorio ni inicia un acuerdo.",
+    "Tu solicitud es una petición privada de apoyo a la agencia. No publica un perfil, no confirma aceptación ni inicia un acuerdo de gestión.",
   receiptFileDisclaimer:
     "Esto confirma una solicitud guardada, no la aceptación ni un acuerdo.",
   receiptBack: "Volver a la agencia",
   receiptNew: "Iniciar una solicitud nueva",
   photoLabel: "Fotos de portfolio",
   photoHelp:
-    "Las fotos se usan para la revisión privada de la solicitud y no se publican en el directorio.",
+    "Las fotos se usan solo para la revisión privada de tu solicitud. No se publican como perfil, testimonio ni material promocional.",
   photoLimits:
     "De 1 a 3 fotos JPG, PNG o WebP, de hasta 5 MiB cada una. No subas imágenes explícitas ni documentos de identidad.",
   photoChoose: "Elegir fotos",
@@ -228,7 +228,7 @@ export default {
     "Cierra esta pestaña para continuar donde abriste este aviso. Abrir otra solicitud aquí iniciaría una pestaña independiente, sin el borrador ni las fotos de la pestaña original.",
   privacyShareTitle: "Qué eliges compartir",
   privacyShare:
-    "La solicitud requiere tu nombre, correo, país y al menos una foto de portfolio. Tus objetivos y un enlace a un perfil social o de suscripción son opcionales. La solicitud guardada también registra tu consentimiento, la fecha de envío y un número de referencia.",
+    "La solicitud requiere tu nombre, correo y entre una y tres fotos de portfolio para revisión interna. Tus objetivos y un enlace a un perfil social o de suscripción son opcionales. Si la página de solicitud corresponde a un país, ese contexto se registra automáticamente; no tienes que elegir un país. La solicitud guardada también registra tu consentimiento, la fecha de envío y un número de referencia.",
   privacyAvoid:
     "No envíes contraseñas, documentos de identidad ni datos de pago. Adjunta solo fotos que tengas derecho a compartir y que quieras proporcionar para revisar la solicitud.",
   privacyUseTitle: "Revisión y comunicaciones posteriores",
