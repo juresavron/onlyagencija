@@ -16,7 +16,7 @@ The central homepage and all six released country homepages respond over HTTPS. 
 
 The central `/agency-admin` sign-in responds successfully and unauthenticated session requests return 401. Country hosts continue to reject the admin page/API. Private production sign-in and an authenticated application/photo review were not exercised in this check. See [AGENCY_ADMIN.md](AGENCY_ADMIN.md).
 
-PR #14 is an **unreleased candidate** for required application photos and further hero/admin polish. Its local/mock checks are not a production deployment receipt. No new current Cloudflare version ID is asserted here.
+PRs #14 and #15 were merged on 6 December 2026 as `3a586703c48dc09247fe739c70e75107e42ee0fd` and `584ceec483070ba0a3cf8fa3403297ccabbc5a7b`. The combined release passes local validation, but its production workflow was blocked before starting because GitHub reports an account billing lock. Direct Cloudflare CLI authentication is unavailable in this environment. No new Worker version or production deployment is claimed. See [the release status and retry requirements](COURSE_RELEASE_STATUS.md).
 
 ## Historical releases through PR #9
 
