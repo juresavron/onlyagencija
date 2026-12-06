@@ -49,3 +49,22 @@
   margin-right: 0.75rem;
   margin-bottom: 0.75rem;
 }
+
+/* The complete current title is already the page heading. Keep the public
+   mobile breadcrumb compact without removing its accessible current item or
+   the Home/Blog navigation links. */
+@media (max-width: 47.999rem) {
+  .agency-blog-page > header > nav > span:last-child,
+  .agency-blog-page > header > nav > span:nth-last-child(2) > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}

@@ -242,6 +242,7 @@
 @media (max-width: 47.99rem) {
   .agency-results-grid {
     max-width: 30rem;
+    margin-inline: auto;
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }

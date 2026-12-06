@@ -747,6 +747,9 @@
   }
 }
 @media (max-width: 900px) {
+  .visual-home :is(.visual-container, .localized-market-section > .section) {
+    container-type: inline-size;
+  }
   .visual-hero-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -763,6 +766,9 @@
     justify-content: center;
   }
   .visual-hero-note {
+    margin-inline: auto;
+  }
+  .visual-hero .lead {
     margin-inline: auto;
   }
   .visual-status-link {
@@ -805,12 +811,55 @@
     gap: 0.7rem 1rem;
   }
   .visual-heading-row {
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  /* Center the introduction as a complete block; cards and documents keep
+     their left-aligned reading edges below it. */
+  .visual-home
+    :is(
+      .visual-heading-row,
+      .visual-work-copy,
+      .visual-faq-grid > div:first-child,
+      .agency-metrics-heading,
+      .agency-results-heading,
+      .agency-reach-heading
+    ) {
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .visual-heading-row > div {
+    width: 100%;
+  }
+  .visual-home
+    :is(.visual-heading-row, .visual-work-copy, .agency-reach-heading)
+    .copy {
+    margin-inline: auto;
+  }
+  .visual-heading-row > .visual-text-link {
+    justify-content: center;
+  }
+  .visual-principles-heading {
+    text-align: center;
   }
 }
 @media (max-width: 650px) {
   .visual-home {
+    --visual-gutter: min(clamp(1rem, 3.2vw, 3rem), 5vw);
     --visual-space: 3.5rem;
+  }
+  .visual-home .h2 {
+    font-size: min(clamp(1.9rem, 3.2vw, 2.7rem), max(1rem, 9cqw));
+    text-wrap: balance;
+  }
+  .visual-service-card {
+    container-type: inline-size;
+  }
+  .visual-home .h3 {
+    font-size: min(clamp(1.2rem, 1.8vw, 1.45rem), max(1rem, 9cqw));
   }
   .visual-service-grid,
   .visual-process-grid,
@@ -927,7 +976,7 @@
     grid-template-areas: "title" "description" "outputs" "link";
     align-content: start;
     column-gap: 0.65rem;
-    padding: 1.4rem;
+    padding: 1.4rem min(1.4rem, 5vw);
   }
   .visual-card-top {
     display: contents;
@@ -960,7 +1009,7 @@
         "description"
         "outputs"
         "link";
-      padding: 0.75rem;
+      padding: 0.75rem min(0.75rem, 4vw);
     }
     .visual-card-number {
       margin-bottom: 0.55rem;
@@ -1000,6 +1049,20 @@
     grid-column: 2;
     margin-top: 0;
   }
+  @container (max-width: 14rem) {
+    .visual-process-grid li {
+      display: block;
+    }
+    .visual-process-grid .visual-step-number {
+      display: none;
+    }
+    .visual-process-grid .h3 {
+      margin-top: 0;
+    }
+    .visual-process-grid .copy {
+      margin-top: 0.75rem;
+    }
+  }
   .visual-principles article {
     padding: 0;
   }
@@ -1007,7 +1070,9 @@
     padding: 1.25rem 0 0;
   }
   .visual-closing-panel {
+    container-type: inline-size;
     border-radius: 1.1rem;
+    padding-inline: min(2rem, 5vw);
   }
 }
 
