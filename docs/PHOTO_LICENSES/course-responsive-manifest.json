@@ -1,0 +1,100 @@
+{
+  "recipe": {
+    "tool": "ImageMagick",
+    "autoOrient": true,
+    "resize": "proportional, width limited, no crop or upscaling",
+    "colorspace": "sRGB",
+    "stripMetadata": true,
+    "webpQuality": 84
+  },
+  "originals": [
+    {
+      "file": "course-poolside.jpg",
+      "sha256": "5d8ea54e8de64a8a401b6ad9e433af2b3969dffa1bff50d402f34d8c23a386b5",
+      "verifiedAgainstSuppliedManifest": true,
+      "bytes": 70024,
+      "width": 564,
+      "height": 834
+    },
+    {
+      "file": "course-creator-room.jpg",
+      "sha256": "2a7d980d163cee147b045b3f06ff6ba26424a7e401af6e078046c7d58a300a25",
+      "verifiedAgainstSuppliedManifest": true,
+      "bytes": 172307,
+      "width": 1480,
+      "height": 1514
+    }
+  ],
+  "derivatives": [
+    {
+      "file": "optimized/course-poolside-160.webp",
+      "source": "course-poolside.jpg",
+      "width": 160,
+      "height": 237,
+      "bytes": 8490,
+      "sha256": "29a289909c94b52f4332b1c07e766fb3ce062fb2cc3deaef8b2202cdba566df5",
+      "colorspace": "sRGB",
+      "exifIccXmpAbsent": true
+    },
+    {
+      "file": "optimized/course-poolside-320.webp",
+      "source": "course-poolside.jpg",
+      "width": 320,
+      "height": 473,
+      "bytes": 23362,
+      "sha256": "5db229ee082e5876449fe2a024bfa78597f696cf198d204a5af6d0e84a003b42",
+      "colorspace": "sRGB",
+      "exifIccXmpAbsent": true
+    },
+    {
+      "file": "optimized/course-poolside-564.webp",
+      "source": "course-poolside.jpg",
+      "width": 564,
+      "height": 834,
+      "bytes": 59862,
+      "sha256": "a6b95231516e628de3bf29b45cebed93b1a57075e8a520001de7bc3dd779cba9",
+      "colorspace": "sRGB",
+      "exifIccXmpAbsent": true
+    },
+    {
+      "file": "optimized/course-creator-room-160.webp",
+      "source": "course-creator-room.jpg",
+      "width": 160,
+      "height": 164,
+      "bytes": 5130,
+      "sha256": "05c843117546e938c0ef25e83f77b488f52ec8c9c7229eadb003979736f0c8a5",
+      "colorspace": "sRGB",
+      "exifIccXmpAbsent": true
+    },
+    {
+      "file": "optimized/course-creator-room-320.webp",
+      "source": "course-creator-room.jpg",
+      "width": 320,
+      "height": 327,
+      "bytes": 13222,
+      "sha256": "f8592d505512611e98d012093575ad216190412db13611b3c04c396658921331",
+      "colorspace": "sRGB",
+      "exifIccXmpAbsent": true
+    },
+    {
+      "file": "optimized/course-creator-room-640.webp",
+      "source": "course-creator-room.jpg",
+      "width": 640,
+      "height": 655,
+      "bytes": 33360,
+      "sha256": "6e2db2ad973903214d4fc771d78933471ce03e8444a44c40d4558ec17f6379fb",
+      "colorspace": "sRGB",
+      "exifIccXmpAbsent": true
+    },
+    {
+      "file": "optimized/course-creator-room-960.webp",
+      "source": "course-creator-room.jpg",
+      "width": 960,
+      "height": 982,
+      "bytes": 52662,
+      "sha256": "eab9f85cc95b82e75b7713b0371441db6a4389d97822b0e784f43518c165a7f4",
+      "colorspace": "sRGB",
+      "exifIccXmpAbsent": true
+    }
+  ]
+}

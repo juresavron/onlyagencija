@@ -240,35 +240,89 @@ describe("one active application draft", () => {
     expect(JSON.parse(local.getItem(APPLICATION_DRAFT_KEY)!)).toHaveLength(1);
   });
 
-  it("restores the review step and attachment-loss hint without storing files or consent", () => {
+  it.each([false, true])(
+    "preserves review progress but resumes Photos without storing files or consent (hadPhotos=%s)",
+    (hadPhotos) => {
+      const local = storage();
+      const unsafe = {
+        ...draft,
+        consent: true,
+        photos: [{ name: "private-photo.jpg", bytes: "private bytes" }],
+        files: ["private file data"],
+        arbitrary: "not a draft field",
+      };
+      expect(
+        saveActiveApplicationDraft(
+          local,
+          "saved context",
+          unsafe,
+          { step: 2, hadPhotos },
+          1000,
+        ),
+      ).toBe(true);
+      expect(JSON.parse(local.getItem(APPLICATION_DRAFT_KEY)!)[0].step).toBe(2);
+      expect(readActiveApplicationDraft(local, 1500)).toEqual({
+        context: "saved context",
+        values: draft,
+        step: 1,
+        hadPhotos,
+      });
+      const raw = local.getItem(APPLICATION_DRAFT_KEY)!;
+      expect(JSON.parse(raw)).toEqual([
+        {
+          context: "saved context",
+          savedAt: 1000,
+          values: draft,
+          step: 2,
+          hadPhotos,
+        },
+      ]);
+      expect(raw).not.toContain("consent");
+      expect(raw).not.toContain("private-photo");
+      expect(raw).not.toContain("private bytes");
+      expect(raw).not.toContain("private file data");
+      expect(raw).not.toContain("arbitrary");
+    },
+  );
+
+  it("resumes a legacy review draft at Photos even without an attachment-loss hint", () => {
     const local = storage();
-    const unsafe = {
-      ...draft,
-      consent: true,
-      photos: [{ name: "private-photo.jpg", bytes: "private bytes" }],
-      arbitrary: "not a draft field",
-    };
-    expect(
-      saveActiveApplicationDraft(
-        local,
-        "saved context",
-        unsafe,
-        { step: 1, hadPhotos: true },
-        1000,
-      ),
-    ).toBe(true);
+    local.setItem(
+      APPLICATION_DRAFT_KEY,
+      JSON.stringify([
+        {
+          context: "legacy context",
+          savedAt: 1000,
+          values: draft,
+          step: 1,
+          hadPhotos: false,
+        },
+      ]),
+    );
+
     expect(readActiveApplicationDraft(local, 1500)).toEqual({
-      context: "saved context",
+      context: "legacy context",
       values: draft,
       step: 1,
-      hadPhotos: true,
+      hadPhotos: false,
     });
-    const raw = local.getItem(APPLICATION_DRAFT_KEY)!;
-    expect(raw).not.toContain("consent");
-    expect(raw).not.toContain("private-photo");
-    expect(raw).not.toContain("private bytes");
-    expect(raw).not.toContain("arbitrary");
   });
+
+  it.each([undefined, null, -1, 3, "2"])(
+    "defaults unsupported stored step %s to the application screen",
+    (step) => {
+      const local = storage();
+      local.setItem(
+        APPLICATION_DRAFT_KEY,
+        JSON.stringify([
+          { context: "context", savedAt: 1000, values: draft, step },
+        ]),
+      );
+
+      expect(readActiveApplicationDraft(local, 1500)?.step).toBe(0);
+      expect(JSON.parse(local.getItem(APPLICATION_DRAFT_KEY)!)[0].step).toBe(0);
+    },
+  );
 
   it("replaces draft islands deliberately and clears the whole active draft", () => {
     const local = storage();

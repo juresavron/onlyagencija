@@ -1,0 +1,29 @@
+{
+  "sourceTitle": "Course Structure",
+  "sourcePages": 97,
+  "sourceSha256": "faac7caeca1b03797890b3ee0f03cb8f2fe518f9dc184eeecdb0d345d8b38192",
+  "assets": [
+    {
+      "file": "course-poolside.jpg",
+      "page": 4,
+      "pdfXref": 39,
+      "width": 564,
+      "height": 834,
+      "bytes": 70024,
+      "sha256": "5d8ea54e8de64a8a401b6ad9e433af2b3969dffa1bff50d402f34d8c23a386b5",
+      "clearance": "User confirmed standalone photographs on pages 4 and 7 are cleared for public reuse, 6 December 2026.",
+      "use": "Illustrative creator photography; no client/team endorsement or results claim."
+    },
+    {
+      "file": "course-creator-room.jpg",
+      "page": 7,
+      "pdfXref": 65,
+      "width": 1480,
+      "height": 1514,
+      "bytes": 172307,
+      "sha256": "2a7d980d163cee147b045b3f06ff6ba26424a7e401af6e078046c7d58a300a25",
+      "clearance": "User confirmed standalone photographs on pages 4 and 7 are cleared for public reuse, 6 December 2026.",
+      "use": "Illustrative creator photography; no client/team endorsement or results claim."
+    }
+  ]
+}

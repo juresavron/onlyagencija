@@ -66,14 +66,14 @@
   outline-offset: 4px;
 }
 .visual-hero {
-  padding-top: clamp(1.25rem, 3vw, 3rem);
+  padding-block: clamp(1.25rem, 2.2vw, 2.25rem) 1.25rem;
   background: #fff;
 }
 .visual-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   align-items: center;
-  gap: clamp(1rem, 3vw, 3rem);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
 }
 .visual-hero-copy {
   container-type: inline-size;
@@ -96,24 +96,30 @@
   margin: 0;
   padding-bottom: 0.15em;
 }
+.visual-hero-line {
+  display: block;
+}
+.visual-hero-emphasis {
+  color: #00aff0;
+}
 .visual-home[lang="uk-UA"] .visual-hero h1,
 .visual-home[lang="el-GR"] .visual-hero h1 {
   font-family: "Inter", sans-serif;
   font-weight: 720;
   letter-spacing: -0.04em;
-  font-size: clamp(2.4rem, 8.5cqw, 4.05rem);
+  font-size: clamp(1.5rem, 8.5cqw, 4.05rem);
 }
 .visual-home-global .visual-hero h1 {
   font-family: "Anton", "Inter", sans-serif;
   font-weight: 400;
   text-transform: uppercase;
-  font-size: clamp(3rem, 13.3cqw, 6.1rem);
-  line-height: 1.02;
+  font-size: clamp(2.5rem, 14.5cqw, 6.35rem);
+  line-height: 1.01;
   letter-spacing: -0.025em;
 }
 .visual-hero .lead {
   margin-top: 1.3rem;
-  max-width: 38rem;
+  max-width: 33rem;
   font-size: clamp(1rem, 1.35vw, 1.125rem);
   line-height: 1.65;
   color: #5b6770;
@@ -145,6 +151,19 @@
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+.visual-hero .visual-text-link {
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  border: 1px solid #dfe7ec;
+  border-radius: 999px;
+  background: #fff;
+}
+.visual-hero .visual-text-link:hover {
+  border-color: #9edcf2;
+  background: #f5fbfe;
+  text-decoration: none;
+}
 .visual-hero-note {
   display: flex;
   align-items: flex-start;
@@ -152,7 +171,7 @@
   color: #5b6770;
   font-size: 0.8125rem;
   line-height: 1.65;
-  margin-top: 1.3rem;
+  margin-top: 1rem;
   max-width: 34rem;
 }
 .visual-hero-note svg {
@@ -426,6 +445,7 @@
 }
 .visual-work-controls {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   padding: 0.3rem;
   margin-top: 1.25rem;
@@ -434,8 +454,9 @@
   background: #f3f7f9;
 }
 .visual-work-controls button {
-  flex: 1;
+  flex: 1 1 max-content;
   min-width: 0;
+  max-width: 100%;
   min-height: 48px;
   padding: 0.65rem 0.5rem;
   border: 1px solid transparent;
@@ -444,7 +465,7 @@
   font-size: 0.875rem;
   line-height: 1.45;
   text-align: center;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
   word-break: normal;
 }
 .visual-work-controls button[aria-pressed="true"] {
@@ -722,7 +743,7 @@
 }
 @media (min-width: 1440px) {
   .visual-hero-grid {
-    min-height: 38rem;
+    min-height: 36.5rem;
   }
 }
 @media (max-width: 900px) {
@@ -820,8 +841,8 @@
       "kicker"
       "title"
       "lead"
-      "note"
       "actions"
+      "note"
       "collage"
       "disclosure"
       "credits"
@@ -837,7 +858,7 @@
   .visual-hero-copy > .visual-actions {
     grid-area: actions;
     justify-content: center;
-    margin-block: 0.9rem 1.25rem;
+    margin-block: 1.15rem 0.75rem;
   }
   .visual-hero-copy > h1 {
     grid-area: title;
@@ -857,6 +878,7 @@
   }
   .visual-hero-grid .creator-collage-stage {
     grid-area: collage;
+    margin-top: 0.75rem;
   }
   .visual-hero-grid .creator-collage-caption {
     display: contents;
@@ -873,14 +895,17 @@
     width: 100%;
   }
   .visual-hero h1 {
-    font-size: clamp(2.3rem, 9.5cqw, 3.5rem);
+    font-size: clamp(1.5rem, 9.5cqw, 3.5rem);
   }
   .visual-home[lang="uk-UA"] .visual-hero h1,
   .visual-home[lang="el-GR"] .visual-hero h1 {
-    font-size: clamp(2.2rem, 9cqw, 3.4rem);
+    font-size: clamp(1.5rem, 9cqw, 3.4rem);
+  }
+  .visual-home[lang="el-GR"] .visual-hero h1 {
+    font-size: clamp(1.125rem, 9cqw, 3.4rem);
   }
   .visual-home-global .visual-hero h1 {
-    font-size: clamp(2.8rem, 13cqw, 4.6rem);
+    font-size: clamp(1.5rem, 14cqw, 4.6rem);
   }
   .visual-hero .lead {
     font-size: 1rem;
@@ -955,7 +980,10 @@
   }
   .visual-work-document {
     min-height: 0;
-    padding: 1.25rem;
+    padding: 1rem;
+  }
+  .visual-work-controls button {
+    padding-inline: 0.25rem;
   }
   .visual-process-grid {
     gap: 1.5rem;
@@ -980,6 +1008,26 @@
   }
   .visual-closing-panel {
     border-radius: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visual-hero h1,
+  .visual-hero .lead {
+    animation: visual-hero-enter 320ms ease-out backwards;
+  }
+  .visual-hero .lead {
+    animation-delay: 50ms;
+  }
+}
+@keyframes visual-hero-enter {
+  from {
+    opacity: 0.75;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,7 @@
+export const MIN_APPLICATION_PHOTOS = 1;
 export const MAX_APPLICATION_PHOTOS = 3;
+export const REQUIRED_APPLICATION_PHOTO_MESSAGE =
+  "Choose at least one portfolio photo.";
 export const MAX_APPLICATION_PHOTO_BYTES = 5 * 1024 * 1024;
 export const APPLICATION_PHOTO_TYPES = [
   "image/jpeg",
@@ -8,7 +11,7 @@ export const APPLICATION_PHOTO_TYPES = [
 
 type PhotoCandidate = { name: string; type: string; size: number };
 
-/** Immediate selection feedback; the server separately checks the image bytes. */
+/** Selection feedback allows removing all files; submit separately enforces the minimum. */
 export function validateApplicationPhotos(
   files: readonly PhotoCandidate[],
 ): string | undefined {

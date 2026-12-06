@@ -30,12 +30,16 @@ export default {
   formLabel: "Solicitud de apoyo para creadores",
   progressLabel: "Progreso de la solicitud",
   stepApplication: "Tu solicitud",
+  stepPhotos: "Fotos",
   stepReview: "Revisar y enviar",
+  photoStepTitle: "Agregá tus fotos",
+  photoStepDescription:
+    "Agregá al menos una foto de portfolio para la revisión privada de la solicitud. Podés subir hasta tres.",
   detailsHelp:
-    "El nombre, el correo y el país son obligatorios. Todo lo que figura en Datos opcionales queda a tu elección.",
+    "El nombre, el correo y el país son obligatorios. Los objetivos y el enlace al perfil son opcionales. Se requiere al menos una foto antes de enviar.",
   detailsHelpKnownMarket:
-    "El nombre y el correo son obligatorios. Todo lo que figura en Datos opcionales queda a tu elección.",
-  reviewHelp: "Revisá tus datos y los archivos opcionales antes de enviar.",
+    "El nombre y el correo son obligatorios. Los objetivos y el enlace al perfil son opcionales. Se requiere al menos una foto antes de enviar.",
+  reviewHelp: "Revisá tus datos y las fotos antes de enviar.",
   nameLabel: "Nombre o nombre de creador",
   emailLabel: "Correo electrónico",
   emailHelp: "Para cualquier comunicación sobre tu solicitud.",
@@ -45,7 +49,7 @@ export default {
     "Elegí el país al que se refiere esta solicitud. Estos son los mercados actuales.",
   optional: "(opcional)",
   optionalTitle: "Datos opcionales",
-  optionalSummary: "Tus objetivos, un enlace al perfil o fotos de portfolio",
+  optionalSummary: "Tus objetivos o un enlace al perfil",
   messageLabel: "¿Con qué te gustaría recibir ayuda?",
   messagePlaceholder:
     "Por ejemplo: un plan de contenido que pueda sostener o ayuda para organizar el trabajo diario de la cuenta.",
@@ -79,7 +83,7 @@ export default {
     "Fotos privadas: {count}. Seleccioná una vista previa para revisarla.",
   noPhotos: "No agregaste fotos de portfolio.",
   privacySummary:
-    "Tus datos y las fotos opcionales se usan para la revisión interna de la solicitud. No se publican en el directorio.",
+    "Tus datos y las fotos se usan para la revisión interna de la solicitud. No se publican en el directorio.",
   privacyInlineTitle: "Cómo se usa tu solicitud",
   privacyInlineUse:
     "Onlytop Agency usa lo que enviás para conocer tus objetivos y revisar si sus servicios se ajustan a tu proyecto. Cualquier comunicación posterior usa los datos de contacto que proporcionás.",
@@ -90,8 +94,11 @@ export default {
   privacyFullLink:
     "Aviso completo de privacidad de solicitudes (pestaña nueva)",
   consentLabel:
-    "Acepto que Onlytop Agency revise mi solicitud y las fotos que elija enviar, según lo indicado en el aviso de privacidad de solicitudes.",
+    "Acepto que Onlytop Agency revise mi solicitud y las fotos que envío, según lo indicado en el aviso de privacidad de solicitudes.",
   reviewButton: "Revisar solicitud",
+  continueToPhotos: "Continuar con las fotos",
+  continueToReview: "Continuar con la revisión",
+  editPhotos: "Editar fotos",
   returnReview: "Volver a la revisión",
   sendButton: "Enviar solicitud",
   editApplication: "Editar solicitud",
@@ -138,7 +145,7 @@ export default {
     "Iniciar la consulta nueva borra el borrador guardado. Las fotos nunca forman parte de un borrador recuperado.",
   lostPhotosTitle: "Tenés que elegir tus fotos de nuevo.",
   lostPhotosHelp:
-    "Las fotos no se guardan en los borradores. También podés continuar sin ellas.",
+    "Las fotos no se guardan en los borradores. Elegí de nuevo al menos una foto antes de continuar.",
   leavePhotosConfirm:
     "¿Salir sin las fotos seleccionadas? Tu borrador escrito queda en esta pestaña, pero vas a tener que elegir las fotos de nuevo.",
   noJavaScript:
@@ -169,14 +176,14 @@ export default {
   receiptNew: "Iniciar una solicitud nueva",
   photoLabel: "Fotos de portfolio",
   photoHelp:
-    "Compartí muestras de tu trabajo si querés. Las fotos son para revisión interna y no se publican en el directorio.",
+    "Las fotos se usan para la revisión privada de la solicitud y no se publican en el directorio.",
   photoLimits:
-    "Hasta 3 fotos JPG, PNG o WebP de 5 MiB cada una. No incluyas documentos de identidad ni imágenes sensibles.",
+    "De 1 a 3 fotos JPG, PNG o WebP, de hasta 5 MiB cada una. No subas imágenes explícitas ni documentos de identidad.",
   photoChoose: "Elegir fotos",
   photoAdd: "Agregar fotos",
   photoCount: "{count} de {max} fotos seleccionadas",
   photoMemory:
-    "Las fotos no se guardan en tu borrador. Si salís o recargás, elegilas de nuevo o continuá sin fotos.",
+    "Las fotos no se guardan en el borrador. Volvé a elegirlas si salís de esta página o la recargás.",
   photoInspect: "Revisar {name}, foto {index}",
   photoAlt: "Foto de portfolio seleccionada {index}",
   photoFullAlt: "Foto de portfolio seleccionada completa {index}",
@@ -199,6 +206,7 @@ export default {
   errorProfileProtocol: "Usá un enlace al perfil con http:// o https://.",
   errorMessage: "Escribí un mensaje de menos de 2.000 caracteres.",
   errorConsent: "Tenés que dar tu consentimiento para enviar una solicitud.",
+  errorPhotoRequired: "Elegí al menos una foto de portfolio.",
   errorPhotoCount:
     "Elegí hasta 3 fotos en total. Quitá una foto seleccionada antes de agregar otra.",
   errorPhotoType:
@@ -206,7 +214,7 @@ export default {
   errorPhotoEmpty: "«{name}» está vacío. Elegí otra foto.",
   errorPhotoSize: "«{name}» supera los 5 MiB. Elegí una foto más liviana.",
   errorPhotoInvalid:
-    "Revisá tus fotos. Elegí hasta 3 archivos JPG, PNG o WebP válidos, de 5 MiB cada uno.",
+    "Revisá tus fotos. Elegí de 1 a 3 archivos JPG, PNG o WebP válidos, de hasta 5 MiB cada uno.",
   errorField: "Revisá este dato e intentá de nuevo.",
   breadcrumbAria: "Ruta de navegación",
   home: "Inicio",
@@ -220,7 +228,7 @@ export default {
     "Cerrá esta pestaña para continuar donde abriste este aviso. Abrir otra solicitud acá iniciaría una pestaña independiente, sin el borrador ni las fotos de la pestaña original.",
   privacyShareTitle: "Qué elegís compartir",
   privacyShare:
-    "La solicitud requiere tu nombre, correo electrónico y país. Tus objetivos, un enlace a un perfil social o de suscripción y las fotos de portfolio son opcionales. Una solicitud guardada también registra tu consentimiento, la fecha y hora de envío y la referencia.",
+    "La solicitud requiere tu nombre, correo, país y al menos una foto de portfolio. Tus objetivos y un enlace a un perfil social o de suscripción son opcionales. La solicitud guardada también registra tu consentimiento, la fecha de envío y un número de referencia.",
   privacyAvoid:
     "No envíes contraseñas, documentos de identidad ni datos de pago. Adjuntá solo fotos que tengas derecho a compartir y que quieras proporcionar para revisar la solicitud.",
   privacyUseTitle: "Revisión y comunicaciones posteriores",
@@ -256,7 +264,7 @@ export default {
     "Los alcances marcados como ilustrativos muestran una posible estructura de trabajo; no son trabajos de clientes ni evidencia de resultados. Las fotografías editoriales no identifican a clientes, personal ni personas que recomienden la agencia. No se garantiza una cifra de ingresos ni de audiencia.",
   termsInformationTitle: "La información de tu solicitud",
   termsInformation:
-    "El aviso de privacidad explica el uso de los datos enviados, las fotos opcionales y los borradores del navegador. Onlytop Agency es el operador. Antes de abrir solicitudes al público, siguen pendientes un canal de contacto para consultas de privacidad, las condiciones de conservación, un canal de eliminación y las condiciones públicas definitivas.",
+    "El aviso de privacidad explica el uso de los datos enviados, las fotos de portfolio y los borradores del navegador. Onlytop Agency es el operador. Antes de abrir solicitudes al público, siguen pendientes un canal de contacto para consultas de privacidad, las condiciones de conservación, un canal de eliminación y las condiciones públicas definitivas.",
   termsCloseTab:
     "¿Abriste estas condiciones en una pestaña nueva? Cerrala para volver a la página que estabas leyendo.",
 } satisfies ApplicationMessages;

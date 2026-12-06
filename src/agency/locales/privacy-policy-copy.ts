@@ -4,7 +4,7 @@ const en = {
   operator: "Only Agency operates this Onlytop Agency application service.",
   reviewTitle: "Private application review",
   review:
-    "We use your details and optional photos to review your application and consider a possible collaboration. Access is limited to authorised internal reviewers. Your application and photos are not published as a profile, testimonial or marketing material.",
+    "We use your details and portfolio photos to review your application and consider a possible collaboration. Access is limited to authorised internal reviewers. Your application and photos are not published as a profile, testimonial or marketing material.",
   retentionTitle: "How long we keep it",
   retention:
     "We keep applications and attached photos for 30 days from submission, then remove them through scheduled cleanup. You can withdraw your application and request deletion sooner using the form below.",
@@ -13,7 +13,7 @@ const en = {
     "Use your application reference and the same email address you used to apply. A matching application and its attached photos will be permanently deleted. No login is required.",
   withdrawalNav: "Withdraw an application",
   termsInformation:
-    "Only Agency operates this application service. The privacy notice explains private review, optional photos, the 30-day retention period and how to withdraw an application online.",
+    "Only Agency operates this application service. The privacy notice explains private review, required portfolio photos, the 30-day retention period and how to withdraw an application online.",
   withdrawTitle: "Withdraw your application",
   withdrawLead:
     "Enter the reference from your confirmation and the email address used to apply. This permanently deletes a matching application and its attached photos.",
@@ -51,7 +51,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Only Agency opera este servicio de solicitudes de Onlytop Agency.",
     reviewTitle: "Revisión privada de solicitudes",
     review:
-      "Usamos tus datos y las fotos opcionales para revisar tu solicitud y considerar una posible colaboración. Solo pueden acceder las personas autorizadas para la revisión interna. Tu solicitud y tus fotos no se publican como perfil, testimonio ni material promocional.",
+      "Usamos tus datos y las fotos de portfolio para revisar tu solicitud y considerar una posible colaboración. Solo pueden acceder las personas autorizadas para la revisión interna. Tu solicitud y tus fotos no se publican como perfil, testimonio ni material promocional.",
     retentionTitle: "Cuánto tiempo conservamos los datos",
     retention:
       "Conservamos las solicitudes y las fotos adjuntas durante 30 días desde el envío y después las eliminamos mediante una limpieza programada. Podés retirar tu solicitud y pedir que se elimine antes con el formulario de abajo.",
@@ -60,7 +60,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Usá la referencia de tu solicitud y el mismo correo con el que la enviaste. La solicitud que coincida y sus fotos se eliminarán de forma permanente. No necesitás iniciar sesión.",
     withdrawalNav: "Retirar una solicitud",
     termsInformation:
-      "Only Agency opera este servicio de solicitudes. El aviso de privacidad explica la revisión interna, las fotos opcionales, la conservación durante 30 días y cómo retirar una solicitud en línea.",
+      "Only Agency opera este servicio de solicitudes. El aviso de privacidad explica la revisión interna, las fotos de portfolio, la conservación durante 30 días y cómo retirar una solicitud en línea.",
     withdrawTitle: "Retirá tu solicitud",
     withdrawLead:
       "Ingresá la referencia de tu confirmación y el correo que usaste al enviar la solicitud. Esto elimina de forma permanente la solicitud que coincida y sus fotos adjuntas.",
@@ -92,7 +92,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Only Agency opera este servicio de solicitudes de Onlytop Agency.",
     reviewTitle: "Revisión privada de solicitudes",
     review:
-      "Usamos tus datos y las fotos opcionales para revisar tu solicitud y valorar una posible colaboración. Solo pueden acceder las personas autorizadas para la revisión interna. Tu solicitud y tus fotos no se publican como perfil, testimonio ni material promocional.",
+      "Usamos tus datos y las fotos de portfolio para revisar tu solicitud y valorar una posible colaboración. Solo pueden acceder las personas autorizadas para la revisión interna. Tu solicitud y tus fotos no se publican como perfil, testimonio ni material promocional.",
     retentionTitle: "Cuánto tiempo conservamos los datos",
     retention:
       "Conservamos las solicitudes y las fotos adjuntas durante 30 días desde el envío y después las eliminamos mediante una limpieza programada. Puedes retirar tu solicitud y pedir que se elimine antes con el formulario de abajo.",
@@ -101,7 +101,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Usa la referencia de tu solicitud y el mismo correo con el que la enviaste. La solicitud que coincida y sus fotos se eliminarán de forma permanente. No necesitas iniciar sesión.",
     withdrawalNav: "Retirar una solicitud",
     termsInformation:
-      "Only Agency opera este servicio de solicitudes. El aviso de privacidad explica la revisión interna, las fotos opcionales, la conservación durante 30 días y cómo retirar una solicitud en línea.",
+      "Only Agency opera este servicio de solicitudes. El aviso de privacidad explica la revisión interna, las fotos de portfolio, la conservación durante 30 días y cómo retirar una solicitud en línea.",
     withdrawTitle: "Retira tu solicitud",
     withdrawLead:
       "Introduce la referencia de tu confirmación y el correo que usaste al enviar la solicitud. Esto elimina de forma permanente la solicitud que coincida y sus fotos adjuntas.",
@@ -133,7 +133,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "A Only Agency é responsável por este serviço de candidaturas da Onlytop Agency.",
     reviewTitle: "Análise privada de candidaturas",
     review:
-      "Usamos os teus dados e as fotografias opcionais para analisar a candidatura e considerar uma possível colaboração. O acesso está limitado às pessoas autorizadas para a análise interna. A candidatura e as fotografias não são publicadas como perfil, testemunho ou material promocional.",
+      "Usamos os teus dados e as fotografias de portefólio para analisar a candidatura e considerar uma possível colaboração. O acesso está limitado às pessoas autorizadas para a análise interna. A candidatura e as fotografias não são publicadas como perfil, testemunho ou material promocional.",
     retentionTitle: "Durante quanto tempo guardamos os dados",
     retention:
       "Guardamos as candidaturas e as fotografias anexadas durante 30 dias a partir do envio e depois eliminamo-las através de uma limpeza programada. Podes retirar a candidatura e pedir a eliminação antecipada através do formulário abaixo.",
@@ -142,7 +142,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Usa a referência da candidatura e o mesmo endereço de email com que a enviaste. A candidatura correspondente e as fotografias serão eliminadas permanentemente. Não precisas de iniciar sessão.",
     withdrawalNav: "Retirar uma candidatura",
     termsInformation:
-      "A Only Agency é responsável por este serviço de candidaturas. O aviso de privacidade explica a análise interna, as fotografias opcionais, o prazo de conservação de 30 dias e como retirar uma candidatura online.",
+      "A Only Agency é responsável por este serviço de candidaturas. O aviso de privacidade explica a análise interna, as fotografias de portefólio, o prazo de conservação de 30 dias e como retirar uma candidatura online.",
     withdrawTitle: "Retira a tua candidatura",
     withdrawLead:
       "Introduz a referência da confirmação e o email usado na candidatura. Esta ação elimina permanentemente a candidatura correspondente e as fotografias anexadas.",
@@ -174,7 +174,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Only Agency operează acest serviciu de cereri al Onlytop Agency.",
     reviewTitle: "Evaluarea privată a cererilor",
     review:
-      "Folosim datele tale și fotografiile opționale pentru a evalua cererea și o posibilă colaborare. Accesul este limitat la persoanele autorizate pentru evaluarea internă. Cererea și fotografiile nu sunt publicate ca profil, recomandare sau material de promovare.",
+      "Folosim datele tale și fotografiile de portofoliu pentru a evalua cererea și o posibilă colaborare. Accesul este limitat la persoanele autorizate pentru evaluarea internă. Cererea și fotografiile nu sunt publicate ca profil, recomandare sau material de promovare.",
     retentionTitle: "Cât timp păstrăm datele",
     retention:
       "Păstrăm cererile și fotografiile atașate timp de 30 de zile de la trimitere, apoi le ștergem printr-o curățare programată. Poți retrage cererea și solicita ștergerea mai devreme prin formularul de mai jos.",
@@ -183,7 +183,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Folosește referința cererii și aceeași adresă de email cu care ai trimis-o. Cererea corespunzătoare și fotografiile vor fi șterse definitiv. Nu trebuie să te autentifici.",
     withdrawalNav: "Retrage o cerere",
     termsInformation:
-      "Only Agency operează acest serviciu de cereri. Informarea privind confidențialitatea explică evaluarea internă, fotografiile opționale, păstrarea timp de 30 de zile și retragerea unei cereri online.",
+      "Only Agency operează acest serviciu de cereri. Informarea privind confidențialitatea explică evaluarea internă, fotografiile de portofoliu, păstrarea timp de 30 de zile și retragerea unei cereri online.",
     withdrawTitle: "Retrage cererea ta",
     withdrawLead:
       "Introdu referința din confirmare și adresa de email folosită în cerere. Acest pas șterge definitiv cererea corespunzătoare și fotografiile atașate.",
@@ -212,7 +212,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
     operator: "Only Agency prowadzi ten serwis zgłoszeniowy Onlytop Agency.",
     reviewTitle: "Prywatna ocena zgłoszeń",
     review:
-      "Używamy twoich danych i opcjonalnych zdjęć do oceny zgłoszenia i możliwej współpracy. Dostęp mają wyłącznie osoby upoważnione do wewnętrznej oceny. Zgłoszenie i zdjęcia nie są publikowane jako profil, opinia ani materiał promocyjny.",
+      "Używamy twoich danych i zdjęć portfolio do oceny zgłoszenia i możliwej współpracy. Dostęp mają wyłącznie osoby upoważnione do wewnętrznej oceny. Zgłoszenie i zdjęcia nie są publikowane jako profil, opinia ani materiał promocyjny.",
     retentionTitle: "Jak długo przechowujemy dane",
     retention:
       "Przechowujemy zgłoszenia i załączone zdjęcia przez 30 dni od wysłania, a następnie usuwamy je podczas zaplanowanego czyszczenia. Możesz wycofać zgłoszenie i poprosić o wcześniejsze usunięcie za pomocą poniższego formularza.",
@@ -221,7 +221,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Użyj numeru zgłoszenia i tego samego adresu email, z którym je wysłano. Pasujące zgłoszenie i zdjęcia zostaną trwale usunięte. Logowanie nie jest potrzebne.",
     withdrawalNav: "Wycofaj zgłoszenie",
     termsInformation:
-      "Only Agency prowadzi ten serwis zgłoszeniowy. Informacja o prywatności wyjaśnia wewnętrzną ocenę, opcjonalne zdjęcia, 30-dniowy okres przechowywania i sposób wycofania zgłoszenia online.",
+      "Only Agency prowadzi ten serwis zgłoszeniowy. Informacja o prywatności wyjaśnia wewnętrzną ocenę, zdjęcia portfolio, 30-dniowy okres przechowywania i sposób wycofania zgłoszenia online.",
     withdrawTitle: "Wycofaj swoje zgłoszenie",
     withdrawLead:
       "Wpisz numer z potwierdzenia i adres email użyty w zgłoszeniu. Spowoduje to trwałe usunięcie pasującego zgłoszenia i załączonych zdjęć.",
@@ -250,7 +250,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Η Only Agency διαχειρίζεται αυτή την υπηρεσία αιτήσεων της Onlytop Agency.",
     reviewTitle: "Ιδιωτική αξιολόγηση αιτήσεων",
     review:
-      "Χρησιμοποιούμε τα στοιχεία σου και τις προαιρετικές φωτογραφίες για να αξιολογήσουμε την αίτηση και μια πιθανή συνεργασία. Πρόσβαση έχουν μόνο εξουσιοδοτημένα άτομα για εσωτερική αξιολόγηση. Η αίτηση και οι φωτογραφίες δεν δημοσιεύονται ως προφίλ, μαρτυρία ή διαφημιστικό υλικό.",
+      "Χρησιμοποιούμε τα στοιχεία σου και τις φωτογραφίες portfolio για να αξιολογήσουμε την αίτηση και μια πιθανή συνεργασία. Πρόσβαση έχουν μόνο εξουσιοδοτημένα άτομα για εσωτερική αξιολόγηση. Η αίτηση και οι φωτογραφίες δεν δημοσιεύονται ως προφίλ, μαρτυρία ή διαφημιστικό υλικό.",
     retentionTitle: "Πόσο καιρό διατηρούμε τα στοιχεία",
     retention:
       "Διατηρούμε τις αιτήσεις και τις συνημμένες φωτογραφίες για 30 ημέρες από την υποβολή και έπειτα τις αφαιρούμε με προγραμματισμένη διαγραφή. Μπορείς να αποσύρεις την αίτηση και να ζητήσεις νωρίτερα τη διαγραφή μέσω της παρακάτω φόρμας.",
@@ -259,7 +259,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Χρησιμοποίησε τον κωδικό της αίτησης και το ίδιο email με το οποίο την υπέβαλες. Η αίτηση που αντιστοιχεί στα στοιχεία και οι φωτογραφίες της θα διαγραφούν οριστικά. Δεν απαιτείται σύνδεση.",
     withdrawalNav: "Απόσυρση αίτησης",
     termsInformation:
-      "Η Only Agency διαχειρίζεται αυτή την υπηρεσία αιτήσεων. Η ενημέρωση απορρήτου εξηγεί την εσωτερική αξιολόγηση, τις προαιρετικές φωτογραφίες, τη διατήρηση για 30 ημέρες και την απόσυρση αίτησης online.",
+      "Η Only Agency διαχειρίζεται αυτή την υπηρεσία αιτήσεων. Η ενημέρωση απορρήτου εξηγεί την εσωτερική αξιολόγηση, τις φωτογραφίες portfolio, τη διατήρηση για 30 ημέρες και την απόσυρση αίτησης online.",
     withdrawTitle: "Απόσυρε την αίτησή σου",
     withdrawLead:
       "Συμπλήρωσε τον κωδικό της επιβεβαίωσης και το email που χρησιμοποίησες στην αίτηση. Αυτή η ενέργεια διαγράφει οριστικά την αντίστοιχη αίτηση και τις συνημμένες φωτογραφίες.",
@@ -289,7 +289,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
     operator: "Only Agency керує цим сервісом заявок Onlytop Agency.",
     reviewTitle: "Приватний розгляд заявок",
     review:
-      "Ми використовуємо ваші дані та необов’язкові фотографії для розгляду заявки й можливої співпраці. Доступ мають лише уповноважені внутрішні рецензенти. Заявка та фотографії не публікуються як профіль, відгук чи рекламні матеріали.",
+      "Ми використовуємо ваші дані та фотографії портфоліо для розгляду заявки й можливої співпраці. Доступ мають лише уповноважені внутрішні рецензенти. Заявка та фотографії не публікуються як профіль, відгук чи рекламні матеріали.",
     retentionTitle: "Скільки часу ми зберігаємо дані",
     retention:
       "Ми зберігаємо заявки та додані фотографії протягом 30 днів із моменту подання, а потім видаляємо їх під час запланованого очищення. Ви можете відкликати заявку й попросити видалити її раніше через форму нижче.",
@@ -298,7 +298,7 @@ const copies: Record<string, PrivacyPolicyCopy> = {
       "Використайте номер заявки й ту саму електронну адресу, з якої її подавали. Відповідну заявку та фотографії буде видалено назавжди. Вхід до облікового запису не потрібен.",
     withdrawalNav: "Відкликати заявку",
     termsInformation:
-      "Only Agency керує цим сервісом заявок. Повідомлення про конфіденційність пояснює внутрішній розгляд, необов’язкові фотографії, 30-денне зберігання та відкликання заявки онлайн.",
+      "Only Agency керує цим сервісом заявок. Повідомлення про конфіденційність пояснює внутрішній розгляд, фотографії портфоліо, 30-денне зберігання та відкликання заявки онлайн.",
     withdrawTitle: "Відкличте свою заявку",
     withdrawLead:
       "Введіть номер із підтвердження та електронну адресу, використану в заявці. Ця дія назавжди видаляє відповідну заявку й додані фотографії.",

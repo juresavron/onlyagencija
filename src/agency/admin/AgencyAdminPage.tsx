@@ -10,6 +10,7 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Inbox,
   Loader2,
   LogOut,
@@ -20,6 +21,7 @@ import {
 import { PageHeader } from "@/components/admin/PageHeader";
 import { Field } from "@/components/admin/form-primitives";
 import { agencyMarkets, getMarket } from "../markets";
+import { PUBLIC_APPLICATIONS_OPEN } from "../application-release";
 import {
   APPLICATION_STATUSES,
   type AdminApplicationDetail,
@@ -38,6 +40,7 @@ import {
 } from "./client";
 import {
   adminDate,
+  adminIntakeCopy,
   adminViewHref,
   parseActivationLink,
   readAdminView,
@@ -365,7 +368,12 @@ function Workspace({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notFound, setNotFound] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(
+    () => window.matchMedia("(min-width: 768px)").matches,
+  );
   const heading = useRef<HTMLDivElement>(null);
+  const focusedApplication = useRef<string | undefined>(undefined);
+  const intake = adminIntakeCopy(PUBLIC_APPLICATIONS_OPEN);
   const move = useCallback((next: AdminView, replace = false) => {
     window.history[replace ? "replaceState" : "pushState"](
       window.history.state,
@@ -380,8 +388,17 @@ function Workspace({
     return () => window.removeEventListener("popstate", pop);
   }, []);
   useEffect(() => {
-    heading.current?.focus();
-  }, [view.application]);
+    if (!view.application) {
+      focusedApplication.current = undefined;
+      heading.current?.focus();
+    } else if (
+      detail?.id === view.application &&
+      focusedApplication.current !== detail.id
+    ) {
+      focusedApplication.current = detail.id;
+      heading.current?.focus();
+    }
+  }, [view.application, detail?.id]);
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
@@ -478,6 +495,12 @@ function Workspace({
       </aside>
       <div className="agency-admin-workspace">
         <header className="agency-admin-topbar">
+          <a
+            className="agency-admin-brand agency-admin-mobile-brand"
+            href="/agency-admin"
+          >
+            Onlytop Agency<span>Private workspace</span>
+          </a>
           <span className="microlabel">Application review</span>
           <button className="btn btn-ghost" type="button" onClick={onLogout}>
             <LogOut size={16} aria-hidden />
@@ -501,8 +524,12 @@ function Workspace({
               </button>
             )}
             <PageHeader
-              title={view.application ? "Application details" : "Applications"}
-              eyebrow={detail?.reference}
+              title={
+                view.application
+                  ? detail?.name || "Application details"
+                  : "Applications"
+              }
+              eyebrow={view.application ? "Applicant" : undefined}
               description={
                 view.application
                   ? "Review the submitted information and private attachments."
@@ -524,13 +551,41 @@ function Workspace({
                 </button>
               }
             />
+            <p className="agency-admin-intake">
+              <span>{intake.label}</span>
+              <span>Private applications and portfolio photos</span>
+            </p>
           </div>
           {!view.application && (
             <section
               className="card-base agency-admin-filters"
               aria-label="Filter applications"
             >
-              <div className="agency-admin-filter-controls">
+              <div className="agency-admin-filter-heading">
+                <button
+                  className="agency-admin-filter-toggle"
+                  type="button"
+                  aria-expanded={filtersOpen}
+                  aria-controls="agency-admin-filter-fields"
+                  onClick={() => setFiltersOpen((current) => !current)}
+                >
+                  Filters and search
+                  {filtered && <span className="caption">Active</span>}
+                  <ChevronDown size={17} aria-hidden />
+                </button>
+                <p className="caption" role="status">
+                  {loading
+                    ? "Checking applications…"
+                    : list
+                      ? `${list.total} application${list.total === 1 ? "" : "s"}${filtered ? " found" : ""}`
+                      : ""}
+                </p>
+              </div>
+              <div
+                id="agency-admin-filter-fields"
+                className="agency-admin-filter-controls"
+                hidden={!filtersOpen}
+              >
                 <Field label="Status">
                   <select
                     className="select"
@@ -577,7 +632,7 @@ function Workspace({
                   role="search"
                   className="agency-admin-search"
                 >
-                  <Field label="Search name or email">
+                  <Field label="Name, email or reference">
                     <input
                       className="input"
                       type="search"
@@ -585,6 +640,7 @@ function Workspace({
                       maxLength={100}
                       onChange={(event) => setSearch(event.target.value)}
                       autoComplete="off"
+                      placeholder="Search applications"
                     />
                   </Field>
                   <button type="submit" className="btn btn-secondary">
@@ -596,7 +652,13 @@ function Workspace({
               {filtered && (
                 <div className="agency-admin-filter-summary">
                   <p className="caption">
-                    {query ? `Search: ${query}` : "Filters applied"}
+                    {[
+                      view.status ? STATUS_LABELS[view.status] : undefined,
+                      view.market ? getMarket(view.market)?.label : undefined,
+                      query ? `Search: ${query}` : undefined,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </p>
                   <button
                     type="button"
@@ -651,7 +713,7 @@ function Workspace({
               <p className="copy">
                 {filtered
                   ? "Try a different search, status or market."
-                  : "Applications will appear here when they are received. The public application page is currently closed."}
+                  : intake.empty}
               </p>
               {filtered && (
                 <button
@@ -670,10 +732,6 @@ function Workspace({
           ) : (
             list && (
               <>
-                <p className="caption agency-admin-result-count" role="status">
-                  {list.total} application{list.total === 1 ? "" : "s"}
-                  {filtered ? " matching your filters" : ""}
-                </p>
                 <div className="card-base agency-admin-table-wrap">
                   <table className="agency-admin-table">
                     <caption className="sr-only">Received applications</caption>

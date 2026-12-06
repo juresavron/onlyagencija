@@ -29,4 +29,16 @@ export const COLLAGE_PHOTOS = [
     width: 1400,
     height: 2097,
   },
+  {
+    file: "course-poolside.jpg",
+    stem: "course-poolside",
+    width: 564,
+    height: 834,
+  },
+  {
+    file: "course-creator-room.jpg",
+    stem: "course-creator-room",
+    width: 1480,
+    height: 1514,
+  },
 ] as const;
