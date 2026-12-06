@@ -43,6 +43,22 @@ export default [
           "Compará los honorarios con las tareas y el tiempo que necesitás aportar. Mantené la aprobación del contenido y acordá accesos y salida por escrito. Una propuesta útil explica qué se probará, cómo se revisará y quién decide; una cifra de suscriptores prometida no sustituye esas respuestas.",
         ],
       },
+
+      {
+        heading: "Ejemplo de planificación: un registro para cada prueba",
+        paragraphs: [
+          "Este registro ilustrativo traduce ideas de descubrimiento y medición de material formativo a una prueba permitida y original. No es un caso de cliente ni usa las conversiones del curso como referencia para tu cuenta.",
+          "Abrí una fila por prueba y mantené el mismo período para comparar visitas, compras y tiempo. Si no podés atribuir un dato al canal, dejalo como desconocido; no lo completes con una tasa supuesta.",
+        ],
+        bullets: [
+          "Canal y reglas: anotá el formato y enlace permitidos, dónde lo comprobaste y la fecha; no presupongas que un redireccionamiento evitá restricciones.",
+          "Hipótesis y formato propio: definí una variable, el cambio que observarías y la pieza original que usarás, con sus permisos.",
+          "Tiempo y costo: separá preparación, publicación y observación; registrá horas y gastos reales junto al presupuesto previsto.",
+          "Visitas y compras: usá visitas al perfil y nuevas suscripciones de pago del mismo período; identifica los datos sin atribución fiable.",
+          "Renovaciones: registrá cuántas podían renovar y cuántas renovaron en esa cohorte, dejando pendiente lo que todavía no podés observar.",
+          "Decisión: elegí mantener, cambiar o parar y explica por qué, usando el criterio y el límite de trabajo fijados antes de empezar.",
+        ],
+      },
     ],
     checklist: [
       "Describí una oferta para personas adultas y sus límites.",
@@ -100,6 +116,22 @@ export default [
         paragraphs: [
           "La comisión o los honorarios de una agencia son un costo distinto de la comisión de plataforma. Pedí la base de cálculo, los conceptos incluidos y qué ocurre con descuentos, devoluciones y pagos posteriores al cierre. No aceptes un escenario financiero que omita alguno de estos elementos.",
           "La planificación de marca y contenido puede ayudarte a describir la oferta y preparar escenarios; no fija un precio ganador. Vos aprobás los límites y la propuesta. Compará el trabajo concreto de cada agencia y consultá a un asesor local sobre impuestos y registro antes de tratar un cálculo ilustrativo como dinero disponible.",
+        ],
+      },
+
+      {
+        heading: "Ejemplo de planificación: una ficha por material",
+        paragraphs: [
+          "Esta ficha ilustrativa convierte la preparación de una pieza en una decisión de tiempo, permisos y entrega. Está inspirada en material formativo; no describe un trabajo para clientes ni demuestra resultados de la agencia.",
+          "Completá una ficha por pieza o conjunto que realmente vayas a preparar. El objetivo es evitar costos invisibles, promesas superpuestas y envíos duplicados; la ficha no implica que la agencia produzca o publique.",
+        ],
+        bullets: [
+          "Identificador: usá un código y una versión para encontrar el material, sin incorporar datos personales de suscriptores.",
+          "Tiempo: separá minutos de preparación, grabación, edición y revisión; marcá cuáles estimaste y cuáles mediste al realizar el trabajo.",
+          "Derechos y aprobación: registrá autoría, permisos necesarios y quién puede aprobar el uso; una casilla no reemplaza la autorización.",
+          "Oferta: indicá si está incluido en la suscripción o se ofrecería como compra adicional, con una descripción comprensible antes del pago.",
+          "Entrega: revisá qué versión se ofreció y a qué grupo corresponde, para no presentar el mismo material como una novedad distinta.",
+          "Costo: sumá trabajo y gastos asignados, evitá contar dos veces un recurso y revisá la comisión vigente por separado.",
         ],
       },
     ],

@@ -267,6 +267,21 @@ export default {
             "Revê onde ainda tens dúvidas: posicionamento, briefings, experiência dos subscritores ou organização do trabalho. Pede uma explicação delimitada de como o apoio funcionaria, do que receberias e do que continuaria a depender de ti. Compara essas respostas antes de decidir se faz sentido colaborar. Não inventes números de seguidores nem partilhes conteúdos privados para tornar o pedido mais convincente. Um briefing honesto, perguntas concretas e limites realistas já são uma base útil para avaliar a adequação de um serviço.",
           ],
         },
+        {
+          heading: "Ficha de planeamento: oferta e perfil",
+          paragraphs: [
+            "Este é um exemplo de planeamento para preencheres antes de publicar, não um processo real da Onlytop Agency nem um trabalho de cliente. Usa uma página para ligar a ideia do projeto ao que alguém encontra no perfil, sem imitar outra criadora.",
+            "Escreve uma versão provisória e lê a descrição como se não conhecesses a conta. Deve esclarecer o valor incluído e os limites. Revê a ficha quando mudares de disponibilidade, em vez de prometeres uma frequência que ainda não testaste.",
+          ],
+          bullets: [
+            "Público adulto: que interesses comuns queres servir? Descreve o público sem recolher nomes ou dados pessoais.",
+            "Tema e tom: resume a proposta numa frase e escolhe ideias próprias que a tornem reconhecível.",
+            "Valor incluído: identifica os formatos da subscrição e distingue qualquer compra adicional, sem promessas vagas de acesso total.",
+            "Ritmo possível: reserva tempo para preparação, criação, revisão e descanso; escreve a frequência provisória e a data de reavaliação.",
+            "Limites: lista temas, contactos e detalhes pessoais que ficam de fora, incluindo o que o fundo das imagens não deve revelar.",
+            "Perfil: propõe um nome, uma apresentação e uma imagem coerentes com o tema; verifica direitos e condições atuais antes de publicar.",
+          ],
+        },
       ],
       checklist: [
         "Descreve a oferta e os temas com palavras tuas.",

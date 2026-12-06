@@ -243,6 +243,21 @@ export default {
           ],
         },
         {
+          heading: "Planning example: a profile and offer brief",
+          paragraphs: [
+            "Use this illustrative planning example to connect your profile with an offer you can deliver. Fill it in before changing a username, cover or biography, then check whether each element describes the same creator-approved direction. It is a planning template, not a completed agency client record.",
+            "Review the brief when your capacity or preferences change. A profile can be memorable without inventing a persona, copying another creator or revealing private locations. Any recommendation to produce, publish or change account details still needs a separate decision about responsibility and approval.",
+          ],
+          bullets: [
+            "Adult audience: describe who you want to reach and the interest your work addresses, without assuming everyone wants the same thing.",
+            "Theme and voice: choose a repeatable creative theme and three words that describe how you want to sound.",
+            "Included value: state what the subscription provides and identify any separately priced extras before someone purchases.",
+            "Realistic cadence: estimate preparation, creation and review time, then write a rhythm you can sustain within your weekly capacity.",
+            "Boundaries: list excluded subjects, private details and requests that require a fresh decision from you.",
+            "Profile alignment: check that your name, images and short description communicate this same offer; note the next change to review.",
+          ],
+        },
+        {
           heading: "Set boundaries before building a schedule",
           paragraphs: [
             "Decide which subjects, formats and interactions you are comfortable with, and what you will not provide. Consider how public visibility could affect your personal life and which identifying details you prefer to keep separate. Read the platform’s current requirements and available privacy settings directly; do not rely on an agency’s informal account of them. Where a legal, tax or personal-safety question needs specialist advice, seek that advice before assuming a content plan can answer it.",

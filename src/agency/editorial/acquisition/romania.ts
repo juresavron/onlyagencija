@@ -45,6 +45,21 @@ export default [
           "Când alegi o agenție OnlyFans, cere ipoteza, materialele propuse, aprobările și forma raportului. Onlytop Agency poate discuta sprijin de planificare pentru strategie, conținut și experiența abonaților. Publicarea, reclamele și comunicarea operațională nu rezultă automat din această descriere. Confirmă sarcinile, accesul și costurile în scris, păstrând decizia finală asupra contului.",
         ],
       },
+      {
+        heading: "Fișă de test: canal permis, cost și evaluare",
+        paragraphs: [
+          "Folosește câte un rând pentru fiecare experiment și stabilește perioada observată. Fișa este un exemplu de planificare, nu un proces real al Onlytop Agency sau un rezultat de client. Te ajută să compari o ipoteză cu timpul consumat și informațiile pe care le poți verifica.",
+          "Păstrează totaluri agregate și sursa lor. Dacă nu poți identifica proveniența vizitelor sau urmări o reînnoire, scrie «indisponibil», nu zero. O creștere în aceeași perioadă nu dovedește singură că acel canal a produs abonamentele.",
+        ],
+        bullets: [
+          "Canal și reguli: numele, pagina regulilor consultate și data; verifică dacă formatul și legătura sunt permise înainte să începi.",
+          "Ipoteză și material: ce vrei să afli, ce format original pregătești și care este singurul element pe care îl modifici?",
+          "Cost de timp: minute pentru pregătire, publicare și verificare; adaugă separat cheltuielile autorizate pentru experiment.",
+          "Vizite și abonamente noi plătite: totaluri din același interval, cu separarea cazurilor atribuite unei surse de cele cu origine necunoscută.",
+          "Reînnoiri eligibile: câte abonamente au ajuns la termen și câte s-au reînnoit; păstrează restul în așteptarea evaluării.",
+          "Decizie: continuă, modifică sau oprește testul; notează motivul și când vei verifica informațiile care lipsesc.",
+        ],
+      },
     ],
     checklist: [
       "Separă vizitele, abonamentele noi plătite și reînnoirile eligibile.",
@@ -104,6 +119,22 @@ export default [
         paragraphs: [
           "Prezintă orele disponibile, costurile și informațiile observate, nu doar o țintă de venit. Întreabă ce ajutor primești pentru poziționare, calendar și analiză, precum și cine execută sarcinile. Un plan potrivit trebuie să respecte limitele conținutului și ale contactului personal; disponibilitatea nelimitată nu este o soluție implicită pentru orice preț.",
           "Onlytop Agency poate discuta planificarea în cadrul unui acord scris, fără ca acest articol să publice un tarif de administrare. Compară costurile, rezultatele de lucru propuse și accesul necesar. Pentru documente, impozite și tratarea cheltuielilor, cere ajutor unui contabil care îți cunoaște situația din România; nu transforma exemplul de mai sus într-un calcul fiscal.",
+        ],
+      },
+      {
+        heading: "Fișă de lot: materiale, costuri și livrare",
+        paragraphs: [
+          "Înregistrează fiecare material dintr-un lot pe un rând separat, chiar dacă piesele împart aceeași pregătire. Fișa este un exemplu de planificare, nu un proces real al Onlytop Agency sau o lucrare pentru un client. Poți folosi coduri simple, fără să introduci informații personale despre destinatari.",
+          "Separă timpul estimat de minutele observate și repartizează o singură dată munca comună. Înainte de livrare, verifică versiunea aprobată și ceea ce include oferta. Consultă evidența existentă înainte de a prezenta din nou același material unei persoane.",
+        ],
+        bullets: [
+          "Identificator: codul materialului, lotul, versiunea și locul unde păstrezi fișierul de lucru.",
+          "Timp: minute distincte pentru pregătire, fotografiere sau filmare și editare; marchează valorile care rămân estimări.",
+          "Aprobare și drepturi: cine aprobă, starea verificării și permisiunile confirmate pentru elementele folosite; lasă în așteptare materialul incomplet.",
+          "Destinație: inclus în abonament sau cumpărare suplimentară, cu descrierea concretă a ceea ce primește persoana.",
+          "Livrare și dublare: verifică în evidența protejată dacă aceeași versiune a fost deja oferită destinatarului și notează rezultatul verificării.",
+          "Cost real: timpul observat evaluat după criteriul ales, plus cheltuielile documentate; separă efortul comun de cel specific materialului.",
+          "Pas următor: aprobă, corectează sau amână, cu persoana responsabilă și data următoarei verificări.",
         ],
       },
     ],

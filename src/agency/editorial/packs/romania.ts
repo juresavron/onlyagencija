@@ -256,6 +256,21 @@ export default {
             "Statutul personal, evidența veniturilor și obligațiile juridice pot necesita consultanță locală individuală. Ghidul nu stabilește reguli naționale ori cerințe ale platformei. Consultă sursele oficiale actuale și adresează specialistului întrebări despre situația ta. Păstrează posibilitatea de a schimba ritmul sau formatul dacă experiența practică arată că planul nu este potrivit.",
           ],
         },
+        {
+          heading: "Fișă de planificare: oferta și prezentarea profilului",
+          paragraphs: [
+            "Acesta este un exemplu de planificare pentru propriul proiect, nu un proces real de lucru al Onlytop Agency ori un rezultat al unui client. Leagă promisiunea abonamentului de ceea ce poate înțelege o persoană adultă când îți vede profilul, fără să copiezi identitatea altei creatoare.",
+            "Păstrează prima versiune ca schiță și verifică dacă oferta încape în timpul disponibil. Citește prezentarea cu ochii unei persoane care nu te cunoaște. Revizuiește fișa când se schimbă ritmul sau limitele, înainte să transformi o idee într-o promisiune publică.",
+          ],
+          bullets: [
+            "Public adult: descrie interesele comune și motivul pentru care oferta ar putea fi utilă; nu ai nevoie de nume sau date personale.",
+            "Temă și voce: scrie ideea centrală într-o propoziție și alege câteva direcții originale de conținut.",
+            "Valoare inclusă: notează formatele abonamentului și separă orice cumpărătură suplimentară de accesul deja promis.",
+            "Ritm realist: rezervă timp pentru pregătire, creare, verificare și odihnă; stabilește frecvența provizorie și data reevaluării.",
+            "Limite: scrie ce teme, interacțiuni și informații personale excluzi, inclusiv detaliile pe care decorul nu trebuie să le dezvăluie.",
+            "Profil: propune un nume, o descriere și o imagine coerente cu oferta; verifică drepturile și condițiile actuale înainte de publicare.",
+          ],
+        },
       ],
       checklist: [
         "Descrie oferta și timpul disponibil pentru pregătire.",

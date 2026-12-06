@@ -18,6 +18,8 @@ The homepage previews subscriber acquisition, content pricing and agency selecti
 
 ## Content standard
 
+The operator's 97-page course was subsequently reviewed by multiple agents. Three practical planning examples now enrich `starting-out`, `paid-subscribers` and `content-pricing` in every market: an offer/profile brief, a permitted discovery-experiment ledger and an approved-asset/delivery ledger. These 24 sections are original, non-graphic examples with usable prompts, not actual client work or a new guaranteed service. See [the page-cited source audit](COURSE_SOURCE_AUDIT.md) for what was adopted, adapted or excluded. Existing URLs and the ten-topic collection remain unchanged.
+
 Each new article has a distinct search title, description, practical lead, five substantive sections, a checklist and relevant related destinations. Growth guides include a four-week test, funnel measurements or clearly hypothetical calculations. Pricing distinguishes gross sales, actual deductions, time and other costs. A percentile has no invented universal earnings threshold or guaranteed route. Free-account audience size is kept separate from actual paying customers.
 
 Legal guides identify questions to check rather than declare a country's adult-content activity legal. Ukrainian content explicitly avoids inferring legality from consent, platform availability or tax reporting. An agency contract does not replace local legal/tax assessment. References point to official resources with a native label and an explicit jurisdiction where needed.

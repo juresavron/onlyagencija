@@ -30,6 +30,22 @@ export default [
         ],
       },
       {
+        heading: "Arkusz roboczy: dziennik dozwolonego dotarcia",
+        paragraphs: [
+          "Zapisuj jeden niewielki eksperyment z własną publikacją w osobnym wierszu. To poglądowy przykład planowania, nie rzeczywisty proces klientki agencji ani potwierdzony wynik. Dziennik łączy sposób dotarcia z wizytami, płatnościami i nakładem pracy. Nie wyznacza obowiązkowej liczby publikacji ani obiecanej skuteczności promocji.",
+          "Przed następną próbą porównaj zakończone okresy i oceń, czy danych wystarczy do decyzji. Odnowienia licz tylko w grupie, dla której nadszedł kolejny termin płatności. Nieznane źródło pozostaw nieznanym, a zmianę uzasadnij obserwacją. Jedna udana publikacja nie potwierdza jeszcze trwałego popytu ani związku przyczynowego.",
+        ],
+        bullets: [
+          "Kanał i zasady: nazwa serwisu, data sprawdzenia aktualnych reguł oraz dozwolone miejsce publikacji i odnośnika.",
+          "Hipoteza: jedna zmiana, która ma ułatwić zrozumienie oferty, oraz wskaźnik pozwalający ocenić jej efekt.",
+          "Oryginalny format: własny pomysł, identyfikator publikacji i sprawdzone prawa do materiałów, bez kopiowania cudzej tożsamości.",
+          "Czas i koszt: minuty przygotowania, uzgodniony limit wydatków, koszty faktyczne oraz dostępny zapas przed testem.",
+          "Przejście do zakupu: wizyty w profilu, nowe płatne subskrypcje oraz osobna kategoria dla nieznanych źródeł ruchu.",
+          "Odnowienia: liczba osób, dla których nadszedł kolejny okres, oraz rzeczywista liczba ponownych płatności tej grupy.",
+          "Przegląd: data, obserwacja i decyzja o powtórzeniu, zmianie albo zakończeniu eksperymentu wraz z krótkim uzasadnieniem.",
+        ],
+      },
+      {
         heading: "Policz konwersję i koszt pozyskania",
         paragraphs: [
           "Wyłącznie hipotetyczny przykład: wcześniej 150 wizyt przyniosło 3 nowe subskrypcje, czyli 2%. Po teście 300 wizyt przyniosło 9, czyli 9 ÷ 300 × 100 = 3%. Przy wymyślonej na potrzeby przykładu cenie 10 USD oznacza to sprzedaż o wartości 90 USD przed potrąceniami i podatkami. Nie jest to prognoza, standardowa cena ani wynik klientki.",
@@ -79,6 +95,21 @@ export default [
         paragraphs: [
           "Policz przygotowanie pomysłów, nagrania, wybór materiałów, obróbkę, publikację i komunikację. Uwzględnij bezpośrednie wydatki oraz uzgodnioną pomoc zewnętrzną. Ustal własny orientacyjny koszt godziny. To narzędzie oceny opłacalności i obciążenia, nie obietnica, że rynek zapewni wybraną stawkę. Sprawdź również, ile przygotowanej pracy faktycznie wykorzystujesz.",
           "Aktualne potrącenia platformy, zwroty, przewalutowania i podatki sprawdzaj w odpowiednich dokumentach oraz u doradcy znającego twoją sytuację. Nie przyjmuj poniższego przykładu jako informacji o obowiązującej prowizji. Oddziel naliczoną sprzedaż od dostępnych środków i wyniku po wydatkach. Opłatę agencji licz według uzgodnionej podstawy, zamiast zakładać, że każdy procent odnosi się do tej samej kwoty.",
+        ],
+      },
+      {
+        heading: "Arkusz roboczy: seria materiałów i przekazanie",
+        paragraphs: [
+          "Dla małej zaplanowanej serii utwórz osobny wiersz dla każdego materiału, nawet jeśli powstają podczas jednej sesji. To przykład planowania, a nie opis rzeczywistego procesu klientki agencji lub wyników sprzedaży. Rejestr pozwala rozdzielić przygotowanie, akceptację, przeznaczenie i przekazanie bez utożsamiania wszystkich podobnych plików.",
+          "Najpierw sprawdź prawa i własną zgodę na określone użycie, potem ustal sposób przekazania. Po pracy zastąp szacunki faktycznymi minutami i porównaj koszt z planem. Wystarczą wewnętrzne identyfikatory: nie dołączaj prywatnych plików ani zbędnych danych kupujących. Brakującej zgody lub niejasnego zakresu nie oznaczaj jako zatwierdzonych.",
+        ],
+        bullets: [
+          "Materiał: unikalny identyfikator, robocza nazwa, wersja i powiązanie z serią, aby odróżniać podobne pliki.",
+          "Minuty pracy: oddzielnie przygotowanie, nagranie lub zdjęcia oraz obróbka; czas organizacji uwzględnij bez podwójnego naliczania.",
+          "Akceptacja i prawa: osoba zatwierdzająca, potwierdzony zakres użycia oraz decyzje lub uprawnienia, które pozostają do sprawdzenia.",
+          "Przeznaczenie: materiał w cenie subskrypcji czy dodatkowy zakup; zapisz konkretny zakres wcześniej przedstawiony odbiorcy.",
+          "Przekazanie i duplikaty: data, dozwolony sposób oraz kontrola wcześniejszych identyfikatorów, by nie przedstawiać dostępnej już treści jako nowej.",
+          "Rzeczywisty koszt: faktyczny czas, własna wycena godziny i bezpośrednie wydatki; niepotwierdzone potrącenia oznacz jako założenia.",
         ],
       },
       {

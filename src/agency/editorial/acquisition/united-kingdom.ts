@@ -27,6 +27,22 @@ export default [
         ],
       },
       {
+        heading: "Planning example: a discovery experiment ledger",
+        paragraphs: [
+          "Use this illustrative experiment ledger alongside the four-week test. Create one row for each approved channel and original format, and record the observation period. The template describes planning fields; it is not a report of agency activity or subscriber results.",
+          "Complete the rules check before publishing and leave unavailable measurements marked unknown. Compare like periods, keep the offer stable where possible and explain alternative reasons for movement. A completed row should support a continue, revise or stop decision, not a promised conversion rate.",
+        ],
+        bullets: [
+          "Channel and rules check: name the channel, the relevant current rules you checked and the date of that review.",
+          "Hypothesis and original format: describe one change, the audience question it addresses and the creator-owned material you will use.",
+          "Time and cost: record preparation, publication and response minutes, plus actual spending, rather than counting posts alone.",
+          "Profile visits: record attributable visits for the period and identify any missing or uncertain source information.",
+          "New paid subscriptions: record first purchases in that same period; keep free registrations and repeat purchases separate.",
+          "Eligible renewals: identify the original paid cohort, how many could renew and how many did, once that opportunity occurs.",
+          "Review decision: write continue, revise or stop, explain the evidence and uncertainty, and set the next review date.",
+        ],
+      },
+      {
         heading: "Read the maths and the subscriber experience together",
         paragraphs: [
           "Consider a hypothetical month with 1,000 attributable profile visits and 20 first paid subscriptions: the observed purchase rate is 2%. At an illustrative USD 15 subscription, those purchases produce USD 300 gross before fees, refunds, costs and taxes. If 12 of those 20 renew at the next eligible renewal, that cohort's observed renewal rate is 60%; it is not a forecast for the next cohort. Ask whether the promised content arrived, whether paid extras were clear and whether the workload was sustainable. Never present these example numbers as a typical outcome.",
@@ -77,6 +93,22 @@ export default [
         heading: "Calculate a working cost baseline",
         paragraphs: [
           "Estimate production, editing, administration and subscriber-support hours, then choose a working value for that time. Add equipment, software and other relevant expenses without counting the same cost twice. For an explicitly hypothetical month, 12 hours valued at USD 20 plus USD 60 in expenses gives a USD 300 working cost. With an assumed 20% deduction, USD 375 gross would leave USD 300 before tax and other adjustments. At an illustrative USD 15 subscription, that equals 25 purchases. Use your verified fee rate; these assumptions are neither standard prices nor a forecast.",
+        ],
+      },
+      {
+        heading: "Planning example: a batch and delivery ledger",
+        paragraphs: [
+          "Use this illustrative production ledger to see what one batch actually requires. Give every planned item its own reference, even if several items share a production session. It is a planning example rather than a client asset register; keep real private material in your agreed secure workspace.",
+          "Record actual minutes after creation and compare them with the estimate. Reuse can save effort only when the intended use and permissions allow it. The same file should not silently become a new paid item for someone who already received it.",
+        ],
+        bullets: [
+          "Asset reference: assign an ID and short description so source files, drafts and approved versions can be distinguished.",
+          "Production time: record preparation, shooting and editing minutes separately, including shared setup time without counting it twice.",
+          "Approval and rights: record who approved the version, its permitted uses and any permission still awaiting confirmation.",
+          "Offer allocation: mark subscription-included or additional purchase, and describe the value the buyer is told to expect.",
+          "Delivery check: before sending or publishing, check whether the intended recipient or audience already received this item.",
+          "Real cost: combine actual time valued at your chosen working rate with relevant expenses; identify estimates and shared costs.",
+          "Review note: record any correction, changed permission or delivery problem before planning the next use of the asset.",
         ],
       },
       {

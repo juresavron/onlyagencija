@@ -44,6 +44,21 @@ export default [
           "Ao comparares uma agência de OnlyFans, pede um plano que identifique a hipótese, os materiais, as aprovações e o relatório. O apoio de planeamento da Onlytop Agency pode ajudar a estruturar estas decisões; publicação, publicidade ou comunicação operacional não ficam incluídas por dedução. Confirma tarefas, acessos e honorários por escrito, mantendo a tua aprovação final.",
         ],
       },
+      {
+        heading: "Ficha de teste: descoberta permitida e avaliação",
+        paragraphs: [
+          "Abre uma linha por experiência e define o intervalo observado. Esta ficha é um exemplo de planeamento, não um processo real da Onlytop Agency nem um resultado de cliente. Serve para comparar uma hipótese com o esforço e os dados disponíveis.",
+          "Usa totais agregados e anota de onde vieram. Se não conseguires identificar a origem das visitas ou acompanhar uma renovação, escreve «não disponível». Um aumento no mesmo período não prova que tenha sido causado pelo canal testado.",
+        ],
+        bullets: [
+          "Canal e regras: nome, página das condições consultadas e data; confirma se o formato e a ligação são permitidos antes de avançar.",
+          "Hipótese e formato: escreve o que esperas aprender, a peça original que vais criar e a única variável que pretendes alterar.",
+          "Custo de tempo: minutos de preparação, publicação e revisão; acrescenta apenas despesas efetivamente autorizadas para o teste.",
+          "Visitas e novos subscritores pagos: regista totais do mesmo intervalo e separa os casos com origem identificada dos que não consegues atribuir.",
+          "Renovações: anota quantas subscrições chegaram à data relevante e quantas renovaram; deixa as restantes por avaliar.",
+          "Decisão: continuar, alterar ou parar, com um motivo e uma data para voltar a observar os dados em falta.",
+        ],
+      },
     ],
     checklist: [
       "Regista visitas, novas subscrições pagas e renovações elegíveis separadamente.",
@@ -104,6 +119,22 @@ export default [
         paragraphs: [
           "Leva à conversa uma folha simples com horas, custos, preços propostos e dados observados. Pergunta que apoio recebes para posicionamento, calendário e análise, e quem executa cada tarefa. Uma recomendação útil deve respeitar as tuas escolhas de conteúdo, não depender de maior exposição pessoal ou disponibilidade ilimitada.",
           "Na Onlytop Agency, o âmbito de planeamento deve ser definido antes de começar; não existe neste guia uma tarifa de gestão publicada. Compara propostas por entregáveis, honorários e acessos. Para perceber impostos, documentação e tratamento dos custos, procura um contabilista adequado à tua situação em Portugal, em vez de transformar este exemplo num cálculo fiscal.",
+        ],
+      },
+      {
+        heading: "Ficha de lote: materiais, custo e entrega",
+        paragraphs: [
+          "Cria uma linha para cada material de um lote, mesmo quando várias peças partilham a preparação. Esta ficha é um exemplo de planeamento, não um processo real da Onlytop Agency nem trabalho realizado para clientes. Podes usar identificadores simples, sem incluir informação pessoal dos destinatários.",
+          "Separa previsões de minutos observados e distribui o trabalho comum uma única vez. Antes de disponibilizar um material, confirma a versão aprovada, o que a oferta inclui e o registo de entrega. Assim consegues rever custos sem contar o mesmo esforço ou material duas vezes.",
+        ],
+        bullets: [
+          "Identificador: código do material, lote, versão e localização do ficheiro de trabalho.",
+          "Tempo: minutos de preparação, captação e edição em campos separados; assinala o que ainda é uma estimativa.",
+          "Aprovação e direitos: quem aprova, estado da revisão e permissões confirmadas para os elementos usados; mantém pendente o que faltar.",
+          "Destino: incluído na subscrição ou compra adicional, com uma descrição concreta do que a pessoa recebe.",
+          "Entrega e duplicação: consulta o registo protegido e confirma se essa versão já foi disponibilizada ao destinatário antes de a apresentar novamente.",
+          "Custo real: tempo observado valorizado pelo critério que escolheste, mais despesas documentadas; distingue trabalho comum e trabalho específico.",
+          "Próxima ação: aprovar, corrigir ou adiar, com responsável e data para nova verificação.",
         ],
       },
     ],
