@@ -107,7 +107,7 @@ export default {
     steps: [
       {
         title: "Explain what you need",
-        text: "Tell us about your goals and where work feels difficult to organise. A profile link and portfolio photos are optional. Never include passwords or identity documents.",
+        text: "Tell us about your goals and where work feels difficult to organise. Add 1–3 private JPEG, PNG or WebP photos, up to 5 MiB each. A profile link is optional. Never include passwords or identity documents.",
       },
       {
         title: "Discuss priorities and boundaries",

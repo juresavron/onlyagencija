@@ -107,7 +107,7 @@ export default {
     steps: [
       {
         title: "Opisz swoją sytuację",
-        text: "Podaj cele i obszary, w których potrzebujesz wsparcia. Link do profilu i zdjęcia portfolio są opcjonalne. Nie przesyłaj haseł ani dokumentów tożsamości.",
+        text: "Podaj cele i obszary, w których potrzebujesz wsparcia. Dołącz od 1 do 3 prywatnych zdjęć w formacie JPEG, PNG lub WebP, do 5 MiB każde. Link do profilu jest opcjonalny. Nie przesyłaj haseł ani dokumentów tożsamości.",
       },
       {
         title: "Omów potrzeby i granice",

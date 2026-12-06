@@ -7,8 +7,8 @@ import {
 
 const jpeg = { name: "portfolio.jpg", type: "image/jpeg", size: 1024 };
 
-describe("optional portfolio photo selection", () => {
-  it("allows an empty selection and exactly three supported photos", () => {
+describe("incremental portfolio photo selection", () => {
+  it("allows clearing the picker and exactly three supported photos", () => {
     expect(validateApplicationPhotos([])).toBeUndefined();
     expect(
       validateApplicationPhotos([

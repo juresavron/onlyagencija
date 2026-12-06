@@ -29,12 +29,16 @@ export const applicationEn = {
   formLabel: "Creator application",
   progressLabel: "Application progress",
   stepApplication: "Your application",
+  stepPhotos: "Photos",
   stepReview: "Review & send",
+  photoStepTitle: "Add your photos",
+  photoStepDescription:
+    "Add at least one portfolio photo for private application review. You can upload up to three.",
   detailsHelp:
-    "Name, email, and market are required. Everything under Optional details is your choice.",
+    "Name, email and market are required. Goals and a profile link are optional. At least one photo is required before sending.",
   detailsHelpKnownMarket:
-    "Name and email are required. Everything under Optional details is your choice.",
-  reviewHelp: "Check your details and optional attachments before sending.",
+    "Name and email are required. Goals and a profile link are optional. At least one photo is required before sending.",
+  reviewHelp: "Check your details and photos before sending.",
   nameLabel: "Name or creator name",
   emailLabel: "Email address",
   emailHelp: "For any follow-up about your application.",
@@ -44,7 +48,7 @@ export const applicationEn = {
     "Choose the country this application relates to. These are our current markets.",
   optional: "(optional)",
   optionalTitle: "Optional details",
-  optionalSummary: "Your goals, a profile link, or portfolio photos",
+  optionalSummary: "Your goals or a profile link",
   messageLabel: "What would you like help with?",
   messagePlaceholder:
     "For example: a content plan I can keep up with, or help with day-to-day account work.",
@@ -76,7 +80,7 @@ export const applicationEn = {
   reviewPhotos: "Private photos: {count}. Select a preview to inspect it.",
   noPhotos: "No portfolio photos added.",
   privacySummary:
-    "Your details and optional photos are for internal application review. They are not published in the directory.",
+    "Your details and photos are for internal application review. They are not published in the directory.",
   privacyInlineTitle: "How your application is used",
   privacyInlineUse:
     "Onlytop Agency uses what you send to understand your goals and review whether its services fit. Any follow-up uses the contact details you provide.",
@@ -86,8 +90,11 @@ export const applicationEn = {
     "Sending an application does not create a public profile or start an agreement.",
   privacyFullLink: "Full application privacy notice (new tab)",
   consentLabel:
-    "I agree to Onlytop Agency reviewing my application and any photos I choose to send, as described in the application privacy notice.",
+    "I agree to Onlytop Agency reviewing my application and the photos I submit, as described in the application privacy notice.",
   reviewButton: "Review application",
+  continueToPhotos: "Continue to photos",
+  continueToReview: "Continue to review",
+  editPhotos: "Edit photos",
   returnReview: "Return to review",
   sendButton: "Send application",
   editApplication: "Edit application",
@@ -134,7 +141,7 @@ export const applicationEn = {
     "Starting the new enquiry clears the saved draft. Photo files are never included in a restored draft.",
   lostPhotosTitle: "Your photos need to be chosen again.",
   lostPhotosHelp:
-    "Photo files are not saved in drafts. You can also continue without them.",
+    "Photo files are not saved in drafts. Choose at least one photo again before continuing.",
   leavePhotosConfirm:
     "Leave your selected photos behind? Your written draft stays in this tab, but you will need to choose the photos again.",
   noJavaScript:
@@ -163,14 +170,14 @@ export const applicationEn = {
   receiptNew: "Start a new application",
   photoLabel: "Portfolio photos",
   photoHelp:
-    "Share work samples if you would like to. Photos are for internal review and are not published in the directory.",
+    "Photos are used for private application review and are not published in the directory.",
   photoLimits:
-    "Up to 3 JPG, PNG, or WebP photos, 5 MiB each. Do not include identity documents or sensitive images.",
+    "1–3 JPG, PNG or WebP photos, up to 5 MiB each. Do not upload explicit images or identity documents.",
   photoChoose: "Choose photos",
   photoAdd: "Add photos",
   photoCount: "{count} of {max} photos selected",
   photoMemory:
-    "Photo files are not saved in your draft. If you leave or reload, choose them again or continue without photos.",
+    "Photo files are not saved in your draft. Choose them again after leaving or reloading this page.",
   photoInspect: "Inspect {name}, photo {index}",
   photoAlt: "Selected portfolio photo {index}",
   photoFullAlt: "Full selected portfolio photo {index}",
@@ -192,6 +199,7 @@ export const applicationEn = {
   errorProfileProtocol: "Use an http:// or https:// profile link.",
   errorMessage: "Keep your message under 2,000 characters.",
   errorConsent: "Consent is required to send an application.",
+  errorPhotoRequired: "Choose at least one portfolio photo.",
   errorPhotoCount:
     "Choose up to 3 photos in total. Remove a selected photo before adding another.",
   errorPhotoType:
@@ -199,7 +207,7 @@ export const applicationEn = {
   errorPhotoEmpty: "“{name}” is empty. Choose another photo.",
   errorPhotoSize: "“{name}” is larger than 5 MiB. Choose a smaller photo.",
   errorPhotoInvalid:
-    "Check your photos. Choose up to 3 valid JPG, PNG, or WebP files, 5 MiB each.",
+    "Check your photos. Choose 1–3 valid JPG, PNG or WebP files, up to 5 MiB each.",
   errorField: "Check this detail and try again.",
   breadcrumbAria: "Breadcrumbs",
   home: "Home",
@@ -213,7 +221,7 @@ export const applicationEn = {
     "Close this tab to continue in the tab where you opened this notice. Opening another application here would start a separate tab, without the original tab’s draft or selected photos.",
   privacyShareTitle: "What you choose to share",
   privacyShare:
-    "The application requires your name, email address and market. Your goals, a social or subscription profile link and portfolio photos are optional. A saved application also records your consent, submission time and reference number.",
+    "The application requires your name, email address, market and at least one portfolio photo. Your goals and a social or subscription profile link are optional. A saved application also records your consent, submission time and reference number.",
   privacyAvoid:
     "Do not send passwords, identity documents or payment details. Only attach photos you are entitled to share and comfortable providing for application review.",
   privacyUseTitle: "Application review and follow-up",
@@ -249,7 +257,7 @@ export const applicationEn = {
     "Labeled illustrative scopes show a possible working structure; they are not client work or evidence of results. Editorial photographs do not identify agency clients, staff or endorsements. No particular income or audience result is guaranteed.",
   termsInformationTitle: "Your application information",
   termsInformation:
-    "The application privacy notice explains the use of submitted details, optional photos and browser drafts. Onlytop Agency is the operator. A monitored privacy contact, retention terms, a deletion request route and final public terms remain required before public applications open.",
+    "The application privacy notice explains the use of submitted details, portfolio photos and browser drafts. Onlytop Agency is the operator. A monitored privacy contact, retention terms, a deletion request route and final public terms remain required before public applications open.",
   termsCloseTab:
     "Opened these terms in a new tab? Close this tab to return to the page you were reading.",
 } as const;

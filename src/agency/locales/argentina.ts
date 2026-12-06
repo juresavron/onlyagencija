@@ -111,7 +111,7 @@ export default {
     steps: [
       {
         title: "Contanos qué necesitás",
-        text: "Enviá la solicitud con tus datos y el apoyo que buscás. El perfil y las fotos de portfolio son opcionales.",
+        text: "Contanos tus objetivos y el apoyo que buscás. Agregá entre 1 y 3 fotos privadas en JPEG, PNG o WebP, de hasta 5 MiB cada una. El enlace a tu perfil es opcional.",
       },
       {
         title: "Revisá el trabajo propuesto",
@@ -153,7 +153,7 @@ export default {
       {
         topic: "applications",
         q: "¿La solicitud publica mi perfil?",
-        a: "No. Los datos y las fotos opcionales se envían para revisión interna. La solicitud no crea un perfil público ni te compromete a contratar.",
+        a: "No. Los datos y las fotos requeridas se envían para revisión interna. La solicitud no crea un perfil público ni te compromete a contratar.",
       },
     ],
   },

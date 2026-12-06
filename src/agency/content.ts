@@ -68,7 +68,7 @@ export const processSteps: AgencyProcessStep[] = [
     number: "01",
     title: "Tell us what you need",
     description:
-      "Outline your goals, available time and the services you want to explore. Use the guides to prepare questions about responsibilities, fees and account access.",
+      "Outline your goals, available time and the services you want to explore. Add 1–3 private photos, then review your application before sending. Use the guides to prepare questions about responsibilities, fees and account access.",
   },
   {
     number: "02",
@@ -101,7 +101,7 @@ export const faqs: AgencyFaq[] = [
     id: "getting-started",
     question: "How do we get started?",
     answer:
-      "Apply with your name, email and market, then add any goals or examples you want to share. Review your details before sending. Any proposed collaboration starts with a discussion of the work and a written scope to review.",
+      "Enter your details, then add 1–3 private JPEG, PNG or WebP photos, up to 5 MiB each. A profile link and a note about your goals are optional. Review your details and photos before sending. Any proposed collaboration starts with a discussion of the work and a written scope to review.",
   },
   {
     id: "creative-control",

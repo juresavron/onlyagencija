@@ -116,7 +116,7 @@ export default {
     steps: [
       {
         title: "Cuéntanos qué necesitas",
-        text: "Envía tus datos y los objetivos que quieras compartir. El perfil y los ejemplos son opcionales.",
+        text: "Describe tus objetivos y el apoyo que buscas. Añade entre 1 y 3 fotos privadas en JPEG, PNG o WebP, de hasta 5 MiB cada una. El enlace a tu perfil es opcional.",
       },
       {
         title: "Define el alcance",
@@ -158,7 +158,7 @@ export default {
       {
         topic: "applications",
         q: "¿Qué ocurre al enviar la solicitud?",
-        a: "Se envía para revisión, sin iniciar un contrato ni confirmar la colaboración. Puedes comprobar tus datos antes de enviarlos. El enlace a un perfil y las fotos de portfolio son opcionales.",
+        a: "Se envía para revisión, sin iniciar un contrato ni confirmar la colaboración. Introduce tus datos, añade entre 1 y 3 fotos privadas y revisa todo antes de enviarlo. El enlace a un perfil es opcional.",
       },
     ],
   },

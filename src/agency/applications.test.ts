@@ -15,6 +15,9 @@ import {
   type ApplicationStore,
 } from "./applications.server";
 
+import { photoFixture } from "./application-photo-fixtures";
+import { REQUIRED_APPLICATION_PHOTO_MESSAGE } from "./application-photos";
+
 const validInput = {
   name: "Test Creator",
   email: "creator@example.invalid",
@@ -30,6 +33,20 @@ function request(
     method: "POST",
     headers: { "content-type": "application/json", ...headers },
     body: JSON.stringify(value),
+  });
+}
+
+function multipartRequest(
+  value: unknown = validInput,
+  headers: Record<string, string> = {},
+) {
+  const form = new FormData();
+  form.set("application", JSON.stringify(value));
+  form.append("photos", photoFixture("png"));
+  return new Request("https://agency.example/api/applications", {
+    method: "POST",
+    headers,
+    body: form,
   });
 }
 
@@ -105,7 +122,8 @@ describe("server-side application endpoint", () => {
     let release!: () => void;
     const saved: ApplicationRecord[] = [];
     const store: ApplicationStore = {
-      save: vi.fn(async (record) => {
+      save: vi.fn(),
+      saveWithPhotos: vi.fn(async (record) => {
         await new Promise<void>((resolve) => {
           release = resolve;
         });
@@ -113,13 +131,14 @@ describe("server-side application endpoint", () => {
       }),
     };
     let settled = false;
-    const pending = handleApplicationRequest(request(), { store }).then(
-      (response) => {
-        settled = true;
-        return response;
-      },
-    );
-    await vi.waitFor(() => expect(store.save).toHaveBeenCalledOnce());
+    const pending = handleApplicationRequest(multipartRequest(), {
+      store,
+    }).then((response) => {
+      settled = true;
+      return response;
+    });
+    await vi.waitFor(() => expect(store.saveWithPhotos).toHaveBeenCalledOnce());
+    expect(store.save).not.toHaveBeenCalled();
     expect(settled).toBe(false);
     release();
     const response = await pending;
@@ -155,8 +174,11 @@ describe("server-side application endpoint", () => {
     expect(store.save).not.toHaveBeenCalled();
   });
 
-  it("accepts a same-origin JSON submission", async () => {
-    const store = { save: vi.fn().mockResolvedValue(undefined) };
+  it("rejects a valid same-origin JSON application without photo bytes before storage", async () => {
+    const store = {
+      save: vi.fn(),
+      saveWithPhotos: vi.fn(),
+    };
     const response = await handleApplicationRequest(
       request(validInput, {
         origin: "https://agency.example",
@@ -164,8 +186,44 @@ describe("server-side application endpoint", () => {
       }),
       { store },
     );
+    expect(response.status).toBe(400);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(await response.json()).toEqual({
+      error: "Check the uploaded photos.",
+      fields: { photos: REQUIRED_APPLICATION_PHOTO_MESSAGE },
+    });
+    expect(store.save).not.toHaveBeenCalled();
+    expect(store.saveWithPhotos).not.toHaveBeenCalled();
+  });
+
+  it("reports missing photos before checking durable storage availability", async () => {
+    const response = await handleApplicationRequest(request(), { store: null });
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({
+      fields: { photos: REQUIRED_APPLICATION_PHOTO_MESSAGE },
+    });
+  });
+
+  it("accepts a same-origin multipart application with a validated photo", async () => {
+    const store = {
+      save: vi.fn(),
+      saveWithPhotos: vi.fn().mockResolvedValue(undefined),
+    };
+    const response = await handleApplicationRequest(
+      multipartRequest(validInput, { origin: "https://agency.example" }),
+      { store },
+    );
     expect(response.status).toBe(201);
-    expect(store.save).toHaveBeenCalledOnce();
+    expect(store.save).not.toHaveBeenCalled();
+    expect(store.saveWithPhotos).toHaveBeenCalledOnce();
+    expect(store.saveWithPhotos.mock.calls[0][1]).toEqual([
+      {
+        bytes: new Uint8Array(await photoFixture("png").arrayBuffer()),
+        originalName: "photo.png",
+        contentType: "image/png",
+        extension: "png",
+      },
+    ]);
   });
 
   it("rejects oversized payloads by measured bytes even without Content-Length", async () => {
@@ -213,9 +271,12 @@ describe("server-side application endpoint", () => {
 
   it("does not report success when storage fails", async () => {
     const store = {
-      save: vi.fn().mockRejectedValue(new Error("Disk unavailable")),
+      save: vi.fn(),
+      saveWithPhotos: vi.fn().mockRejectedValue(new Error("Disk unavailable")),
     };
-    const response = await handleApplicationRequest(request(), { store });
+    const response = await handleApplicationRequest(multipartRequest(), {
+      store,
+    });
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({
       error: "Your application could not be saved. Please try again later.",
@@ -223,7 +284,9 @@ describe("server-side application endpoint", () => {
   });
 
   it("fails closed when no durable storage adapter is configured", async () => {
-    const response = await handleApplicationRequest(request(), { store: null });
+    const response = await handleApplicationRequest(multipartRequest(), {
+      store: null,
+    });
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({
       error:

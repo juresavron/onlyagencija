@@ -31,12 +31,16 @@ export default {
   formLabel: "Cerere pentru creatori de conținut",
   progressLabel: "Etapele cererii",
   stepApplication: "Cererea ta",
+  stepPhotos: "Fotografii",
   stepReview: "Verificare și trimitere",
+  photoStepTitle: "Adaugă fotografiile",
+  photoStepDescription:
+    "Adaugă cel puțin o fotografie de portofoliu pentru evaluarea privată a cererii. Poți încărca până la trei.",
   detailsHelp:
-    "Numele, adresa de e-mail și țara sunt obligatorii. Tot ce apare la Detalii opționale rămâne la alegerea ta.",
+    "Numele, adresa de email și țara sunt obligatorii. Obiectivele și linkul profilului sunt opționale. Este necesară cel puțin o fotografie înainte de trimitere.",
   detailsHelpKnownMarket:
-    "Numele și adresa de e-mail sunt obligatorii. Tot ce apare la Detalii opționale rămâne la alegerea ta.",
-  reviewHelp: "Verifică datele și fișierele opționale înainte de trimitere.",
+    "Numele și adresa de email sunt obligatorii. Obiectivele și linkul profilului sunt opționale. Este necesară cel puțin o fotografie înainte de trimitere.",
+  reviewHelp: "Verifică datele și fotografiile înainte de trimitere.",
   nameLabel: "Nume sau nume de creator",
   emailLabel: "Adresă de e-mail",
   emailHelp: "Pentru eventuale discuții despre cererea ta.",
@@ -46,8 +50,7 @@ export default {
     "Alege țara la care se referă cererea. Acestea sunt piețele noastre actuale.",
   optional: "(opțional)",
   optionalTitle: "Detalii opționale",
-  optionalSummary:
-    "Obiectivele tale, un link de profil sau fotografii de portofoliu",
+  optionalSummary: "Obiectivele tale sau un link către profil",
   messageLabel: "Cu ce ai dori ajutor?",
   messagePlaceholder:
     "De exemplu: un plan de conținut pe care îl pot respecta sau sprijin pentru activitatea zilnică din jurul contului.",
@@ -80,7 +83,7 @@ export default {
     "Fotografii private: {count}. Alege o miniatură pentru a o examina.",
   noPhotos: "Nu ai adăugat fotografii de portofoliu.",
   privacySummary:
-    "Datele și fotografiile opționale sunt folosite pentru evaluarea internă a cererii. Nu sunt publicate în catalog.",
+    "Datele și fotografiile tale sunt folosite pentru evaluarea internă a cererii. Nu sunt publicate în director.",
   privacyInlineTitle: "Cum este folosită cererea ta",
   privacyInlineUse:
     "Onlytop Agency folosește informațiile trimise pentru a înțelege obiectivele tale și a evalua potrivirea serviciilor. Orice discuție ulterioară folosește datele de contact furnizate de tine.",
@@ -91,8 +94,11 @@ export default {
   privacyFullLink:
     "Informarea completă privind confidențialitatea cererii (filă nouă)",
   consentLabel:
-    "Sunt de acord ca Onlytop Agency să evalueze cererea mea și fotografiile pe care aleg să le trimit, conform informării privind confidențialitatea cererii.",
+    "Sunt de acord ca Onlytop Agency să evalueze cererea mea și fotografiile trimise, conform informării privind confidențialitatea cererilor.",
   reviewButton: "Verifică cererea",
+  continueToPhotos: "Continuă la fotografii",
+  continueToReview: "Continuă la verificare",
+  editPhotos: "Editează fotografiile",
   returnReview: "Înapoi la verificare",
   sendButton: "Trimite cererea",
   editApplication: "Modifică cererea",
@@ -140,7 +146,7 @@ export default {
     "Începerea cererii noi șterge ciorna salvată. Fișierele foto nu sunt incluse niciodată într-o ciornă restaurată.",
   lostPhotosTitle: "Fotografiile trebuie alese din nou.",
   lostPhotosHelp:
-    "Fișierele foto nu sunt salvate în ciorne. Poți continua și fără ele.",
+    "Fotografiile nu sunt salvate în ciorne. Alege din nou cel puțin o fotografie înainte de a continua.",
   leavePhotosConfirm:
     "Părăsești pagina și renunți la fotografiile selectate? Ciorna scrisă rămâne în această filă, dar va trebui să alegi fotografiile din nou.",
   noJavaScript:
@@ -170,14 +176,14 @@ export default {
   receiptNew: "Începe o cerere nouă",
   photoLabel: "Fotografii de portofoliu",
   photoHelp:
-    "Adaugă exemple de lucru dacă dorești. Fotografiile sunt pentru evaluare internă și nu sunt publicate în catalog.",
+    "Fotografiile sunt folosite pentru evaluarea privată a cererii și nu sunt publicate în director.",
   photoLimits:
-    "Cel mult 3 fotografii JPG, PNG sau WebP, de maximum 5 MiB fiecare. Nu include acte de identitate sau imagini sensibile.",
+    "Între 1 și 3 fotografii JPG, PNG sau WebP, de maximum 5 MiB fiecare. Nu încărca imagini explicite sau documente de identitate.",
   photoChoose: "Alege fotografii",
   photoAdd: "Adaugă fotografii",
   photoCount: "{count} din {max} fotografii selectate",
   photoMemory:
-    "Fișierele foto nu sunt salvate în ciornă. Dacă pleci sau reîncarci pagina, alege-le din nou ori continuă fără fotografii.",
+    "Fotografiile nu sunt salvate în ciornă. Alege-le din nou dacă părăsești sau reîncarci pagina.",
   photoInspect: "Examinează {name}, fotografia {index}",
   photoAlt: "Fotografie de portofoliu selectată {index}",
   photoFullAlt:
@@ -201,6 +207,7 @@ export default {
   errorProfileProtocol: "Folosește un link de profil cu http:// sau https://.",
   errorMessage: "Mesajul trebuie să aibă cel mult 2.000 de caractere.",
   errorConsent: "Consimțământul este necesar pentru a trimite o cerere.",
+  errorPhotoRequired: "Alege cel puțin o fotografie de portofoliu.",
   errorPhotoCount:
     "Alege cel mult 3 fotografii în total. Elimină o fotografie selectată înainte de a adăuga alta.",
   errorPhotoType:
@@ -208,7 +215,7 @@ export default {
   errorPhotoEmpty: "„{name}” este gol. Alege altă fotografie.",
   errorPhotoSize: "„{name}” depășește 5 MiB. Alege o fotografie mai mică.",
   errorPhotoInvalid:
-    "Verifică fotografiile. Alege cel mult 3 fișiere JPG, PNG sau WebP valide, de maximum 5 MiB fiecare.",
+    "Verifică fotografiile. Alege între 1 și 3 fișiere JPG, PNG sau WebP valide, de maximum 5 MiB fiecare.",
   errorField: "Verifică această informație și încearcă din nou.",
   breadcrumbAria: "Navigare ierarhică",
   home: "Acasă",
@@ -222,7 +229,7 @@ export default {
     "Închide această filă pentru a continua în cea din care ai deschis informarea. O altă cerere deschisă aici ar începe într-o filă separată, fără ciorna sau fotografiile selectate în fila inițială.",
   privacyShareTitle: "Ce alegi să trimiți",
   privacyShare:
-    "Cererea necesită numele, adresa de e-mail și țara. Obiectivele, un link social sau de abonamente și fotografiile de portofoliu sunt opționale. O cerere salvată înregistrează și consimțământul, momentul trimiterii și numărul de referință.",
+    "Cererea necesită numele, adresa de email, țara și cel puțin o fotografie de portofoliu. Obiectivele și un link către un profil social sau de abonament sunt opționale. Cererea salvată înregistrează și consimțământul, momentul trimiterii și numărul de referință.",
   privacyAvoid:
     "Nu trimite parole, acte de identitate sau date de plată. Atașează doar fotografii pe care ai dreptul să le furnizezi și pe care te simți confortabil să le oferi pentru evaluarea cererii.",
   privacyUseTitle: "Evaluarea cererii și discuțiile ulterioare",
@@ -258,7 +265,7 @@ export default {
     "Exemplele ilustrative etichetate arată o posibilă structură de lucru; nu sunt proiecte pentru clienți sau dovezi ale unor rezultate. Fotografiile editoriale nu prezintă persoane ca fiind clienți sau membri ai echipei și nu reprezintă recomandări pentru agenție. Nu este garantat un anumit venit sau rezultat privind audiența.",
   termsInformationTitle: "Informațiile din cererea ta",
   termsInformation:
-    "Informarea privind confidențialitatea cererii explică utilizarea datelor trimise, a fotografiilor opționale și a ciornelor din browser. Onlytop Agency este operatorul. Un contact monitorizat pentru confidențialitate, condiții de păstrare, o modalitate de solicitare a ștergerii și condiții publice finale rămân necesare înainte de deschiderea cererilor publice.",
+    "Informarea privind confidențialitatea cererii explică utilizarea datelor trimise, a fotografiilor de portofoliu și a ciornelor din browser. Onlytop Agency este operatorul. Un contact monitorizat pentru confidențialitate, condiții de păstrare, o modalitate de solicitare a ștergerii și condiții publice finale rămân necesare înainte de deschiderea cererilor publice.",
   termsCloseTab:
     "Ai deschis aceste condiții într-o filă nouă? Închide fila pentru a reveni la pagina pe care o citeai.",
 } satisfies ApplicationMessages;

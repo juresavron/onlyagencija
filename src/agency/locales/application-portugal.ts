@@ -31,12 +31,16 @@ export default {
   formLabel: "Candidatura de criadores",
   progressLabel: "Progresso da candidatura",
   stepApplication: "A tua candidatura",
+  stepPhotos: "Fotografias",
   stepReview: "Rever e enviar",
+  photoStepTitle: "Adiciona as tuas fotografias",
+  photoStepDescription:
+    "Adiciona pelo menos uma fotografia de portefólio para a análise privada da candidatura. Podes carregar até três.",
   detailsHelp:
-    "O nome, o correio eletrónico e o país são obrigatórios. Tudo o que está em Dados opcionais fica ao teu critério.",
+    "O nome, o email e o país são obrigatórios. Os objetivos e o link do perfil são opcionais. É necessária pelo menos uma fotografia antes do envio.",
   detailsHelpKnownMarket:
-    "O nome e o correio eletrónico são obrigatórios. Tudo o que está em Dados opcionais fica ao teu critério.",
-  reviewHelp: "Confirma os teus dados e os anexos opcionais antes de enviar.",
+    "O nome e o email são obrigatórios. Os objetivos e o link do perfil são opcionais. É necessária pelo menos uma fotografia antes do envio.",
+  reviewHelp: "Revê os teus dados e as fotografias antes de enviar.",
   nameLabel: "Nome ou nome de criador",
   emailLabel: "Endereço de correio eletrónico",
   emailHelp: "Para eventuais contactos sobre a tua candidatura.",
@@ -46,8 +50,7 @@ export default {
     "Escolhe o país a que esta candidatura diz respeito. Estes são os nossos mercados atuais.",
   optional: "(opcional)",
   optionalTitle: "Dados opcionais",
-  optionalSummary:
-    "Os teus objetivos, uma ligação ao perfil ou fotografias de portefólio",
+  optionalSummary: "Os teus objetivos ou um link para o perfil",
   messageLabel: "Em que gostarias de receber apoio?",
   messagePlaceholder:
     "Por exemplo: um plano de conteúdos que consiga manter ou apoio na organização do trabalho diário da conta.",
@@ -82,7 +85,7 @@ export default {
     "Fotografias privadas: {count}. Seleciona uma pré-visualização para a veres em detalhe.",
   noPhotos: "Não adicionaste fotografias de portefólio.",
   privacySummary:
-    "Os teus dados e as fotografias opcionais destinam-se à análise interna da candidatura. Não são publicados no diretório.",
+    "Os teus dados e as fotografias destinam-se à análise interna da candidatura. Não são publicados no diretório.",
   privacyInlineTitle: "Como é utilizada a tua candidatura",
   privacyInlineUse:
     "A Onlytop Agency utiliza o que envias para compreender os teus objetivos e analisar se os seus serviços se adequam ao pedido. Qualquer contacto posterior utiliza os dados de contacto que forneces.",
@@ -93,8 +96,11 @@ export default {
   privacyFullLink:
     "Aviso completo de privacidade da candidatura (novo separador)",
   consentLabel:
-    "Concordo que a Onlytop Agency analise a minha candidatura e as fotografias que eu decidir enviar, conforme descrito no aviso de privacidade da candidatura.",
+    "Aceito que a Onlytop Agency analise a minha candidatura e as fotografias que envio, conforme o aviso de privacidade das candidaturas.",
   reviewButton: "Rever candidatura",
+  continueToPhotos: "Continuar para as fotografias",
+  continueToReview: "Continuar para a revisão",
+  editPhotos: "Editar fotografias",
   returnReview: "Voltar à revisão",
   sendButton: "Enviar candidatura",
   editApplication: "Editar candidatura",
@@ -141,7 +147,7 @@ export default {
     "Iniciar o novo pedido apaga o rascunho guardado. Os ficheiros das fotografias nunca fazem parte de um rascunho recuperado.",
   lostPhotosTitle: "Tens de escolher novamente as fotografias.",
   lostPhotosHelp:
-    "Os ficheiros das fotografias não são guardados nos rascunhos. Também podes continuar sem fotografias.",
+    "As fotografias não são guardadas nos rascunhos. Escolhe novamente pelo menos uma fotografia antes de continuar.",
   leavePhotosConfirm:
     "Sair sem as fotografias selecionadas? O rascunho escrito mantém-se neste separador, mas terás de escolher novamente as fotografias.",
   noJavaScript:
@@ -170,14 +176,14 @@ export default {
   receiptNew: "Iniciar uma nova candidatura",
   photoLabel: "Fotografias de portefólio",
   photoHelp:
-    "Partilha exemplos do teu trabalho, se quiseres. As fotografias destinam-se à análise interna e não são publicadas no diretório.",
+    "As fotografias destinam-se à análise privada da candidatura e não são publicadas no diretório.",
   photoLimits:
-    "Até 3 fotografias JPG, PNG ou WebP, com 5 MiB cada. Não incluas documentos de identificação ou imagens sensíveis.",
+    "Entre 1 e 3 fotografias JPG, PNG ou WebP, até 5 MiB cada. Não carregues imagens explícitas nem documentos de identificação.",
   photoChoose: "Escolher fotografias",
   photoAdd: "Adicionar fotografias",
   photoCount: "{count} de {max} fotografias selecionadas",
   photoMemory:
-    "Os ficheiros das fotografias não são guardados no rascunho. Se saíres ou voltares a carregar a página, escolhe-os novamente ou continua sem fotografias.",
+    "As fotografias não são guardadas no rascunho. Escolhe-as novamente se saíres desta página ou a recarregares.",
   photoInspect: "Ver {name} em detalhe, fotografia {index}",
   photoAlt: "Fotografia de portefólio selecionada {index}",
   photoFullAlt:
@@ -203,6 +209,7 @@ export default {
   errorProfileProtocol: "Usa uma ligação ao perfil com http:// ou https://.",
   errorMessage: "Escreve uma mensagem com menos de 2.000 caracteres.",
   errorConsent: "É necessário dar consentimento para enviar uma candidatura.",
+  errorPhotoRequired: "Escolhe pelo menos uma fotografia de portefólio.",
   errorPhotoCount:
     "Escolhe até 3 fotografias no total. Remove uma fotografia selecionada antes de adicionar outra.",
   errorPhotoType:
@@ -211,7 +218,7 @@ export default {
   errorPhotoSize:
     "«{name}» tem mais de 5 MiB. Escolhe uma fotografia mais pequena.",
   errorPhotoInvalid:
-    "Verifica as fotografias. Escolhe até 3 ficheiros JPG, PNG ou WebP válidos, com 5 MiB cada.",
+    "Verifica as fotografias. Escolhe entre 1 e 3 ficheiros JPG, PNG ou WebP válidos, até 5 MiB cada.",
   errorField: "Verifica este dado e tenta novamente.",
   breadcrumbAria: "Caminho de navegação",
   home: "Início",
@@ -225,7 +232,7 @@ export default {
     "Fecha este separador para continuar naquele em que abriste este aviso. Abrir outra candidatura aqui iniciaria um separador independente, sem o rascunho nem as fotografias do separador original.",
   privacyShareTitle: "O que decides partilhar",
   privacyShare:
-    "A candidatura exige o teu nome, endereço de correio eletrónico e país. Os objetivos, uma ligação a um perfil social ou de subscrição e as fotografias de portefólio são opcionais. Uma candidatura guardada também regista o consentimento, a data e hora do envio e o número de referência.",
+    "A candidatura requer o teu nome, email, país e pelo menos uma fotografia de portefólio. Os teus objetivos e um link para um perfil social ou de subscrição são opcionais. A candidatura guardada regista também o consentimento, a data de envio e o número de referência.",
   privacyAvoid:
     "Não envies palavras-passe, documentos de identificação ou dados de pagamento. Anexa apenas fotografias que tenhas o direito de partilhar e que queiras fornecer para a análise da candidatura.",
   privacyUseTitle: "Análise da candidatura e contactos posteriores",
@@ -262,7 +269,7 @@ export default {
     "Os planos identificados como ilustrativos mostram uma possível estrutura de trabalho; não são projetos de clientes nem provas de resultados. As fotografias editoriais não identificam clientes, membros da equipa ou recomendações da agência. Não é garantido um rendimento ou resultado de audiência específico.",
   termsInformationTitle: "A informação da tua candidatura",
   termsInformation:
-    "O aviso de privacidade explica a utilização dos dados enviados, das fotografias opcionais e dos rascunhos do navegador. A Onlytop Agency é o operador. Antes de abrir candidaturas ao público, continuam a ser necessários um canal de contacto para questões de privacidade, as condições de conservação, um canal para pedidos de eliminação e os termos públicos definitivos.",
+    "O aviso de privacidade explica a utilização dos dados enviados, das fotografias de portefólio e dos rascunhos do navegador. A Onlytop Agency é o operador. Antes de abrir candidaturas ao público, continuam a ser necessários um canal de contacto para questões de privacidade, as condições de conservação, um canal para pedidos de eliminação e os termos públicos definitivos.",
   termsCloseTab:
     "Abriste estes termos num novo separador? Fecha-o para voltar à página que estavas a ler.",
 } satisfies ApplicationMessages;

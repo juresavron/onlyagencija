@@ -12,6 +12,11 @@ import {
 } from "./application-photo-validation.server";
 
 import {
+  MIN_APPLICATION_PHOTOS,
+  REQUIRED_APPLICATION_PHOTO_MESSAGE,
+} from "./application-photos";
+
+import {
   createSupabaseApplicationStore,
   ONLYAGENCIJA_SUPABASE_ORIGIN,
 } from "./applications.supabase.server";
@@ -410,17 +415,22 @@ export async function handleApplicationRequest(
     );
   }
 
+  if (photos.length < MIN_APPLICATION_PHOTOS)
+    return jsonResponse(
+      {
+        error: "Check the uploaded photos.",
+        fields: { photos: REQUIRED_APPLICATION_PHOTO_MESSAGE },
+      },
+      400,
+    );
+
   try {
     const store =
       options.store === undefined ? await runtimeStore() : options.store;
     if (!store) throw new StorageUnavailableError();
     const application = createApplicationRecord(result.data);
-    if (photos.length) {
-      if (!store.saveWithPhotos) throw new StorageUnavailableError();
-      await store.saveWithPhotos(application, photos);
-    } else {
-      await store.save(application);
-    }
+    if (!store.saveWithPhotos) throw new StorageUnavailableError();
+    await store.saveWithPhotos(application, photos);
     return jsonResponse({ reference: application.reference }, 201);
   } catch (error) {
     return jsonResponse(

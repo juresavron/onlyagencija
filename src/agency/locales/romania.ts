@@ -116,7 +116,7 @@ export default {
     steps: [
       {
         title: "Spune-ne ce cauți",
-        text: "Descrie conținutul, obiectivele și ajutorul dorit. O explicație scurtă este suficientă; linkul profilului și exemplele de lucru sunt opționale.",
+        text: "Descrie conținutul, obiectivele și ajutorul dorit. Adaugă între 1 și 3 fotografii private în format JPEG, PNG sau WebP, de maximum 5 MiB fiecare. Linkul către profil este opțional.",
       },
       {
         title: "Discută serviciile de care ai nevoie",
@@ -164,7 +164,7 @@ export default {
   },
   cta: {
     title: "Spune-ne ce ajutor cauți",
-    text: "Descrie obiectivele și întrebările tale. Poți verifica și modifica datele înainte de trimitere; profilul public și exemplele de lucru sunt opționale.",
+    text: "Descrie obiectivele și întrebările tale, apoi adaugă între 1 și 3 fotografii private. Poți verifica și modifica datele și fotografiile înainte de trimitere.",
     button: "Completează cererea",
   },
 } satisfies AgencyLocaleContent;

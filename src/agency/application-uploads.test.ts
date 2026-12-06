@@ -20,6 +20,7 @@ import {
   validateApplicationPhotos,
 } from "./application-photo-validation.server";
 import { photoFixture, photoFixtures } from "./application-photo-fixtures";
+import { REQUIRED_APPLICATION_PHOTO_MESSAGE } from "./application-photos";
 
 const input = {
   name: "Portfolio Test",
@@ -62,13 +63,38 @@ function metadataStore() {
 }
 
 describe("multipart application endpoint", () => {
-  it("keeps no-photo multipart requests compatible with existing stores", async () => {
-    const store = { save: vi.fn().mockResolvedValue(undefined) };
+  it("rejects multipart applications without a photo and never attempts a write", async () => {
+    const store = metadataStore();
     const response = await handleApplicationRequest(multipart(), { store });
-    expect(response.status).toBe(201);
-    expect(store.save).toHaveBeenCalledOnce();
-    expect(store.save.mock.calls[0][0].photos).toBeUndefined();
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({
+      error: "Check the uploaded photos.",
+      fields: { photos: REQUIRED_APPLICATION_PHOTO_MESSAGE },
+    });
+    expect(store.save).not.toHaveBeenCalled();
+    expect(store.saveWithPhotos).not.toHaveBeenCalled();
   });
+
+  it.each(["jpeg", "png", "webp"] as const)(
+    "accepts one genuine %s photo as the minimum required upload",
+    async (format) => {
+      const store = metadataStore();
+      const response = await handleApplicationRequest(
+        multipart([photoFixture(format)]),
+        { store },
+      );
+      expect(response.status).toBe(201);
+      expect(await response.json()).toEqual({
+        reference: expect.stringMatching(/^OA-[0-9a-f-]{36}$/),
+      });
+      expect(store.save).not.toHaveBeenCalled();
+      expect(store.saveWithPhotos).toHaveBeenCalledOnce();
+      const photos = store.saveWithPhotos.mock.calls[0][1];
+      expect(photos).toHaveLength(1);
+      expect(photos[0].bytes).toEqual(photoFixtures[format]);
+      expect(photos[0].contentType).toBe(`image/${format}`);
+    },
+  );
 
   it("waits for the complete attachment-capable store before issuing a reference", async () => {
     let release!: () => void;
@@ -138,6 +164,11 @@ describe("multipart application endpoint", () => {
       }),
     ],
     [new File([], "empty.jpg", { type: "image/jpeg" })],
+    [new File([], "", { type: "application/octet-stream" })],
+    [
+      photoFixture("png"),
+      new File(["not a photo"], "invalid.jpg", { type: "image/jpeg" }),
+    ],
     [
       new File([Uint8Array.from(photoFixtures.png)], "spoof.jpg", {
         type: "image/jpeg",
