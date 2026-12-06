@@ -5,6 +5,10 @@ import {
   AGENCY_ROBOTS_NOINDEX,
   countryAgencyRobots,
   countryAgencySitemap,
+  agencyPublicRobots,
+  agencyPublicSitemap,
+  isPublicAgencyHost,
+  isPublicAgencyPage,
   isIndexableAgencyMarket,
   isCountryAgencyPage,
 } from "./seo";
@@ -181,6 +185,20 @@ export async function serveAgencyRequest(
     /^\/agency-admin(?:\/|$)/.test(url.pathname) ||
     url.pathname.startsWith("/api/agency-admin/");
   if (
+    isPublicAgencyHost(host) &&
+    ["GET", "HEAD"].includes(request.method) &&
+    (url.hostname !== host.canonicalHostname || url.protocol !== "https:")
+  ) {
+    url.hostname = host.canonicalHostname;
+    url.protocol = "https:";
+    const response = shield(
+      new Response(null, { status: 301, headers: { location: url.href } }),
+    );
+    if (privateAdminPath)
+      response.headers.set("referrer-policy", "no-referrer");
+    return response;
+  }
+  if (
     host.kind === "agency" &&
     privateAdminPath &&
     url.protocol !== "https:" &&
@@ -244,7 +262,9 @@ export async function serveAgencyRequest(
       machine = new Response(
         host.kind === "country"
           ? countryAgencyRobots(host.market, indexableMarkets)
-          : "User-agent: *\nDisallow: /\n",
+          : isPublicAgencyHost(host)
+            ? agencyPublicRobots()
+            : "User-agent: *\nDisallow: /\n",
         {
           headers: { "content-type": "text/plain; charset=utf-8" },
         },
@@ -254,11 +274,14 @@ export async function serveAgencyRequest(
       let blogPosts: Awaited<ReturnType<typeof readPublishedBlogSummaries>> =
         [];
       if (
-        host.kind === "country" &&
-        isIndexableAgencyMarket(host.market, indexableMarkets)
+        (host.kind === "country" &&
+          isIndexableAgencyMarket(host.market, indexableMarkets)) ||
+        isPublicAgencyHost(host)
       ) {
         try {
-          blogPosts = await readPublishedBlogSummaries(host.market.id);
+          blogPosts = await readPublishedBlogSummaries(
+            host.kind === "country" ? host.market.id : "global",
+          );
         } catch {
           /* Existing source URLs remain discoverable during a CMS outage. */
         }
@@ -266,7 +289,9 @@ export async function serveAgencyRequest(
       machine = new Response(
         host.kind === "country"
           ? countryAgencySitemap(host.market, indexableMarkets, blogPosts)
-          : '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>',
+          : isPublicAgencyHost(host)
+            ? agencyPublicSitemap(blogPosts)
+            : '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>',
         {
           headers: { "content-type": "application/xml; charset=utf-8" },
         },
@@ -277,7 +302,9 @@ export async function serveAgencyRequest(
       machine = new Response(
         host.kind === "country"
           ? `# ${getAgencyLocale(host.market.id).hero.eyebrow}\n\n${getAgencyLocale(host.market.id).description}\n\n- [${getAgencyLocale(host.market.id).nav.homeLabel}](https://${host.canonicalHostname}/)\n`
-          : "# Onlytop Agency\n\nCreator strategy, content planning, community and operations support. This initial workers.dev release is not intended for indexing.\n",
+          : isPublicAgencyHost(host)
+            ? "# Onlytop Agency\n\nCreator strategy, content planning, community and operations support.\n"
+            : "# Onlytop Agency\n\nCreator strategy, content planning, community and operations support. This workers.dev preview is not intended for indexing.\n",
         {
           headers: { "content-type": "text/plain; charset=utf-8" },
         },
@@ -307,8 +334,9 @@ export async function serveAgencyRequest(
   if (machine) {
     const response = shield(machine);
     if (
-      host.kind === "country" &&
-      isIndexableAgencyMarket(host.market, indexableMarkets) &&
+      ((host.kind === "country" &&
+        isIndexableAgencyMarket(host.market, indexableMarkets)) ||
+        isPublicAgencyHost(host)) &&
       ["/robots.txt", "/sitemap.xml"].includes(url.pathname) &&
       response.status === 200
     )
@@ -360,9 +388,10 @@ export async function serveAgencyRequest(
   const response = await renderShielded(
     request,
     render,
-    host.kind === "country" &&
+    (host.kind === "country" &&
       isCountryAgencyPage(host, url.pathname) &&
-      isIndexableAgencyMarket(host.market, indexableMarkets),
+      isIndexableAgencyMarket(host.market, indexableMarkets)) ||
+      isPublicAgencyPage(host, url.pathname),
   );
   const blogMarket =
     host.kind === "country"

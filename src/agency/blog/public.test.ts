@@ -1,15 +1,3 @@
-// Keep released-host coverage independent of the current production attachments.
-vi.mock("../seo-release", () => ({
-  INDEXABLE_AGENCY_MARKETS: [
-    "argentina",
-    "spain",
-    "romania",
-    "portugal",
-    "poland",
-    "greece",
-  ],
-}));
-
 import { describe, expect, it, vi } from "vitest";
 import {
   handlePublicAgencyBlog,
@@ -20,7 +8,7 @@ import { emptyBlogDocument } from "./contracts";
 import { blogCanonical, blogHref, resolveBlogPath } from "./paths";
 const timestamp = "2026-12-06T10:00:00.000Z";
 const document = {
-  ...emptyBlogDocument("spain"),
+  ...emptyBlogDocument("argentina"),
   title: "A useful planning article",
   description:
     "A practical guide to preparing and reviewing a weekly content plan.",
@@ -32,14 +20,14 @@ const config = {
   secretKey: "sb_secret_fixture_only",
 };
 const row = {
-  market: "spain",
+  market: "argentina",
   slug: document.slug,
   published: document,
   published_at: timestamp,
   published_updated_at: timestamp,
 };
 const summary = {
-  market: "spain",
+  market: "argentina",
   slug: document.slug,
   title: document.title,
   description: document.description,
@@ -56,7 +44,7 @@ const dependencies = (rows: unknown[]) => ({
 describe("published agency article delivery", () => {
   it("selects only published snapshot fields and maps only live modification time", async () => {
     const deps = dependencies([row]);
-    const post = await readPublishedBlogPost("spain", document.slug, deps);
+    const post = await readPublishedBlogPost("argentina", document.slug, deps);
     expect(post).toEqual({
       ...document,
       publishedAt: timestamp,
@@ -77,8 +65,8 @@ describe("published agency article delivery", () => {
   });
   it("reads metadata without fetching full article bodies and does not cache across markets", async () => {
     const deps = dependencies([summary]);
-    await readPublishedBlogSummaries("spain", deps);
-    await readPublishedBlogSummaries("spain", deps);
+    await readPublishedBlogSummaries("argentina", deps);
+    await readPublishedBlogSummaries("argentina", deps);
     expect(deps.fetch).toHaveBeenCalledTimes(2);
     const url = new URL((deps.fetch.mock.calls as unknown as [string][])[0][0]);
     expect(url.searchParams.get("select")).toContain("title:published->>title");
@@ -91,7 +79,7 @@ describe("published agency article delivery", () => {
     const absent = dependencies([]);
     const result = await handlePublicAgencyBlog(
       new Request(
-        "https://onlytop-agency.worldfans.workers.dev/api/agency-blog?market=spain&slug=new-article",
+        "https://onlytopagency.com/api/agency-blog?market=argentina&slug=new-article",
       ),
       absent,
     );
@@ -105,14 +93,14 @@ describe("published agency article delivery", () => {
     expect(
       (
         await handlePublicAgencyBlog(
-          new Request("https://onlytopspain.eu/api/agency-blog"),
+          new Request("https://onlytopagencyargentina.com/api/agency-blog"),
           failed,
         )
       ).status,
     ).toBe(503);
     const wrong = dependencies([]);
     await expect(
-      readPublishedBlogSummaries("spain", {
+      readPublishedBlogSummaries("argentina", {
         ...wrong,
         configuration: { ...config, url: "https://different.supabase.co" },
       }),
@@ -121,9 +109,9 @@ describe("published agency article delivery", () => {
   });
   it("forces the country host market and rejects cross-market or unknown-host requests before storage", async () => {
     for (const url of [
-      "https://onlytopspain.eu/api/agency-blog?market=poland",
+      "https://onlytopagencyargentina.com/api/agency-blog?market=poland",
       "https://unknown.invalid/api/agency-blog",
-      "https://onlytopspain.eu/api/agency-blog?email=private",
+      "https://onlytopagencyargentina.com/api/agency-blog?email=private",
     ]) {
       const deps = dependencies([]);
       const response = await handlePublicAgencyBlog(new Request(url), deps);
@@ -134,7 +122,7 @@ describe("published agency article delivery", () => {
     expect(
       (
         await handlePublicAgencyBlog(
-          new Request("https://onlytopspain.eu/api/agency-blog"),
+          new Request("https://onlytopagencyargentina.com/api/agency-blog"),
           deps,
         )
       ).status,
@@ -146,29 +134,35 @@ describe("published agency article delivery", () => {
       { ...row, published: { ...document, market: "poland" } },
     ])
       await expect(
-        readPublishedBlogPost("spain", document.slug, dependencies([value])),
+        readPublishedBlogPost(
+          "argentina",
+          document.slug,
+          dependencies([value]),
+        ),
       ).rejects.toMatchObject({ status: 503 });
   });
   it("preserves source guide namespaces and keeps staged canonical URLs on the central host", () => {
-    expect(blogHref("spain", "weekly-plan", true)).toBe(
+    expect(blogHref("argentina", "weekly-plan", true)).toBe(
       "/insights/weekly-plan",
     );
-    expect(blogHref("spain", "weekly-plan")).toBe(
-      "/markets/spain/insights/weekly-plan",
+    expect(blogHref("argentina", "weekly-plan")).toBe(
+      "/markets/argentina/insights/weekly-plan",
     );
-    expect(resolveBlogPath("spain", "/guias")).toBeUndefined();
-    expect(resolveBlogPath("spain", "/insights/../private")).toBeUndefined();
-    expect(blogCanonical("spain", "weekly-plan")).toBe(
-      "https://onlytopspain.eu/insights/weekly-plan",
+    expect(resolveBlogPath("argentina", "/guias")).toBeUndefined();
+    expect(
+      resolveBlogPath("argentina", "/insights/../private"),
+    ).toBeUndefined();
+    expect(blogCanonical("argentina", "weekly-plan")).toBe(
+      "https://onlytopagencyargentina.com/insights/weekly-plan",
     );
-    expect(blogCanonical("spain", "weekly-plan", false)).toBe(
-      "https://onlytop-agency.worldfans.workers.dev/markets/spain/insights/weekly-plan",
+    expect(blogCanonical("argentina", "weekly-plan", false)).toBe(
+      "https://onlytopagency.com/markets/argentina/insights/weekly-plan",
     );
-    expect(blogCanonical("ukraine", "weekly-plan")).toBe(
-      "https://onlytop-agency.worldfans.workers.dev/markets/ukraine/insights/weekly-plan",
+    expect(blogCanonical("ukraine", "weekly-plan", false)).toBe(
+      "https://onlytopagency.com/markets/ukraine/insights/weekly-plan",
     );
     expect(blogCanonical("global", "weekly-plan")).toBe(
-      "https://onlytop-agency.worldfans.workers.dev/insights/weekly-plan",
+      "https://onlytopagency.com/insights/weekly-plan",
     );
   });
 });

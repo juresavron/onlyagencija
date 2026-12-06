@@ -30,7 +30,7 @@ describe("final launch markets", () => {
       expect(market.locale).toMatch(/^[a-z]{2}-[A-Z]{2}$/);
     }
   });
-  it("preserves the seven proposed directory domains and leaves the UK unset", () => {
+  it("publishes only the five new country domains and leaves other markets internal", () => {
     const mappedMarkets = directoryMarkets.filter(
       (market) => market.directoryDomain !== null,
     );
@@ -39,18 +39,16 @@ describe("final launch markets", () => {
         mappedMarkets.map((market) => [market.id, market.directoryDomain]),
       ),
     ).toEqual({
-      argentina: "onlytopargentina.eu",
-      spain: "onlytopspain.eu",
-      ukraine: "onlytopukraine.eu",
-      romania: "onlytopromania.eu",
-      portugal: "onlytopportugal.eu",
-      poland: "onlytoppoland.eu",
-      greece: "onlytopgreece.eu",
+      argentina: "onlytopagencyargentina.com",
+      ukraine: "onlytopagencyukraine.com",
+      romania: "onlytopagencyromania.com",
+      poland: "onlytopagencypolska.com",
+      greece: "onlytopagencyellada.com",
     });
-    expect(mappedMarkets).toHaveLength(7);
+    expect(mappedMarkets).toHaveLength(5);
     expect(
       new Set(mappedMarkets.map((market) => market.directoryDomain)).size,
-    ).toBe(7);
+    ).toBe(5);
     expect(getMarket("united-kingdom")?.directoryDomain).toBeNull();
   });
 });

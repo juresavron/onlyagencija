@@ -75,7 +75,7 @@ describe("global guides preserve an unknown visitor market", () => {
       expect(
         head.meta.find((meta) => "name" in meta && meta.name === "robots")
           ?.content,
-      ).toContain("noindex");
+      ).toContain("index, follow");
       const entities = head.scripts.map((script) =>
         JSON.parse(script.children),
       );
@@ -89,7 +89,7 @@ describe("global guides preserve an unknown visitor market", () => {
   it("does not expose neutral central routes on a country's own host", async () => {
     const render = vi.fn();
     const response = await serveAgencyRequest(
-      new Request("https://onlytopspain.eu/guides/fees"),
+      new Request("https://onlytopagencyargentina.com/guides/fees"),
       render,
     );
     expect(response.status).toBe(404);

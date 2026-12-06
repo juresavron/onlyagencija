@@ -3,6 +3,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { GUIDE_IDS } from "../src/agency/editorial/types.ts";
+import { agencyMarkets } from "../src/agency/markets.ts";
+import { INDEXABLE_AGENCY_MARKETS } from "../src/agency/seo-release.ts";
 import { Miniflare, Log, LogLevel } from "miniflare";
 
 // Every upstream response is an isolated fixture. No env files, native
@@ -14,7 +16,7 @@ const config = JSON.parse(
 );
 assert.equal(config.name, "onlytop-agency");
 assert.equal(config.vars?.ONLYAGENCIJA_DEPLOYMENT, "agency");
-const central = "https://onlytop-agency.worldfans.workers.dev";
+const central = "https://onlytopagency.com";
 const supabase = "https://twdsyvypmqyjsrxjrzih.supabase.co";
 const fakeSecret = "sb_secret_compiled_blog_fixture_only";
 const privateMarker = "PRIVATE_CMS_DRAFT_DO_NOT_SERIALIZE";
@@ -25,14 +27,14 @@ const docs = JSON.parse(
   readFileSync(resolve(root, "content/agency-blog-launch.json"), "utf8"),
 );
 assert.equal(docs.length, 7);
-const countries = [
-  ["argentina", "onlytopargentina.eu", "es-AR"],
-  ["spain", "onlytopspain.eu", "es-ES"],
-  ["romania", "onlytopromania.eu", "ro-RO"],
-  ["portugal", "onlytopportugal.eu", "pt-PT"],
-  ["poland", "onlytoppoland.eu", "pl-PL"],
-  ["greece", "onlytopgreece.eu", "el-GR"],
-];
+const countries = agencyMarkets
+  .filter(
+    (market) =>
+      market.directoryDomain &&
+      INDEXABLE_AGENCY_MARKETS.includes(market.id) &&
+      docs.some((doc) => doc.market === market.id),
+  )
+  .map((market) => [market.id, market.directoryDomain, market.locale]);
 const rows = docs.map((document, index) => ({
   id: `11111111-1111-4111-8111-${String(index).padStart(12, "0")}`,
   market: document.market,
@@ -249,7 +251,10 @@ async function check(label, run) {
   checks.push(label);
 }
 try {
-  const expectedAlternates = countries.map(([market, domain, locale]) => ({
+  const expectedAlternates = [
+    ["global", new URL(central).hostname, "en-GB"],
+    ...countries,
+  ].map(([market, domain, locale]) => ({
     locale,
     href: `https://${domain}/insights/${docs.find((doc) => doc.market === market).slug}`,
   }));
@@ -299,18 +304,9 @@ try {
             locale: attr(tag, "hreflang"),
             href: attr(tag, "href"),
           }));
-        assert.deepEqual(
-          alternates,
-          market === "global" ? [] : expectedAlternates,
-        );
-        assert.ok(
-          meta(html, "robots").startsWith(
-            market === "global" ? "noindex" : "index, follow",
-          ),
-        );
-        if (market === "global")
-          assert.ok(response.headers.get("x-robots-tag")?.includes("noindex"));
-        else assert.equal(response.headers.has("x-robots-tag"), false);
+        assert.deepEqual(alternates, expectedAlternates);
+        assert.ok(meta(html, "robots").startsWith("index, follow"));
+        assert.equal(response.headers.has("x-robots-tag"), false);
         assert.ok(
           html.includes("publishedAt"),
           "Article loader data is serialized for hydration",
@@ -351,22 +347,23 @@ try {
       assert.ok(api.headers.get("cache-control")?.includes("no-store"));
       noSecrets(JSON.stringify(data));
     });
-    if (market !== "global")
-      await check(`${market}: dynamic published sitemap entries`, async () => {
-        const response = await dispatch(origin + "/sitemap.xml"),
-          xml = await response.text();
-        assert.equal(response.status, 200);
-        const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) =>
-          decode(match[1]),
-        );
-        assert.ok(urls.includes(origin + "/insights"));
-        assert.ok(urls.includes(url));
-        assert.ok(urls.every((value) => value.startsWith(origin + "/")));
-        assert.ok(xml.includes(`<lastmod>${updatedAt}</lastmod>`));
-        assert.ok(!/private-draft-fixture|future-fixture/.test(xml));
-      });
+    await check(`${market}: dynamic published sitemap entries`, async () => {
+      const response = await dispatch(origin + "/sitemap.xml"),
+        xml = await response.text();
+      assert.equal(response.status, 200);
+      const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) =>
+        decode(match[1]),
+      );
+      assert.ok(urls.includes(origin + "/insights"));
+      assert.ok(urls.includes(url));
+      assert.ok(urls.every((value) => value.startsWith(origin + "/")));
+      assert.ok(xml.includes(`<lastmod>${updatedAt}</lastmod>`));
+      assert.ok(!/private-draft-fixture|future-fixture/.test(xml));
+    });
   }
   for (const [market, locale] of [
+    ["spain", "es-ES"],
+    ["portugal", "pt-PT"],
     ["ukraine", "uk-UA"],
     ["united-kingdom", "en-GB"],
   ])
@@ -396,8 +393,8 @@ try {
   ])
     await check(`${slug}: invisible in SSR and public API`, async () => {
       for (const url of [
-        `https://onlytopspain.eu/insights/${slug}`,
-        `https://onlytopspain.eu/api/agency-blog?slug=${slug}`,
+        `https://onlytopagencyargentina.com/insights/${slug}`,
+        `https://onlytopagencyargentina.com/api/agency-blog?slug=${slug}`,
       ]) {
         const response = await dispatch(url);
         assert.equal(response.status, 404);
@@ -407,13 +404,13 @@ try {
   await check("country hostname fixes public article market", async () => {
     const before = outbound.length;
     const response = await dispatch(
-      "https://onlytopspain.eu/api/agency-blog?market=poland",
+      "https://onlytopagencyargentina.com/api/agency-blog?market=poland",
     );
     assert.equal(response.status, 400);
     assert.equal(outbound.length, before);
     const foreign = docs.find((doc) => doc.market === "poland");
     const cross = await dispatch(
-      `https://onlytopspain.eu/markets/poland/insights/${foreign.slug}`,
+      `https://onlytopagencyargentina.com/markets/poland/insights/${foreign.slug}`,
     );
     assert.equal(cross.status, 404);
     noSecrets(await cross.text());
@@ -425,10 +422,12 @@ try {
       try {
         for (const path of [
           "/insights",
-          `/insights/${docs.find((doc) => doc.market === "spain").slug}`,
+          `/insights/${docs.find((doc) => doc.market === "argentina").slug}`,
           "/api/agency-blog",
         ]) {
-          const response = await dispatch("https://onlytopspain.eu" + path);
+          const response = await dispatch(
+            "https://onlytopagencyargentina.com" + path,
+          );
           assert.equal(response.status, 503);
           noSecrets(await response.text());
         }
@@ -511,7 +510,7 @@ try {
       passed: checks.length,
       checks,
       fixtureArticles: docs.length,
-      nativeLocales: 6,
+      nativeLocales: countries.length,
       externalNetworkBlocked: true,
       upstreamRequestsMocked: outbound.length,
       productionMutations: 0,

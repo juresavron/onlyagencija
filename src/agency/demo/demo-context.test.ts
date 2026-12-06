@@ -89,8 +89,8 @@ describe("demo enquiry navigation context", () => {
     expect(
       inferDemoContext(
         "?market=spain&service=content",
-        "onlytopportugal.eu",
-        "https://onlytopgreece.eu/demo?service=operations",
+        "onlytopagencyromania.com",
+        "https://onlytopagencyellada.com/demo?service=operations",
       ),
     ).toEqual({ market: "spain", service: "content" });
   });
@@ -99,10 +99,10 @@ describe("demo enquiry navigation context", () => {
     expect(
       inferDemoContext(
         "",
-        "onlytopportugal.eu",
-        "https://onlytopgreece.eu/markets/greece?service=operations",
+        "onlytopagencyromania.com",
+        "https://onlytopagencyellada.com/markets/greece?service=operations",
       ),
-    ).toEqual({ market: "portugal", service: "operations" });
+    ).toEqual({ market: "romania", service: "operations" });
   });
 
   it("recognizes trusted country and demo referrers, including www aliases", () => {
@@ -124,9 +124,9 @@ describe("demo enquiry navigation context", () => {
       inferDemoContext(
         "",
         globalHost,
-        "https://www.onlytopspain.eu/demo?service=strategy",
+        "https://www.onlytopagencyargentina.com/demo?service=strategy",
       ),
-    ).toEqual({ market: "spain", service: "strategy" });
+    ).toEqual({ market: "argentina", service: "strategy" });
   });
 
   it("uses a source country page/domain ahead of a conflicting source query", () => {
@@ -141,14 +141,14 @@ describe("demo enquiry navigation context", () => {
       inferDemoContext(
         "",
         globalHost,
-        "https://onlytopportugal.eu/markets/greece?market=spain&service=content",
+        "https://onlytopagencyromania.com/markets/greece?market=spain&service=content",
       ),
-    ).toEqual({ market: "portugal", service: "content" });
+    ).toEqual({ market: "romania", service: "content" });
   });
 
   it.each([
     "https://unrelated.test/markets/greece?service=content",
-    "https://onlytopspain.eu.unrelated.test/demo?market=spain&service=content",
+    "https://onlytopagencyargentina.com.unrelated.test/demo?market=spain&service=content",
     "ftp://agency.test/markets/greece?service=content",
     "javascript:alert(1)",
     "not-a-url",

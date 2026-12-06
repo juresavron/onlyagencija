@@ -8,7 +8,7 @@ describe("agency language context", () => {
   it("keeps host identity above a mismatched URL market", () => {
     expect(
       agencyLocaleMarket(
-        resolveAgencyHost("onlytopukraine.eu"),
+        resolveAgencyHost("onlytopagencyukraine.com"),
         "/apply",
         "?market=spain",
       )?.locale,

@@ -29,7 +29,7 @@ export const agencyMarkets: readonly Market[] = [
     flag: "🇦🇷",
     locale: "es-AR",
     language: "Spanish",
-    directoryDomain: "onlytopargentina.eu",
+    directoryDomain: "onlytopagencyargentina.com",
     intro:
       "A distinct voice deserves a thoughtful plan. Explore creator management, content direction, and the practical support behind a subscription business in Argentina.",
   },
@@ -39,7 +39,7 @@ export const agencyMarkets: readonly Market[] = [
     flag: "🇪🇸",
     locale: "es-ES",
     language: "Spanish",
-    directoryDomain: "onlytopspain.eu",
+    directoryDomain: null,
     intro:
       "Build a creator business around your point of view. Discover support for brand direction, content planning, and audience relationships in Spain.",
   },
@@ -49,7 +49,7 @@ export const agencyMarkets: readonly Market[] = [
     flag: "🇺🇦",
     locale: "uk-UA",
     language: "Ukrainian",
-    directoryDomain: "onlytopukraine.eu",
+    directoryDomain: "onlytopagencyukraine.com",
     intro:
       "Make room for the work you want to create. Explore a considered approach to your brand, content, and subscription business in Ukraine.",
   },
@@ -59,7 +59,7 @@ export const agencyMarkets: readonly Market[] = [
     flag: "🇷🇴",
     locale: "ro-RO",
     language: "Romanian",
-    directoryDomain: "onlytopromania.eu",
+    directoryDomain: "onlytopagencyromania.com",
     intro:
       "Your identity comes first. Explore creator-focused strategy, production planning, and day-to-day systems for your business in Romania.",
   },
@@ -69,7 +69,7 @@ export const agencyMarkets: readonly Market[] = [
     flag: "🇵🇹",
     locale: "pt-PT",
     language: "Portuguese",
-    directoryDomain: "onlytopportugal.eu",
+    directoryDomain: null,
     intro:
       "Turn creative direction into a workable routine. Explore thoughtful support for your brand, content, and audience in Portugal.",
   },
@@ -79,7 +79,7 @@ export const agencyMarkets: readonly Market[] = [
     flag: "🇵🇱",
     locale: "pl-PL",
     language: "Polish",
-    directoryDomain: "onlytoppoland.eu",
+    directoryDomain: "onlytopagencypolska.com",
     intro:
       "Create with a clearer direction and a practical plan. Discover support for a subscription business built around your voice in Poland.",
   },
@@ -89,7 +89,7 @@ export const agencyMarkets: readonly Market[] = [
     flag: "🇬🇷",
     locale: "el-GR",
     language: "Greek",
-    directoryDomain: "onlytopgreece.eu",
+    directoryDomain: "onlytopagencyellada.com",
     intro:
       "Build the next chapter on your terms. Explore brand strategy, content direction, and creator support for your subscription business in Greece.",
   },

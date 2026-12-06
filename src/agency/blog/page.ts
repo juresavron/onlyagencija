@@ -2,6 +2,7 @@ import { notFound } from "@tanstack/react-router";
 import { loadAgencyEditorial } from "../editorial";
 import { agencyMarkets } from "../markets";
 import type { AgencyHost } from "../hosts";
+import { AGENCY_HOSTNAME, AGENCY_ORIGIN } from "../domains";
 import { INDEXABLE_AGENCY_MARKETS } from "../seo-release";
 import { jsonLd } from "@/lib/seo";
 import { loadPublicBlog } from "./functions";
@@ -47,21 +48,26 @@ export function blogPageHead(
     host?.kind === "country" &&
     host.market.id === market &&
     INDEXABLE_AGENCY_MARKETS.includes(market);
-  const indexable = countryHost && (!!post || posts.length > 0);
+  const centralHost =
+    market === "global" &&
+    host?.kind === "agency" &&
+    host.canonicalHostname === AGENCY_HOSTNAME;
+  const indexable =
+    (countryHost || centralHost) && (!!post || posts.length > 0);
   const canonical = blogCanonical(market, post?.slug, countryHost);
   const title = `${post?.title ?? copy.title} | Onlytop Agency`;
   const description = post?.description ?? copy.lead;
   const locale =
     agencyMarkets.find((item) => item.id === market)?.locale ?? "en-GB";
   const organization = {
-    "@id": "https://onlytop-agency.worldfans.workers.dev/#organization",
+    "@id": `${AGENCY_ORIGIN}/#organization`,
   };
   const hreflang =
-    countryHost && post?.translationKey
+    (countryHost || centralHost) && post?.translationKey
       ? peers.filter(
           (peer) =>
-            peer.market !== "global" &&
-            INDEXABLE_AGENCY_MARKETS.includes(peer.market) &&
+            (peer.market === "global" ||
+              INDEXABLE_AGENCY_MARKETS.includes(peer.market)) &&
             peer.translationKey === post.translationKey,
         )
       : [];
@@ -71,8 +77,8 @@ export function blogPageHead(
       "@type": "Organization",
       ...organization,
       name: "Onlytop Agency",
-      url: "https://onlytop-agency.worldfans.workers.dev/",
-      logo: "https://onlytop-agency.worldfans.workers.dev/agency/mark.svg",
+      url: `${AGENCY_ORIGIN}/`,
+      logo: `${AGENCY_ORIGIN}/agency/mark.svg`,
     },
     {
       "@context": "https://schema.org",
@@ -84,7 +90,7 @@ export function blogPageHead(
           name: "Onlytop Agency",
           item: countryHost
             ? blogCanonical(market, undefined, true).replace(/insights$/, "")
-            : "https://onlytop-agency.worldfans.workers.dev/",
+            : `${AGENCY_ORIGIN}/`,
         },
         {
           "@type": "ListItem",
@@ -143,8 +149,10 @@ export function blogPageHead(
     ...(hreflang.length > 1
       ? hreflang.map((peer) => ({
           rel: "alternate",
-          hrefLang: agencyMarkets.find((item) => item.id === peer.market)!
-            .locale,
+          hrefLang:
+            peer.market === "global"
+              ? "en-GB"
+              : agencyMarkets.find((item) => item.id === peer.market)!.locale,
           href: blogCanonical(peer.market, peer.slug, true),
         }))
       : []),

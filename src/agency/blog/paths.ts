@@ -1,7 +1,7 @@
 import { agencyMarkets } from "../markets";
 import { INDEXABLE_AGENCY_MARKETS } from "../seo-release";
 import { blogMarketSchema, blogSlugSchema, type BlogMarket } from "./contracts";
-const central = "https://onlytop-agency.worldfans.workers.dev";
+import { AGENCY_ORIGIN } from "../domains";
 export function blogHref(
   market: string,
   slug?: string,
@@ -25,7 +25,7 @@ export function blogCanonical(
     countryHost &&
     country?.directoryDomain &&
     INDEXABLE_AGENCY_MARKETS.includes(market);
-  const origin = native ? `https://${country.directoryDomain}` : central;
+  const origin = native ? `https://${country.directoryDomain}` : AGENCY_ORIGIN;
   return origin + blogHref(market, slug, !!native);
 }
 export function resolveBlogPath(

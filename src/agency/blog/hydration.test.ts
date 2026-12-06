@@ -2,7 +2,32 @@ import { describe, expect, it, vi } from "vitest";
 import { GUIDE_IDS } from "../editorial/types";
 describe("article source-guide bridges before hydration", () => {
   it.each([
-    ["https://onlytopspain.eu/insights/weekly-content-plan", "spain"],
+    [
+      "https://onlytopagencyargentina.com/insights/weekly-content-plan",
+      "argentina",
+    ],
+    [
+      "https://onlytopagencyromania.com/insights/weekly-content-plan",
+      "romania",
+    ],
+    ["https://onlytopagencypolska.com/insights/weekly-content-plan", "poland"],
+    ["https://onlytopagencyellada.com/insights/weekly-content-plan", "greece"],
+    [
+      "https://onlytopagencyukraine.com/insights/weekly-content-plan",
+      "ukraine",
+    ],
+    [
+      "https://onlytopagency.com/markets/spain/insights/weekly-content-plan",
+      "spain",
+    ],
+    [
+      "https://onlytopagency.com/markets/portugal/insights/weekly-content-plan",
+      "portugal",
+    ],
+    [
+      "https://onlytopagency.com/insights/weekly-content-plan",
+      "united-kingdom",
+    ],
     [
       "https://onlytop-agency.worldfans.workers.dev/markets/ukraine/insights/weekly-content-plan",
       "ukraine",

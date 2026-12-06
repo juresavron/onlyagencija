@@ -2,6 +2,14 @@
 
 ## Current domain state — 6 December 2026
 
+The dedicated Cloudflare Worker is **`onlytop-agency`**, with `workers_dev: true`.
+The current approved release uses only six newly purchased `.com` sites: one main English site and five native country sites. Old `.eu` domains are excluded. See [the current domain registry](DOMAINS.md). These are agency websites, not creator directories.
+Onlyworld's 25 tenant websites, its `fans-network` Worker and their domain
+bindings are excluded from this release. Public branding is Onlytop Agency;
+internal `ONLYAGENCIJA_*` bindings and application storage names remain unchanged.
+
+## Historical .eu domain disconnection — 6 December 2026
+
 At the user's request, all eight Onlytop domains are disconnected from websites:
 `onlytop.eu`, `onlytopargentina.eu`, `onlytopspain.eu`, `onlytopukraine.eu`,
 `onlytopromania.eu`, `onlytopportugal.eu`, `onlytoppoland.eu` and
@@ -12,21 +20,13 @@ verification TXT records were preserved. No zone or registration was deleted.
 
 Verified afterward: no matching Worker custom domains, no zone Worker routes,
 and no apex/www/wildcard website A/AAAA/CNAME records remain. The saved deployment
-now has `routes: []`, and the source indexing release allowlist is empty. Tests
+had `routes: []`, and the source indexing release allowlist was empty. Tests
 for released-domain behavior use explicit fixtures rather than assuming the live
 deployment still has attached country hosts. The central Worker and its content,
 applications, private admin, secrets and retention schedule were not redeployed
 or changed by this connection removal. Older release records below are historical.
 
-The dedicated Cloudflare Worker is **`onlytop-agency`**, with `workers_dev: true`.
-The user has authorized launching the global agency and all seven purchased
-country **agency websites**. These hosts serve local agency homepages, not
-creator directories. Native agency pages and editorial SEO are live on the six released country domains.
-Onlyworld's 25 tenant websites, its `fans-network` Worker and their domain
-bindings are excluded from this release. Public branding is Onlytop Agency;
-internal `ONLYAGENCIJA_*` bindings and application storage names remain unchanged.
-
-## Current release
+## Historical PR #16 release
 
 [PR #16](https://github.com/juresavron/onlyagencija/pull/16), merged as `5b6342a97233c7eb4f0f04dfe0b309d039a4616a`, combines the existing course/photography/application work from PRs #14–15 with the focused Applications, Analytics and Blog workspace. The merged application tree matched the validated local tree `782aa6c9942ba6884c3011243b3553c67154b2bf` exactly. An authenticated Cloudflare connection deployed it to the dedicated agency Worker; the earlier GitHub billing lock did not block this deployment path.
 
@@ -116,30 +116,9 @@ body. Intake has since opened as described in Current release above.
 Google Search Console submission awaits sign-in. See
 [the release record](LOCAL_AGENCY_SEO_RELEASE.md) for validation and current limits.
 
-## Approved country hosts
+## Approved current hosts
 
-| Market    | Agency hostname       | Alternate hostname        |
-| --------- | --------------------- | ------------------------- |
-| Argentina | `onlytopargentina.eu` | `www.onlytopargentina.eu` |
-| Spain     | `onlytopspain.eu`     | `www.onlytopspain.eu`     |
-| Ukraine   | `onlytopukraine.eu`   | `www.onlytopukraine.eu`   |
-| Romania   | `onlytopromania.eu`   | `www.onlytopromania.eu`   |
-| Portugal  | `onlytopportugal.eu`  | `www.onlytopportugal.eu`  |
-| Poland    | `onlytoppoland.eu`    | `www.onlytoppoland.eu`    |
-| Greece    | `onlytopgreece.eu`    | `www.onlytopgreece.eu`    |
-
-The United Kingdom remains a supported market without a purchased hostname.
-Do not infer one. `src/agency/markets.ts` still stores the approved names in the
-internal `directoryDomain` field; that historical identifier does not make the
-new websites directories. [DOMAINS.md](DOMAINS.md) retains the purchase and DNS
-history. Its older directory-launch wording is superseded by this agency launch.
-
-The recorded public DNS check on 2026-12-04 showed Cloudflare nameservers for
-six domains and no apex A/AAAA answers. Ukraine returned `NXDOMAIN` from two
-resolvers. These are dated public observations, not proof of account ownership,
-active zones, current DNS state or certificate readiness. Ukraine's registration
-and delegation remain unresolved until checked again with authenticated access
-and public DNS.
+The only approved domains are `onlytopagency.com`, `onlytopagencyargentina.com`, `onlytopagencyellada.com`, `onlytopagencypolska.com`, `onlytopagencyromania.com`, and `onlytopagencyukraine.com`, each paired with `www`. This supersedes historical `.eu` release records above. Spain/Portugal/UK remain supported internal, noindexed market content with no public domain. The main `.com` is indexable; workers.dev remains a noindexed preview.
 
 ## Manual deployment
 
@@ -166,7 +145,7 @@ domains through Wrangler; there are no separate DNS cleanup, zone-setting or
 Worker-secret commands.
 
 Before adding the approved pairs to `wrangler.jsonc`, run the authenticated
-read-only check for all seven zones:
+read-only check for all six zones:
 
 ```sh
 node scripts/check-agency-deployment.mjs zones

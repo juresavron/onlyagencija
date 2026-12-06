@@ -27,15 +27,14 @@ const accountId = "0123456789abcdef0123456789abcdef";
 const projectUrl = "https://twdsyvypmqyjsrxjrzih.supabase.co";
 const scriptPath = resolve(root, "scripts/check-agency-deployment.mjs");
 const approved = [
-  ["argentina", "onlytopargentina.eu"],
-  ["spain", "onlytopspain.eu"],
-  ["ukraine", "onlytopukraine.eu"],
-  ["romania", "onlytopromania.eu"],
-  ["portugal", "onlytopportugal.eu"],
-  ["poland", "onlytoppoland.eu"],
-  ["greece", "onlytopgreece.eu"],
+  ["argentina", "onlytopagencyargentina.com"],
+  ["ukraine", "onlytopagencyukraine.com"],
+  ["romania", "onlytopagencyromania.com"],
+  ["poland", "onlytopagencypolska.com"],
+  ["greece", "onlytopagencyellada.com"],
 ];
 const domains = approved.map(([, domain]) => domain);
+const allDomains = [...domains, "onlytopagency.com"];
 const pairedRoutes = (domain: string) =>
   [domain, `www.${domain}`].map((pattern) => ({
     pattern,
@@ -49,7 +48,7 @@ const emptyConfig = { ...validConfig, routes: [] };
 const oneCountryConfig = { ...validConfig, routes: pairedRoutes(domains[0]) };
 const zoneId = (index: number) => (index + 1).toString(16).padStart(32, "0");
 const defaultZones = Object.fromEntries(
-  domains.map((name, index) => [
+  allDomains.map((name, index) => [
     name,
     [{ name, id: zoneId(index), status: "active", account: { id: accountId } }],
   ]),
@@ -181,7 +180,7 @@ function runCheck(
 }
 
 describe("dedicated Onlytop Agency deployment", () => {
-  it("pins the seven approved country hosts and leaves the UK unset", () => {
+  it("pins the five new country hosts and leaves other markets unset", () => {
     expect(
       agencyMarkets
         .filter((market) => market.directoryDomain)
@@ -233,8 +232,9 @@ describe("dedicated Onlytop Agency deployment", () => {
 
   it.each([
     ["empty routes", []],
+    ["the main English site", pairedRoutes("onlytopagency.com")],
     ["one complete approved pair", pairedRoutes(domains[0])],
-    ["all seven complete approved pairs", domains.flatMap(pairedRoutes)],
+    ["all five complete approved pairs", domains.flatMap(pairedRoutes)],
   ])("accepts %s", (_description, routes) => {
     expect(runCheck(["guard"], { ...wrangler, routes }).status).toBe(0);
   });
@@ -247,6 +247,11 @@ describe("dedicated Onlytop Agency deployment", () => {
 
   it.each([
     ["another Worker", { name: "fans-network" }],
+    ["a retired .eu host", { routes: pairedRoutes("onlytopargentina.eu") }],
+    [
+      "an unpurchased Spain .com",
+      { routes: pairedRoutes("onlytopagencyespana.com") },
+    ],
     ["an unknown domain", { routes: pairedRoutes("example.com") }],
     [
       "an inherited Onlyworld domain",
@@ -332,9 +337,9 @@ describe("read-only country zone preflight", () => {
   it("checks every approved zone using GET only, a fixed origin and protected token transport", () => {
     const result = runCheck(["zones"]);
     expect(result.status).toBe(0);
-    for (const domain of domains)
+    for (const domain of allDomains)
       expect(result.output).toContain(`READY ${domain}`);
-    expect(result.calls).toHaveLength(35);
+    expect(result.calls).toHaveLength(30);
     for (const call of result.calls) {
       expect(call.method).toBe("GET");
       expect(new URL(call.url).origin).toBe("https://api.cloudflare.com");
@@ -399,11 +404,11 @@ describe("read-only country zone preflight", () => {
 
   it("reports missing Ukraine separately without changing any zone", () => {
     const result = runCheck(["zones"], emptyConfig, {
-      zones: { ...defaultZones, "onlytopukraine.eu": [] },
+      zones: { ...defaultZones, "onlytopagencyukraine.com": [] },
     });
     expect(result.status).not.toBe(0);
-    expect(result.output).toContain("BLOCKED onlytopukraine.eu");
-    expect(result.output).toContain("READY onlytopargentina.eu");
+    expect(result.output).toContain("BLOCKED onlytopagencyukraine.com");
+    expect(result.output).toContain("READY onlytopagencyargentina.com");
     expect(result.calls.every((call) => call.method === "GET")).toBe(true);
   });
 
