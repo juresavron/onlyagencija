@@ -1,15 +1,3 @@
-// Keep released-host coverage independent of the current production attachments.
-vi.mock("../seo-release", () => ({
-  INDEXABLE_AGENCY_MARKETS: [
-    "argentina",
-    "spain",
-    "romania",
-    "portugal",
-    "poland",
-    "greece",
-  ],
-}));
-
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { agencyMarkets } from "../markets";
@@ -152,7 +140,7 @@ describe("public blog and collector production perimeter", () => {
     },
   );
 
-  it("keeps inherited global blog routes unavailable and stages Ukrainian blog HTML", async () => {
+  it("keeps inherited global blog routes unavailable and stages internal market blog HTML", async () => {
     const render = vi.fn(
       () =>
         new Response("synthetic article", {
@@ -165,7 +153,7 @@ describe("public blog and collector production perimeter", () => {
     ).toBe(404);
     expect(render).not.toHaveBeenCalled();
     const response = await serveAgencyRequest(
-      new Request("https://onlytopukraine.eu/insights/example-post"),
+      new Request(`${AGENCY_ORIGIN}/markets/spain/insights/example-post`),
       render,
     );
     expect(response.status).toBe(200);
@@ -177,7 +165,7 @@ describe("public blog and collector production perimeter", () => {
     "does not serve a foreign market's blog path on $label",
     async (market) => {
       const render = vi.fn();
-      const foreign = market.id === "spain" ? "poland" : "spain";
+      const foreign = market.id === "argentina" ? "poland" : "argentina";
       const response = await serveAgencyRequest(
         new Request(
           `https://${market.directoryDomain}/markets/${foreign}/insights/example-post`,
@@ -195,7 +183,7 @@ describe("public blog and collector production perimeter", () => {
       [404, 404],
     ]) {
       const response = await serveAgencyRequest(
-        new Request("https://onlytopspain.eu/insights/example-post"),
+        new Request("https://onlytopagencyargentina.com/insights/example-post"),
         () =>
           new Response("synthetic article state", {
             status: renderStatus,
@@ -213,7 +201,11 @@ describe("public blog and collector production perimeter", () => {
 });
 
 describe("dynamic published country sitemaps", () => {
-  it.each(INDEXABLE_AGENCY_MARKETS)(
+  it.each(
+    INDEXABLE_AGENCY_MARKETS.filter((id) =>
+      published.some((post) => post.market === id),
+    ),
+  )(
     "adds only the published %s article and its actual modification timestamp",
     async (id) => {
       const market = agencyMarkets.find((item) => item.id === id)!;
@@ -240,7 +232,7 @@ describe("dynamic published country sitemaps", () => {
         ),
       ).toEqual([post.updatedAt]);
       expect(xml).not.toMatch(
-        /draft-only-post|workers\.dev|api\/|agency-admin|ukraine|onlytopuk/,
+        /draft-only-post|workers\.dev|api\/|agency-admin|onlytopuk/,
       );
       expect(render).not.toHaveBeenCalled();
     },
@@ -249,22 +241,42 @@ describe("dynamic published country sitemaps", () => {
   it("retains the source sitemap during a publishing-store outage", async () => {
     publishedRead.mockRejectedValue(new Error("synthetic CMS outage"));
     const response = await serveAgencyRequest(
-      new Request("https://onlytopspain.eu/sitemap.xml"),
+      new Request("https://onlytopagencyargentina.com/sitemap.xml"),
       vi.fn(),
     );
     const xml = await response.text();
     expect(response.status).toBe(200);
     expect(locations(xml)).toEqual(
-      agencyCountryPaths("spain").map(
-        (path) => `https://onlytopspain.eu${path}`,
+      agencyCountryPaths("argentina").map(
+        (path) => `https://onlytopagencyargentina.com${path}`,
       ),
     );
     expect(xml).not.toContain("<lastmod>");
   });
 
-  it("never queries or lists staged or central blog articles", async () => {
+  it("does not invent a CMS article for the newly released Ukrainian site", async () => {
     publishedRead.mockResolvedValue(published);
-    for (const origin of [AGENCY_ORIGIN, "https://onlytopukraine.eu"])
+    const response = await serveAgencyRequest(
+      new Request("https://onlytopagencyukraine.com/sitemap.xml"),
+      vi.fn(),
+    );
+    const xml = await response.text();
+    expect(response.status).toBe(200);
+    expect(publishedRead).toHaveBeenCalledExactlyOnceWith("ukraine");
+    expect(locations(xml)).toEqual(
+      agencyCountryPaths("ukraine").map(
+        (path) => `https://onlytopagencyukraine.com${path}`,
+      ),
+    );
+    expect(xml).not.toContain("<lastmod>");
+  });
+
+  it("never queries or lists Worker/local-preview blog articles", async () => {
+    publishedRead.mockResolvedValue(published);
+    for (const origin of [
+      "https://onlytop-agency.worldfans.workers.dev",
+      "https://localhost",
+    ])
       expect(
         locations(
           await (

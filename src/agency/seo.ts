@@ -1,5 +1,6 @@
 import { jsonLd } from "@/lib/seo";
 import { AGENCY_ORIGIN, type AgencyHost } from "./hosts";
+import { AGENCY_HOSTNAME } from "./domains";
 import { getAgencyLocale } from "./locales";
 import { agencyMarkets, getMarket, type Market } from "./markets";
 import { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
@@ -8,7 +9,11 @@ import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import { getVisualHomepageCopy } from "./visual/copy";
 import { blogHref, resolveBlogPath } from "./blog/paths";
 import type { PublicBlogSummary } from "./blog/contracts";
-import { resolveGlobalGuidePath } from "./editorial/global-paths";
+import {
+  globalEditorialHref,
+  resolveGlobalGuidePath,
+} from "./editorial/global-paths";
+import { EDITORIAL_SERVICE_IDS, GUIDE_IDS } from "./editorial/types";
 import {
   agencyEditorialHref,
   agencyEditorialRoutes,
@@ -22,6 +27,61 @@ export const AGENCY_ORGANIZATION_ID = `${AGENCY_ORIGIN}/#organization`;
 export const AGENCY_ROBOTS_NOINDEX = "noindex, nofollow";
 export const AGENCY_ROBOTS_INDEX =
   "index, follow, max-image-preview:large, max-snippet:-1";
+
+/** Only the purchased English site is released. Worker/local previews and
+ * internal market, application, legal, demo and private routes stay noindexed. */
+export function isPublicAgencyHost(host: AgencyHost | undefined) {
+  return host?.kind === "agency" && host.canonicalHostname === AGENCY_HOSTNAME;
+}
+
+export function agencyPublicPaths(): string[] {
+  return [
+    "/",
+    "/services",
+    "/approach",
+    "/markets",
+    "/guides",
+    ...GUIDE_IDS.map((id) => globalEditorialHref("article", id)!),
+    ...EDITORIAL_SERVICE_IDS.map((id) => globalEditorialHref("service", id)!),
+  ];
+}
+
+export function isPublicAgencyPage(
+  host: AgencyHost | undefined,
+  pathname: string,
+) {
+  return (
+    isPublicAgencyHost(host) &&
+    (agencyPublicPaths().includes(pathname) ||
+      !!resolveBlogPath("global", pathname))
+  );
+}
+
+export function agencyPublicRobots() {
+  return `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /agency-admin\n\nSitemap: ${AGENCY_ORIGIN}/sitemap.xml\n`;
+}
+
+export function agencyPublicSitemap(
+  blogPosts: readonly PublicBlogSummary[] = [],
+) {
+  const paths = agencyPublicPaths();
+  const blog = blogPosts.filter(
+    (post) =>
+      post.market === "global" && Number.isFinite(Date.parse(post.updatedAt)),
+  );
+  if (blog.length) paths.push("/insights");
+  const entries =
+    paths
+      .map((path) => `<url><loc>${AGENCY_ORIGIN}${path}</loc></url>`)
+      .join("") +
+    blog
+      .map(
+        (post) =>
+          `<url><loc>${AGENCY_ORIGIN}${blogHref("global", post.slug)}</loc><lastmod>${new Date(post.updatedAt).toISOString()}</lastmod></url>`,
+      )
+      .join("");
+  return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</urlset>`;
+}
 
 export function isIndexableAgencyMarket(
   market: Market | undefined,
@@ -323,7 +383,8 @@ export function buildAgencyHead(
         : undefined;
   const countryPage = isCountryAgencyPage(host, pathname);
   const indexable =
-    countryPage && isIndexableAgencyMarket(market, indexableMarkets);
+    (countryPage && isIndexableAgencyMarket(market, indexableMarkets)) ||
+    (!designLanguage && isPublicAgencyPage(host, pathname));
   const canonical = agencyCanonical(host, pathname);
   const privatePageLabel = (
     {

@@ -3,7 +3,8 @@ import { creatorStages, selectedSupport } from "./support-plan";
 import { agencyEditorialHref, resolveEditorialPath } from "./editorial/paths";
 import { blogHref, resolveBlogPath } from "./blog/paths";
 
-export const AGENCY_ORIGIN = "https://onlytop-agency.worldfans.workers.dev";
+import { AGENCY_HOSTNAME, AGENCY_ORIGIN } from "./domains";
+export { AGENCY_ORIGIN } from "./domains";
 
 export type AgencyHost =
   | { kind: "agency"; canonicalHostname: string }
@@ -25,6 +26,8 @@ export function resolveAgencyHost(hostname: string): AgencyHost | undefined {
       canonicalHostname: market.directoryDomain,
       market,
     };
+  if (bare === AGENCY_HOSTNAME)
+    return { kind: "agency", canonicalHostname: AGENCY_HOSTNAME };
   if (
     /^onlytop-agency\.[a-z0-9-]+\.workers\.dev$/.test(host) ||
     host === "localhost" ||

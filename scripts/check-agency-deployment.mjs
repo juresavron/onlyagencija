@@ -4,26 +4,27 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { agencyMarkets } from "../src/agency/markets.ts";
 import { INDEXABLE_AGENCY_MARKETS } from "../src/agency/seo-release.ts";
+import { AGENCY_HOSTNAME } from "../src/agency/domains.ts";
 
 const workerName = "onlytop-agency";
 const projectUrl = "https://twdsyvypmqyjsrxjrzih.supabase.co";
 const artifactPath = "dist/server/wrangler.json";
 const apiOrigin = "https://api.cloudflare.com";
 
-export const approvedDomains = agencyMarkets
+const countryDomains = agencyMarkets
   .map((market) => market.directoryDomain)
   .filter((domain) => domain !== null);
 
 assert.equal(
-  approvedDomains.length,
-  7,
-  "Exactly seven country domains are approved",
+  countryDomains.length,
+  5,
+  "Exactly five new country domains are approved",
 );
-assert.equal(
-  new Set(approvedDomains).size,
-  7,
-  "Country domains must be unique",
-);
+assert.equal(new Set(countryDomains).size, 5, "Country domains must be unique");
+
+// Only the six newly approved .com sites are published. Retired .eu domains
+// and markets without a new purchased hostname cannot block or join this release.
+export const approvedDomains = [AGENCY_HOSTNAME, ...countryDomains];
 assert.equal(
   agencyMarkets.find((market) => market.id === "united-kingdom")
     ?.directoryDomain,

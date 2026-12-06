@@ -11,8 +11,10 @@ import {
 const countryMarkets = agencyMarkets.filter((market) => market.directoryDomain);
 
 describe("Onlytop agency host registry", () => {
-  it("has exactly the seven purchased country hosts and no invented UK domain", () => {
-    expect(countryMarkets).toHaveLength(7);
+  it("has exactly five purchased country hosts and leaves unpurchased markets internal", () => {
+    expect(countryMarkets).toHaveLength(5);
+    for (const id of ["spain", "portugal", "united-kingdom"])
+      expect(getMarket(id)?.directoryDomain).toBeNull();
     expect(getMarket("united-kingdom")?.directoryDomain).toBeNull();
     expect(resolveAgencyHost("onlytopuk.eu")).toBeUndefined();
     expect(resolveAgencyHost("onlytopunitedkingdom.eu")).toBeUndefined();
@@ -45,6 +47,14 @@ describe("Onlytop agency host registry", () => {
   });
 
   it.each([
+    "onlytop.eu",
+    "onlytopargentina.eu",
+    "onlytopspain.eu",
+    "onlytopukraine.eu",
+    "onlytopromania.eu",
+    "onlytopportugal.eu",
+    "onlytoppoland.eu",
+    "onlytopgreece.eu",
     "unrelated.test",
     "other.example.workers.dev",
     "onlytop-agency.example.workers.dev.attacker.test",
@@ -55,6 +65,8 @@ describe("Onlytop agency host registry", () => {
 
   it("recognizes the existing central Worker and development hosts", () => {
     for (const hostname of [
+      "onlytopagency.com",
+      "www.onlytopagency.com",
       "onlytop-agency.worldfans.workers.dev",
       "localhost",
       "127.0.0.1",
@@ -83,7 +95,7 @@ describe("country agency homepage rewrites", () => {
   it("does not rewrite a foreign market or any central agency route", () => {
     expect(
       rewriteAgencyUrl(
-        new URL("https://onlytopargentina.eu/markets/spain"),
+        new URL("https://onlytopagencyargentina.com/markets/spain"),
         "output",
       ),
     ).toBeUndefined();
@@ -105,7 +117,7 @@ describe("central agency navigation from country sites", () => {
   it("supplies the known country for the header application without guessing a service", () => {
     expect(
       countryAgencyRedirect(
-        new URL("https://onlytopargentina.eu/apply"),
+        new URL("https://onlytopagencyargentina.com/apply"),
         argentina,
       )?.href,
     ).toBe(`${AGENCY_ORIGIN}/apply?market=argentina`);
@@ -113,7 +125,7 @@ describe("central agency navigation from country sites", () => {
 
   it("keeps directory-listing intent and valid support context while removing private/tracking data", () => {
     const incoming = new URL(
-      "https://onlytopargentina.eu/apply?market=spain&service=content&services=content,operations,unknown&stage=building&intent=directory&email=private@example.invalid&name=Private&utm_source=test&returnTo=https://attacker.test",
+      "https://onlytopagencyargentina.com/apply?market=spain&service=content&services=content,operations,unknown&stage=building&intent=directory&email=private@example.invalid&name=Private&utm_source=test&returnTo=https://attacker.test",
     );
     expect(countryAgencyRedirect(incoming, argentina)?.href).toBe(
       `${AGENCY_ORIGIN}/apply?market=argentina&service=content&services=content%2Coperations&stage=building&intent=directory`,
@@ -131,7 +143,9 @@ describe("central agency navigation from country sites", () => {
   ])("sends %s to the central agency with the country context", (pathname) => {
     expect(
       countryAgencyRedirect(
-        new URL(`https://onlytopargentina.eu${pathname}?service=content`),
+        new URL(
+          `https://onlytopagencyargentina.com${pathname}?service=content`,
+        ),
         argentina,
       )?.href,
     ).toBe(`${AGENCY_ORIGIN}${pathname}?market=argentina&service=content`);
@@ -140,7 +154,7 @@ describe("central agency navigation from country sites", () => {
   it("respects a deliberate agency market switch without serving it on the wrong host", () => {
     expect(
       countryAgencyRedirect(
-        new URL("https://onlytopargentina.eu/markets/spain"),
+        new URL("https://onlytopagencyargentina.com/markets/spain"),
         argentina,
       )?.href,
     ).toBe(`${AGENCY_ORIGIN}/markets/spain?market=spain`);
@@ -159,7 +173,7 @@ describe("central agency navigation from country sites", () => {
   ])("never routes %s as a local country agency page", (pathname) => {
     expect(
       countryAgencyRedirect(
-        new URL(`https://onlytopargentina.eu${pathname}`),
+        new URL(`https://onlytopagencyargentina.com${pathname}`),
         argentina,
       ),
     ).toBeUndefined();

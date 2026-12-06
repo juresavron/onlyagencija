@@ -1,15 +1,3 @@
-// Keep released-host coverage independent of the current production attachments.
-vi.mock("../seo-release", () => ({
-  INDEXABLE_AGENCY_MARKETS: [
-    "argentina",
-    "spain",
-    "romania",
-    "portugal",
-    "poland",
-    "greece",
-  ],
-}));
-
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { agencyMarkets } from "../markets";
@@ -239,7 +227,7 @@ describe("blog loader metadata ownership and publication boundaries", () => {
   );
 
   it("publishes reciprocal alternates only for actual released translations", () => {
-    const staged = ["ukraine", "united-kingdom"].map(
+    const staged = ["spain", "portugal", "united-kingdom"].map(
       (id) => contextFor(id).post,
     );
     const unrelated = {
@@ -248,20 +236,31 @@ describe("blog loader metadata ownership and publication boundaries", () => {
       translationKey: "different-topic",
     };
     const allPeers = [...peers, ...staged, unrelated];
-    const alternates = INDEXABLE_AGENCY_MARKETS.map((market) => {
+    const publishedMarkets = INDEXABLE_AGENCY_MARKETS.filter((market) =>
+      posts.some((post) => post.market === market),
+    );
+    const alternates = publishedMarkets.map((market) => {
       const post = posts.find((item) => item.market === market)!;
       return blogPageHead(
         { ...dataFor(post), peers: allPeers },
         contextFor(market).host,
       ).links?.filter((item) => item.rel === "alternate");
     });
-    expect(alternates[0]).toHaveLength(6);
+    expect(alternates[0]).toHaveLength(publishedMarkets.length + 1);
+    const english = blogPageHead(
+      { ...dataFor(posts[0]), peers: allPeers },
+      resolveAgencyHost("onlytopagency.com"),
+    );
+    expect(meta(english, "robots")).toMatch(/^index, follow/);
+    expect(english.links?.filter((item) => item.rel === "alternate")).toEqual(
+      alternates[0],
+    );
     for (const links of alternates) expect(links).toEqual(alternates[0]);
     expect(
       alternates[0]?.map((item) =>
         "hrefLang" in item ? item.hrefLang : undefined,
       ),
-    ).toEqual(["es-AR", "es-ES", "ro-RO", "pt-PT", "pl-PL", "el-GR"]);
+    ).toEqual(["en-GB", "es-AR", "ro-RO", "pl-PL", "el-GR"]);
     expect(JSON.stringify(alternates)).not.toMatch(
       /workers\.dev|ukraine|different-topic|onlytopuk/,
     );

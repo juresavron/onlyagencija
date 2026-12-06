@@ -46,7 +46,7 @@ assert.equal(
   "QA must use the dedicated agency artifact",
 );
 assert.equal(config.vars?.ONLYAGENCIJA_DEPLOYMENT, "agency");
-const centralOrigin = "https://onlytop-agency.worldfans.workers.dev";
+const centralOrigin = "https://onlytopagency.com";
 const countries = agencyMarkets.filter((market) => market.directoryDomain);
 const probe = process.argv.includes("--probe");
 assert.ok(
@@ -615,9 +615,9 @@ async function checkGlobalGuidePage(catalog, page) {
     `${path}: exactly one description`,
   );
   assert.ok(
-    meta(html, "robots").includes("noindex") &&
-      response.headers.get("x-robots-tag")?.includes("noindex"),
-    `${path}: central resources remain noindexed`,
+    meta(html, "robots").startsWith("index, follow") &&
+      !response.headers.has("x-robots-tag"),
+    `${path}: purchased English resources are indexable`,
   );
   assert.deepEqual(
     alternates(html),
@@ -952,6 +952,15 @@ try {
     for (const page of globalGuidePages)
       globalPaths.push(await checkGlobalGuidePage(ukCatalog, page));
     assert.equal(globalPaths.length, GUIDE_IDS.length + 1);
+    const previewPath = globalPaths[1];
+    const preview = await dispatch(
+      `https://onlytop-agency.worldfans.workers.dev${previewPath}`,
+    );
+    assert.equal(preview.status, 200);
+    const previewHtml = await preview.text();
+    assert.ok(meta(previewHtml, "robots").includes("noindex"));
+    assert.ok(preview.headers.get("x-robots-tag")?.includes("noindex"));
+    assert.equal(canonical(previewHtml), centralOrigin + previewPath);
     const application = await dispatch(`${centralOrigin}/apply`);
     assert.equal(application.status, 200);
     const applicationHtml = await application.text();
@@ -1044,7 +1053,7 @@ try {
       }
     }
     console.log(
-      `PASS global: all ${globalPaths.length} compiled English guide pages, neutral links/status context, self-canonicals/noindex, no country hreflang, and ${isolationChecks} country-host isolation checks.`,
+      `PASS global: all ${globalPaths.length} compiled English guide pages, neutral links/status context, self-canonicals/indexable main domain, no country hreflang, and ${isolationChecks} country-host isolation checks.`,
     );
 
     const adminPage = await dispatch(`${centralOrigin}/agency-admin`);

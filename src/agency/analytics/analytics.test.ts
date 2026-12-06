@@ -1,15 +1,3 @@
-// Keep released-host coverage independent of the current production attachments.
-vi.mock("../seo-release", () => ({
-  INDEXABLE_AGENCY_MARKETS: [
-    "argentina",
-    "spain",
-    "romania",
-    "portugal",
-    "poland",
-    "greece",
-  ],
-}));
-
 import { describe, expect, it, vi } from "vitest";
 import { handleAgencyEvent, pruneAgencyAnalytics } from "./collector.server";
 import { handleAgencyAnalytics } from "./server";
@@ -98,15 +86,15 @@ describe("anonymous page counters", () => {
           request(
             { ...payload, market: "poland" },
             {},
-            "https://onlytopspain.eu",
+            "https://onlytopagencyargentina.com",
           ),
           { configuration, fetch },
         )
       ).status,
     ).toBe(204);
     expect(JSON.parse(fetch.mock.calls[0][1]!.body as string)).toMatchObject({
-      p_site: "spain",
-      p_market: "spain",
+      p_site: "argentina",
+      p_market: "argentina",
     });
   });
   for (const [label, body, init, target, status] of [
@@ -126,7 +114,7 @@ describe("anonymous page counters", () => {
       403,
     ],
     ["unknown host", payload, {}, "https://evil.invalid", 404],
-    ["staged host", payload, {}, "https://onlytopukraine.eu", 404],
+    ["staged host", payload, {}, "https://onlytopagencyukraine.com", 404],
     ["HTTP", payload, {}, origin.replace("https:", "http:"), 403],
     ["private page", { ...payload, page: "agency-admin" }, {}, origin, 400],
     [
@@ -256,24 +244,30 @@ describe("privacy-preserving public instrumentation", () => {
     ])
       expect(analyticsPageFor(new URL(path, origin))).toBeUndefined();
     expect(
-      analyticsPageFor(new URL("https://onlytopukraine.eu/")),
+      analyticsPageFor(new URL("https://onlytopagencyukraine.com/")),
     ).toBeUndefined();
   });
   it("converts known native/global content to fixed page IDs without URLs or queries", () => {
     expect(
       agencyAnalyticsPayload(
         new URL(
-          `${origin}/apply?market=spain&email=private@example.invalid#OA-private`,
+          `${origin}/apply?market=argentina&email=private@example.invalid#OA-private`,
         ),
         "https://google.com/search?q=private",
       ),
-    ).toEqual({ page: "apply", source: "google", market: "spain" });
+    ).toEqual({ page: "apply", source: "google", market: "argentina" });
     expect(
       agencyAnalyticsPayload(
-        new URL("https://onlytopspain.eu/guias/contrato-agencia-onlyfans"),
+        new URL(
+          "https://onlytopagencyargentina.com/guias/contrato-agencia-onlyfans",
+        ),
         "",
       ),
-    ).toEqual({ page: "guide:contracts", source: "direct", market: "spain" });
+    ).toEqual({
+      page: "guide:contracts",
+      source: "direct",
+      market: "argentina",
+    });
     expect(analyticsPageFor(new URL(`${origin}/guides/fees`))).toBe(
       "guide:fees",
     );
@@ -291,13 +285,13 @@ describe("privacy-preserving public instrumentation", () => {
     ).toEqual({ page: "blog:public-launch", source: "direct" });
     expect(
       agencyAnalyticsPayload(
-        new URL("https://onlytopspain.eu/insights/articulo-publico"),
+        new URL("https://onlytopagencyargentina.com/insights/articulo-publico"),
         "",
       ),
     ).toEqual({
       page: "blog:articulo-publico",
       source: "direct",
-      market: "spain",
+      market: "argentina",
     });
     expect(
       agencyAnalyticsPayload(
@@ -328,7 +322,9 @@ describe("privacy-preserving public instrumentation", () => {
     expect(analyticsSourceFor("https://google.com.evil.invalid/search")).toBe(
       "other",
     );
-    expect(analyticsSourceFor("https://onlytopspain.eu/")).toBe("internal");
+    expect(analyticsSourceFor("https://onlytopagencyargentina.com/")).toBe(
+      "internal",
+    );
   });
   it("honours browser privacy signals without reading or writing identifiers", () => {
     expect(trackingAllowed({ globalPrivacyControl: true })).toBe(false);
