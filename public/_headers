@@ -6,3 +6,24 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Render photo provenance notices as documents, including normalized asset URLs.
+/agency/photos/LICENSE.html
+  Content-Type: text/html; charset=utf-8
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
+
+/agency/photos/LICENSE
+  Content-Type: text/html; charset=utf-8
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
+
+/agency/photos/COURSE_ASSETS.html
+  Content-Type: text/html; charset=utf-8
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
+
+/agency/photos/COURSE_ASSETS
+  Content-Type: text/html; charset=utf-8
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
