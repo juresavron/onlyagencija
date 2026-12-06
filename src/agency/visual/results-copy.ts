@@ -36,14 +36,22 @@ export const resultStatements = [
 
 export type ResultStatement = (typeof resultStatements)[number];
 
+// Intl runtimes use different nonbreaking/thin spaces for the same date label.
+// Use ordinary spaces so server and browser render identical hydration text.
+function normalizeDateWhitespace(value: string) {
+  return value.replace(/\s+/gu, " ").trim();
+}
+
 export function statementPeriod(statement: ResultStatement, locale: string) {
   const date = new Date(`${statement.from}T12:00:00Z`);
   if (statement.monthly) {
-    return new Intl.DateTimeFormat(locale, {
-      month: "long",
-      year: "numeric",
-      timeZone: "UTC",
-    }).format(date);
+    return normalizeDateWhitespace(
+      new Intl.DateTimeFormat(locale, {
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(date),
+    );
   }
   const format = new Intl.DateTimeFormat(locale, {
     day: "numeric",
@@ -51,7 +59,9 @@ export function statementPeriod(statement: ResultStatement, locale: string) {
     year: "numeric",
     timeZone: "UTC",
   });
-  return format.formatRange(date, new Date(`${statement.to}T12:00:00Z`));
+  return normalizeDateWhitespace(
+    format.formatRange(date, new Date(`${statement.to}T12:00:00Z`)),
+  );
 }
 
 export function statementAmount(statement: ResultStatement, locale: string) {

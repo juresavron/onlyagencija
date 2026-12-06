@@ -319,10 +319,9 @@
 }
 @media (max-width: 600px) {
   .onlyworld-agency .application-progress {
-    grid-template-columns: minmax(1.75rem, 1fr) minmax(
-        1.75rem,
-        max-content
-      ) minmax(1.75rem, 1fr);
+    grid-template-columns:
+      minmax(1.75rem, 1fr) minmax(1.75rem, max-content)
+      minmax(1.75rem, 1fr);
   }
   .onlyworld-agency .application-progress li {
     flex-direction: column;

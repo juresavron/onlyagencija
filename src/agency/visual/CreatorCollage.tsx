@@ -15,9 +15,6 @@ const gallery = [
   { file: "portrait-sunlight.webp", width: 1200, height: 800 },
   { file: "creator-studio.webp", width: 1200, height: 864 },
   { file: "portrait-color.webp", width: 800, height: 800 },
-  { file: "portrait-blue.webp", width: 800, height: 1141 },
-  { file: "editorial-fashion.jpg", width: 1400, height: 2097 },
-  { file: "portrait-sunlight.webp", width: 1200, height: 800 },
 ] as const;
 
 /** Decorative creative direction, with a visible stock-image disclosure. */

@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "OnlyFans · Portugal",
     title: "Agência para criadores de OnlyFans em Portugal",
-    lead: "Ajudamos-te a planear a marca, os conteúdos e a experiência dos subscritores. Acordamos as prioridades e quem assume cada tarefa.",
+    lead: "Um rumo claro para as tuas ideias, os conteúdos e o trabalho do dia a dia. Fazemos o plano contigo, a pensar nos teus subscritores e nos limites que defines.",
     note: "O apoio apresentado é de planeamento. Produção, edição, publicação e gestão de mensagens só fazem parte do serviço quando forem expressamente acordadas.",
   },
   services: {

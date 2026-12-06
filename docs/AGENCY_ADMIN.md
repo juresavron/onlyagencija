@@ -2,13 +2,17 @@
 
 This is a dedicated agency workspace at `/agency-admin` on the central Onlytop Worker. Its layout follows Onlyworld's sidebar, page headers, cards and inbox patterns. It does not expose the inherited Fans Network `/admin`, its tenant providers, database, users or directory operations. Country domains reject both the admin page and admin API.
 
-## Prepared release status
+## Release status and verification boundary
 
 The selected owner Auth account has been provisioned in the agency project with the explicit trusted admin flag. An invitation was generated without sending an email, and its activation details are stored privately outside the repository. The activation has not been consumed. No password, owner address, invite token or server key is committed.
 
-The review/audit migration remains **prepared, not applied**. Supabase dashboard sign-in was not established in the shared browser, and the user subsequently requested preparation and a PR only. No application or photo record was changed. Deployment and native Worker secret verification remain pending; this document does not claim that the private panel is live or that the owner can already use its production URL.
+PR #10 has been merged and the project handoff records the review/audit migration as applied. The production sign-in page is available at **https://onlytop-agency.worldfans.workers.dev/agency-admin**. A public GET of its session API returns 401 without a session, and all six country hosts reject the admin page/API. Do not rerun the migration as a UI setup step.
 
-Final integration checks: 1,257 tests passed with two existing credential-gated skips; TypeScript, changed-source lint, formatting and the production build passed. The compiled Worker checks cover the 84 native pages, six global guide pages, country isolation and new private admin registration, unauthenticated denials, same-origin/cookie safety and encoded legacy-route exclusion with external networking blocked. See [the security review](AGENCY_ADMIN_SECURITY_REVIEW.md) and [the UI review](AGENCY_ADMIN_UI_REVIEW.md). Screenshots use intercepted QA fixtures: [inbox](screenshots/agency-admin/inbox-desktop.png) and [mobile detail](screenshots/agency-admin/detail-mobile.png).
+Authenticated inbox, detail, photo and status workflows are tested with isolated/mock data. This UI review does not consume the private owner invitation, sign in to a production account, inspect real applications or confirm current Worker credentials. A live sign-in and private application review remain separate operator checks. Public intake is now open; admin empty-state copy follows `PUBLIC_APPLICATIONS_OPEN` rather than the old closed-intake assumption. The admin manages applications and private photos; blog articles are maintained in the localized source catalogs.
+
+See [the current candidate's hero/admin polish report](HERO_ADMIN_POLISH.md) for updated screenshots and fixture-based checks.
+
+The original PR #10 integration checks passed 1,257 tests with two credential-gated skips, plus TypeScript, changed-source lint and the production build. These are historical release checks, not a fresh production login. The compiled Worker checks covered 84 native pages, six global guide pages, country isolation and private admin registration, unauthenticated denials, same-origin/cookie safety and encoded legacy-route exclusion with external networking blocked. See [the security review](AGENCY_ADMIN_SECURITY_REVIEW.md) and [the UI review](AGENCY_ADMIN_UI_REVIEW.md). Screenshots use intercepted QA fixtures: [inbox](screenshots/agency-admin/inbox-desktop.png) and [mobile detail](screenshots/agency-admin/detail-mobile.png).
 
 ## First-owner activation
 

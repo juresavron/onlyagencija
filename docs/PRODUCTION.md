@@ -3,15 +3,25 @@
 The dedicated Cloudflare Worker is **`onlytop-agency`**, with `workers_dev: true`.
 The user has authorized launching the global agency and all seven purchased
 country **agency websites**. These hosts serve local agency homepages, not
-creator directories. Local-language content and SEO follow deployment.
+creator directories. Native agency pages and editorial SEO are live on the six released country domains.
 Onlyworld's 25 tenant websites, its `fans-network` Worker and their domain
 bindings are excluded from this release. Public branding is Onlytop Agency;
 internal `ONLYAGENCIJA_*` bindings and application storage names remain unchanged.
 
 ## Current release
 
+Public checks on 6 December 2026 confirm that production has moved beyond PR #9. PRs #10–13 are merged: agency figures/reach and the private admin sign-in are live, and applications are open for three agency-wide places. The recorded operator is Only Agency, with 30-day application/photo retention and on-site withdrawal. The source requires the hourly cleanup schedule; public page checks do not independently verify the live scheduler or private Worker credentials.
+
+The central homepage and all six released country homepages respond over HTTPS. The blog is live: the global `/guides` index and five articles, plus a native index and five articles on each released country domain. A verified-TLS check of all 49 home/index/article URLs passed; the 42 editorial pages had native headings, titles, descriptions and self-canonicals. Ukraine and the UK remain staged.
+
+The central `/agency-admin` sign-in responds successfully and unauthenticated session requests return 401. Country hosts continue to reject the admin page/API. Private production sign-in and an authenticated application/photo review were not exercised in this check. See [AGENCY_ADMIN.md](AGENCY_ADMIN.md).
+
+PR #14 is an **unreleased candidate** for required application photos and further hero/admin polish. Its local/mock checks are not a production deployment receipt. No new current Cloudflare version ID is asserted here.
+
+## Historical releases through PR #9
+
 The design polish from [PR #9](https://github.com/juresavron/onlyagencija/pull/9)
-is live as Worker version **`608125f4-ad86-4e16-9991-7016516e5dbc`**, deployed
+was published as Worker version **`608125f4-ad86-4e16-9991-7016516e5dbc`**, deployed
 on 2026-12-05 at 21:15 CET (20:15 UTC) and serving 100% of production traffic.
 Cloudflare deployment ID: `9e7ced1c-76a0-4557-bd06-a8ed715eecec`.
 The source audit commit `a0b6839a2e34f6e1cb4c785c80b7f7e07550dabb` was
@@ -44,9 +54,9 @@ Release validation:
 - Cloudflare confirmed the new version at 100% traffic after upload. The prior
   version `a7e4cc63-5bff-4aec-bf29-b810a31ae959` remains the rollback reference.
 
-See [the detailed design audit](FULL_DESIGN_POLISH_REVIEW.md). Public intake
-remains closed while the previously deferred operator/privacy/retention details
-and private production persistence verification are outstanding. Search Console
+See [the detailed design audit](FULL_DESIGN_POLISH_REVIEW.md). At that release, public intake
+remained closed while operator/privacy/retention details
+and private production persistence verification were outstanding. Search Console
 submission and rankings are not claimed. The audit's documented primary-button
 contrast constraint remains.
 
@@ -76,10 +86,9 @@ checked over public HTTPS before enabling their indexing allowlist, sitemaps and
 reciprocal language links. Ukraine's zone is pending and has no configured route;
 its homepage stays noindexed. The UK domain remains unset.
 
-Applications remain closed through `src/agency/application-release.ts`. The page
-shows a localized status and the server rejects submissions before reading their
-body. Opening applications still requires the private Worker server secret,
-the operator's privacy/contact/retention details and private persistence checks.
+At that release, applications were closed through `src/agency/application-release.ts`. The page
+showed a localized status and the server rejected submissions before reading their
+body. Intake has since opened as described in Current release above.
 Google Search Console submission awaits sign-in. See
 [the release record](LOCAL_AGENCY_SEO_RELEASE.md) for validation and current limits.
 
@@ -181,10 +190,8 @@ configured privately on **`onlytop-agency`** as
 replace it. A Cloud environment proxy credential binding is not itself proof
 that the actual server secret is available to a deployed Worker.
 
-Follow [SUPABASE.md](SUPABASE.md) for the single agency migration, private
-bucket, access boundaries and a deliberate synthetic end-to-end verification.
-Before public applications open, publish the operator's privacy contact,
-retention terms and final operator/website terms. Do not invent those details.
+Follow [SUPABASE.md](SUPABASE.md) for the agency migration, private
+bucket, access boundaries and a deliberate synthetic end-to-end verification. Preserve the published Only Agency operator, 30-day retention and on-site withdrawal route. Email remains deferred; do not invent an address or claim that a public-page check verifies private storage or scheduled deletion.
 
 ## Verify the country release
 

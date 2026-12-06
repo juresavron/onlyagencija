@@ -17,14 +17,27 @@
   overflow: clip;
 }
 
+.creator-collage-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 9% 12% 9% 13%;
+  border-radius: 2rem;
+  background: var(--collage-blue);
+  transform: rotate(-6deg);
+}
+
 .creator-collage-photo {
   position: absolute;
   overflow: hidden;
   padding: clamp(0.2rem, 0.9cqw, 0.4rem);
   border: 1px solid #dce5eb;
-  border-radius: 0.75rem;
+  border-radius: 0.9rem;
   background: #fff;
-  box-shadow: 0 0.75rem 1.5rem -1rem #17364b66;
+  box-shadow:
+    0 1rem 2rem -1rem #17364b66,
+    0 0.2rem 0.4rem #17364b0d;
+  transform: rotate(var(--photo-angle));
 }
 
 .creator-collage-photo img {
@@ -36,12 +49,12 @@
 }
 
 .creator-collage-photo-one {
+  --photo-angle: -8deg;
   z-index: 1;
   top: 11%;
-  left: 3%;
-  width: 37%;
-  height: 33%;
-  transform: rotate(-5deg);
+  left: 2%;
+  width: 41%;
+  height: 35%;
 }
 
 .creator-collage-photo-one img {
@@ -49,12 +62,12 @@
 }
 
 .creator-collage-photo-two {
+  --photo-angle: -5deg;
   z-index: 2;
-  bottom: 8%;
+  bottom: 6%;
   left: 2%;
-  width: 40%;
+  width: 37%;
   height: 37%;
-  transform: rotate(-3deg);
 }
 
 .creator-collage-photo-two img {
@@ -62,12 +75,12 @@
 }
 
 .creator-collage-photo-three {
+  --photo-angle: 8deg;
   z-index: 1;
-  top: 27%;
+  top: 30%;
   right: 2%;
-  width: 30%;
+  width: 32%;
   height: 43%;
-  transform: rotate(5deg);
 }
 
 .creator-collage-photo-three img {
@@ -78,19 +91,21 @@
   position: absolute;
   z-index: 3;
   top: 3%;
-  left: 31%;
+  left: 28%;
   display: flex;
   flex-direction: column;
-  width: 44%;
-  height: 91%;
+  width: 47%;
+  height: 92%;
   overflow: hidden;
   padding: 1.4cqw 1.05cqw 1.2cqw;
   border: 0.6cqw solid #fff;
   border-radius: 5.5cqw;
-  outline: 1px solid #c5d3dd;
+  outline: 1px solid #b8cbd7;
   background: #fff;
-  box-shadow: 1cqw 2cqw 5cqw -2cqw #17364b66;
-  transform: rotate(1.5deg);
+  box-shadow:
+    1.4cqw 2.4cqw 5cqw -1.5cqw #17364b73,
+    0 0.3cqw 0.8cqw #17364b1a;
+  transform: rotate(3deg);
 }
 
 .creator-collage-phone-top {
@@ -138,7 +153,7 @@
 
 .creator-collage-cover {
   position: relative;
-  height: 46%;
+  height: 62%;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 1cqw;
@@ -149,7 +164,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 55%;
+  object-position: 50% 42%;
 }
 
 .creator-collage-cover-label {
@@ -177,7 +192,7 @@
   display: grid;
   flex: 1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
   min-height: 0;
   gap: 0.6cqw;
   overflow: hidden;
@@ -206,9 +221,59 @@
   max-width: 35rem;
   margin: 0.75rem auto 0;
   color: #586771;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.65;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .creator-collage-phone {
+    animation: collage-phone-enter 320ms ease-out backwards;
+  }
+  .creator-collage-photo {
+    animation: collage-photo-enter 320ms ease-out backwards;
+    transition: transform 200ms ease-out;
+  }
+  .creator-collage-photo-two {
+    animation-delay: 50ms;
+  }
+  .creator-collage-photo-three {
+    animation-delay: 90ms;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .creator-collage-stage:hover .creator-collage-photo-one {
+    transform: translate(-1.5%, -2%) rotate(-10deg);
+  }
+  .creator-collage-stage:hover .creator-collage-photo-two {
+    transform: translate(-2%, 1%) rotate(-7deg);
+  }
+  .creator-collage-stage:hover .creator-collage-photo-three {
+    transform: translate(2%, -1%) rotate(10deg);
+  }
+}
+
+@keyframes collage-phone-enter {
+  from {
+    opacity: 0.8;
+    transform: translateY(1.5%) rotate(1deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes collage-photo-enter {
+  from {
+    opacity: 0.65;
+    transform: translateY(4%) rotate(calc(var(--photo-angle) - 2deg));
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--photo-angle));
+  }
 }
 
 .creator-collage-caption p {
@@ -260,7 +325,7 @@
 
 @media (max-width: 479px) {
   .creator-collage-phone {
-    left: 30%;
+    left: 28%;
     width: 47%;
   }
 }

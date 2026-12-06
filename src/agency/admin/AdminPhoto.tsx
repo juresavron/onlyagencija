@@ -100,11 +100,12 @@ export default function AdminPhoto({
             </h2>
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-secondary agency-admin-photo-close"
+              aria-label="Close photo preview"
+              title="Close preview"
               onClick={() => dialog.current?.close()}
             >
               <X size={17} aria-hidden />
-              Close preview
             </button>
           </div>
           {url && <img src={url} alt={photo.originalName} />}

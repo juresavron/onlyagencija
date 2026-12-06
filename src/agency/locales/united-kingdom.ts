@@ -29,7 +29,7 @@ export default {
   hero: {
     eyebrow: "Onlytop Agency · United Kingdom",
     title: "An OnlyFans agency for creators in the UK",
-    lead: "Support with your brand, content schedule and subscriber experience. We help you plan the work and agree who is responsible for each task.",
+    lead: "A clearer plan for your content, your audience and your working week. We build it with you, and you keep the final say.",
     note: "Apply to describe your needs for review. Submission does not confirm acceptance or promise a particular income.",
   },
   services: {
