@@ -12,6 +12,12 @@ import {
 import { globalEditorialHref } from "../src/agency/editorial/global-paths.ts";
 import { GUIDE_IDS } from "../src/agency/editorial/types.ts";
 import { applicationEn } from "../src/agency/locales/application-en.ts";
+import {
+  AGENCY_METRICS,
+  formatAgencyMetric,
+} from "../src/agency/visual/agency-metrics.ts";
+import { getAgencyProofCopy } from "../src/agency/visual/agency-proof-copy.ts";
+import { getAgencyReachCopy } from "../src/agency/visual/agency-reach-copy.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const artifactDirectory = resolve(root, "dist/server");
@@ -273,6 +279,75 @@ function checkNeutralGlobalLinks(html, path) {
   return links;
 }
 
+function checkCompanyMetrics(html, market) {
+  const copy = getAgencyProofCopy(market.id);
+  const section = html.match(
+    /<section\b[^>]*class="agency-metrics"[^>]*>([\s\S]*?)<\/section>/,
+  )?.[1];
+  assert.ok(section, `${market.id}: company figures render server-side`);
+  assert.ok(visibleText(section).includes(copy.title));
+  assert.ok(visibleText(section).includes(copy.reportedNote));
+  const labels = [...section.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>/g)];
+  const values = [...section.matchAll(/<dd\b[^>]*>([\s\S]*?)<\/dd>/g)];
+  assert.equal(labels.length, 4, `${market.id}: four named company measures`);
+  assert.equal(values.length, 4);
+  AGENCY_METRICS.forEach((metric, index) => {
+    assert.equal(visibleText(labels[index][1]), copy.labels[metric.id]);
+    assert.equal(
+      decode(values[index][1].replace(/<[^>]*>/g, "")),
+      `${formatAgencyMetric(metric, market.locale)}${metric.atLeast ? "+" : ""}`,
+      `${market.id}: exact agency figure with native grouping and qualifier`,
+    );
+  });
+  assert.equal(tags(section, "a").length, 0);
+  assert.equal(tags(section, "button").length, 0);
+  assert.ok(
+    !/"(?:numberOfEmployees|aggregateRating|ratingValue)"/.test(
+      JSON.stringify(entities(html)),
+    ),
+    `${market.id}: company-reported figures are not promoted into verified proof`,
+  );
+  assert.ok(
+    html.indexOf('class="agency-metrics"') < html.indexOf('id="services"'),
+    `${market.id}: agency figures precede service details`,
+  );
+  assert.ok(
+    html.indexOf('class="visual-guide-grid"') <
+      html.indexOf('class="visual-media"'),
+    `${market.id}: external platform reporting stays in the resource context`,
+  );
+}
+
+function checkMarketFootprint(html, market) {
+  const copy = getAgencyReachCopy(market.id);
+  const section = html.match(
+    /<section\b[^>]*class="agency-reach"[^>]*>([\s\S]*?)<\/section>/,
+  )?.[1];
+  assert.ok(section, `${market.id}: market footprint renders server-side`);
+  assert.ok(visibleText(section).includes(copy.title));
+  const links = tags(section, "a");
+  assert.equal(links.length, agencyMarkets.length);
+  for (const target of agencyMarkets) {
+    assert.ok(visibleText(section).includes(copy.marketLabels[target.id]));
+    assert.ok(
+      links.some(
+        (link) =>
+          attribute(link, "href") === `${centralOrigin}/markets/${target.id}`,
+      ),
+      `${market.id}: ${target.id} uses the working central market context`,
+    );
+  }
+  const current = links.filter(
+    (link) => attribute(link, "aria-current") === "page",
+  );
+  assert.equal(current.length, 1);
+  assert.equal(
+    attribute(current[0], "href"),
+    `${centralOrigin}/markets/${market.id}`,
+  );
+  assert.ok(!section.includes("germany"));
+}
+
 async function checkGlobalGuidePage(catalog, page) {
   const path = globalEditorialHref(page.kind, page.id);
   assert.equal(
@@ -444,6 +519,8 @@ try {
       locale.hero.title,
       `${market.id}: native H1 content`,
     );
+    checkCompanyMetrics(html, market);
+    checkMarketFootprint(html, market);
     // The production country experience must retain the photographic design,
     // rather than silently falling back to the former text-only SEO template.
     const images = tags(html, "img");
@@ -671,6 +748,70 @@ try {
     }
     console.log(
       `PASS global: all 6 compiled English guide pages, neutral links/status context, self-canonicals/noindex, no country hreflang, and ${isolationChecks} country-host isolation checks.`,
+    );
+
+    const adminPage = await dispatch(`${centralOrigin}/agency-admin`);
+    assert.equal(adminPage.status, 200, "Dedicated admin page is registered");
+    const adminHtml = await adminPage.text();
+    assert.equal(title(adminHtml), "Agency admin | Onlytop Agency");
+    assert.ok(adminPage.headers.get("x-robots-tag")?.includes("noindex"));
+    assert.ok(adminPage.headers.get("cache-control")?.includes("no-store"));
+    assert.equal(adminPage.headers.get("referrer-policy"), "no-referrer");
+
+    // Missing sessions must be rejected before credentials or external data
+    // are consulted. This harness deliberately has no private Auth binding.
+    const privatePaths = [
+      "/session",
+      "/applications",
+      "/applications/11111111-1111-4111-8111-111111111111",
+      "/applications/11111111-1111-4111-8111-111111111111/photos/22222222-2222-4222-8222-222222222222",
+    ];
+    for (const path of privatePaths) {
+      const response = await dispatch(
+        `${centralOrigin}/api/agency-admin${path}`,
+      );
+      assert.equal(response.status, 401, `Unauthenticated admin ${path}`);
+      assert.ok(response.headers.get("cache-control")?.includes("no-store"));
+      assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+      assert.equal((await response.json()).code, "unauthorized");
+    }
+    const crossSite = await mf.dispatchFetch(
+      `${centralOrigin}/api/agency-admin/login`,
+      {
+        method: "POST",
+        headers: {
+          origin: "https://unrelated.example",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          email: "mock@example.invalid",
+          password: "unused",
+        }),
+      },
+    );
+    assert.equal(crossSite.status, 403);
+    assert.equal(crossSite.headers.has("set-cookie"), false);
+
+    for (const path of [
+      "/admin",
+      "/%61dmin",
+      "/%5fserverFn/private",
+      "/%61pi/creators",
+    ])
+      assert.equal(
+        (await dispatch(centralOrigin + path)).status,
+        404,
+        `Inherited/encoded route stays unavailable: ${path}`,
+      );
+    for (const market of countries)
+      for (const path of ["/agency-admin", "/api/agency-admin/session"])
+        assert.equal(
+          (await dispatch(`https://${market.directoryDomain}${path}`)).status,
+          404,
+          `${market.id}: dedicated admin remains central-only`,
+        );
+    console.log(
+      "PASS admin: private central page/API registration, authorization before external access, no-store/noindex/referrer, cross-site cookie safety, encoded legacy isolation and country-host exclusion.",
     );
   }
   assert.deepEqual(

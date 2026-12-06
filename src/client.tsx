@@ -78,6 +78,7 @@ document.addEventListener("click", preserveEarlyButton, true);
 if (
   // Admin routes have SSR disabled, so React must render their first screen.
   location.pathname.startsWith("/admin") ||
+  /^\/agency-admin(?:\/|$)/.test(location.pathname) ||
   performance.getEntriesByName("first-contentful-paint").length > 0
 ) {
   startHydration();

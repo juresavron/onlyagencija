@@ -17,6 +17,8 @@ import { agencyEditorialHref, editorialPaths } from "./editorial/paths";
 import { globalEditorialHref } from "./editorial/global-paths";
 import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import CreatorCollage from "./visual/CreatorCollage";
+import AgencyMetrics from "./visual/AgencyMetrics";
+import AgencyReach from "./visual/AgencyReach";
 import { getVisualHomepageCopy } from "./visual/copy";
 import { mediaMentions } from "./visual/media";
 import type { Market } from "./markets";
@@ -262,51 +264,9 @@ export default function LocalizedMarketPage({
             </div>
             <CreatorCollage text={visual.collage} />
           </div>
-          <div className="visual-container visual-focus">
-            <p className="eyebrow">{visual.focusLabel}</p>
-            <ul>
-              {content.services.items.map((service) => (
-                <li key={service.id}>{service.title}</li>
-              ))}
-            </ul>
-          </div>
         </section>
 
-        {mediaMentions.length > 0 && (
-          <section
-            className="visual-media"
-            aria-labelledby="agency-media-title"
-          >
-            <div className="visual-container">
-              <div className="visual-media-heading">
-                <h2 id="agency-media-title">{visual.magazine.title}</h2>
-                <p>{visual.magazine.description}</p>
-              </div>
-              <ul className="visual-media-logos">
-                {mediaMentions.map((outlet) => (
-                  <li key={outlet.name}>
-                    <a
-                      href={outlet.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${visual.magazine.readArticle}: ${outlet.name}`}
-                    >
-                      <img
-                        src={outlet.logoSrc}
-                        alt={outlet.name}
-                        width={outlet.logoWidth}
-                        height={outlet.logoHeight}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <ArrowUpRight size={15} aria-hidden />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
+        <AgencyMetrics marketId={market.id} />
 
         <Section className="localized-market-section visual-services">
           <div id="services" className="localized-market-anchor">
@@ -328,7 +288,6 @@ export default function LocalizedMarketPage({
                     <span className="visual-card-number" aria-hidden>
                       0{index + 1}
                     </span>
-                    <ArrowUpRight size={22} aria-hidden />
                   </div>
                   <h3 className="h3">{service.title}</h3>
                   <p className="copy">{service.description}</p>
@@ -399,6 +358,8 @@ export default function LocalizedMarketPage({
           </div>
         </Section>
 
+        <AgencyReach marketId={market.id} global={global} />
+
         <Section className="localized-market-section visual-guides">
           <div className="visual-heading-row">
             <div>
@@ -412,7 +373,7 @@ export default function LocalizedMarketPage({
             </a>
           </div>
           <div className="visual-guide-grid">
-            {visual.blog.guides.map((guide, index) => (
+            {visual.blog.guides.map((guide) => (
               <a
                 className="visual-guide-card"
                 key={guide.id}
@@ -427,16 +388,6 @@ export default function LocalizedMarketPage({
                       )
                 }
               >
-                <div className="visual-guide-art" aria-hidden>
-                  <span>0{index + 1}</span>
-                  {index === 0 ? (
-                    <Sparkles size={42} strokeWidth={1.3} />
-                  ) : index === 1 ? (
-                    <FileText size={42} strokeWidth={1.3} />
-                  ) : (
-                    <ShieldCheck size={42} strokeWidth={1.3} />
-                  )}
-                </div>
                 <div className="visual-guide-copy">
                   <h3 className="h3">{guide.title}</h3>
                   <p className="copy">{guide.description}</p>
@@ -449,6 +400,42 @@ export default function LocalizedMarketPage({
             ))}
           </div>
         </Section>
+
+        {mediaMentions.length > 0 && (
+          <section
+            className="visual-media"
+            aria-labelledby="agency-media-title"
+          >
+            <div className="visual-container">
+              <div className="visual-media-heading">
+                <h2 id="agency-media-title">{visual.magazine.title}</h2>
+                <p>{visual.magazine.description}</p>
+              </div>
+              <ul className="visual-media-logos">
+                {mediaMentions.map((outlet) => (
+                  <li key={outlet.name}>
+                    <a
+                      href={outlet.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${visual.magazine.readArticle}: ${outlet.name}`}
+                    >
+                      <img
+                        src={outlet.logoSrc}
+                        alt={outlet.name}
+                        width={outlet.logoWidth}
+                        height={outlet.logoHeight}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <ArrowUpRight size={15} aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <Section className="localized-market-section visual-faq">
           <div id="faq" className="localized-market-anchor visual-faq-grid">
