@@ -97,6 +97,21 @@ describe("anonymous page counters", () => {
       p_market: "argentina",
     });
   });
+  it("accepts the released Ukraine homepage and binds its native market", async () => {
+    const fetch = api();
+    const target = "https://onlytopagencyukraine.com";
+    expect(analyticsPageFor(new URL(target))).toBe("home");
+    const response = await handleAgencyEvent(
+      request({ ...payload, market: "poland" }, {}, target),
+      { configuration, fetch },
+    );
+    expect(response.status).toBe(204);
+    expect(JSON.parse(fetch.mock.calls[0][1]!.body as string)).toMatchObject({
+      p_site: "ukraine",
+      p_market: "ukraine",
+      p_page: "home",
+    });
+  });
   for (const [label, body, init, target, status] of [
     [
       "foreign origin",
@@ -114,7 +129,7 @@ describe("anonymous page counters", () => {
       403,
     ],
     ["unknown host", payload, {}, "https://evil.invalid", 404],
-    ["staged host", payload, {}, "https://onlytopagencyukraine.com", 404],
+    ["unconfigured host", payload, {}, "https://onlytopagencyespana.com", 404],
     ["HTTP", payload, {}, origin.replace("https:", "http:"), 403],
     ["private page", { ...payload, page: "agency-admin" }, {}, origin, 400],
     [
@@ -230,7 +245,7 @@ describe("privacy-preserving public instrumentation", () => {
         .success,
     ).toBe(false);
   });
-  it("never admits private, demo, unknown, inherited or staged pages", () => {
+  it("never admits private, demo, unknown, inherited or unconfigured pages", () => {
     for (const path of [
       "/agency-admin",
       "/admin",
@@ -244,7 +259,7 @@ describe("privacy-preserving public instrumentation", () => {
     ])
       expect(analyticsPageFor(new URL(path, origin))).toBeUndefined();
     expect(
-      analyticsPageFor(new URL("https://onlytopagencyukraine.com/")),
+      analyticsPageFor(new URL("https://onlytopagencyespana.com/")),
     ).toBeUndefined();
   });
   it("converts known native/global content to fixed page IDs without URLs or queries", () => {

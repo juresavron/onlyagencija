@@ -348,19 +348,17 @@ function checkApplicationForm(html, market) {
     ),
     "email",
   );
-  if (market) {
-    const marketInput = inputs.find(
-      (tag) => attribute(tag, "name") === "market",
-    );
-    assert.equal(attribute(marketInput ?? "", "type"), "hidden");
-    assert.equal(attribute(marketInput ?? "", "value"), market.id);
-  } else {
-    assert.ok(
-      tags(html, "select").some((tag) => attribute(tag, "name") === "market"),
-      "A global application asks for context instead of inventing a country",
-    );
-    assert.ok(!inputs.some((tag) => attribute(tag, "name") === "market"));
-  }
+  const marketInput = inputs.find((tag) => attribute(tag, "name") === "market");
+  assert.equal(attribute(marketInput ?? "", "type"), "hidden");
+  assert.equal(attribute(marketInput ?? "", "value"), context);
+  assert.ok(
+    !tags(html, "select").some((tag) => attribute(tag, "name") === "market"),
+    `${context}: applicants do not have to choose a market`,
+  );
+  assert.ok(
+    !html.includes('id="application-market"'),
+    `${context}: application origin is not presented as a required field`,
+  );
   assert.ok(
     !/sb_secret_|service_role|access_token|refresh_token|token_hash/.test(
       visibleText(html),

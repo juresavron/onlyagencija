@@ -13,7 +13,8 @@ import { Card, SectionHeader } from "@/components/analytics/primitives";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { downloadCsv, rowsToCsv } from "@/components/analytics/csv";
 import { isAborted } from "../admin/client";
-import { getMarket, MARKET_IDS } from "../markets";
+import { MARKET_IDS } from "../markets";
+import { applicationMarketLabel } from "../application-context";
 import { getAgencyAnalytics } from "./client";
 import {
   analyticsPageLabel,
@@ -29,8 +30,7 @@ const date = (value: string) =>
     day: "numeric",
     month: "short",
   });
-const marketLabel = (value: string) =>
-  getMarket(value)?.label ?? "Global / unspecified";
+const marketLabel = applicationMarketLabel;
 const hasTrafficHistory = (data: AgencyAnalyticsData, day: string) =>
   data.trafficStartedAt !== null &&
   day >= new Date(data.trafficStartedAt).toISOString().slice(0, 10);

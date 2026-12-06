@@ -14,7 +14,7 @@ import {
 } from "./contracts";
 import { AdminApiError, isAborted, updateAdminApplication } from "./client";
 import { adminDate, STATUS_LABELS } from "./view";
-import { getMarket } from "../markets";
+import { applicationMarketLabel } from "../application-context";
 import AdminPhoto from "./AdminPhoto";
 
 export function StatusBadge({ status }: { status: AdminApplicationStatus }) {
@@ -122,7 +122,7 @@ export default function AdminApplicationDetailView({
             <dt>Email</dt>
             <dd>{application.email}</dd>
             <dt>Market</dt>
-            <dd>{getMarket(application.market)?.label ?? "Unknown market"}</dd>
+            <dd>{applicationMarketLabel(application.market)}</dd>
             <dt>Received</dt>
             <dd>{adminDate(application.createdAt)}</dd>
             <dt>Reference</dt>

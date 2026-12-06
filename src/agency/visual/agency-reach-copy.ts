@@ -12,10 +12,11 @@ export type AgencyReachCopy = {
 /** Country names follow the viewer's language, not the destination language. */
 export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
   argentina: {
-    eyebrow: "Nuestros mercados",
-    title: "Elegí tu país",
-    description: "Conocé los servicios y leé las guías en tu idioma.",
-    navLabel: "Mercados de la agencia",
+    eyebrow: "Alcance internacional",
+    title: "Acceso a 25 mercados",
+    description:
+      "Trabajar con Onlytop Agency te da acceso a los 25 mercados de la red Onlyworld.",
+    navLabel: "Servicios y guías en tu idioma",
     marketLabels: {
       argentina: "Argentina",
       spain: "España",
@@ -29,10 +30,11 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
     linkLabel: "Ver servicios y guías",
   },
   spain: {
-    eyebrow: "Nuestros mercados",
-    title: "Elige tu país",
-    description: "Conoce los servicios y lee las guías en tu idioma.",
-    navLabel: "Mercados de la agencia",
+    eyebrow: "Alcance internacional",
+    title: "Acceso a 25 mercados",
+    description:
+      "Trabajar con Onlytop Agency te da acceso a los 25 mercados de la red Onlyworld.",
+    navLabel: "Servicios y guías en tu idioma",
     marketLabels: {
       argentina: "Argentina",
       spain: "España",
@@ -46,10 +48,11 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
     linkLabel: "Ver servicios y guías",
   },
   ukraine: {
-    eyebrow: "Наші ринки",
-    title: "Оберіть свою країну",
-    description: "Дізнайтеся про послуги та читайте матеріали своєю мовою.",
-    navLabel: "Ринки агенції",
+    eyebrow: "Міжнародне охоплення",
+    title: "Доступ до 25 ринків",
+    description:
+      "Співпрацюючи з Onlytop Agency, ви отримуєте доступ до всіх 25 ринків мережі Onlyworld.",
+    navLabel: "Послуги та матеріали вашою мовою",
     marketLabels: {
       argentina: "Аргентина",
       spain: "Іспанія",
@@ -63,11 +66,11 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
     linkLabel: "Переглянути послуги й матеріали",
   },
   romania: {
-    eyebrow: "Piețele noastre",
-    title: "Alege țara ta",
+    eyebrow: "Acoperire internațională",
+    title: "Acces la 25 de piețe",
     description:
-      "Află mai multe despre servicii și citește ghidurile în limba ta.",
-    navLabel: "Piețele agenției",
+      "Colaborarea cu Onlytop Agency îți oferă acces la toate cele 25 de piețe din rețeaua Onlyworld.",
+    navLabel: "Servicii și ghiduri în limba ta",
     marketLabels: {
       argentina: "Argentina",
       spain: "Spania",
@@ -81,10 +84,11 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
     linkLabel: "Vezi serviciile și ghidurile",
   },
   portugal: {
-    eyebrow: "Os nossos mercados",
-    title: "Escolhe o teu país",
-    description: "Conhece os serviços e lê os guias na tua língua.",
-    navLabel: "Mercados da agência",
+    eyebrow: "Presença internacional",
+    title: "Acesso a 25 mercados",
+    description:
+      "Trabalhar com a Onlytop Agency dá-te acesso aos 25 mercados da rede Onlyworld.",
+    navLabel: "Serviços e guias na tua língua",
     marketLabels: {
       argentina: "Argentina",
       spain: "Espanha",
@@ -98,10 +102,11 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
     linkLabel: "Ver serviços e guias",
   },
   poland: {
-    eyebrow: "Nasze rynki",
-    title: "Wybierz swój kraj",
-    description: "Poznaj usługi i przeczytaj poradniki w swoim języku.",
-    navLabel: "Rynki agencji",
+    eyebrow: "Zasięg międzynarodowy",
+    title: "Dostęp do 25 rynków",
+    description:
+      "Współpraca z Onlytop Agency daje Ci dostęp do wszystkich 25 rynków sieci Onlyworld.",
+    navLabel: "Usługi i poradniki w Twoim języku",
     marketLabels: {
       argentina: "Argentyna",
       spain: "Hiszpania",
@@ -115,11 +120,11 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
     linkLabel: "Zobacz usługi i poradniki",
   },
   greece: {
-    eyebrow: "Οι αγορές μας",
-    title: "Επίλεξε τη χώρα σου",
+    eyebrow: "Διεθνής παρουσία",
+    title: "Πρόσβαση σε 25 αγορές",
     description:
-      "Μάθε για τις υπηρεσίες μας και διάβασε τους οδηγούς στη γλώσσα σου.",
-    navLabel: "Αγορές του agency",
+      "Η συνεργασία με το Onlytop Agency σου δίνει πρόσβαση και στις 25 αγορές του δικτύου Onlyworld.",
+    navLabel: "Υπηρεσίες και οδηγοί στη γλώσσα σου",
     marketLabels: {
       argentina: "Αργεντινή",
       spain: "Ισπανία",
@@ -133,10 +138,11 @@ export const agencyReachCopy: Record<VisualMarketId, AgencyReachCopy> = {
     linkLabel: "Δες υπηρεσίες και οδηγούς",
   },
   "united-kingdom": {
-    eyebrow: "Our markets",
-    title: "Choose your country",
-    description: "Read about our services and find guides in your language.",
-    navLabel: "Agency markets",
+    eyebrow: "International reach",
+    title: "Access to 25 markets",
+    description:
+      "Working with Onlytop Agency gives you access to all 25 markets in the Onlyworld network.",
+    navLabel: "Services and guides in your language",
     marketLabels: {
       argentina: "Argentina",
       spain: "Spain",

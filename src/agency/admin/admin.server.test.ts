@@ -120,6 +120,38 @@ describe("agency admin server workflow", () => {
     expect(JSON.stringify(body)).not.toContain(key);
   });
 
+  it("lists and reads international applications without substituting a localized market", async () => {
+    let dataQuery: URL | undefined;
+    const international = { ...row, market: "global" };
+    const inbox = run(request("/applications?market=global"), (url) => {
+      if (url.pathname === "/auth/v1/user") return reply(user);
+      dataQuery = url;
+      return reply([international], 200, { "content-range": "0-0/1" });
+    });
+    const response = await inbox.response;
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body).toMatchObject({
+      total: 1,
+      items: [{ id: applicationId, market: "global", photoCount: 1 }],
+    });
+    expect(dataQuery?.searchParams.get("market")).toBe("eq.global");
+    expect(JSON.stringify(body)).not.toContain("privatePath");
+    expect(JSON.stringify(body)).not.toContain("message");
+
+    const detail = run(request(`/applications/${applicationId}`), (url) =>
+      url.pathname === "/auth/v1/user" ? reply(user) : reply([international]),
+    );
+    const detailResponse = await detail.response;
+    expect(detailResponse.status).toBe(200);
+    expect(await detailResponse.json()).toMatchObject({
+      id: applicationId,
+      market: "global",
+      canUpdateStatus: true,
+      photos: [{ id: photoId }],
+    });
+  });
+
   it("keeps private search terms in POST bodies and escapes filter syntax", async () => {
     let query: URL | undefined;
     const q = 'Test, (email) "name"_%';

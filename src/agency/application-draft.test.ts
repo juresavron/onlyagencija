@@ -51,6 +51,38 @@ describe("same-tab application drafts", () => {
     expect(readApplicationDraft(local, context, 2000)).toEqual(draft);
     expect(local.getItem(APPLICATION_DRAFT_KEY)).not.toContain("consent");
   });
+  it("restores international progress without choosing or inventing a country", () => {
+    const local = storage();
+    const context = applicationDraftContext(new URLSearchParams());
+    saveActiveApplicationDraft(
+      local,
+      context,
+      { ...draft, market: "global" },
+      { step: 1, hadPhotos: true },
+      1000,
+    );
+    expect(readActiveApplicationDraft(local, 1500)).toEqual({
+      context,
+      values: { ...draft, market: "global" },
+      step: 1,
+      hadPhotos: true,
+    });
+    expect(JSON.parse(context).market).toBe("");
+    expect(local.getItem(APPLICATION_DRAFT_KEY)).not.toContain(
+      "united-kingdom",
+    );
+  });
+
+  it("normalizes a legacy blank global context without losing authored answers", () => {
+    const local = storage();
+    const context = applicationDraftContext(new URLSearchParams());
+    saveApplicationDraft(local, context, { ...draft, market: "" }, 1000);
+    expect(readActiveApplicationDraft(local, 1500)?.values).toEqual({
+      ...draft,
+      market: "global",
+    });
+  });
+
   it("keeps explicit market, service, stage, and intent enquiries separate", () => {
     const local = storage();
     const context = applicationDraftContext(

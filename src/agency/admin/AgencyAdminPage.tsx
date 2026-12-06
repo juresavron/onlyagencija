@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { Field } from "@/components/admin/form-primitives";
-import { getMarket } from "../markets";
+import { applicationMarketLabel } from "../application-context";
 import { PUBLIC_APPLICATIONS_OPEN } from "../application-release";
 import {
   APPLICATION_STATUSES,
@@ -38,6 +38,7 @@ import {
 } from "./client";
 import {
   adminDate,
+  adminMarketForSection,
   adminIntakeCopy,
   adminViewHref,
   parseActivationLink,
@@ -372,8 +373,11 @@ function Workspace({
   const canLeave = () =>
     !dirty.current ||
     window.confirm("Leave this article and discard unsaved changes?");
-  const [market, setMarket] = useState(
-    () => readAdminView(window.location.search).market,
+  const [market, setMarket] = useState(() =>
+    adminMarketForSection(
+      readSection(),
+      readAdminView(window.location.search).market,
+    ),
   );
   useEffect(() => {
     const pop = () => {
@@ -385,17 +389,24 @@ function Workspace({
         return;
       }
       lastHref.current = window.location.pathname + window.location.search;
-      setSection(readSection());
-      setMarket(readAdminView(window.location.search).market);
+      const nextSection = readSection();
+      setSection(nextSection);
+      setMarket(
+        adminMarketForSection(
+          nextSection,
+          readAdminView(window.location.search).market,
+        ),
+      );
     };
     window.addEventListener("popstate", pop);
     return () => window.removeEventListener("popstate", pop);
   }, []);
   function navigate(next: AgencyAdminSection, nextMarket = market) {
     if (next === section || !canLeave()) return;
+    const validMarket = adminMarketForSection(next, nextMarket);
     const query = new URLSearchParams();
     if (next !== "applications") query.set("section", next);
-    if (nextMarket) query.set("market", nextMarket);
+    if (validMarket) query.set("market", validMarket);
     window.history.pushState(
       window.history.state,
       "",
@@ -403,10 +414,10 @@ function Workspace({
     );
     lastHref.current = window.location.pathname + window.location.search;
     setSection(next);
-    setMarket(nextMarket);
+    setMarket(validMarket);
   }
   function changeMarket(value?: string) {
-    const valid = value && getMarket(value) ? value : undefined;
+    const valid = adminMarketForSection(section, value);
     if (valid === market || !canLeave()) return;
     const query = new URLSearchParams();
     if (section !== "applications") query.set("section", section);
@@ -692,7 +703,7 @@ function ApplicationsWorkspace({
               <p className="caption">
                 {[
                   view.status ? STATUS_LABELS[view.status] : undefined,
-                  view.market ? getMarket(view.market)?.label : undefined,
+                  view.market ? applicationMarketLabel(view.market) : undefined,
                   query ? `Search: ${query}` : undefined,
                 ]
                   .filter(Boolean)
@@ -793,9 +804,7 @@ function ApplicationsWorkspace({
                         <span>{item.email}</span>
                         <small>{item.reference}</small>
                       </th>
-                      <td>
-                        {getMarket(item.market)?.label ?? "Unknown market"}
-                      </td>
+                      <td>{applicationMarketLabel(item.market)}</td>
                       <td>{adminDate(item.createdAt)}</td>
                       <td>{item.photoCount}</td>
                       <td>
@@ -834,8 +843,7 @@ function ApplicationsWorkspace({
                   </div>
                   <p>{item.email}</p>
                   <p className="caption">
-                    {item.reference} ·{" "}
-                    {getMarket(item.market)?.label ?? "Unknown market"}
+                    {item.reference} · {applicationMarketLabel(item.market)}
                   </p>
                   <p className="caption">
                     {adminDate(item.createdAt)} · {item.photoCount} photo

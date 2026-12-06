@@ -18,7 +18,8 @@ import {
   ChevronDown,
   LockKeyhole,
 } from "lucide-react";
-import { agencyMarkets, getMarket } from "./markets";
+import { getMarket } from "./markets";
+import { applicationMarketForContext } from "./application-context";
 import ApplicationPhotos, {
   ApplicationPhotoPreviews,
 } from "./ApplicationPhotos";
@@ -48,7 +49,6 @@ import { getPrivacyPolicyCopy } from "./locales/privacy-policy-copy";
 const FIELD_NAMES = [
   "name",
   "email",
-  "market",
   "profileUrl",
   "message",
   "consent",
@@ -105,7 +105,7 @@ export default function InquiryForm() {
       return {
         name: "",
         email: "",
-        market: getMarket(market) ? market : "",
+        market: applicationMarketForContext(market),
         profileUrl: "",
         message: localizedBrief(query),
         consent: false,
@@ -164,7 +164,6 @@ export default function InquiryForm() {
   const [copyFeedback, setCopyFeedback] = useState("");
   const submissionLock = useRef(false);
   const allowLeave = useRef(false);
-  const localMarketNavigation = useRef<string | null>(null);
   const activeRequest = useRef<AbortController | null>(null);
   const focusAfterRender = useRef<string | null>(null);
   const failureRef = useRef<HTMLParagraphElement>(null);
@@ -200,9 +199,6 @@ export default function InquiryForm() {
   }, [hasUnsentPhotos, t]);
   useBlocker({
     shouldBlockFn: ({ current, next }) => {
-      // Changing the global market keeps this mounted enquiry and its photos.
-      if (localMarketNavigation.current && next.pathname === "/apply")
-        return false;
       if (
         current.pathname === next.pathname &&
         JSON.stringify(current.search) === JSON.stringify(next.search)
@@ -246,13 +242,6 @@ export default function InquiryForm() {
     return () => document.removeEventListener("click", onClick, true);
   }, [hasUnsentPhotos, confirmPhotoLeave]);
   useEffect(() => {
-    if (localMarketNavigation.current === requestedContext) {
-      localMarketNavigation.current = null;
-      setActiveContext(requestedContext);
-      setLoadedContext(requestedContext);
-      setDraftStatus("");
-      return;
-    }
     let restored: ReturnType<typeof readActiveApplicationDraft> = null;
     let confirmed: ApplicationReceipt | null = null;
     try {
@@ -287,7 +276,11 @@ export default function InquiryForm() {
     setActiveContext(context);
     setValues(
       restored
-        ? { ...restored.values, consent: false }
+        ? {
+            ...restored.values,
+            market: applicationMarketForContext(restored.values.market),
+            consent: false,
+          }
         : valuesForContext(context),
     );
     setStep(restored?.step ?? 0);
@@ -375,33 +368,8 @@ export default function InquiryForm() {
     setDirty(true);
     setErrors((current) => ({ ...current, [key]: "" }));
     setFailure("");
-    if (key === "market" && typeof value === "string") {
-      const query = queryForContext(activeContext);
-      query.delete("market");
-      if (getMarket(value)) query.set("market", value);
-      const nextContext = applicationDraftContext(query);
-      setActiveContext(nextContext);
-      // Save before changing locale so restoration cannot read the previous
-      // market during the router update. No authored field is discarded.
-      try {
-        saveActiveApplicationDraft(
-          window.sessionStorage,
-          nextContext,
-          nextValues,
-          {
-            step,
-            hadPhotos: files.length > 0 || lostPhotos,
-          },
-        );
-      } catch {
-        /* The mounted values remain usable without browser storage. */
-      }
-      if (nextContext !== requestedContext) {
-        localMarketNavigation.current = nextContext;
-        router.history.replace(contextHref(nextContext));
-      }
-    }
   }
+
   function updatePhotos(next: File[]) {
     if (submissionLock.current) return;
     setFiles(next);
@@ -443,7 +411,11 @@ export default function InquiryForm() {
     setActiveContext(context);
     setValues(
       keepSaved
-        ? { ...saved.values, consent: false }
+        ? {
+            ...saved.values,
+            market: applicationMarketForContext(saved.values.market),
+            consent: false,
+          }
         : valuesForContext(context),
     );
     setStep(keepSaved ? saved.step : 0);
@@ -914,53 +886,7 @@ export default function InquiryForm() {
                   </p>
                   {fieldError("email")}
                 </div>
-                {knownMarketId ? (
-                  <div
-                    className="field application-market-field"
-                    id="application-market"
-                    tabIndex={-1}
-                  >
-                    <input type="hidden" name="market" value={values.market} />
-                    <p className="field-label">{t("marketLabel")}</p>
-                    <p className="copy">{i18n.marketName(values.market)}</p>
-                    {fieldError("market")}
-                  </div>
-                ) : (
-                  <>
-                    {" "}
-                    <div className="field application-market-field">
-                      <label
-                        className="field-label"
-                        htmlFor="application-market"
-                      >
-                        {t("marketLabel")} <span aria-hidden="true">*</span>
-                      </label>
-                      <select
-                        className={`select${errors.market ? " input-error" : ""}`}
-                        id="application-market"
-                        name="market"
-                        value={values.market}
-                        onChange={(event) =>
-                          update("market", event.target.value)
-                        }
-                        required
-                        aria-invalid={!!errors.market}
-                        aria-describedby={`application-market-help${errors.market ? " application-market-error" : ""}`}
-                      >
-                        <option value="">{t("marketPlaceholder")}</option>
-                        {agencyMarkets.map((market) => (
-                          <option key={market.id} value={market.id}>
-                            {i18n.marketName(market.id)}
-                          </option>
-                        ))}
-                      </select>
-                      <p className="field-help" id="application-market-help">
-                        {t("marketHelp")}
-                      </p>
-                      {fieldError("market")}
-                    </div>
-                  </>
-                )}
+                <input type="hidden" name="market" value={values.market} />
               </div>
               <details
                 className="application-optional-work"
@@ -1060,8 +986,6 @@ export default function InquiryForm() {
                   <dd>{values.name}</dd>
                   <dt>{t("reviewEmail")}</dt>
                   <dd>{values.email}</dd>
-                  <dt>{t("reviewMarket")}</dt>
-                  <dd>{i18n.marketName(values.market)}</dd>
                 </dl>
               </div>
               <div className="application-review-card">

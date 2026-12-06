@@ -1,4 +1,8 @@
 import { getMarket } from "./markets";
+import {
+  applicationMarketForContext,
+  isApplicationMarket,
+} from "./application-context";
 import { creatorStages, selectedSupport } from "./support-plan";
 
 export const APPLICATION_DRAFT_KEY = "onlyagencija.application-drafts.v1";
@@ -92,7 +96,7 @@ function readDrafts(storage: DraftStorage, now: number): Draft[] {
           ([key, limit]) =>
             typeof values[key] === "string" && values[key].length <= limit,
         ) &&
-        (!values.market || !!getMarket(values.market))
+        (!values.market || isApplicationMarket(values.market))
       );
     })
     .map((draft) => ({
@@ -204,10 +208,13 @@ function consistentActiveDraft(draft: Draft): Draft {
       if (typeof context[key] === "string") query.set(key, context[key]);
     const authoredMarket = getMarket(draft.values.market);
     const incomingMarket = getMarket(query.get("market") ?? "");
-    // A validated authored choice wins. A contradictory old context must lead
-    // to the normal explicit enquiry choice, never silently change the payload.
-    const market = authoredMarket?.id ?? incomingMarket?.id ?? "";
-    if (market) query.set("market", market);
+    // Preserve validated saved origin metadata. A contradictory incoming link
+    // must use the existing resume/start-new flow instead of changing answers.
+    const market = applicationMarketForContext(
+      authoredMarket?.id ?? incomingMarket?.id,
+    );
+    if (getMarket(market)) query.set("market", market);
+    else query.delete("market");
     return {
       ...draft,
       context: applicationDraftContext(query),
