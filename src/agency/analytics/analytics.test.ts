@@ -1,3 +1,15 @@
+// Keep released-host coverage independent of the current production attachments.
+vi.mock("../seo-release", () => ({
+  INDEXABLE_AGENCY_MARKETS: [
+    "argentina",
+    "spain",
+    "romania",
+    "portugal",
+    "poland",
+    "greece",
+  ],
+}));
+
 import { describe, expect, it, vi } from "vitest";
 import { handleAgencyEvent, pruneAgencyAnalytics } from "./collector.server";
 import { handleAgencyAnalytics } from "./server";
