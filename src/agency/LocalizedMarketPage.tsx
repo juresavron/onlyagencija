@@ -11,6 +11,7 @@ import CreatorCollage from "./visual/CreatorCollage";
 import AgencyMetrics from "./visual/AgencyMetrics";
 import AgencyResults from "./visual/AgencyResults";
 import AgencyReach from "./visual/AgencyReach";
+import AgencyTestimonials from "./visual/AgencyTestimonials";
 import { getVisualHomepageCopy } from "./visual/copy";
 import { getRecruitmentCopy } from "./visual/recruitment-copy";
 import { mediaMentions } from "./visual/media";
@@ -297,6 +298,8 @@ export default function LocalizedMarketPage({
             </div>
           </div>
         </Section>
+
+        <AgencyTestimonials marketId={market.id} />
 
         <AgencyReach marketId={market.id} global={global} />
 

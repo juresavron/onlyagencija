@@ -1,5 +1,7 @@
 # Onlytop Agency design work
 
+Latest testimonial direction (6 December 2026): the user supplied five statements as real feedback and then requested initials only. Use only M. L., S. B., C. M., E. B. and A. M.; preserve the supplied English wording and faithful native translations. Keep the separately supplied PowerPoint photographs unlinked to reviewer identities, with source credits. Do not restore earlier fictional preview quotes, full names, invented ratings, verification or local-client claims. See `docs/TESTIMONIALS_RELEASE.md`.
+
 Latest scope (6 December 2026): the user wants **simple analytics and blogs**, with Onlyworld's admin design. They explicitly declined the paid directory business tools and then narrowed the larger workspace proposal. Keep three admin sections: Applications, Analytics and Blog. Do not add a CRM, model roster, promotion orders, scraping/import tools, broad settings or a large SEO dashboard without a new request. Preserve the existing agency Auth boundary and private application review.
 
 The existing owner account is now activated and its requested password was set through the official Auth Admin API and verified with ordinary agency sign-in. The old invitation expired and was cleared; do not reuse historical activation artifacts. The temporary setup function was replaced with an inert 410 handler. Never put the account address, password, server key or invitation into repository source.

@@ -36,6 +36,12 @@ export const COLLAGE_PHOTOS = [
     height: 834,
   },
   {
+    file: "course-niche-pink.png",
+    stem: "course-niche-pink",
+    width: 768,
+    height: 768,
+  },
+  {
     file: "course-creator-room.jpg",
     stem: "course-creator-room",
     width: 1480,
