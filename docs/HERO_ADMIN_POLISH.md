@@ -12,6 +12,14 @@ Narrow-screen refinement also fixes enlarged heading word breaks, wrapping sampl
 
 [Desktop hero](screenshots/hero-polish/hero-desktop.png) · [Mobile hero](screenshots/hero-polish/hero-mobile.png)
 
+## Supplied course photography
+
+The operator-cleared photographs from pages 4 and 7 of _Course Structure_ now lead the shared global/native/demo hero: the poolside portrait fills the phone and the creator-room portrait occupies the supporting right frame. The blue palette and native illustrative disclosure remain. Credits identify the source supplier and the remaining Creative Tim stock set separately; no client or team relationship is implied.
+
+Original JPEG bytes remain unchanged; seven responsive WebP files are proportionally resized without AI generation, retouching or upscaling. The source manifest records clearance, dimensions and hashes. The 564px-wide source also exposed a missing-640px fallback risk: responsive candidates now cap to the original width and remove duplicate candidates. Nine asset-contract tests check file existence, source-width limits and that regression. See [photo provenance](PHOTO_CREDITS.md) and the [course source audit in PR #15](https://github.com/juresavron/onlyagencija/blob/codex/creator-acquisition-guides/docs/COURSE_SOURCE_AUDIT.md).
+
+The course-photo recheck passed 24 targeted layout states across global English, Greek and Ukrainian, including 320/390/768/1024/1440px, enlarged text, dark preference, reduced motion and desktop hover. Both supplied photos decode without failed requests; captions, credits and action order remain correct. Updated screenshots use normal viewport captures after explicit font readiness; the global phone heading remains three complete lines. The production build, full TypeScript, changed-source lint and 1,369 tests passed (two existing skips), with the same compiled page/isolation checks below.
+
 ## Private admin
 
 The phone header is more compact. Filters collapse on phones while keeping active context and clearing controls visible; search still uses a POST body and never enters the URL. The loaded applicant name leads the detail page, with the private reference in the record. Photos precede long optional notes, a single attachment has a larger preview, and its enlarged view keeps a visible close control. Refresh retains keyboard focus; opening a loaded application focuses its identity once.

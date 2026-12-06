@@ -8,6 +8,7 @@ import { COLLAGE_PHOTOS } from "../src/agency/visual/photo-assets.ts";
 const widths = [160, 320, 640, 960];
 const directory = resolve("public/agency/photos/optimized");
 mkdirSync(directory, { recursive: true });
+let written = 0;
 for (const { file: name, stem, width: nativeWidth } of COLLAGE_PHOTOS) {
   // Never label an unscaled 800px source as a 960w candidate.
   for (const oversized of widths.filter((width) => width > nativeWidth))
@@ -34,8 +35,7 @@ for (const { file: name, stem, width: nativeWidth } of COLLAGE_PHOTOS) {
     );
     if (result.status !== 0)
       throw new Error(`Photo resize failed: ${name} at ${width}px`);
+    written += 1;
   }
 }
-console.log(
-  `Created ${COLLAGE_PHOTOS.length * widths.length} faithful responsive WebP derivatives.`,
-);
+console.log(`Created ${written} faithful responsive WebP derivatives.`);

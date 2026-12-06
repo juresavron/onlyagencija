@@ -9,10 +9,12 @@ export function collagePhotoSources(
   const { stem } = photo;
   const path = (width: number) =>
     `/agency/photos/optimized/${stem}-${width}.webp`;
-  if (role === "thumbnail") return { src: path(160) };
+  if (role === "thumbnail") return { src: path(Math.min(160, photo.width)) };
   return {
-    src: path(role === "main" ? 640 : 320),
-    srcSet: [320, 640, Math.min(960, photo.width)]
+    src: path(Math.min(role === "main" ? 640 : 320, photo.width)),
+    srcSet: [
+      ...new Set([320, 640, 960].map((width) => Math.min(width, photo.width))),
+    ]
       .map((width) => `${path(width)} ${width}w`)
       .join(", "),
     sizes:
