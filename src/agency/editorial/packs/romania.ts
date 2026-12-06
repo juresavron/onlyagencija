@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/romania.ts";
 
 export default {
   marketId: "romania",
   blog: {
-    title: "Ghiduri pentru creatoare și creatori OnlyFans",
+    title: "Ghiduri OnlyFans pentru creatoare: creștere, prețuri și contracte",
     description:
-      "Explicații practice pentru creatorii din România: alegerea unei agenții, costuri, contracte, controlul contului și pregătirea primului plan.",
+      "Pentru femei adulte și alți creatori din România: abonați plătitori, prețuri, modele gratuite sau plătite și întrebări juridice înainte de alegerea unei agenții.",
   },
   services: {
     title: "Servicii de planificare pentru creatori OnlyFans",
@@ -16,6 +17,7 @@ export default {
     home: "Acasă",
     contents: "Cuprins",
     checklist: "Ce să verifici",
+    sources: "Resurse oficiale de consultat",
     relatedGuides: "Ghiduri conexe",
     relatedServices: "Servicii relevante",
     readGuide: "Citește ghidul",
@@ -34,6 +36,7 @@ export default {
     byline: "Onlytop Agency",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "Cum alegi o agenție OnlyFans în România",
@@ -251,6 +254,21 @@ export default {
           paragraphs: [
             "O primă discuție poate porni de la un rezumat al obiectivelor, materialelor și întrebărilor. Nu trimite parole sau acte ca să primești o explicație generală. Dacă analizezi un contract, verifică plata, drepturile asupra materialelor, accesul și încheierea. Completarea unei cereri nu înseamnă acceptarea sau începerea administrării contului.",
             "Statutul personal, evidența veniturilor și obligațiile juridice pot necesita consultanță locală individuală. Ghidul nu stabilește reguli naționale ori cerințe ale platformei. Consultă sursele oficiale actuale și adresează specialistului întrebări despre situația ta. Păstrează posibilitatea de a schimba ritmul sau formatul dacă experiența practică arată că planul nu este potrivit.",
+          ],
+        },
+        {
+          heading: "Fișă de planificare: oferta și prezentarea profilului",
+          paragraphs: [
+            "Acesta este un exemplu de planificare pentru propriul proiect, nu un proces real de lucru al Onlytop Agency ori un rezultat al unui client. Leagă promisiunea abonamentului de ceea ce poate înțelege o persoană adultă când îți vede profilul, fără să copiezi identitatea altei creatoare.",
+            "Păstrează prima versiune ca schiță și verifică dacă oferta încape în timpul disponibil. Citește prezentarea cu ochii unei persoane care nu te cunoaște. Revizuiește fișa când se schimbă ritmul sau limitele, înainte să transformi o idee într-o promisiune publică.",
+          ],
+          bullets: [
+            "Public adult: descrie interesele comune și motivul pentru care oferta ar putea fi utilă; nu ai nevoie de nume sau date personale.",
+            "Temă și voce: scrie ideea centrală într-o propoziție și alege câteva direcții originale de conținut.",
+            "Valoare inclusă: notează formatele abonamentului și separă orice cumpărătură suplimentară de accesul deja promis.",
+            "Ritm realist: rezervă timp pentru pregătire, creare, verificare și odihnă; stabilește frecvența provizorie și data reevaluării.",
+            "Limite: scrie ce teme, interacțiuni și informații personale excluzi, inclusiv detaliile pe care decorul nu trebuie să le dezvăluie.",
+            "Profil: propune un nume, o descriere și o imagine coerente cu oferta; verifică drepturile și condițiile actuale înainte de publicare.",
           ],
         },
       ],

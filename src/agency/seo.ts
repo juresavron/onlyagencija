@@ -38,7 +38,7 @@ export function isCountryAgencyHome(
   );
 }
 
-/** Registry paths only: one home, two indexes, five guides and four services.
+/** Registry paths only: one home, two indexes, ten guides and four services.
  * No database, dates, directories, private state or guessed city pages. */
 export function agencyCountryPaths(marketId: string): string[] {
   if (!getMarket(marketId)) return [];

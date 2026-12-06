@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/spain.ts";
 
 export default {
   marketId: "spain",
   blog: {
-    title: "Guías para elegir una agencia de OnlyFans",
+    title: "Guías para creadoras de OnlyFans: crecer, cobrar y elegir agencia",
     description:
-      "Preguntas prácticas sobre servicios, honorarios, acuerdos y control de cuentas para creadoras y creadores en España.",
+      "Guías para creadoras adultas en España: suscriptores de pago, precios, cuenta gratuita o de pago y un plan de crecimiento, con preguntas sobre agencias, contratos e impuestos.",
   },
   services: {
     title: "Servicios de planificación para tu proyecto",
@@ -32,8 +33,10 @@ export default {
       "Orientación general para comparar servicios y preparar preguntas. Los ejemplos no son casos de clientes ni sustituyen el asesoramiento profesional que puedas necesitar.",
     breadcrumb: "Ruta de navegación",
     byline: "Onlytop Agency",
+    sources: "Fuentes y recursos para consultar",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "Cómo elegir una agencia de OnlyFans en España",
@@ -287,6 +290,22 @@ export default {
           paragraphs: [
             "Comprueba entregables, responsabilidades, honorarios, condiciones de pago y salida. Acuerda qué se revisa y cómo se plantean cambios. Si hay cláusulas que no entiendes, busca asesoramiento antes de aceptar; empezar no te obliga a resolver cuestiones contractuales por intuición.",
             "Para Onlytop Agency, el alcance descrito es de planificación. La creación, edición, publicación y gestión de mensajes requieren responsabilidades expresas. Las solicitudes todavía no están abiertas, por lo que esta guía sirve para preparar tus preguntas, no para enviar datos por una vía alternativa.",
+          ],
+        },
+
+        {
+          heading: "Ejemplo de planificación: tu oferta en una página",
+          paragraphs: [
+            "Este ejemplo de planificación toma ideas de material formativo para ayudarte a describir tu proyecto. No es el brief de una clienta ni prueba de resultados; complétalo con tus decisiones.",
+            "Úsalo antes de cambiar la biografía, elegir imágenes o comparar una agencia. Revisa que perfil, propuesta y capacidad de trabajo cuenten lo mismo; todavía no hace falta compartir contraseñas ni información privada.",
+          ],
+          bullets: [
+            "Público adulto: quién tendría interés real, qué busca y qué no estás ofreciendo; evita inventar una identidad para atraerlo.",
+            "Tema y voz: qué ideas quieres desarrollar y cómo las explicarías con palabras propias, sin copiar otras creadoras.",
+            "Valor incluido: formatos y acceso que recibe la suscripción; separa cualquier material o servicio que se cotizaría aparte.",
+            "Ritmo sostenible: tiempo disponible para preparar, crear, editar y revisar, con margen para cambios y descanso.",
+            "Límites: temas, ubicaciones o datos personales que prefieres mantener fuera y decisiones que requieren tu aprobación.",
+            "Revisión del perfil: nombre recordable, imagen legible, texto claro y enlaces permitidos que describan la misma oferta.",
           ],
         },
       ],

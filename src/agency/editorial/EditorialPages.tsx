@@ -318,11 +318,14 @@ export function AgencyArticlePage({
             <Contents
               label={editorial.labels.contents}
               sections={article.sections}
-              extra={
-                article.checklist.length
+              extra={[
+                ...(article.checklist.length
                   ? [{ id: "checklist", label: editorial.labels.checklist }]
-                  : []
-              }
+                  : []),
+                ...(article.sources?.length
+                  ? [{ id: "sources", label: editorial.labels.sources }]
+                  : []),
+              ]}
             />
             <BodySections sections={article.sections} />
             {!!article.checklist.length && (
@@ -332,6 +335,18 @@ export function AgencyArticlePage({
               >
                 <h2 className="h2 mb-5">{editorial.labels.checklist}</h2>
                 <NativeList items={article.checklist} />
+              </section>
+            )}
+            {!!article.sources?.length && (
+              <section id="sources" className="agency-editorial-body-section">
+                <h2 className="h2 mb-4">{editorial.labels.sources}</h2>
+                <ul className="agency-editorial-sources">
+                  {article.sources.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url}>{source.label}</a>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
             <p className="caption mt-8">{editorial.labels.editorialNote}</p>

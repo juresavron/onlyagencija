@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/poland.ts";
 
 export default {
   marketId: "poland",
   blog: {
-    title: "Poradnik dla twórczyń i twórców OnlyFans",
+    title: "Rozwój OnlyFans: poradniki dla pełnoletnich twórczyń i twórców",
     description:
-      "Jak porównywać agencje OnlyFans, pytać o opłaty i umowy oraz planować pracę z zachowaniem kontroli nad kontem. Praktyczne materiały dla twórców w Polsce.",
+      "Jak zdobywać płatnych subskrybentów, ustalać ceny i wybrać agencję OnlyFans. Praktyczne testy rozwoju, darmowy i płatny model, umowy oraz pytania prawne i podatkowe w Polsce.",
   },
   services: {
     title: "Wsparcie w planowaniu działalności twórczej",
@@ -18,6 +19,7 @@ export default {
     checklist: "Lista kontrolna",
     relatedGuides: "Powiązane poradniki",
     relatedServices: "Powiązane obszary wsparcia",
+    sources: "Oficjalne źródła do sprawdzenia",
     readGuide: "Czytaj poradnik",
     viewService: "Zobacz zakres wsparcia",
     allGuides: "Wszystkie poradniki",
@@ -34,6 +36,7 @@ export default {
     byline: "Onlytop Agency",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "Jak wybrać agencję OnlyFans",
@@ -256,6 +259,21 @@ export default {
           ],
         },
         {
+          heading: "Arkusz roboczy: oferta i profil",
+          paragraphs: [
+            "Skopiuj poniższe pola do własnego dokumentu i odpowiedz na każde jednym lub dwoma zdaniami. To poglądowy przykład planowania, a nie opis rzeczywistego procesu klientki agencji ani jej wyników. Arkusz ma połączyć obietnicę profilu z materiałami, które chcesz i możesz przygotować.",
+            "Następnie przeczytaj razem nazwę, opis i zakres subskrypcji. Sprawdź, czy nowa osoba zrozumie wartość oferty oraz jej ograniczenia. Niewyjaśnione kwestie zostaw jako pytania do rozmowy, zamiast wpisywać przekonujące zapewnienia. Wracaj do dokumentu, gdy zmieniają się czas, pomysły lub twoje granice.",
+          ],
+          bullets: [
+            "Odbiorcy: do jakiej pełnoletniej publiczności kierujesz materiały, w jakim języku i z jakim zainteresowaniem?",
+            "Temat i głos: co łączy twoje pomysły oraz które formaty pasują do własnego stylu?",
+            "Wartość w cenie: co obejmuje subskrypcja, a jakie ewentualne zakupy mają osobny, jasno opisany zakres?",
+            "Realny rytm: jaką częstotliwość publikacji pozwala utrzymać czas na przygotowanie, kontrolę i odpoczynek; kiedy sprawdzisz założenia?",
+            "Granice: jakie tematy, dane osobiste i sposoby kontaktu wykluczasz; które decyzje wymagają ponownej akceptacji?",
+            "Nazwa i opis profilu: czy przekazują tę samą obietnicę bez cudzej tożsamości i niepotwierdzonych deklaracji?",
+          ],
+        },
+        {
           heading: "Sprawdź warunki zanim zlecisz wsparcie",
           paragraphs: [
             "Zapytaj o konkretne materiały, opłaty, własność konta, akceptację oraz zasady zakończenia. Rozróżnij przygotowanie kalendarza od wykonania nagrań, publikacji i obsługi wiadomości. Kwestie umowy, rozliczeń i obowiązków wynikających z twojej sytuacji omów z odpowiednim niezależnym doradcą; nie zakładaj jednej zasady dla wszystkich twórców. Sprawdź też aktualne wymagania wybranej platformy w jej oficjalnych materiałach. Zgłoszenia do Onlytop Agency nie są jeszcze otwarte, więc możesz teraz wykorzystać poradniki do przygotowania pytań i własnego briefu, bez wysyłania danych.",
@@ -373,7 +391,7 @@ export default {
         {
           heading: "Granice i odpowiedzialność",
           paragraphs: [
-            "Przed jakąkolwiek pracą należy określić dopuszczalne tematy, wyłączenia i sposób zatwierdzania wytycznych. Jeżeli potrzebna byłaby realizacja komunikacji, wymaga to odrębnego potwierdzenia, wyjaśnienia uprawnień i sprawdzenia aktualnych zasad używanej platformy. Ten opis nie potwierdza konkretnego modelu delegowania. Zgłoszenia pozostają zamknięte; materiały możesz wykorzystać do przygotowania własnych zasad oraz pytań o potencjalne wsparcie.",
+            "Przed jakąkolwiek pracą należy określić dopuszczalne tematy, wyłączenia i sposób zatwierdzania wytycznych. Jeżeli potrzebna byłaby realizacja komunikacji, wymaga to odrębnego potwierdzenia, wyjaśnienia uprawnień i sprawdzenia aktualnych zasad używanej platformy. Ten opis nie potwierdza konkretnego modelu delegowania. Aktualny status zgłoszeń i wymagane informacje znajdziesz na stronie aplikacji. Te materiały pomogą Ci przygotować własne zasady i pytania o wsparcie.",
           ],
         },
       ],

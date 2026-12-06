@@ -1,3 +1,5 @@
+import { acquisitionFeaturedBlog } from "./acquisition-featured.ts";
+import type { GuideId } from "../editorial/types";
 export type VisualMarketId =
   | "argentina"
   | "spain"
@@ -47,7 +49,7 @@ export type VisualHomepageCopy = {
     allGuides: string;
     readGuide: string;
     guides: readonly {
-      id: "choose-agency" | "fees" | "account-ownership";
+      id: GuideId;
       title: string;
       description: string;
     }[];
@@ -129,34 +131,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         "Lecturas externas sobre OnlyFans y la economía de creadores. Estas publicaciones no son menciones ni avales de Onlytop Agency.",
       readArticle: "Leer la nota",
     },
-    blog: {
-      eyebrow: "Antes de decidir",
-      title: "Guías para trabajar con una agencia",
-      description:
-        "Qué preguntar sobre los servicios, los honorarios y el acceso a tu cuenta.",
-      allGuides: "Ver todas las guías",
-      readGuide: "Leer la guía",
-      guides: [
-        {
-          id: "choose-agency",
-          title: "Cómo elegir una agencia",
-          description:
-            "Qué revisar en los servicios, las responsabilidades y las condiciones de una agencia.",
-        },
-        {
-          id: "fees",
-          title: "Qué comparar en los honorarios",
-          description:
-            "Pedí un desglose del trabajo incluido, los pagos y los posibles gastos adicionales.",
-        },
-        {
-          id: "account-ownership",
-          title: "Control y acceso a tu cuenta",
-          description:
-            "Definí quién puede hacer qué y qué decisiones necesitan tu aprobación.",
-        },
-      ],
-    },
+    blog: acquisitionFeaturedBlog["argentina"],
     photography: {
       caption: "Fotografía ilustrativa de un espacio de trabajo.",
       creditLabel: "Créditos de las fotografías",
@@ -234,34 +209,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         "Lecturas externas sobre OnlyFans y la economía de creadores. Estas publicaciones no son menciones ni avales de Onlytop Agency.",
       readArticle: "Leer el artículo",
     },
-    blog: {
-      eyebrow: "Antes de decidir",
-      title: "Guías para trabajar con una agencia",
-      description:
-        "Qué preguntar sobre los servicios, los honorarios y el acceso a tu cuenta.",
-      allGuides: "Ver todas las guías",
-      readGuide: "Leer la guía",
-      guides: [
-        {
-          id: "choose-agency",
-          title: "Cómo elegir una agencia",
-          description:
-            "Qué revisar en los servicios, las responsabilidades y las condiciones de una agencia.",
-        },
-        {
-          id: "fees",
-          title: "Qué comparar en los honorarios",
-          description:
-            "Pide un desglose del trabajo incluido, los pagos y los posibles gastos adicionales.",
-        },
-        {
-          id: "account-ownership",
-          title: "Control y acceso a tu cuenta",
-          description:
-            "Define quién puede hacer qué y qué decisiones necesitan tu aprobación.",
-        },
-      ],
-    },
+    blog: acquisitionFeaturedBlog["spain"],
     photography: {
       caption: "Fotografía ilustrativa de un espacio de trabajo.",
       creditLabel: "Créditos de las fotografías",
@@ -339,33 +287,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         "Зовнішні публікації про OnlyFans та економіку авторів. Вони не є матеріалами про Onlytop Agency чи підтвердженням її підтримки цими виданнями.",
       readArticle: "Читати статтю",
     },
-    blog: {
-      eyebrow: "Перш ніж вирішувати",
-      title: "Поради щодо співпраці з агенцією",
-      description: "Що запитати про послуги, оплату та доступ до акаунта.",
-      allGuides: "Усі поради",
-      readGuide: "Читати поради",
-      guides: [
-        {
-          id: "choose-agency",
-          title: "Як обрати агенцію",
-          description:
-            "На що звернути увагу в послугах, відповідальності та умовах агенції.",
-        },
-        {
-          id: "fees",
-          title: "Що перевірити в оплаті",
-          description:
-            "Уточніть, які роботи входять у вартість, як оплачуються послуги та які можливі додаткові витрати.",
-        },
-        {
-          id: "account-ownership",
-          title: "Контроль над акаунтом",
-          description:
-            "Визначте, хто й що може робити та які рішення потребують вашого погодження.",
-        },
-      ],
-    },
+    blog: acquisitionFeaturedBlog["ukraine"],
     photography: {
       caption: "Ілюстративна фотографія робочого простору.",
       creditLabel: "Авторство фотографій",
@@ -443,33 +365,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         "Articole externe despre OnlyFans și economia creatorilor. Aceste publicații nu reprezintă apariții în presă sau recomandări pentru Onlytop Agency.",
       readArticle: "Citește articolul",
     },
-    blog: {
-      eyebrow: "Înainte să decizi",
-      title: "Ghiduri pentru colaborarea cu o agenție",
-      description: "Ce să întrebi despre servicii, costuri și accesul la cont.",
-      allGuides: "Vezi toate ghidurile",
-      readGuide: "Citește ghidul",
-      guides: [
-        {
-          id: "choose-agency",
-          title: "Alegerea unei agenții",
-          description:
-            "Ce să verifici în serviciile, responsabilitățile și condițiile unei agenții.",
-        },
-        {
-          id: "fees",
-          title: "Ce compari la costuri",
-          description:
-            "Cere detalii despre munca inclusă, plăți și eventuale cheltuieli suplimentare.",
-        },
-        {
-          id: "account-ownership",
-          title: "Controlul contului tău",
-          description:
-            "Stabilește cine poate face modificări și ce decizii necesită aprobarea ta.",
-        },
-      ],
-    },
+    blog: acquisitionFeaturedBlog["romania"],
     photography: {
       caption: "Fotografie ilustrativă a unui spațiu de lucru.",
       creditLabel: "Creditele fotografiilor",
@@ -547,34 +443,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         "Artigos sobre o OnlyFans e a economia dos criadores. Estas publicações não apresentam nem recomendam a Onlytop Agency.",
       readArticle: "Ler o artigo",
     },
-    blog: {
-      eyebrow: "Antes de decidir",
-      title: "Guias para trabalhar com uma agência",
-      description:
-        "O que perguntar sobre os serviços, os honorários e o acesso à tua conta.",
-      allGuides: "Ver todos os guias",
-      readGuide: "Ler o guia",
-      guides: [
-        {
-          id: "choose-agency",
-          title: "Como escolher uma agência",
-          description:
-            "O que verificar nos serviços, nas responsabilidades e nas condições de uma agência.",
-        },
-        {
-          id: "fees",
-          title: "O que comparar nos honorários",
-          description:
-            "Pede uma descrição do trabalho incluído, dos pagamentos e de possíveis custos adicionais.",
-        },
-        {
-          id: "account-ownership",
-          title: "O controlo da tua conta",
-          description:
-            "Define quem pode fazer o quê e que decisões precisam da tua aprovação.",
-        },
-      ],
-    },
+    blog: acquisitionFeaturedBlog["portugal"],
     photography: {
       caption: "Fotografia ilustrativa de um espaço de trabalho.",
       creditLabel: "Créditos das fotografias",
@@ -652,33 +521,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         "Zewnętrzne publikacje o OnlyFans i gospodarce twórców. Nie są to materiały o Onlytop Agency ani rekomendacje agencji ze strony tych redakcji.",
       readArticle: "Przeczytaj artykuł",
     },
-    blog: {
-      eyebrow: "Zanim podejmiesz decyzję",
-      title: "Poradniki o współpracy z agencją",
-      description: "O co zapytać w sprawie usług, opłat i dostępu do konta.",
-      allGuides: "Wszystkie poradniki",
-      readGuide: "Przeczytaj poradnik",
-      guides: [
-        {
-          id: "choose-agency",
-          title: "Jak wybrać agencję",
-          description:
-            "Co sprawdzić w zakresie usług, odpowiedzialności i warunkach współpracy.",
-        },
-        {
-          id: "fees",
-          title: "Jak porównać opłaty",
-          description:
-            "Poproś o zakres pracy, zasady płatności i informacje o dodatkowych kosztach.",
-        },
-        {
-          id: "account-ownership",
-          title: "Własność i dostęp do konta",
-          description:
-            "Ustal, kto ma dostęp do konta i które decyzje wymagają twojej akceptacji.",
-        },
-      ],
-    },
+    blog: acquisitionFeaturedBlog["poland"],
     photography: {
       caption: "Poglądowe zdjęcie miejsca pracy.",
       creditLabel: "Autorstwo zdjęć",
@@ -758,34 +601,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         "Εξωτερικά δημοσιεύματα για το OnlyFans και την οικονομία των δημιουργών. Δεν αποτελούν αναφορές στην Onlytop Agency ούτε συστάσεις της από τα συγκεκριμένα μέσα.",
       readArticle: "Διάβασε το άρθρο",
     },
-    blog: {
-      eyebrow: "Πριν αποφασίσεις",
-      title: "Οδηγοί για τη συνεργασία με πρακτορείο",
-      description:
-        "Τι να ρωτήσεις για τις υπηρεσίες, τις αμοιβές και την πρόσβαση στον λογαριασμό σου.",
-      allGuides: "Όλοι οι οδηγοί",
-      readGuide: "Διάβασε τον οδηγό",
-      guides: [
-        {
-          id: "choose-agency",
-          title: "Πώς να επιλέξεις πρακτορείο",
-          description:
-            "Τι να ελέγξεις στις υπηρεσίες, τις ευθύνες και τους όρους συνεργασίας.",
-        },
-        {
-          id: "fees",
-          title: "Τι να συγκρίνεις στις αμοιβές",
-          description:
-            "Ζήτησε αναλυτικά τις εργασίες, τους όρους πληρωμής και τα πιθανά πρόσθετα έξοδα.",
-        },
-        {
-          id: "account-ownership",
-          title: "Ο έλεγχος του λογαριασμού σου",
-          description:
-            "Συμφώνησε ποιος έχει πρόσβαση και ποιες αποφάσεις χρειάζονται την έγκρισή σου.",
-        },
-      ],
-    },
+    blog: acquisitionFeaturedBlog["greece"],
     photography: {
       caption: "Ενδεικτική φωτογραφία χώρου εργασίας.",
       creditLabel: "Συντελεστές φωτογραφιών",
@@ -863,33 +679,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         "External reporting on OnlyFans and the creator economy. These publications do not indicate coverage or endorsement of Onlytop Agency.",
       readArticle: "Read the article",
     },
-    blog: {
-      eyebrow: "Before you decide",
-      title: "Guides to working with an agency",
-      description: "What to ask about services, fees and account access.",
-      allGuides: "All guides",
-      readGuide: "Read the guide",
-      guides: [
-        {
-          id: "choose-agency",
-          title: "Choosing an agency",
-          description:
-            "What to look for in an agency’s services, responsibilities and terms.",
-        },
-        {
-          id: "fees",
-          title: "Understanding agency fees",
-          description:
-            "Ask for a breakdown of the work, payments and possible additional costs.",
-        },
-        {
-          id: "account-ownership",
-          title: "Keeping control of your account",
-          description:
-            "Agree who can do what and which decisions need your approval.",
-        },
-      ],
-    },
+    blog: acquisitionFeaturedBlog["united-kingdom"],
     photography: {
       caption: "Illustrative workspace photograph.",
       creditLabel: "Photography credits",

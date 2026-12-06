@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { GUIDE_IDS } from "./types";
 import { agencyMarkets } from "../markets";
 import { rewriteAgencyUrl } from "../hosts";
 import { agencyLocaleMarket } from "../locale";
@@ -14,11 +15,11 @@ describe("native agency content URLs", () => {
     "keeps every $locale page equivalent across its public and internal URL",
     (market) => {
       const routes = agencyEditorialRoutes(market.id);
-      expect(routes).toHaveLength(11);
+      expect(routes).toHaveLength(16);
       const publicPaths = routes.map(
         (route) => agencyEditorialHref(market.id, route.kind, route.id)!,
       );
-      expect(new Set(publicPaths).size).toBe(11);
+      expect(new Set(publicPaths).size).toBe(16);
       for (const route of routes) {
         const publicPath = agencyEditorialHref(
           market.id,
@@ -47,6 +48,99 @@ describe("native agency content URLs", () => {
           expect(url.href).toBe(before);
         }
       }
+    },
+  );
+
+  it("prioritises the new acquisition guides without removing existing topics", () => {
+    expect(GUIDE_IDS).toEqual([
+      "paid-subscribers",
+      "content-pricing",
+      "paid-vs-free",
+      "top-percentile",
+      "legal-basics",
+      "choose-agency",
+      "fees",
+      "contracts",
+      "account-ownership",
+      "starting-out",
+    ]);
+  });
+
+  it.each(agencyMarkets)(
+    "preserves all five existing $locale guide URLs",
+    (market) => {
+      const existing = {
+        argentina: [
+          "elegir-agencia-onlyfans",
+          "costos-agencia-onlyfans",
+          "contrato-agencia-onlyfans",
+          "control-cuenta-onlyfans",
+          "empezar-onlyfans-sin-experiencia",
+        ],
+        spain: [
+          "elegir-agencia-onlyfans",
+          "precios-agencia-onlyfans",
+          "contrato-agencia-onlyfans",
+          "propiedad-cuenta-onlyfans",
+          "empezar-onlyfans-sin-experiencia",
+        ],
+        ukraine: [
+          "yak-obraty-ahentsiiu-onlyfans",
+          "vartist-posluh-ahentsii-onlyfans",
+          "dohovir-z-ahentsiieiu-onlyfans",
+          "kontrol-akaunta-onlyfans",
+          "onlyfans-bez-dosvidu",
+        ],
+        romania: [
+          "cum-alegi-agentia-onlyfans",
+          "costuri-agentie-onlyfans",
+          "contract-agentie-onlyfans",
+          "control-cont-onlyfans",
+          "onlyfans-fara-experienta",
+        ],
+        portugal: [
+          "escolher-agencia-onlyfans",
+          "custos-agencia-onlyfans",
+          "contrato-agencia-onlyfans",
+          "controlo-conta-onlyfans",
+          "comecar-onlyfans-sem-experiencia",
+        ],
+        poland: [
+          "jak-wybrac-agencje-onlyfans",
+          "oplaty-agencji-onlyfans",
+          "umowa-z-agencja-onlyfans",
+          "wlasnosc-konta-onlyfans",
+          "onlyfans-bez-doswiadczenia",
+        ],
+        greece: [
+          "epilogi-agency-onlyfans",
+          "amoives-agency-onlyfans",
+          "symvasi-agency-onlyfans",
+          "elegchos-logariasmou-onlyfans",
+          "onlyfans-choris-empeiria",
+        ],
+        "united-kingdom": [
+          "choosing-onlyfans-agency",
+          "onlyfans-agency-fees",
+          "onlyfans-agency-contracts",
+          "onlyfans-account-ownership",
+          "starting-onlyfans-without-experience",
+        ],
+      };
+      const ids = [
+        "choose-agency",
+        "fees",
+        "contracts",
+        "account-ownership",
+        "starting-out",
+      ];
+      expect(
+        ids.map((id) => agencyEditorialHref(market.id, "article", id)),
+      ).toEqual(
+        existing[market.id as keyof typeof existing].map(
+          (slug) => `/${editorialPaths[market.id].blog}/${slug}`,
+        ),
+      );
     },
   );
 
