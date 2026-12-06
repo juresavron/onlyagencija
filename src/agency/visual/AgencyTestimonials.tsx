@@ -58,7 +58,6 @@ export default function AgencyTestimonials({ marketId }: { marketId: string }) {
                 </div>
               </div>
               <figcaption className="agency-testimonials-photo-note">
-                <p>{copy.photoNote}</p>
                 <a href="/agency/photos/COURSE_ASSETS.html">
                   {copy.creditLabel}
                 </a>
