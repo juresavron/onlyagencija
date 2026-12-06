@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -12,12 +13,20 @@ import {
 import { globalEditorialHref } from "../src/agency/editorial/global-paths.ts";
 import { GUIDE_IDS } from "../src/agency/editorial/types.ts";
 import { applicationEn } from "../src/agency/locales/application-en.ts";
+import { PUBLIC_APPLICATIONS_OPEN } from "../src/agency/application-release.ts";
 import {
   AGENCY_METRICS,
   formatAgencyMetric,
 } from "../src/agency/visual/agency-metrics.ts";
 import { getAgencyProofCopy } from "../src/agency/visual/agency-proof-copy.ts";
 import { getAgencyReachCopy } from "../src/agency/visual/agency-reach-copy.ts";
+import { getRecruitmentCopy } from "../src/agency/visual/recruitment-copy.ts";
+import {
+  getResultsCopy,
+  resultStatements,
+  statementAmount,
+  statementPeriod,
+} from "../src/agency/visual/results-copy.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const artifactDirectory = resolve(root, "dist/server");
@@ -255,12 +264,186 @@ const hrefs = (html) =>
     .filter(Boolean)
     .map(decode);
 
+const recruitmentScopePatterns = {
+  argentina: /tres incorporaciones para toda Onlytop Agency/i,
+  spain: /tres incorporaciones para toda Onlytop Agency/i,
+  ukraine: /три місця для всієї Onlytop Agency/i,
+  romania: /trei locuri sunt pentru întreaga Onlytop Agency/i,
+  portugal: /três lugares para toda a Onlytop Agency/i,
+  poland: /w całej Onlytop Agency wybieramy trzy nowe osoby/i,
+  greece: /τρία νέα μοντέλα συνολικά για το πρακτορείο/i,
+  "united-kingdom": /three new models across Onlytop Agency/i,
+};
+
+function checkRecruitment(html, market) {
+  const section = html.match(
+    /<section\b[^>]*class="[^"]*\bvisual-closing\b[^"]*"[^>]*>([\s\S]*?)<\/section>/,
+  )?.[1];
+  const advertised = tags(section ?? "", "div").some((tag) =>
+    attribute(tag, "class")?.split(/\s+/).includes("agency-recruitment"),
+  );
+  if (!PUBLIC_APPLICATIONS_OPEN) {
+    assert.equal(
+      advertised,
+      false,
+      "Closed intake must not advertise openings",
+    );
+    return;
+  }
+  const copy = getRecruitmentCopy(market.id);
+  assert.ok(section, `${market.id}: open recruitment is visible in SSR`);
+  assert.ok(
+    advertised,
+    `${market.id}: opening belongs to the recruitment panel`,
+  );
+  assert.ok(visibleText(section).includes(copy.title));
+  assert.ok(visibleText(section).includes(copy.description));
+  assert.match(
+    visibleText(section),
+    recruitmentScopePatterns[market.id],
+    `${market.id}: three places are agency-wide, not a country allocation`,
+  );
+  assert.ok(
+    !/\bdata-countdown(?:\s|=)|\brole="timer"|\d{1,2}:\d{2}:\d{2}/i.test(
+      section,
+    ),
+    `${market.id}: the approved opening is not a fabricated live countdown`,
+  );
+  const expectedHref = `/apply?market=${market.id}`;
+  assert.ok(
+    hrefs(section).some((href) => href === expectedHref || href === "/apply"),
+    `${market.id}: recruitment opens the existing private application journey`,
+  );
+}
+
+function checkApplicationForm(html, market) {
+  const context = market?.id ?? "global";
+  const forms = tags(html, "form");
+  if (!PUBLIC_APPLICATIONS_OPEN) {
+    assert.equal(forms.length, 0, `${context}: closed intake has no form`);
+    assert.equal(tags(html, "input").length, 0);
+    return;
+  }
+  assert.equal(forms.length, 1, `${context}: exactly one application form`);
+  assert.equal(attribute(forms[0], "action"), "/api/applications");
+  assert.equal(attribute(forms[0], "method"), "post");
+  const inputs = tags(html, "input");
+  for (const name of ["name", "email"]) {
+    const input = inputs.find((tag) => attribute(tag, "name") === name);
+    assert.ok(input, `${context}: ${name} is registered`);
+    assert.ok(/\brequired(?:[\s=>]|$)/.test(input));
+    assert.equal(attribute(input, "value") ?? "", "");
+  }
+  assert.equal(
+    attribute(
+      inputs.find((tag) => attribute(tag, "name") === "email") ?? "",
+      "type",
+    ),
+    "email",
+  );
+  if (market) {
+    const marketInput = inputs.find(
+      (tag) => attribute(tag, "name") === "market",
+    );
+    assert.equal(attribute(marketInput ?? "", "type"), "hidden");
+    assert.equal(attribute(marketInput ?? "", "value"), market.id);
+  } else {
+    assert.ok(
+      tags(html, "select").some((tag) => attribute(tag, "name") === "market"),
+      "A global application asks for context instead of inventing a country",
+    );
+    assert.ok(!inputs.some((tag) => attribute(tag, "name") === "market"));
+  }
+  assert.ok(
+    !/sb_secret_|service_role|access_token|refresh_token|token_hash/.test(
+      visibleText(html),
+    ),
+    `${context}: no backend credentials are rendered in the application`,
+  );
+}
+
+const originalStatementHashes = {
+  "july-2022":
+    "28fe4c9e58a4059a81e282bcc242034b7a7fd36abd6dbaaaa8fb39b2b6d498e8",
+  "october-2025-february-2026":
+    "8b1446a543116bbe275547f5ae0215bcd2d286c7016a931ee32104f641867b06",
+  "june-2022-march-2023":
+    "e2dca1bafeb72617951178659b3391563903986c3c482ac829f44598d23ed4f0",
+};
+
+async function checkSelectedResults(html, market, origin) {
+  const section = html.match(
+    /<section\b[^>]*class="agency-results"[^>]*>([\s\S]*?)<\/section>/,
+  )?.[1];
+  assert.ok(section, `${market.id}: supplied results render server-side`);
+  const copy = getResultsCopy(market.id);
+  const text = visibleText(section);
+  assert.ok(text.includes(copy.title));
+  assert.ok(text.includes(copy.description));
+  assert.ok(text.includes(copy.note));
+  const cards = [...section.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)];
+  assert.equal(
+    cards.length,
+    3,
+    `${market.id}: three separate supplied statements`,
+  );
+  assert.deepEqual(
+    resultStatements.map((statement) => statement.netUsd),
+    [47913.68, 26656.37, 262471.41],
+  );
+  assert.deepEqual(
+    resultStatements.map(({ from, to, monthly }) => [from, to, monthly]),
+    [
+      ["2022-07-01", "2022-07-31", true],
+      ["2025-10-01", "2026-02-20", false],
+      ["2022-06-27", "2023-03-26", false],
+    ],
+    "Results must retain their supplied periods rather than becoming monthly claims",
+  );
+  await Promise.all(
+    resultStatements.map(async (statement) => {
+      const card = cards.find((match) => match[1].includes(statement.src))?.[1];
+      assert.ok(
+        card,
+        `${market.id}: ${statement.id} keeps its own source image`,
+      );
+      assert.ok(
+        visibleText(card).includes(
+          visibleText(statementAmount(statement, market.locale)),
+        ),
+        `${market.id}: ${statement.id} keeps its native net amount`,
+      );
+      assert.ok(
+        visibleText(card).includes(
+          visibleText(statementPeriod(statement, market.locale)),
+        ),
+        `${market.id}: ${statement.id} keeps its supplied period`,
+      );
+      assert.equal(tags(card, "img").length, 1);
+      assert.equal(tags(card, "button").length, 1);
+      assert.ok(card.includes('aria-haspopup="dialog"'));
+      assert.ok(card.includes('class="agency-result-watermark"'));
+      const image = await dispatch(origin + statement.src);
+      assert.equal(image.status, 200);
+      const hash = createHash("sha256")
+        .update(new Uint8Array(await image.arrayBuffer()))
+        .digest("hex");
+      assert.equal(
+        hash,
+        originalStatementHashes[statement.id],
+        `${market.id}: supplied statement pixels remain original`,
+      );
+    }),
+  );
+}
+
 function checkNeutralGlobalLinks(html, path) {
   const links = hrefs(html);
-  assert.ok(
-    links.includes(globalEditorialHref("blog")),
-    `${path}: global guide discovery remains available`,
-  );
+  if (path !== "/apply" || !PUBLIC_APPLICATIONS_OPEN)
+    assert.ok(
+      links.includes(globalEditorialHref("blog")),
+      `${path}: global guide discovery remains available`,
+    );
   for (const href of links) {
     const url = new URL(href, centralOrigin);
     assert.ok(
@@ -451,8 +634,12 @@ async function checkGlobalGuidePage(catalog, page) {
     )?.[1];
     assert.ok(applicationPanel, `${path}: application status is explicit`);
     assert.ok(
-      visibleText(applicationPanel).includes(catalog.labels.applicationNote),
-      `${path}: closed applications are explained`,
+      visibleText(applicationPanel).includes(
+        PUBLIC_APPLICATIONS_OPEN
+          ? getRecruitmentCopy("united-kingdom").description
+          : catalog.labels.applicationNote,
+      ),
+      `${path}: the current application availability is explained`,
     );
     assert.deepEqual(
       hrefs(applicationPanel),
@@ -521,6 +708,8 @@ try {
     );
     checkCompanyMetrics(html, market);
     checkMarketFootprint(html, market);
+    checkRecruitment(html, market);
+    await checkSelectedResults(html, market, origin);
     // The production country experience must retain the photographic design,
     // rather than silently falling back to the former text-only SEO template.
     const images = tags(html, "img");
@@ -723,14 +912,77 @@ try {
     assert.equal(application.status, 200);
     const applicationHtml = await application.text();
     checkNeutralGlobalLinks(applicationHtml, "/apply");
-    assert.ok(hrefs(applicationHtml).includes("/services"));
-    assert.equal(tags(applicationHtml, "form").length, 0);
-    assert.equal(tags(applicationHtml, "input").length, 0);
-    assert.ok(
-      visibleText(applicationHtml).includes(applicationEn.applicationsClosed),
-      "Global application status explains that intake remains closed",
-    );
+    checkApplicationForm(applicationHtml);
+    if (!PUBLIC_APPLICATIONS_OPEN) {
+      assert.ok(hrefs(applicationHtml).includes("/services"));
+      assert.ok(
+        visibleText(applicationHtml).includes(applicationEn.applicationsClosed),
+        "Global application status explains that intake remains closed",
+      );
+    }
     assert.ok(application.headers.get("x-robots-tag")?.includes("noindex"));
+    assert.ok(application.headers.get("cache-control")?.includes("no-store"));
+    assert.equal(canonical(applicationHtml), `${centralOrigin}/apply`);
+    assert.deepEqual(alternates(applicationHtml), []);
+    for (const market of agencyMarkets) {
+      const application = await dispatch(
+        `${centralOrigin}/apply?market=${market.id}`,
+      );
+      assert.equal(application.status, 200);
+      const html = await application.text();
+      assert.equal(
+        attribute(tags(html, "html")[0] ?? "", "lang"),
+        market.locale,
+      );
+      assert.equal(canonical(html), `${centralOrigin}/apply`);
+      assert.deepEqual(alternates(html), []);
+      assert.ok(application.headers.get("x-robots-tag")?.includes("noindex"));
+      assert.ok(application.headers.get("cache-control")?.includes("no-store"));
+      checkApplicationForm(html, market);
+    }
+    for (const [market, path] of [
+      [
+        agencyMarkets.find((market) => market.id === "united-kingdom"),
+        "/markets/united-kingdom",
+      ],
+      [agencyMarkets.find((market) => market.id === "united-kingdom"), "/"],
+    ]) {
+      const homepage = await dispatch(centralOrigin + path);
+      assert.equal(homepage.status, 200);
+      const homepageHtml = await homepage.text();
+      checkRecruitment(homepageHtml, market);
+      await checkSelectedResults(homepageHtml, market, centralOrigin);
+    }
+    const readAttempt = await dispatch(`${centralOrigin}/api/applications`);
+    assert.equal(
+      readAttempt.status,
+      405,
+      "Public application data cannot be read",
+    );
+    assert.equal(readAttempt.headers.get("allow"), "POST");
+    const invalidApplication = await mf.dispatchFetch(
+      `${centralOrigin}/api/applications`,
+      {
+        method: "POST",
+        headers: { origin: centralOrigin, "content-type": "application/json" },
+        body: "{}",
+      },
+    );
+    assert.equal(
+      invalidApplication.status,
+      PUBLIC_APPLICATIONS_OPEN ? 400 : 503,
+      "The intake route follows the release gate and rejects invalid data before persistence",
+    );
+    assert.ok(
+      invalidApplication.headers.get("cache-control")?.includes("no-store"),
+    );
+    if (PUBLIC_APPLICATIONS_OPEN) {
+      const rejection = await invalidApplication.json();
+      assert.ok(rejection.fields?.name && rejection.fields?.email);
+    }
+    console.log(
+      `PASS applications: global and all 8 native contexts follow the ${PUBLIC_APPLICATIONS_OPEN ? "open" : "closed"} intake policy; canonical/noindex, context isolation, private API reads and invalid-payload rejection pass without persistence.`,
+    );
     let isolationChecks = 0;
     for (const market of countries) {
       for (const path of globalPaths) {

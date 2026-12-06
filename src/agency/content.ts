@@ -16,7 +16,7 @@ export const services: AgencyService[] = [
     details: [
       "Positioning and tone-of-voice notes",
       "A profile and subscription-offer review",
-      "A prioritised next-step roadmap",
+      "Priorities and next steps",
     ],
   },
   {
@@ -34,9 +34,9 @@ export const services: AgencyService[] = [
   {
     id: "community",
     title: "Audience & subscriber experience",
-    kicker: "Discovery, experience and conversations",
+    kicker: "Channels, subscribers and conversations",
     description:
-      "Connect discovery channels with subscriber touchpoints, recurring content and guidelines for conversations.",
+      "Plan how people discover your content, what subscribers can expect and how conversations are handled.",
     details: [
       "A discovery and channel plan",
       "Subscriber-experience priorities",
@@ -66,19 +66,19 @@ export type AgencyProcessStep = {
 export const processSteps: AgencyProcessStep[] = [
   {
     number: "01",
-    title: "Identify the work you need help with.",
+    title: "Tell us what you need",
     description:
       "Outline your goals, available time and the services you want to explore. Use the guides to prepare questions about responsibilities, fees and account access.",
   },
   {
     number: "02",
-    title: "Discuss the proposed scope.",
+    title: "Discuss the work",
     description:
       "Clarify the outputs, your input, who carries out each task, and the approval and access arrangements.",
   },
   {
     number: "03",
-    title: "Review the agreement and decide.",
+    title: "Review the proposal",
     description:
       "Review the services, responsibilities, fees and terms in writing before choosing whether to begin.",
   },
@@ -95,7 +95,7 @@ export const faqs: AgencyFaq[] = [
     id: "who-for",
     question: "Who is Onlytop Agency for?",
     answer:
-      "Creators building a paid-content business who want help with brand direction, content planning, subscriber experience or day-to-day workflows. You can ask about one area or several; the application starts a review of the work you need.",
+      "Creators building a paid-content business who want help with brand direction, content planning, subscriber experience or day-to-day workflows. You can apply for help with one area or several.",
   },
   {
     id: "getting-started",

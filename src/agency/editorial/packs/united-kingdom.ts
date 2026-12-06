@@ -3,12 +3,12 @@ import type { AgencyEditorial } from "../types";
 export default {
   marketId: "united-kingdom",
   blog: {
-    title: "Guides to choosing creator support",
+    title: "OnlyFans creator guides",
     description:
       "Practical reading for creators considering an OnlyFans agency: compare the work, understand fees and protect your decisions before agreeing a scope.",
   },
   services: {
-    title: "Planning support for your creator business",
+    title: "Planning services for OnlyFans creators",
     description:
       "Explore brand direction, content planning, subscriber experience and workflows. Hands-on execution needs a separately agreed scope.",
   },
@@ -36,20 +36,19 @@ export default {
   guides: [
     {
       id: "choose-agency",
-      title:
-        "How to choose an OnlyFans agency: compare the work before the promise",
+      title: "How to choose an OnlyFans agency",
       description:
         "A practical way to compare creator agencies by scope, approval, account access and communication, without relying on earnings claims.",
       lead: "Choosing an OnlyFans agency is a decision about who may influence your work, your accounts and your time. For women and other creators, a useful first conversation makes those responsibilities visible. Start with the problem you want help solving, then compare how each proposed service would address it.",
       sections: [
         {
-          heading: "Name the problem before choosing the package",
+          heading: "Decide what you need help with",
           paragraphs: [
             "Write down what feels difficult in an ordinary working week. You might lack a realistic content calendar, spend too long deciding what to publish, or need a clearer subscription offer. These are different problems. A broad management package can sound attractive while leaving your immediate need undefined. Describe what a helpful change would look like in your own process, such as having an approved weekly brief, rather than setting a promised income figure.",
           ],
         },
         {
-          heading: "Ask to see a concrete scope",
+          heading: "Ask for a written task list",
           paragraphs: [
             "Request a written explanation of the tasks, the outputs and the review points. ‘Content support’ might mean planning themes and preparing briefs; it does not automatically mean filming, editing or posting. Ask which person or party supplies each input, what you receive and how revisions work. An illustrative sample can help you understand the format, provided it is clearly identified as a sample rather than presented as unverified client work.",
           ],
@@ -67,7 +66,7 @@ export default {
           ],
         },
         {
-          heading: "Compare evidence and the exit route",
+          heading: "Check references and cancellation terms",
           paragraphs: [
             "Separate verifiable facts from projections and promotional language. Ask permission to check any client evidence offered, and do not treat a stock photograph or a sample calendar as proof of performance. Compare fees, exclusions, cancellation arrangements and the handover of work as carefully as the initial plan. If a contract raises questions about rights, liability or restrictive terms, obtain independent advice before signing. A good decision remains understandable when the sales conversation is over.",
           ],
@@ -85,8 +84,7 @@ export default {
     },
     {
       id: "fees",
-      title:
-        "OnlyFans agency fees: understand the calculation and the work included",
+      title: "OnlyFans agency fees: what to compare",
       description:
         "Questions to ask about retainers, commissions, additional costs and invoices before comparing an agency proposal.",
       lead: "A fee is difficult to compare when the underlying work is unclear. Before judging an OnlyFans agency proposal by a headline percentage or monthly amount, ask what it buys, how it is calculated and when it becomes payable. No single fee structure tells you whether an arrangement suits your business.",
@@ -98,7 +96,7 @@ export default {
           ],
         },
         {
-          heading: "Make the calculation explainable",
+          heading: "Ask how the fee is calculated",
           paragraphs: [
             "Where a proposal uses commission, ask for a written definition of the amount to which it applies. Clarify how adjustments, refunds, discounts, platform deductions and transactions outside the agreed activity would be treated. If a fixed fee is proposed, establish the billing period, payment timing and treatment of paused work. Ask for a worked calculation using clearly labelled hypothetical figures; the purpose is to understand the method, not to forecast what you will earn.",
           ],
@@ -110,13 +108,13 @@ export default {
           ],
         },
         {
-          heading: "Connect payment to an accountable process",
+          heading: "Check how completed work is recorded",
           paragraphs: [
             "A sensible comparison considers how work is requested, delivered and reviewed. Ask how you can tell what has been completed and how disputed or incomplete tasks are raised. Define the route for approving a change in scope before it affects a bill. Avoid assuming that a fee guarantees a particular audience or income result. Planning outputs can be specified and checked; future demand and platform performance are uncertain and should not be presented as guaranteed returns.",
           ],
         },
         {
-          heading: "Read the end of the arrangement too",
+          heading: "Check final payments and cancellation",
           paragraphs: [
             "Check notice periods, final invoices, access removal and any proposed charges after the relationship ends. Ask how prepaid work, unfinished tasks and files would be handled. If a commission is claimed on later activity, its basis and duration need careful review rather than a verbal assurance. Compare proposals on the same written assumptions. If the financial or contractual exposure is unclear, take independent advice and ask for clarification before accepting the arrangement.",
           ],
@@ -134,8 +132,7 @@ export default {
     },
     {
       id: "contracts",
-      title:
-        "Before signing an OnlyFans agency contract: questions worth resolving",
+      title: "What to check in an OnlyFans agency contract",
       description:
         "A creator-focused review of scope, approvals, rights, access, payment and exit questions to raise before signing an agency agreement.",
       lead: "A written agreement should make the proposed working relationship easier to understand. It should connect the offer discussed on a call with the tasks, permissions and costs you actually accept. This guide provides questions for that review; it does not interpret a particular contract or replace advice on your circumstances.",
@@ -147,7 +144,7 @@ export default {
           ],
         },
         {
-          heading: "Make consent and approvals operational",
+          heading: "Agree how content is approved",
           paragraphs: [
             "Describe which decisions remain yours and how approval is recorded. That can include content topics, image use, offers, publishing dates and the tone of any communication. Ask what happens when you decline an idea or withdraw approval before a planned task. A useful agreement also defines who supplies materials, who checks them and how delays affect the schedule. Do not let a general statement of cooperation replace the specific boundaries you need in daily work.",
           ],
@@ -159,13 +156,13 @@ export default {
           ],
         },
         {
-          heading: "Connect fees, changes and disagreements",
+          heading: "Check payments and changes to the agreement",
           paragraphs: [
             "The agreement should explain the calculation, billing dates, additional costs and the process for changing scope. Ask which version takes precedence if messages and schedules differ. Understand how concerns are raised, what records support a disputed task and how either party can request a correction. Read any liability, confidentiality or dispute provisions carefully. Their effect depends on the actual wording and relevant circumstances, so do not substitute a generic online summary for appropriate professional advice.",
           ],
         },
         {
-          heading: "Plan the handover before the start",
+          heading: "Agree how work and access are handed over",
           paragraphs: [
             "Read the duration, renewal, notice and termination arrangements alongside any continuing restrictions or fees. Specify what happens to account permissions, drafts, calendars, source files and personal information when the work stops. Ask who confirms access removal and how unfinished work is identified. If a cross-border relationship or unfamiliar legal wording makes the consequences difficult to understand, get suitable advice before agreeing. You should be able to describe both how the relationship starts and how you can leave it.",
           ],
@@ -183,8 +180,7 @@ export default {
     },
     {
       id: "account-ownership",
-      title:
-        "OnlyFans account ownership and agency access: keep control of the working relationship",
+      title: "OnlyFans account ownership and agency access",
       description:
         "How to discuss account control, recovery, approval, working files and access removal before involving an agency in your creator business.",
       lead: "Getting support should not leave you unsure who can access your accounts or make decisions in your name. Before an agency takes on any task, map the permissions it would need and the control you want to retain. Planning work and hands-on account activity may require very different arrangements.",
@@ -196,7 +192,7 @@ export default {
           ],
         },
         {
-          heading: "Ask for the narrowest workable access",
+          heading: "Limit access to the tasks agreed",
           paragraphs: [
             "For each proposed permission, ask which task it enables and how long it is required. Review the current platform documentation for the available access methods instead of assuming every service permits the same setup. Where an approved limited-permission route exists, discuss whether it meets the need. If the arrangement cannot be explained clearly, pause before granting access. This is a practical decision about your proposed workflow, not a claim that one access method is universally available or permitted.",
           ],
@@ -214,7 +210,7 @@ export default {
           ],
         },
         {
-          heading: "Rehearse the handover and removal process",
+          heading: "Agree how access will be removed",
           paragraphs: [
             "Before work begins, ask how permissions would be revoked, files returned and outstanding tasks identified. Maintain an access list that can be reviewed when responsibilities change. At the end of the arrangement, check the relevant tools and recovery settings rather than treating a farewell message as proof that access has ended. If you suspect unwanted activity, use the platform’s current account-support and security routes and seek suitable help. Do not assume the former service provider can resolve every issue.",
           ],
@@ -232,8 +228,7 @@ export default {
     },
     {
       id: "starting-out",
-      title:
-        "Starting out as an OnlyFans creator: prepare before choosing agency support",
+      title: "Starting on OnlyFans: what to plan first",
       description:
         "A practical starting framework for your offer, boundaries, content capacity and support needs, without earnings promises or pressure to sign.",
       lead: "You do not need a large package of agency services to begin asking useful questions about your creator business. Start by understanding the work you want to make, the boundaries you want to keep and the time you can realistically give it. Support is easier to assess once those decisions have a shape.",
@@ -257,13 +252,13 @@ export default {
           ],
         },
         {
-          heading: "Keep the business basics visible",
+          heading: "List your costs and business records",
           paragraphs: [
             "List the tools you expect to use, the costs you would authorise and the records you need to keep. Keep control of accounts and recovery details. Consider what information an accountant or another adviser would need to explain your own obligations. Avoid buying services against an assumed future income or treating a projection as funding you already have. If someone proposes a paid package, ask how its outputs help the specific problems you have identified.",
           ],
         },
         {
-          heading: "Choose a first support decision, not a whole identity",
+          heading: "Choose where you need support",
           paragraphs: [
             "Review where you remain uncertain: positioning, a content brief, subscriber touchpoints or a workable process. Ask for a bounded explanation of how help would work, what you would receive and what remains your responsibility. You can compare those answers before deciding whether any collaboration makes sense. There is no need to invent follower counts or supply private content to make your questions look more serious. A clear brief and realistic boundaries are useful starting material in their own right.",
           ],
@@ -295,7 +290,7 @@ export default {
           ],
         },
         {
-          heading: "Turn direction into decisions",
+          heading: "Set priorities for your brand",
           paragraphs: [
             "Agree which questions the project will answer and what form the recommendations take. A positioning note, profile review and prioritised roadmap can make the advice usable. Record which ideas you accept, which need revision and which you decline. Keep proposed experiments distinguishable from commitments you have already made to subscribers.",
           ],
@@ -323,7 +318,7 @@ export default {
     },
     {
       id: "content",
-      title: "Content planning built around your capacity",
+      title: "Content planning for OnlyFans creators",
       description:
         "Organise content themes, shoot briefs and a publishing calendar without assuming that production or account execution is included.",
       lead: "A content plan should make the next piece of work easier to prepare. It connects your chosen themes with practical briefs, approval points and a realistic calendar. Planning starts with your available time and comfort, rather than a requirement to produce an unsustainable volume of material.",
@@ -335,7 +330,7 @@ export default {
           ],
         },
         {
-          heading: "Build a usable brief",
+          heading: "Prepare a content brief",
           paragraphs: [
             "A brief can set out the purpose, format, preparation, required materials and review stage for a planned piece. Agree the level of detail you need and how revisions are handled. Keep creative direction separate from instructions that would require permissions, resources or production support beyond the planning arrangement.",
           ],
@@ -370,7 +365,7 @@ export default {
       lead: "Audience and subscriber-experience planning looks at how people encounter your work and what they can expect after subscribing. It can connect public channel ideas, recurring content and communication principles. The purpose is a clearer experience that you can approve, without promising audience growth or retention results.",
       sections: [
         {
-          heading: "Map the experience",
+          heading: "Plan what new subscribers will see",
           paragraphs: [
             "Discuss the path from discovering your public work to understanding the subscription offer. Identify unclear expectations or missing information that planning can address. Describe the experience from the creator’s actual capacity, rather than adding benefits or response expectations that you cannot reliably provide in everyday work.",
           ],
@@ -382,7 +377,7 @@ export default {
           ],
         },
         {
-          heading: "Choose useful review questions",
+          heading: "Agree what to review",
           paragraphs: [
             "Decide what information would help evaluate whether the planned experience is clear and workable. Distinguish observations from assumptions, and avoid treating a short period of activity as proof of causation. Any use of account information should have a defined purpose and access arrangement, with your approval of the relevant tasks.",
           ],
@@ -405,13 +400,13 @@ export default {
     },
     {
       id: "operations",
-      title: "Creator workflows and operational planning",
+      title: "Workflows and task planning for OnlyFans creators",
       description:
         "Document responsibilities, approvals, access and handover so the practical work around your content is easier to understand.",
       lead: "Operational planning makes the work around content visible. It can clarify who prepares a brief, who approves a version, where files live and what happens when a task is delayed. The aim is a usable workflow that fits your business, rather than a claim that every task is managed for you.",
       sections: [
         {
-          heading: "Make responsibilities explicit",
+          heading: "Assign each task",
           paragraphs: [
             "Break the proposed work into tasks and identify the responsible party, required input and approval point for each. Avoid assigning the same ambiguous responsibility to everyone. A practical task list helps distinguish missing information from incomplete work and makes requests for additional help easier to discuss.",
           ],

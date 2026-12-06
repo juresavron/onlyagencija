@@ -3,7 +3,7 @@ import type { AgencyEditorial } from "../types";
 export default {
   marketId: "portugal",
   blog: {
-    title: "Guias para escolher apoio à criação de conteúdos",
+    title: "Guias para criadores de OnlyFans",
     description:
       "Leitura prática para quem procura uma agência de OnlyFans em Portugal: comparar serviços, perceber honorários e preparar uma colaboração com limites claros.",
   },
@@ -36,8 +36,7 @@ export default {
   guides: [
     {
       id: "choose-agency",
-      title:
-        "Como escolher uma agência de OnlyFans: compara o trabalho antes das promessas",
+      title: "Como escolher uma agência de OnlyFans",
       description:
         "Perguntas sobre serviços, aprovação, acessos e comunicação para comparares uma proposta de apoio ao teu negócio de criação de conteúdos.",
       lead: "Procurar uma agência de OnlyFans em Portugal não deve começar por uma promessa de rendimentos. Para criadoras e criadores, a decisão envolve tempo, contas e limites pessoais. Começa pelo problema que queres resolver e pede uma explicação concreta do trabalho proposto. Assim, consegues comparar propostas sem confundir uma apresentação apelativa com um serviço adequado.",
@@ -85,8 +84,7 @@ export default {
     },
     {
       id: "fees",
-      title:
-        "Honorários de uma agência de OnlyFans: o que deves esclarecer antes de comparar",
+      title: "Honorários de uma agência de OnlyFans: o que comparar",
       description:
         "Como analisar o trabalho incluído, a base de uma comissão, as despesas adicionais e a faturação sem assumir preços ou resultados.",
       lead: "Uma percentagem ou uma mensalidade não permite avaliar uma proposta sem conhecer o trabalho correspondente. Antes de comparares honorários de agências de OnlyFans, pede que te expliquem o que estás a pagar, como é feito o cálculo e em que momento o valor é devido. A estrutura de pagamento deve ser compreensível e estar ligada a um âmbito de trabalho concreto.",
@@ -110,13 +108,13 @@ export default {
           ],
         },
         {
-          heading: "Liga a faturação a um processo verificável",
+          heading: "Confirma como o trabalho é registado",
           paragraphs: [
             "Deve ser possível perceber o que foi pedido, o que foi entregue e o que falta rever. Pergunta como são registadas alterações ao trabalho e como se levanta uma dúvida sobre uma tarefa incompleta. Uma mudança no âmbito não deve transformar-se numa despesa inesperada sem um processo de aprovação acordado. Distingue sempre um entregável verificável de um resultado futuro: podes avaliar um briefing ou um calendário, mas não tratar procura, subscrições ou rendimentos como retornos garantidos.",
           ],
         },
         {
-          heading: "Analisa o último pagamento antes do primeiro",
+          heading: "Confirma os pagamentos finais e o cancelamento",
           paragraphs: [
             "Lê o que acontece quando a colaboração termina: aviso, faturas finais, trabalho pago e ainda não realizado, ficheiros e retirada de acessos. Se for proposta uma comissão sobre atividade posterior, a base e a duração merecem uma análise cuidadosa. Não te fiques por uma garantia verbal de que a cláusula nunca será usada. Compara propostas a partir das mesmas perguntas e pede apoio independente se não conseguires avaliar o compromisso financeiro ou o efeito do contrato.",
           ],
@@ -134,8 +132,7 @@ export default {
     },
     {
       id: "contracts",
-      title:
-        "Contrato com uma agência de OnlyFans: perguntas a resolver antes de assinar",
+      title: "Contrato com uma agência de OnlyFans: o que verificar",
       description:
         "Um guia para rever âmbito, aprovações, direitos, acessos, pagamentos e saída da colaboração sem substituir aconselhamento jurídico.",
       lead: "Um contrato deve tornar a relação de trabalho mais clara, não mais difícil de compreender. Deve ligar o serviço apresentado às tarefas, permissões e custos que aceitas efetivamente. Este guia reúne perguntas para preparares essa leitura; não interpreta um contrato específico nem estabelece regras jurídicas para todas as situações. Se uma cláusula tiver consequências que não compreendes, procura apoio independente.",
@@ -147,7 +144,7 @@ export default {
           ],
         },
         {
-          heading: "Transforma os teus limites em procedimentos",
+          heading: "Combina como o conteúdo é aprovado",
           paragraphs: [
             "Define que decisões ficam contigo e como é registada a aprovação. Isso pode incluir temas, utilização de imagens, ofertas, datas de publicação e tom das mensagens. Pergunta o que acontece quando recusas uma ideia ou retiras uma aprovação antes da execução. Também deve ficar claro quem entrega materiais, quem os revê e como um atraso afeta o calendário. Uma frase geral sobre colaboração não substitui os limites e os passos de decisão de que precisas no dia a dia.",
           ],
@@ -183,8 +180,7 @@ export default {
     },
     {
       id: "account-ownership",
-      title:
-        "Contas de OnlyFans e acessos: como manter o controlo ao contratar apoio",
+      title: "Conta de OnlyFans: propriedade e acessos",
       description:
         "Perguntas sobre recuperação de contas, permissões, aprovação, ficheiros e retirada de acessos numa colaboração com uma agência.",
       lead: "Receber apoio não deve deixar-te sem saber quem entra nas tuas contas ou decide em teu nome. Antes de atribuíres qualquer tarefa, identifica os acessos necessários e o controlo que queres manter. Um serviço de planeamento e uma atividade executada diretamente numa conta podem exigir arranjos muito diferentes, que precisam de ser discutidos separadamente.",
@@ -257,7 +253,7 @@ export default {
           ],
         },
         {
-          heading: "Mantém os aspetos práticos do negócio à vista",
+          heading: "Lista os custos e os documentos do negócio",
           paragraphs: [
             "Lista as ferramentas que esperas utilizar, os gastos que autorizarias e os registos de que precisas. Mantém o controlo das contas e dos meios de recuperação. Prepara perguntas para um contabilista ou outro profissional sobre as tuas circunstâncias, sem assumir que um contrato de agência substitui esse aconselhamento. Evita comprar serviços com base em rendimentos futuros apresentados como certos. Se te propuserem um pacote, pede que expliquem como cada entregável responde à necessidade que identificaste, em vez de aceitar apenas uma promessa de crescimento.",
           ],
@@ -295,7 +291,7 @@ export default {
           ],
         },
         {
-          heading: "Transforma a direção em decisões",
+          heading: "Define as prioridades da marca",
           paragraphs: [
             "Acorda as perguntas a que o projeto deve responder e o formato das recomendações. Um documento de posicionamento, uma revisão do perfil e uma lista de prioridades tornam o trabalho utilizável. Regista as ideias aceites, as que precisam de revisão e as que recusas. Distingue experiências propostas de compromissos já assumidos com os subscritores.",
           ],
@@ -323,7 +319,7 @@ export default {
     },
     {
       id: "content",
-      title: "Planeamento de conteúdos à medida da tua capacidade",
+      title: "Planeamento de conteúdos para OnlyFans",
       description:
         "Organiza temas, briefings e um calendário de publicação sem assumir que a produção ou a execução nas contas estão incluídas.",
       lead: "Um plano de conteúdos deve facilitar a preparação do trabalho seguinte. Liga os temas escolhidos a briefings concretos, momentos de aprovação e um calendário realista. O ponto de partida é o teu tempo e conforto, não a obrigação de produzir uma quantidade de materiais que não consegues sustentar.",
@@ -335,7 +331,7 @@ export default {
           ],
         },
         {
-          heading: "Prepara um briefing utilizável",
+          heading: "Prepara um briefing de conteúdos",
           paragraphs: [
             "O briefing pode descrever finalidade, formato, preparação, materiais e fase de revisão de uma peça. Acorda o nível de detalhe necessário e a forma de tratar alterações. Separa direção criativa de instruções que exijam autorizações, recursos ou apoio de produção que não estejam incluídos no serviço de planeamento contratado.",
           ],
@@ -370,7 +366,7 @@ export default {
       lead: "O planeamento da audiência e da experiência dos subscritores analisa como as pessoas encontram o teu trabalho e o que podem esperar da subscrição. Pode ligar ideias para canais públicos, conteúdos recorrentes e princípios de comunicação. Procura uma experiência mais clara, aprovada por ti, sem prometer crescimento ou retenção.",
       sections: [
         {
-          heading: "Desenha o percurso da experiência",
+          heading: "Planeia o que os novos subscritores vão encontrar",
           paragraphs: [
             "Discute o caminho entre descobrir os teus conteúdos públicos e compreender a oferta de subscrição. Identifica expectativas pouco claras ou informação em falta que o planeamento possa melhorar. Descreve a experiência a partir da tua capacidade real, em vez de acrescentar benefícios ou expectativas de resposta que não consegues assegurar de forma consistente.",
           ],
@@ -382,7 +378,7 @@ export default {
           ],
         },
         {
-          heading: "Escolhe perguntas úteis para a revisão",
+          heading: "Combina o que será revisto",
           paragraphs: [
             "Define que informação ajuda a avaliar se a experiência planeada é compreensível e praticável. Separa observações de suposições e evita tratar um período curto de atividade como prova de causalidade. A utilização de informação das contas deve ter finalidade, tarefas e acessos definidos, com aprovação sobre aquilo que será efetivamente analisado.",
           ],
@@ -411,7 +407,7 @@ export default {
       lead: "O planeamento operacional torna visível o trabalho à volta dos conteúdos. Pode esclarecer quem prepara um briefing, quem aprova uma versão, onde ficam os ficheiros e como se trata um atraso. O objetivo é um processo utilizável, adequado ao teu negócio, e não afirmar que todas as tarefas são executadas por terceiros.",
       sections: [
         {
-          heading: "Torna as responsabilidades explícitas",
+          heading: "Define quem assume cada tarefa",
           paragraphs: [
             "Divide o trabalho proposto em tarefas e identifica a parte responsável, o material necessário e o ponto de aprovação de cada uma. Evita atribuir a todos a mesma responsabilidade vaga. Uma lista prática ajuda a distinguir informação em falta de trabalho incompleto e torna mais simples discutir pedidos de apoio adicional.",
           ],

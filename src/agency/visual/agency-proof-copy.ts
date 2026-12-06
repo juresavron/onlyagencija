@@ -11,7 +11,7 @@ export type AgencyProofCopy = {
 export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   argentina: {
     eyebrow: "Conocé la agencia",
-    title: "Onlytop, en números.",
+    title: "Onlytop en números",
     reportedNote:
       "Cifras de toda la agencia, proporcionadas por Onlytop Agency.",
     labels: {
@@ -23,7 +23,7 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   },
   spain: {
     eyebrow: "Conoce la agencia",
-    title: "Onlytop, en cifras.",
+    title: "Onlytop en cifras",
     reportedNote:
       "Cifras de toda la agencia, proporcionadas por Onlytop Agency.",
     labels: {
@@ -35,7 +35,7 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   },
   ukraine: {
     eyebrow: "Про агенцію",
-    title: "Onlytop у цифрах.",
+    title: "Onlytop у цифрах",
     reportedNote: "Дані всієї агенції, надані Onlytop Agency.",
     labels: {
       creators: "Авторок і авторів",
@@ -46,7 +46,7 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   },
   romania: {
     eyebrow: "Despre agenție",
-    title: "Onlytop, în cifre.",
+    title: "Onlytop în cifre",
     reportedNote: "Cifre pentru întreaga agenție, furnizate de Onlytop Agency.",
     labels: {
       creators: "Creatoare și creatori",
@@ -57,7 +57,7 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   },
   portugal: {
     eyebrow: "Conhece a agência",
-    title: "A Onlytop em números.",
+    title: "A Onlytop em números",
     reportedNote: "Números de toda a agência, fornecidos pela Onlytop Agency.",
     labels: {
       creators: "Criadoras e criadores",
@@ -68,7 +68,7 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   },
   poland: {
     eyebrow: "Poznaj agencję",
-    title: "Onlytop w liczbach.",
+    title: "Onlytop w liczbach",
     reportedNote: "Dane całej agencji, podane przez Onlytop Agency.",
     labels: {
       creators: "Twórczynie i twórcy",
@@ -79,7 +79,7 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   },
   greece: {
     eyebrow: "Γνώρισε την Onlytop",
-    title: "Η Onlytop σε αριθμούς.",
+    title: "Η Onlytop σε αριθμούς",
     reportedNote:
       "Στοιχεία για την Onlytop Agency συνολικά, όπως τα δηλώνει η εταιρεία.",
     labels: {
@@ -90,8 +90,8 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
     },
   },
   "united-kingdom": {
-    eyebrow: "Behind the agency",
-    title: "Onlytop, in numbers.",
+    eyebrow: "The agency",
+    title: "Onlytop in numbers",
     reportedNote: "Agency-wide figures, reported by Onlytop Agency.",
     labels: {
       creators: "Creators",

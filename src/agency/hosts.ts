@@ -91,6 +91,7 @@ export function countryAgencyRedirect(
       "/markets",
       "/privacy",
       "/terms",
+      "/application/withdraw",
     ].includes(path) &&
     !targetMarket &&
     !(serviceMatch && selectedSupport([serviceMatch[1]]).length)

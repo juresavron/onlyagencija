@@ -11,6 +11,11 @@ import { loadContent } from "./tenants/content";
 import { htmlCacheKey } from "./lib/html-cache-key";
 import { isAgencyPath } from "./agency/identity";
 import {
+  APPLICATION_RETENTION_CRON,
+  runApplicationRetention,
+} from "./agency/application-privacy.server";
+import type { ApplicationStorageBindings } from "./agency/applications.server";
+import {
   isAgencyDeployment,
   serveAgencyRequest,
 } from "./agency/production.server";
@@ -112,6 +117,19 @@ async function normalizeCatastrophicSsrResponse(
 }
 
 export default {
+  async scheduled(
+    controller: { cron: string; scheduledTime: number },
+    env: unknown,
+  ) {
+    if (
+      !isAgencyDeployment(env) ||
+      controller.cron !== APPLICATION_RETENTION_CRON
+    )
+      return;
+    await runApplicationRetention(env as ApplicationStorageBindings, {
+      now: new Date(controller.scheduledTime),
+    });
+  },
   async fetch(request: Request, env: unknown, ctx: unknown) {
     if (isAgencyDeployment(env))
       return serveAgencyRequest(request, (agencyRequest) =>

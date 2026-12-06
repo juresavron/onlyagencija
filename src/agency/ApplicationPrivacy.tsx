@@ -9,6 +9,7 @@ import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import { agencyEditorialHref, editorialPaths } from "./editorial/paths";
 import { globalEditorialHref } from "./editorial/global-paths";
 import { resolveCurrentAgencyHost } from "./host.functions";
+import { getPrivacyPolicyCopy } from "./locales/privacy-policy-copy";
 
 function applicationReturn(requested: string | null) {
   if (!requested) return null;
@@ -51,6 +52,10 @@ export default function ApplicationPrivacy() {
   const openedInTab = params.get("view") === "tab";
   let returnTo = applicationReturn(params.get("returnTo"));
   const marketId = agencyCatalog?.marketId;
+  const policy = getPrivacyPolicyCopy(marketId);
+  const withdrawalHref = marketId
+    ? `/application/withdraw?market=${encodeURIComponent(marketId)}`
+    : "/application/withdraw";
   if (returnTo && marketId) {
     const url = new URL(returnTo, "https://onlyagencija.invalid");
     url.searchParams.set("market", marketId);
@@ -78,9 +83,11 @@ export default function ApplicationPrivacy() {
           ]}
           eyebrow={t("privacyEyebrow")}
           title={t("privacyTitle")}
-          lead={t(
-            PUBLIC_APPLICATIONS_OPEN ? "privacyLead" : "closedLegalTitle",
-          )}
+          lead={
+            PUBLIC_APPLICATIONS_OPEN
+              ? policy.privacyLead
+              : t("closedLegalTitle")
+          }
         />
         {!PUBLIC_APPLICATIONS_OPEN && (
           <aside
@@ -127,6 +134,14 @@ export default function ApplicationPrivacy() {
           </div>
         )}
         <div className="space-y-7">
+          {PUBLIC_APPLICATIONS_OPEN && (
+            <section aria-labelledby="privacy-operator">
+              <h2 className="h3" id="privacy-operator">
+                {policy.operatorTitle}
+              </h2>
+              <p className="copy mt-3">{policy.operator}</p>
+            </section>
+          )}
           <section aria-labelledby="privacy-details">
             <h2 className="h3" id="privacy-details">
               {t("privacyShareTitle")}
@@ -134,18 +149,30 @@ export default function ApplicationPrivacy() {
             <p className="copy mt-3">{t("privacyShare")}</p>
             <p className="copy mt-3">{t("privacyAvoid")}</p>
           </section>
-          {(
+          {[
             [
-              ["privacy-use", "privacyUseTitle", "privacyUse"],
-              [
-                "privacy-publication",
-                "privacyPublicationTitle",
-                "privacyPublication",
-              ],
-              ["privacy-draft", "privacyDraftTitle", "privacyDraft"],
-              ["privacy-launch", "privacyLaunchTitle", "privacyLaunch"],
-            ] as const
-          ).map(([id, title, text]) => (
+              "privacy-use",
+              PUBLIC_APPLICATIONS_OPEN
+                ? policy.reviewTitle
+                : t("privacyUseTitle"),
+              PUBLIC_APPLICATIONS_OPEN ? policy.review : t("privacyUse"),
+            ],
+            [
+              "privacy-publication",
+              t("privacyPublicationTitle"),
+              t("privacyPublication"),
+            ],
+            ["privacy-draft", t("privacyDraftTitle"), t("privacyDraft")],
+            ...(PUBLIC_APPLICATIONS_OPEN
+              ? [["privacy-retention", policy.retentionTitle, policy.retention]]
+              : [
+                  [
+                    "privacy-launch",
+                    t("privacyLaunchTitle"),
+                    t("privacyLaunch"),
+                  ],
+                ]),
+          ].map(([id, title, text]) => (
             <section
               key={id}
               aria-labelledby={id}
@@ -156,11 +183,25 @@ export default function ApplicationPrivacy() {
               }
             >
               <h2 className="h3" id={id}>
-                {t(title)}
+                {title}
               </h2>
-              <p className="copy mt-3">{t(text)}</p>
+              <p className="copy mt-3">{text}</p>
             </section>
           ))}
+          {PUBLIC_APPLICATIONS_OPEN && (
+            <section aria-labelledby="privacy-withdrawal">
+              <h2 className="h3" id="privacy-withdrawal">
+                {policy.withdrawalTitle}
+              </h2>
+              <p className="copy mt-3">{policy.withdrawal}</p>
+              <a
+                href={withdrawalHref}
+                className="inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4"
+              >
+                {policy.withdrawalNav}
+              </a>
+            </section>
+          )}
         </div>
         <div className="mt-8 border-t border-border pt-5">
           {openedInTab ? (

@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { AgencyFrame } from "./AgencyFrame";
@@ -22,7 +21,7 @@ export default function ApproachPage() {
         <div className="section-sm mx-auto max-w-6xl px-4 sm:px-6">
           <PageHeader
             eyebrow="How we work"
-            title="Your accounts. A defined scope."
+            title="How we work with creators"
             lead="Agree what the work includes, who is responsible and what needs your approval before deciding to begin."
             breadcrumbs={[
               { label: "Home", to: "/" },
@@ -34,14 +33,11 @@ export default function ApproachPage() {
               Ownership, access and working terms
             </h2>
             <div className="agency-approach-principles">
-              {principles.map((principle, index) => (
+              {principles.map((principle) => (
                 <article
                   key={principle.title}
                   className="agency-approach-principle"
                 >
-                  <span className="microlabel text-primary" aria-hidden="true">
-                    0{index + 1}
-                  </span>
                   <h3 className="h3">{principle.title}</h3>
                   <p className="copy">{principle.description}</p>
                 </article>
@@ -64,7 +60,6 @@ export default function ApproachPage() {
               </p>
               <a href="/services" className="agency-conversion-text-link mt-3">
                 See the service outputs
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
             <ul>
@@ -110,10 +105,6 @@ export default function ApproachPage() {
                 {PUBLIC_APPLICATIONS_OPEN
                   ? "Start application"
                   : "Explore services"}
-                <ArrowRight
-                  className="arrow-nudge h-4 w-4"
-                  aria-hidden="true"
-                />
               </a>
               {!PUBLIC_APPLICATIONS_OPEN && (
                 <a
@@ -121,10 +112,6 @@ export default function ApproachPage() {
                   className="btn btn-secondary"
                 >
                   Read the guides
-                  <ArrowRight
-                    className="arrow-nudge h-4 w-4"
-                    aria-hidden="true"
-                  />
                 </a>
               )}
             </div>

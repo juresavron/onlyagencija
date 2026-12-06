@@ -310,6 +310,7 @@ export function buildAgencyHead(
             .applicationStatusLabel,
       "/privacy": locale?.nav.privacy ?? "Application privacy",
       "/terms": locale?.nav.terms ?? "Website and application terms",
+      "/application/withdraw": locale?.nav.privacy ?? "Application privacy",
     } as Record<string, string>
   )[pathname];
   const title = designLanguage
@@ -319,12 +320,12 @@ export function buildAgencyHead(
       : privatePageLabel
         ? `${privatePageLabel} | Onlytop Agency`
         : (locale?.title ??
-          "Onlytop Agency — Creator management built around you.");
+          "OnlyFans management for creators | Onlytop Agency");
   const description = designLanguage
     ? "The Onlytop Agency design language: creator-first identity, foundations and reusable interface components."
     : (editorialContent?.description ??
       locale?.description ??
-      "Creator management built around you. Explore brand strategy, content direction and practical support across Argentina, Spain, Ukraine, Romania, Portugal, Poland, Greece and the United Kingdom.");
+      "OnlyFans management and content planning for independent creators. Explore our services, application process and practical guides.");
   return {
     meta: [
       { charSet: "utf-8" },

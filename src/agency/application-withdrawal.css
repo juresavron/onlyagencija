@@ -1,0 +1,58 @@
+.onlyworld-agency .agency-withdrawal-form,
+.onlyworld-agency .agency-withdrawal-result {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.onlyworld-agency .agency-withdrawal-form fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.onlyworld-agency .agency-withdrawal-form .input {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+.onlyworld-agency .agency-withdrawal-form .field-error {
+  margin-top: 0.5rem;
+}
+.onlyworld-agency .agency-withdrawal-confirm {
+  display: flex;
+  min-height: 44px;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.onlyworld-agency .agency-withdrawal-confirm input {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  accent-color: var(--primary);
+}
+.onlyworld-agency .agency-withdrawal-form button {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.onlyworld-agency .agency-withdrawal-result .copy {
+  margin-top: 1rem;
+}
+.onlyworld-agency .agency-withdrawal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.onlyworld-agency .agency-withdrawal-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

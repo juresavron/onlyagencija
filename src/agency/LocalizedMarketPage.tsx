@@ -1,14 +1,5 @@
 import { useState } from "react";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  ChevronDown,
-  FileText,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Section, SectionHeader } from "@/components/Section";
 import { AgencyFrame } from "./AgencyFrame";
 import { getAgencyLocale } from "./locales";
@@ -18,8 +9,10 @@ import { globalEditorialHref } from "./editorial/global-paths";
 import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import CreatorCollage from "./visual/CreatorCollage";
 import AgencyMetrics from "./visual/AgencyMetrics";
+import AgencyResults from "./visual/AgencyResults";
 import AgencyReach from "./visual/AgencyReach";
 import { getVisualHomepageCopy } from "./visual/copy";
+import { getRecruitmentCopy } from "./visual/recruitment-copy";
 import { mediaMentions } from "./visual/media";
 import type { Market } from "./markets";
 import type { AgencyLocaleContent } from "./locales/types";
@@ -50,51 +43,8 @@ function PlanningSample({
   return (
     <div className="visual-work-layout">
       <div className="visual-work-copy">
-        <p className="eyebrow">{content.sample.eyebrow}</p>
         <h2 className="h2">{content.sample.title}</h2>
         <p className="copy">{content.sample.disclosure}</p>
-        <div
-          className="visual-work-controls"
-          role="group"
-          aria-label={visual.sample.calendarLabel}
-        >
-          {visual.sample.formatTags.map((label, index) => (
-            <button
-              type="button"
-              key={label}
-              aria-pressed={view === index}
-              aria-controls="agency-planning-preview"
-              id={`agency-planning-view-${index}`}
-              onClick={() => setView(index)}
-            >
-              <span className="visual-step-number" aria-hidden>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span>{label}</span>
-              <ArrowUpRight size={17} aria-hidden />
-            </button>
-          ))}
-        </div>
-        <figure className="visual-work-photo">
-          <img
-            src="/agency/photos/creative-workspace.webp"
-            alt=""
-            width="1200"
-            height="800"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>
-            {visual.photography.caption}{" "}
-            <a
-              href="/agency/photos/LICENSE.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {visual.photography.creditLabel}
-            </a>
-          </figcaption>
-        </figure>
       </div>
       <div className="visual-work-surface">
         <div
@@ -104,44 +54,35 @@ function PlanningSample({
           aria-labelledby={`agency-planning-view-${view}`}
         >
           <div className="visual-document-top">
-            <span>
-              <FileText size={17} aria-hidden />
-              Onlytop Agency
-            </span>
+            <span>Onlytop Agency</span>
             <span>{visual.sample.calendarLabel}</span>
           </div>
-          <p className="visual-document-index" aria-hidden>
-            0{view + 1} / 03
-          </p>
-          <h3 className="h3" aria-live="polite" aria-atomic="true">
-            {visual.sample.formatTags[view]}
-          </h3>
-          <dl className="visual-brief">
-            {items.map((item, index) => (
+          <div
+            className="visual-work-controls"
+            role="group"
+            aria-label={visual.sample.calendarLabel}
+          >
+            {visual.sample.formatTags.map((label, index) => (
+              <button
+                type="button"
+                key={label}
+                aria-pressed={view === index}
+                aria-controls="agency-planning-preview"
+                id={`agency-planning-view-${index}`}
+                onClick={() => setView(index)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <dl className="visual-brief" aria-live="polite" aria-atomic="true">
+            {items.map((item) => (
               <div key={item.label}>
-                <span className="visual-brief-number" aria-hidden>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <dt>{item.label}</dt>
-                  <dd>{item.value}</dd>
-                </div>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
               </div>
             ))}
           </dl>
-          <div className="visual-document-flow">
-            <span>
-              <Sparkles size={16} aria-hidden />
-              {visual.sample.ideaLabel}
-            </span>
-            <ArrowRight size={15} aria-hidden />
-            <span>{visual.sample.preparationLabel}</span>
-            <ArrowRight size={15} aria-hidden />
-            <span>
-              <Check size={16} aria-hidden />
-              {visual.sample.approvalLabel}
-            </span>
-          </div>
         </div>
       </div>
     </div>
@@ -158,6 +99,7 @@ export default function LocalizedMarketPage({
 }) {
   const content = getAgencyLocale(market.id);
   const visual = getVisualHomepageCopy(market.id);
+  const recruitment = getRecruitmentCopy(market.id);
   const applyHref = global
     ? "/apply"
     : `/apply?market=${encodeURIComponent(market.id)}`;
@@ -174,26 +116,23 @@ export default function LocalizedMarketPage({
   const hero = global
     ? {
         eyebrow: "OnlyFans & creator management",
-        title: "Your content. A business behind it.",
-        lead: "Brand direction, content planning and subscriber experience. Clear responsibilities, a practical plan, and you in control.",
-        note: "Your creativity. Your accounts. Your call.",
+        title: "OnlyFans management for creators",
+        lead: "Support with content strategy, publishing plans and subscriber communication. We agree the work together, and you keep control of your accounts.",
+        note: "You keep control of your content and accounts.",
       }
     : content.hero;
   const principles = [
     {
       title: content.process.accessTitle,
       text: content.process.access,
-      icon: ShieldCheck,
     },
     {
       title: content.process.feesTitle,
       text: content.process.fees,
-      icon: FileText,
     },
     {
       title: content.process.exitTitle,
       text: content.process.exit,
-      icon: ArrowUpRight,
     },
   ];
   const processSteps = PUBLIC_APPLICATIONS_OPEN
@@ -217,10 +156,7 @@ export default function LocalizedMarketPage({
         >
           <div className="visual-container visual-hero-grid">
             <div className="visual-hero-copy">
-              <p className="eyebrow visual-kicker">
-                <span aria-hidden />
-                {hero.eyebrow}
-              </p>
+              <p className="eyebrow visual-kicker">{hero.eyebrow}</p>
               <h1 id="localized-market-title">{hero.title}</h1>
               <p className="lead">{hero.lead}</p>
               <div className="visual-actions">
@@ -231,7 +167,6 @@ export default function LocalizedMarketPage({
                   {PUBLIC_APPLICATIONS_OPEN
                     ? content.nav.apply
                     : content.nav.services}
-                  <ArrowUpRight size={18} aria-hidden />
                 </a>
                 <a
                   href={PUBLIC_APPLICATIONS_OPEN ? "#services" : guideHref}
@@ -240,25 +175,18 @@ export default function LocalizedMarketPage({
                   {PUBLIC_APPLICATIONS_OPEN
                     ? content.nav.services
                     : editorialPaths[market.id].blogLabel}
-                  {PUBLIC_APPLICATIONS_OPEN ? (
-                    <ArrowDown size={17} aria-hidden />
-                  ) : (
-                    <ArrowUpRight size={17} aria-hidden />
-                  )}
                 </a>
               </div>
               <p className="visual-hero-note">
-                <ShieldCheck size={17} aria-hidden />
                 <span>
                   {PUBLIC_APPLICATIONS_OPEN
-                    ? hero.note
+                    ? `${recruitment.title}. ${recruitment.statusLabel}.`
                     : visual.applicationsClosedNote}
                 </span>
               </p>
               {!PUBLIC_APPLICATIONS_OPEN && (
                 <a className="visual-status-link" href={applyHref}>
                   {applyLabel}
-                  <ArrowRight size={15} aria-hidden />
                 </a>
               )}
             </div>
@@ -267,6 +195,7 @@ export default function LocalizedMarketPage({
         </section>
 
         <AgencyMetrics marketId={market.id} />
+        <AgencyResults marketId={market.id} />
 
         <Section className="localized-market-section visual-services">
           <div id="services" className="localized-market-anchor">
@@ -278,23 +207,16 @@ export default function LocalizedMarketPage({
               </div>
               <a className="visual-text-link" href={servicesHref}>
                 {editorialPaths[market.id].servicesLabel}
-                <ArrowUpRight size={17} aria-hidden />
               </a>
             </div>
             <div className="visual-service-grid">
-              {content.services.items.map((service, index) => (
+              {content.services.items.map((service) => (
                 <article key={service.id} className="visual-service-card">
-                  <div className="visual-card-top">
-                    <span className="visual-card-number" aria-hidden>
-                      0{index + 1}
-                    </span>
-                  </div>
                   <h3 className="h3">{service.title}</h3>
                   <p className="copy">{service.description}</p>
                   <ul>
                     {service.outputs.map((output) => (
                       <li key={output}>
-                        <Check size={17} aria-hidden />
                         <span>{output}</span>
                       </li>
                     ))}
@@ -314,7 +236,6 @@ export default function LocalizedMarketPage({
                     aria-label={`${editorialPaths[market.id].viewServiceLabel}: ${service.title}`}
                   >
                     {editorialPaths[market.id].viewServiceLabel}
-                    <ArrowRight size={17} aria-hidden />
                   </a>
                 </article>
               ))}
@@ -336,7 +257,7 @@ export default function LocalizedMarketPage({
               {processSteps.map((step, index) => (
                 <li key={step.title}>
                   <span className="visual-step-number" aria-hidden>
-                    0{index + 1}
+                    {index + 1}
                   </span>
                   <h3 className="h3">{step.title}</h3>
                   <p className="copy">{step.text}</p>
@@ -347,9 +268,8 @@ export default function LocalizedMarketPage({
               <span className="eyebrow">{visual.workingPrinciples}</span>
             </div>
             <div className="visual-principles">
-              {principles.map(({ title, text, icon: Icon }) => (
+              {principles.map(({ title, text }) => (
                 <article key={title}>
-                  <Icon size={25} aria-hidden />
                   <h3 className="h3">{title}</h3>
                   <p className="copy">{text}</p>
                 </article>
@@ -369,7 +289,6 @@ export default function LocalizedMarketPage({
             </div>
             <a className="visual-text-link" href={guideHref}>
               {visual.blog.allGuides}
-              <ArrowUpRight size={17} aria-hidden />
             </a>
           </div>
           <div className="visual-guide-grid">
@@ -393,7 +312,6 @@ export default function LocalizedMarketPage({
                   <p className="copy">{guide.description}</p>
                   <span className="visual-text-link">
                     {visual.blog.readGuide}
-                    <ArrowRight size={17} aria-hidden />
                   </span>
                 </div>
               </a>
@@ -428,7 +346,6 @@ export default function LocalizedMarketPage({
                         loading="lazy"
                         decoding="async"
                       />
-                      <ArrowUpRight size={15} aria-hidden />
                     </a>
                   </li>
                 ))}
@@ -442,7 +359,6 @@ export default function LocalizedMarketPage({
             <div>
               <p className="eyebrow">{content.faq.eyebrow}</p>
               <h2 className="h2">{content.faq.title}</h2>
-              <p className="copy">{visual.supportingHeadline}</p>
             </div>
             <div className="visual-faq-items">
               {faqs.map((item) => (
@@ -459,16 +375,17 @@ export default function LocalizedMarketPage({
         </Section>
 
         <Section className="localized-market-section visual-closing">
-          <div className="visual-closing-panel">
-            <Sparkles size={32} strokeWidth={1.4} aria-hidden />
+          <div
+            className={`visual-closing-panel${PUBLIC_APPLICATIONS_OPEN ? " agency-recruitment" : ""}`}
+          >
             <h2 className="h2">
               {PUBLIC_APPLICATIONS_OPEN
-                ? content.cta.title
+                ? recruitment.title
                 : visual.supportingHeadline}
             </h2>
             <p>
               {PUBLIC_APPLICATIONS_OPEN
-                ? content.cta.text
+                ? recruitment.description
                 : visual.applicationsClosedNote}
             </p>
             <div className="visual-actions">
@@ -479,12 +396,10 @@ export default function LocalizedMarketPage({
                 {PUBLIC_APPLICATIONS_OPEN
                   ? content.cta.button
                   : visual.blog.allGuides}
-                <ArrowUpRight size={18} aria-hidden />
               </a>
               {!PUBLIC_APPLICATIONS_OPEN && (
                 <a href={applyHref} className="visual-closing-status">
                   {applyLabel}
-                  <ArrowRight size={16} aria-hidden />
                 </a>
               )}
             </div>

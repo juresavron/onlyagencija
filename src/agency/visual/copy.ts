@@ -63,10 +63,10 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       label: "Composición fotográfica ilustrativa del proceso creativo",
       caption: "Fotografías ilustrativas; no muestran clientes ni al equipo.",
       sourceLabel: "Fuentes y créditos",
-      phoneLabel: "Tu espacio creativo",
-      planningLabel: "Un plan de contenido",
-      approvalLabel: "Vos das el visto bueno",
-      contentLabel: "Ideas con dirección",
+      phoneLabel: "Planificación de contenido",
+      planningLabel: "Calendario de contenido",
+      approvalLabel: "Vos aprobás el contenido",
+      contentLabel: "Contenido y estilo",
     },
     applicationStatusLabel: "Estado de las solicitudes",
     applicationStatusShortLabel: "Solicitudes",
@@ -77,7 +77,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         text: "Anotá qué querés crear, cuánto tiempo tenés y qué tareas necesitás ordenar.",
       },
       {
-        title: "Explorá el apoyo disponible",
+        title: "Revisá los servicios",
         text: "Compará los servicios y el ejemplo de brief. Distinguí la planificación de las tareas que requieren un acuerdo aparte.",
       },
       {
@@ -89,14 +89,10 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       q: "¿Están abiertas las solicitudes?",
       a: "Las solicitudes están cerradas por el momento. Podés conocer los servicios y leer las guías para preparar tus preguntas.",
     },
-    supportingHeadline: "Tu creatividad. Un rumbo claro.",
+    supportingHeadline: "Un plan para tu contenido y tus tareas diarias.",
     focusLabel: "En qué podemos ayudarte",
     sample: {
-      formatTags: [
-        "Brief completo",
-        "Ideas y dirección",
-        "Límites y aprobación",
-      ],
+      formatTags: ["Plan", "Ideas", "Aprobación"],
       calendarLabel: "Ejemplo de planificación",
       ideaLabel: "Idea",
       preparationLabel: "Preparación",
@@ -135,9 +131,9 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Antes de decidir",
-      title: "Honorarios, acuerdos y control de tu cuenta",
+      title: "Guías para trabajar con una agencia",
       description:
-        "Guías para comparar agencias, entender honorarios y acuerdos, y cuidar el control de tus cuentas.",
+        "Qué preguntar sobre los servicios, los honorarios y el acceso a tu cuenta.",
       allGuides: "Ver todas las guías",
       readGuide: "Leer la guía",
       guides: [
@@ -145,7 +141,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
           id: "choose-agency",
           title: "Cómo elegir una agencia",
           description:
-            "Compará tareas, responsabilidades y propuestas antes de dar el siguiente paso.",
+            "Qué revisar en los servicios, las responsabilidades y las condiciones de una agencia.",
         },
         {
           id: "fees",
@@ -165,17 +161,17 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption: "Fotografía ilustrativa de un espacio de trabajo.",
       creditLabel: "Créditos de las fotografías",
     },
-    workingPrinciples: "Cómo cuidamos la forma de trabajar",
+    workingPrinciples: "Acuerdos de trabajo",
   },
   spain: {
     collage: {
       label: "Composición fotográfica ilustrativa del proceso creativo",
       caption: "Fotografías ilustrativas; no muestran clientes ni al equipo.",
       sourceLabel: "Fuentes y créditos",
-      phoneLabel: "Tu espacio creativo",
-      planningLabel: "Un plan de contenido",
-      approvalLabel: "Tú das el visto bueno",
-      contentLabel: "Ideas con dirección",
+      phoneLabel: "Planificación de contenido",
+      planningLabel: "Calendario de contenido",
+      approvalLabel: "Tú apruebas el contenido",
+      contentLabel: "Contenido y estilo",
     },
     applicationStatusLabel: "Estado de las solicitudes",
     applicationStatusShortLabel: "Solicitudes",
@@ -186,7 +182,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         text: "Anota qué quieres crear, cuánto tiempo tienes y qué tareas necesitas organizar.",
       },
       {
-        title: "Explora el apoyo disponible",
+        title: "Revisa los servicios",
         text: "Compara los servicios y el ejemplo de brief. Distingue la planificación de las tareas que requieren un acuerdo aparte.",
       },
       {
@@ -198,14 +194,10 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       q: "¿Están abiertas las solicitudes?",
       a: "Las solicitudes están cerradas por el momento. Puedes conocer los servicios y leer las guías para preparar tus preguntas.",
     },
-    supportingHeadline: "Tu creatividad. Una dirección clara.",
+    supportingHeadline: "Un plan para tu contenido y tus tareas diarias.",
     focusLabel: "En qué podemos ayudarte",
     sample: {
-      formatTags: [
-        "Brief completo",
-        "Ideas y dirección",
-        "Límites y aprobación",
-      ],
+      formatTags: ["Plan", "Ideas", "Aprobación"],
       calendarLabel: "Ejemplo de planificación",
       ideaLabel: "Idea",
       preparationLabel: "Preparación",
@@ -244,9 +236,9 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Antes de decidir",
-      title: "Honorarios, acuerdos y control de tu cuenta",
+      title: "Guías para trabajar con una agencia",
       description:
-        "Guías para comparar agencias, entender honorarios y acuerdos, y mantener el control de tus cuentas.",
+        "Qué preguntar sobre los servicios, los honorarios y el acceso a tu cuenta.",
       allGuides: "Ver todas las guías",
       readGuide: "Leer la guía",
       guides: [
@@ -254,7 +246,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
           id: "choose-agency",
           title: "Cómo elegir una agencia",
           description:
-            "Compara tareas, responsabilidades y propuestas antes de dar el siguiente paso.",
+            "Qué revisar en los servicios, las responsabilidades y las condiciones de una agencia.",
         },
         {
           id: "fees",
@@ -274,17 +266,17 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption: "Fotografía ilustrativa de un espacio de trabajo.",
       creditLabel: "Créditos de las fotografías",
     },
-    workingPrinciples: "Una forma de trabajar clara desde el principio",
+    workingPrinciples: "Acuerdos de trabajo",
   },
   ukraine: {
     collage: {
       label: "Ілюстративна фотокомпозиція творчого процесу",
       caption: "Ілюстративні фотографії, а не зображення клієнтів чи команди.",
       sourceLabel: "Джерела та авторство",
-      phoneLabel: "Ваш творчий простір",
-      planningLabel: "План контенту",
-      approvalLabel: "Ви погоджуєте рішення",
-      contentLabel: "Ідеї з чітким напрямом",
+      phoneLabel: "Планування контенту",
+      planningLabel: "Календар контенту",
+      approvalLabel: "Ви погоджуєте контент",
+      contentLabel: "Контент і стиль",
     },
     applicationStatusLabel: "Статус заявок",
     applicationStatusShortLabel: "Заявки",
@@ -295,7 +287,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         text: "Запишіть, який контент ви хочете створювати, скільки маєте часу та які завдання потрібно впорядкувати.",
       },
       {
-        title: "Перегляньте варіанти підтримки",
+        title: "Перегляньте послуги",
         text: "Порівняйте послуги й приклад брифу. Відокремте планування від виконання завдань, яке потрібно погодити окремо.",
       },
       {
@@ -307,10 +299,10 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       q: "Чи можна зараз подати заявку?",
       a: "Приймання заявок наразі закрито. Ви можете переглянути послуги й матеріали, щоб підготувати свої запитання.",
     },
-    supportingHeadline: "Ваша творчість. Чіткий напрям.",
+    supportingHeadline: "План для вашого контенту й щоденних завдань.",
     focusLabel: "Із чим можемо допомогти",
     sample: {
-      formatTags: ["Повний бриф", "Ідеї та напрям", "Межі та погодження"],
+      formatTags: ["Бриф", "Ідеї", "Погодження"],
       calendarLabel: "Приклад планування",
       ideaLabel: "Ідея",
       preparationLabel: "Підготовка",
@@ -349,9 +341,8 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Перш ніж вирішувати",
-      title: "Оплата, договори й контроль над акаунтом",
-      description:
-        "Поради, які допоможуть порівняти агенції, розібратися з оплатою й умовами співпраці та зберегти контроль над акаунтами.",
+      title: "Поради щодо співпраці з агенцією",
+      description: "Що запитати про послуги, оплату та доступ до акаунта.",
       allGuides: "Усі поради",
       readGuide: "Читати поради",
       guides: [
@@ -359,7 +350,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
           id: "choose-agency",
           title: "Як обрати агенцію",
           description:
-            "Порівняйте завдання, відповідальність і пропозиції, перш ніж рухатися далі.",
+            "На що звернути увагу в послугах, відповідальності та умовах агенції.",
         },
         {
           id: "fees",
@@ -379,17 +370,17 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption: "Ілюстративна фотографія робочого простору.",
       creditLabel: "Авторство фотографій",
     },
-    workingPrinciples: "Зрозумілі принципи співпраці",
+    workingPrinciples: "Умови співпраці",
   },
   romania: {
     collage: {
       label: "Colaj fotografic ilustrativ al procesului creativ",
       caption: "Fotografii ilustrative, nu imagini ale clienților sau echipei.",
       sourceLabel: "Surse și credite",
-      phoneLabel: "Spațiul tău creativ",
-      planningLabel: "Un plan de conținut",
-      approvalLabel: "Tu aprobi deciziile",
-      contentLabel: "Idei cu direcție",
+      phoneLabel: "Planificarea conținutului",
+      planningLabel: "Calendar de conținut",
+      approvalLabel: "Tu aprobi conținutul",
+      contentLabel: "Conținut și stil",
     },
     applicationStatusLabel: "Starea cererilor",
     applicationStatusShortLabel: "Cereri",
@@ -400,7 +391,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         text: "Notează ce vrei să creezi, cât timp ai la dispoziție și ce sarcini trebuie organizate.",
       },
       {
-        title: "Explorează sprijinul disponibil",
+        title: "Consultă serviciile",
         text: "Compară serviciile și exemplul de brief. Separă planificarea de executarea sarcinilor care necesită un acord distinct.",
       },
       {
@@ -412,10 +403,10 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       q: "Pot trimite o cerere acum?",
       a: "Cererile nu sunt acceptate momentan. Poți explora serviciile și ghidurile pentru a-ți pregăti întrebările.",
     },
-    supportingHeadline: "Creativitatea ta. O direcție clară.",
+    supportingHeadline: "Un plan pentru conținut și sarcinile de zi cu zi.",
     focusLabel: "Cu ce te putem ajuta",
     sample: {
-      formatTags: ["Brief complet", "Idei și direcție", "Limite și aprobare"],
+      formatTags: ["Plan", "Idei", "Aprobare"],
       calendarLabel: "Exemplu de planificare",
       ideaLabel: "Idee",
       preparationLabel: "Pregătire",
@@ -454,9 +445,8 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Înainte să decizi",
-      title: "Costuri, contracte și controlul contului",
-      description:
-        "Ghiduri pentru a compara agenții, a înțelege costurile și acordurile și a păstra controlul asupra conturilor tale.",
+      title: "Ghiduri pentru colaborarea cu o agenție",
+      description: "Ce să întrebi despre servicii, costuri și accesul la cont.",
       allGuides: "Vezi toate ghidurile",
       readGuide: "Citește ghidul",
       guides: [
@@ -464,7 +454,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
           id: "choose-agency",
           title: "Alegerea unei agenții",
           description:
-            "Compară sarcinile, responsabilitățile și propunerile înainte de următorul pas.",
+            "Ce să verifici în serviciile, responsabilitățile și condițiile unei agenții.",
         },
         {
           id: "fees",
@@ -484,17 +474,17 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption: "Fotografie ilustrativă a unui spațiu de lucru.",
       creditLabel: "Creditele fotografiilor",
     },
-    workingPrinciples: "O colaborare clară de la început",
+    workingPrinciples: "Condițiile colaborării",
   },
   portugal: {
     collage: {
       label: "Composição fotográfica ilustrativa do processo criativo",
       caption: "Fotografias ilustrativas; não retratam clientes nem a equipa.",
       sourceLabel: "Fontes e créditos",
-      phoneLabel: "O teu espaço criativo",
-      planningLabel: "Um plano de conteúdos",
-      approvalLabel: "Tu aprovas as decisões",
-      contentLabel: "Ideias com direção",
+      phoneLabel: "Planeamento de conteúdos",
+      planningLabel: "Calendário de conteúdos",
+      approvalLabel: "Tu aprovas os conteúdos",
+      contentLabel: "Conteúdos e estilo",
     },
     applicationStatusLabel: "Estado das candidaturas",
     applicationStatusShortLabel: "Candidaturas",
@@ -505,7 +495,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         text: "Anota o que queres criar, o tempo de que dispões e as tarefas que precisas de organizar.",
       },
       {
-        title: "Explora o apoio disponível",
+        title: "Consulta os serviços",
         text: "Compara os serviços e o exemplo de briefing. Distingue o planeamento das tarefas que exigem um acordo separado.",
       },
       {
@@ -517,14 +507,10 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       q: "As candidaturas estão abertas?",
       a: "As candidaturas estão encerradas de momento. Podes conhecer os serviços e ler os guias para preparar as tuas perguntas.",
     },
-    supportingHeadline: "A tua criatividade. Um rumo claro.",
+    supportingHeadline: "Um plano para os teus conteúdos e tarefas diárias.",
     focusLabel: "Em que te podemos ajudar",
     sample: {
-      formatTags: [
-        "Briefing completo",
-        "Ideias e direção",
-        "Limites e aprovação",
-      ],
+      formatTags: ["Plano", "Ideias", "Aprovação"],
       calendarLabel: "Exemplo de planeamento",
       ideaLabel: "Ideia",
       preparationLabel: "Preparação",
@@ -563,9 +549,9 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Antes de decidir",
-      title: "Honorários, acordos e controlo da conta",
+      title: "Guias para trabalhar com uma agência",
       description:
-        "Guias para comparar agências, perceber honorários e acordos e manter o controlo das tuas contas.",
+        "O que perguntar sobre os serviços, os honorários e o acesso à tua conta.",
       allGuides: "Ver todos os guias",
       readGuide: "Ler o guia",
       guides: [
@@ -573,7 +559,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
           id: "choose-agency",
           title: "Como escolher uma agência",
           description:
-            "Compara tarefas, responsabilidades e propostas antes de avançar.",
+            "O que verificar nos serviços, nas responsabilidades e nas condições de uma agência.",
         },
         {
           id: "fees",
@@ -593,17 +579,17 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption: "Fotografia ilustrativa de um espaço de trabalho.",
       creditLabel: "Créditos das fotografias",
     },
-    workingPrinciples: "Uma colaboração clara desde o início",
+    workingPrinciples: "Condições de colaboração",
   },
   poland: {
     collage: {
       label: "Poglądowy kolaż fotograficzny procesu twórczego",
       caption: "Zdjęcia poglądowe; nie przedstawiają klientów ani zespołu.",
       sourceLabel: "Źródła i autorstwo",
-      phoneLabel: "Twoja przestrzeń twórcza",
-      planningLabel: "Plan treści",
-      approvalLabel: "Ty zatwierdzasz decyzje",
-      contentLabel: "Pomysły z jasnym planem",
+      phoneLabel: "Planowanie treści",
+      planningLabel: "Kalendarz treści",
+      approvalLabel: "Ty zatwierdzasz treści",
+      contentLabel: "Treści i styl",
     },
     applicationStatusLabel: "Status zgłoszeń",
     applicationStatusShortLabel: "Zgłoszenia",
@@ -614,7 +600,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         text: "Zapisz, co chcesz tworzyć, ile masz czasu i które zadania wymagają uporządkowania.",
       },
       {
-        title: "Poznaj zakres wsparcia",
+        title: "Sprawdź usługi",
         text: "Porównaj usługi i przykładowy brief. Oddziel planowanie od realizacji zadań, które wymagają osobnego uzgodnienia.",
       },
       {
@@ -626,10 +612,10 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       q: "Czy można teraz wysłać zgłoszenie?",
       a: "Obecnie nie przyjmujemy zgłoszeń. Możesz zapoznać się z usługami i poradnikami, aby przygotować swoje pytania.",
     },
-    supportingHeadline: "Twoja twórczość. Jasny kierunek.",
+    supportingHeadline: "Plan dla twoich treści i codziennych zadań.",
     focusLabel: "W czym możemy pomóc",
     sample: {
-      formatTags: ["Pełny brief", "Pomysły i kierunek", "Granice i akceptacja"],
+      formatTags: ["Plan", "Pomysły", "Akceptacja"],
       calendarLabel: "Przykładowy plan",
       ideaLabel: "Pomysł",
       preparationLabel: "Przygotowanie",
@@ -668,9 +654,8 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Zanim podejmiesz decyzję",
-      title: "Opłaty, umowy i kontrola nad kontem",
-      description:
-        "Poradniki, które pomogą porównać agencje, zrozumieć opłaty i umowy oraz zachować kontrolę nad kontami.",
+      title: "Poradniki o współpracy z agencją",
+      description: "O co zapytać w sprawie usług, opłat i dostępu do konta.",
       allGuides: "Wszystkie poradniki",
       readGuide: "Przeczytaj poradnik",
       guides: [
@@ -678,7 +663,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
           id: "choose-agency",
           title: "Jak wybrać agencję",
           description:
-            "Porównaj zadania, odpowiedzialność i oferty, zanim zdecydujesz się na współpracę.",
+            "Co sprawdzić w zakresie usług, odpowiedzialności i warunkach współpracy.",
         },
         {
           id: "fees",
@@ -698,7 +683,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption: "Poglądowe zdjęcie miejsca pracy.",
       creditLabel: "Autorstwo zdjęć",
     },
-    workingPrinciples: "Jasne zasady współpracy od początku",
+    workingPrinciples: "Warunki współpracy",
   },
   greece: {
     collage: {
@@ -706,10 +691,10 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption:
         "Ενδεικτικές φωτογραφίες· δεν απεικονίζουν πελάτες ή μέλη της ομάδας.",
       sourceLabel: "Πηγές και συντελεστές",
-      phoneLabel: "Ο δημιουργικός σου χώρος",
-      planningLabel: "Ένα πλάνο περιεχομένου",
-      approvalLabel: "Εσύ εγκρίνεις τις αποφάσεις",
-      contentLabel: "Ιδέες με κατεύθυνση",
+      phoneLabel: "Σχεδιασμός περιεχομένου",
+      planningLabel: "Ημερολόγιο περιεχομένου",
+      approvalLabel: "Εσύ εγκρίνεις το περιεχόμενο",
+      contentLabel: "Περιεχόμενο και ύφος",
     },
     applicationStatusLabel: "Κατάσταση αιτήσεων",
     applicationStatusShortLabel: "Αιτήσεις",
@@ -720,7 +705,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         text: "Σημείωσε τι θέλεις να δημιουργήσεις, πόσο χρόνο διαθέτεις και ποιες εργασίες χρειάζονται οργάνωση.",
       },
       {
-        title: "Δες τη διαθέσιμη υποστήριξη",
+        title: "Δες τις υπηρεσίες",
         text: "Σύγκρινε τις υπηρεσίες και το ενδεικτικό brief. Ξεχώρισε τον σχεδιασμό από την εκτέλεση εργασιών που απαιτεί ξεχωριστή συμφωνία.",
       },
       {
@@ -732,10 +717,11 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       q: "Μπορώ να υποβάλω αίτηση τώρα;",
       a: "Προς το παρόν δεν δεχόμαστε αιτήσεις. Μπορείς να δεις τις υπηρεσίες και τους οδηγούς για να προετοιμάσεις τις ερωτήσεις σου.",
     },
-    supportingHeadline: "Η δημιουργικότητά σου. Μια ξεκάθαρη κατεύθυνση.",
+    supportingHeadline:
+      "Ένα πλάνο για το περιεχόμενο και τις καθημερινές σου εργασίες.",
     focusLabel: "Πού μπορούμε να βοηθήσουμε",
     sample: {
-      formatTags: ["Πλήρες πλάνο", "Ιδέες και κατεύθυνση", "Όρια και έγκριση"],
+      formatTags: ["Πλάνο", "Ιδέες", "Έγκριση"],
       calendarLabel: "Ενδεικτικός σχεδιασμός",
       ideaLabel: "Ιδέα",
       preparationLabel: "Προετοιμασία",
@@ -774,9 +760,9 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Πριν αποφασίσεις",
-      title: "Αμοιβές, συμφωνίες και έλεγχος λογαριασμού",
+      title: "Οδηγοί για τη συνεργασία με πρακτορείο",
       description:
-        "Οδηγοί για να συγκρίνεις πρακτορεία, να κατανοήσεις αμοιβές και συμφωνίες και να διατηρήσεις τον έλεγχο των λογαριασμών σου.",
+        "Τι να ρωτήσεις για τις υπηρεσίες, τις αμοιβές και την πρόσβαση στον λογαριασμό σου.",
       allGuides: "Όλοι οι οδηγοί",
       readGuide: "Διάβασε τον οδηγό",
       guides: [
@@ -784,7 +770,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
           id: "choose-agency",
           title: "Πώς να επιλέξεις πρακτορείο",
           description:
-            "Σύγκρινε εργασίες, ευθύνες και προτάσεις πριν αποφασίσεις για συνεργασία.",
+            "Τι να ελέγξεις στις υπηρεσίες, τις ευθύνες και τους όρους συνεργασίας.",
         },
         {
           id: "fees",
@@ -804,17 +790,17 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption: "Ενδεικτική φωτογραφία χώρου εργασίας.",
       creditLabel: "Συντελεστές φωτογραφιών",
     },
-    workingPrinciples: "Ξεκάθαρη συνεργασία από την αρχή",
+    workingPrinciples: "Όροι συνεργασίας",
   },
   "united-kingdom": {
     collage: {
       label: "Illustrative photographic composition of the creative process",
       caption: "Illustrative photography, not clients or team members.",
       sourceLabel: "Sources and credits",
-      phoneLabel: "Your creative space",
-      planningLabel: "A content plan",
-      approvalLabel: "You approve the decisions",
-      contentLabel: "Ideas with direction",
+      phoneLabel: "Content planning",
+      planningLabel: "Content calendar",
+      approvalLabel: "You approve the content",
+      contentLabel: "Content and style",
     },
     applicationStatusLabel: "Application status",
     applicationStatusShortLabel: "Applications",
@@ -825,7 +811,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
         text: "Note what you want to create, your available time and the tasks you need to organise.",
       },
       {
-        title: "Explore the support",
+        title: "Review the services",
         text: "Compare the services and illustrative brief. Separate planning from hands-on tasks that need their own agreement.",
       },
       {
@@ -837,10 +823,10 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       q: "Are applications open?",
       a: "Applications are currently closed. You can explore the services and guides to prepare your questions.",
     },
-    supportingHeadline: "Your creativity. A clear direction.",
+    supportingHeadline: "A content plan that fits the way you work.",
     focusLabel: "Where we can help",
     sample: {
-      formatTags: ["Full brief", "Ideas & direction", "Boundaries & approval"],
+      formatTags: ["Brief", "Ideas", "Approval"],
       calendarLabel: "Illustrative plan",
       ideaLabel: "Idea",
       preparationLabel: "Preparation",
@@ -871,7 +857,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       approvalLabel: "Your approval",
     },
     magazine: {
-      eyebrow: "Context and current affairs",
+      eyebrow: "Industry reading",
       title: "OnlyFans in the media",
       description:
         "External reporting on OnlyFans and the creator economy. These publications do not indicate coverage or endorsement of Onlytop Agency.",
@@ -879,17 +865,16 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
     },
     blog: {
       eyebrow: "Before you decide",
-      title: "Agency fees, agreements and account access",
-      description:
-        "Guides to comparing agencies, understanding fees and agreements, and keeping control of your accounts.",
-      allGuides: "Explore all guides",
+      title: "Guides to working with an agency",
+      description: "What to ask about services, fees and account access.",
+      allGuides: "All guides",
       readGuide: "Read the guide",
       guides: [
         {
           id: "choose-agency",
           title: "Choosing an agency",
           description:
-            "Compare tasks, responsibilities and proposals before taking the next step.",
+            "What to look for in an agency’s services, responsibilities and terms.",
         },
         {
           id: "fees",
@@ -909,7 +894,7 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption: "Illustrative workspace photograph.",
       creditLabel: "Photography credits",
     },
-    workingPrinciples: "Clear working principles from the start",
+    workingPrinciples: "Terms of working together",
   },
 };
 

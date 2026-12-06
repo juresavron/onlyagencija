@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import "./scope-sample.css";
 
 const contentPlan = [
@@ -25,22 +25,19 @@ export default function ScopeSample() {
       <div className="agency-scope-intro">
         <p className="microlabel">Content planning · Sample scope</p>
         <h3 className="h3 mt-2" id="scope-sample-title">
-          One session. Three content ideas.
+          An example content plan
         </h3>
       </div>
       <div className="agency-scope-boundary">
-        <span className="eyebrow">A boundary becomes a rule</span>
+        <span className="eyebrow">Creative boundaries</span>
         <p className="copy">
           <strong>Keep personal locations private.</strong> Exclude location
           details from every planned post.
         </p>
       </div>
       <ol className="agency-scope-plan" aria-label="Example content plan">
-        {contentPlan.map((item, index) => (
+        {contentPlan.map((item) => (
           <li key={item.role}>
-            <span className="agency-scope-index" aria-hidden>
-              0{index + 1}
-            </span>
             <span>
               <strong>{item.role}</strong>
               <span>{item.idea}</span>
@@ -53,7 +50,6 @@ export default function ScopeSample() {
         aria-label="Example approval workflow"
       >
         <span>Proposed brief</span>
-        <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         <span className="agency-scope-approval-final">
           <Check className="h-3.5 w-3.5" aria-hidden /> Creator approval
         </span>

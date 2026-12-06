@@ -6,7 +6,7 @@ export default {
   countryName: "Argentina",
   title: "Agencia OnlyFans en Argentina | Onlytop Agency",
   description:
-    "Planificación de marca, contenido y experiencia de suscripción para creadores de OnlyFans en Argentina. Conocé los servicios, las responsabilidades y los materiales propuestos.",
+    "Estrategia de marca, planificación de contenido y organización para creadores de OnlyFans en Argentina. Conocé los servicios y cómo trabajamos.",
   nav: {
     skip: "Ir al contenido",
     homeLabel: "Onlytop Agency — Inicio en Argentina",
@@ -24,17 +24,17 @@ export default {
     privacy: "Privacidad de la solicitud",
     terms: "Condiciones del sitio",
     newTab: "Se abre en una pestaña nueva",
-    tagline: "Tu contenido, tus límites y un plan de trabajo claro.",
+    tagline: "Estrategia y planificación para creadores de OnlyFans.",
   },
   hero: {
     eyebrow: "Onlytop Agency · Argentina",
     title: "Agencia para creadores de OnlyFans en Argentina",
-    lead: "Apoyo de planificación para creadoras y creadores de OnlyFans: marca, contenido, experiencia de suscripción y organización del trabajo, con prioridades claras y responsabilidades acordadas.",
+    lead: "Te ayudamos a planificar tu marca, tus contenidos y la experiencia de tus suscriptores. Acordamos las prioridades y quién se ocupa de cada tarea.",
     note: "El servicio se centra en planificación. La producción, la publicación y la gestión de mensajes requieren un acuerdo específico.",
   },
   services: {
-    eyebrow: "Qué podemos planificar",
-    title: "Cuatro áreas, entregables concretos",
+    eyebrow: "Servicios",
+    title: "Estrategia, contenido y organización",
     lead: "Elegí una o varias áreas. La propuesta define qué recibís, qué aportás vos y quién se ocupa de cada tarea.",
     items: [
       {
@@ -84,10 +84,9 @@ export default {
     ],
   },
   sample: {
-    eyebrow: "Del límite a la decisión",
-    title: "Un ejemplo de guía de contenido",
-    disclosure:
-      "Ejemplo ilustrativo de planificación. No es trabajo de un cliente ni evidencia de resultados.",
+    eyebrow: "Ejemplo de planificación",
+    title: "Un ejemplo de plan de contenido",
+    disclosure: "Un ejemplo de cómo organizar una semana de contenido.",
     items: [
       {
         label: "Idea",
@@ -107,8 +106,8 @@ export default {
     ],
   },
   process: {
-    eyebrow: "Antes de decidir",
-    title: "Tu cuenta, tus decisiones y un alcance por escrito",
+    eyebrow: "Cómo trabajamos",
+    title: "Antes de empezar a trabajar juntos",
     steps: [
       {
         title: "Contanos qué necesitás",
@@ -119,7 +118,7 @@ export default {
         text: "Aclaramos entregables, responsabilidades, límites creativos y accesos antes de definir la colaboración.",
       },
       {
-        title: "Decidí con la propuesta a mano",
+        title: "Revisá la propuesta y decidí",
         text: "Revisá servicios, honorarios y condiciones por escrito. Enviar una solicitud no inicia un acuerdo de gestión.",
       },
     ],
@@ -133,7 +132,7 @@ export default {
   },
   faq: {
     eyebrow: "Preguntas frecuentes",
-    title: "Preguntas sobre el trabajo y las condiciones",
+    title: "Qué necesitás saber antes de colaborar",
     items: [
       {
         q: "¿Puedo consultar si recién empiezo?",

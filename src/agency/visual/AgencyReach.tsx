@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { agencyMarkets } from "../markets";
 import { AGENCY_ORIGIN } from "../hosts";
 import { resolveCurrentAgencyHost } from "../host.functions";
@@ -38,13 +37,9 @@ export default function AgencyReach({
                     !global && marketId === market.id ? "page" : undefined
                   }
                 >
-                  <span className="agency-reach-flag" aria-hidden="true">
-                    {market.flag}
-                  </span>
                   <span className="agency-reach-name">
                     {copy.marketLabels[market.id as VisualMarketId]}
                   </span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
                 </a>
               </li>
             ))}

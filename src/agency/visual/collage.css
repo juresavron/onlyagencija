@@ -17,18 +17,6 @@
   overflow: clip;
 }
 
-.creator-collage-glow {
-  position: absolute;
-  inset: 9% 1% 3%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    #00aff01a 0%,
-    #00aff006 50%,
-    transparent 72%
-  );
-}
-
 .creator-collage-photo {
   position: absolute;
   overflow: hidden;
@@ -53,7 +41,7 @@
   left: 3%;
   width: 37%;
   height: 33%;
-  transform: rotate(-9deg);
+  transform: rotate(-5deg);
 }
 
 .creator-collage-photo-one img {
@@ -66,7 +54,7 @@
   left: 2%;
   width: 40%;
   height: 37%;
-  transform: rotate(-7deg);
+  transform: rotate(-3deg);
 }
 
 .creator-collage-photo-two img {
@@ -79,7 +67,7 @@
   right: 2%;
   width: 30%;
   height: 43%;
-  transform: rotate(9deg);
+  transform: rotate(5deg);
 }
 
 .creator-collage-photo-three img {
@@ -102,7 +90,7 @@
   outline: 1px solid #c5d3dd;
   background: #fff;
   box-shadow: 1cqw 2cqw 5cqw -2cqw #17364b66;
-  transform: rotate(3deg);
+  transform: rotate(1.5deg);
 }
 
 .creator-collage-phone-top {
@@ -148,28 +136,6 @@
   color: var(--collage-blue);
 }
 
-.creator-collage-brand > svg {
-  width: 3cqw;
-  height: 3cqw;
-  margin-left: auto;
-  color: var(--collage-blue);
-}
-
-.creator-collage-phone-label {
-  display: -webkit-box;
-  flex-shrink: 0;
-  overflow: hidden;
-  padding-block: 0.7cqw 1.5cqw;
-  color: #53616a;
-  font-size: 1.35cqw;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
 .creator-collage-cover {
   position: relative;
   height: 46%;
@@ -207,12 +173,6 @@
   overflow-wrap: anywhere;
 }
 
-.creator-collage-cover-label > svg {
-  width: 3cqw;
-  height: 3cqw;
-  flex-shrink: 0;
-}
-
 .creator-collage-gallery {
   display: grid;
   flex: 1;
@@ -242,88 +202,11 @@
   background: #d3dce2;
 }
 
-.creator-collage-note {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  width: max-content;
-  max-width: 38%;
-  gap: 0.6rem;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid #dce5eb;
-  border-radius: 0.75rem;
-  background: #fff;
-  box-shadow: 0 0.75rem 1.5rem -1rem #17364b77;
-  color: var(--collage-ink);
-  font-size: clamp(0.75rem, 2cqw, 0.9375rem);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.creator-collage-note > span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.creator-collage-note > svg {
-  width: 1.125rem;
-  height: 1.125rem;
-  flex-shrink: 0;
-  color: var(--collage-blue);
-}
-
-.creator-collage-note-top {
-  top: 6%;
-  right: 0;
-  transform: rotate(-3deg);
-}
-
-.creator-collage-note-bottom {
-  right: 1%;
-  bottom: 4%;
-  transform: rotate(2deg);
-}
-
-.creator-collage-check {
-  display: grid;
-  width: 1.75rem;
-  height: 1.75rem;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--collage-blue);
-  color: #fff;
-}
-
-.creator-collage-scribble {
-  position: absolute;
-  z-index: 0;
-  top: 27%;
-  left: 1%;
-  width: 34%;
-  height: 36%;
-  stroke: var(--collage-blue);
-  stroke-width: 7;
-  stroke-linecap: round;
-}
-
-.creator-collage-star {
-  position: absolute;
-  top: 0;
-  left: 15%;
-  width: 8%;
-  height: 8%;
-  stroke: var(--collage-blue);
-  stroke-width: 2;
-  transform: rotate(-10deg);
-}
-
 .creator-collage-caption {
   max-width: 35rem;
   margin: 0.75rem auto 0;
   color: #586771;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.65;
   text-align: center;
 }
@@ -376,10 +259,6 @@
 }
 
 @media (max-width: 479px) {
-  .creator-collage-note {
-    display: none;
-  }
-
   .creator-collage-phone {
     left: 30%;
     width: 47%;

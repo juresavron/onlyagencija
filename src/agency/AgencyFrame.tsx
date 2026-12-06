@@ -5,7 +5,7 @@ import {
   type FocusEvent,
   type ReactNode,
 } from "react";
-import { ArrowLeft, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
 import { useRouterState } from "@tanstack/react-router";
 import { EnglishUIContext } from "@/hooks/useTenant";
 import { resolveCurrentAgencyHost } from "./host.functions";
@@ -13,6 +13,7 @@ import { useAgencyLocale } from "./use-agency-locale";
 import type { AgencyLocaleContent } from "./locales/types";
 import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import { visualHomepageCopy } from "./visual/copy";
+import { getRecruitmentCopy } from "./visual/recruitment-copy";
 import { globalEditorialHref } from "./editorial/global-paths";
 import {
   agencyEditorialHref,
@@ -33,14 +34,15 @@ const navigation = [
 type AgencyVariant = "marketing" | "application";
 
 function applicationLabels(locale?: AgencyLocaleContent) {
+  const recruitment = getRecruitmentCopy(locale?.marketId ?? "united-kingdom");
   const copy =
     locale && Object.hasOwn(visualHomepageCopy, locale.marketId)
       ? visualHomepageCopy[locale.marketId as keyof typeof visualHomepageCopy]
       : visualHomepageCopy["united-kingdom"];
   return PUBLIC_APPLICATIONS_OPEN
     ? {
-        label: locale?.nav.apply ?? "Apply for support",
-        short: locale?.nav.applyShort ?? "Apply",
+        label: recruitment.actionLabel,
+        short: recruitment.shortLabel,
       }
     : {
         label: copy.applicationStatusLabel,
@@ -339,7 +341,6 @@ export function AgencyHeader({
               onClick={() => setOpen(false)}
             >
               {intake.label}{" "}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </nav>
         </div>
@@ -373,7 +374,7 @@ function LegalLinks({ locale }: { locale?: AgencyLocaleContent }) {
           aria-label={`${item.label} (${locale?.nav.newTab ?? "opens in a new tab"})`}
           className="inline-flex min-h-11 items-center gap-1 underline-offset-4 hover:text-foreground hover:underline"
         >
-          {item.label} <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          {item.label}
         </a>
       ))}
     </div>
@@ -413,7 +414,7 @@ export function AgencyFooter({
               </a>
               <p className="copy mt-2 max-w-sm">
                 {locale?.nav.tagline ??
-                  "Creator management. Clear responsibilities. Your creative control."}
+                  "Support with content planning and the work behind your accounts."}
               </p>
             </div>
             <nav

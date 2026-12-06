@@ -7,12 +7,14 @@ import { agencyEditorialHref, editorialPaths } from "@/agency/editorial/paths";
 import { globalEditorialHref } from "@/agency/editorial/global-paths";
 import { resolveCurrentAgencyHost } from "@/agency/host.functions";
 import { selectedSupport } from "@/agency/support-plan";
+import { getPrivacyPolicyCopy } from "@/agency/locales/privacy-policy-copy";
 
 export const Route = createFileRoute("/terms")({ component: Terms });
 
 function Terms() {
   const { t, agencyCatalog } = useApplicationI18n();
   const marketId = agencyCatalog?.marketId;
+  const policy = getPrivacyPolicyCopy(marketId);
   const homeHref = marketId ? `/markets/${marketId}` : "/";
   const search = useRouterState({
     select: (state) => state.location.searchStr,
@@ -92,7 +94,11 @@ function Terms() {
           ))}
           <section>
             <h2 className="h3">{t("termsInformationTitle")}</h2>
-            <p className="copy mt-3">{t("termsInformation")}</p>
+            <p className="copy mt-3">
+              {PUBLIC_APPLICATIONS_OPEN
+                ? policy.termsInformation
+                : t("termsInformation")}
+            </p>
             <a
               className="inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4"
               href={privacyHref}

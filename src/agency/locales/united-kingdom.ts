@@ -6,7 +6,7 @@ export default {
   countryName: "United Kingdom",
   title: "OnlyFans Agency for UK Creators | Onlytop Agency",
   description:
-    "Planning support for women and other OnlyFans creators in the UK: brand direction, content plans, subscriber experience and workflows. Explore the planning services.",
+    "Brand strategy, content planning and subscriber experience for OnlyFans creators in the UK. Explore the services and how we work.",
   nav: {
     skip: "Skip to content",
     homeLabel: "Onlytop Agency home",
@@ -24,18 +24,18 @@ export default {
     privacy: "Application privacy",
     terms: "Website terms",
     newTab: "Opens in a new tab",
-    tagline: "Your creative work. A clearer plan.",
+    tagline: "Brand, content and planning for creators.",
   },
   hero: {
     eyebrow: "Onlytop Agency · United Kingdom",
     title: "An OnlyFans agency for creators in the UK",
-    lead: "Planning support for women and other OnlyFans creators: brand direction, content plans, subscriber experience and workflows. Start with your goals and boundaries, then agree clear outputs and responsibilities.",
+    lead: "Support with your brand, content schedule and subscriber experience. We help you plan the work and agree who is responsible for each task.",
     note: "Apply to describe your needs for review. Submission does not confirm acceptance or promise a particular income.",
   },
   services: {
-    eyebrow: "Useful, defined outputs",
-    title: "What the planning work includes",
-    lead: "Start with one area or connect several priorities in a workable brief with clear responsibilities.",
+    eyebrow: "Services",
+    title: "Brand, content and everyday planning",
+    lead: "Choose where you need support. The proposal sets out the work, materials and responsibilities.",
     items: [
       {
         id: "brand",
@@ -69,7 +69,7 @@ export default {
       },
       {
         id: "operations",
-        title: "Everyday workflows",
+        title: "Day-to-day planning",
         description:
           "Separate preparation, approval and publishing so each task has an owner and decisions stay visible.",
         outputs: [
@@ -80,10 +80,9 @@ export default {
     ],
   },
   sample: {
-    eyebrow: "Illustrative planning sample",
-    title: "An example brief and content plan",
-    disclosure:
-      "An illustrative planning document, not client work, a case study or evidence of results. An actual brief depends on your agreed scope.",
+    eyebrow: "Planning example",
+    title: "An example content plan",
+    disclosure: "An illustrative brief for planning a week of content.",
     items: [
       {
         label: "Objective",
@@ -103,8 +102,8 @@ export default {
     ],
   },
   process: {
-    eyebrow: "Clear expectations",
-    title: "Account ownership, responsibilities and fees",
+    eyebrow: "Our approach",
+    title: "How we work together",
     steps: [
       {
         title: "Explain what you need",
@@ -128,8 +127,8 @@ export default {
     exit: "Before starting, agree how either party can end the arrangement, how materials will be handed over and how access will be removed. Do not assume a notice period or exit condition that has not been agreed.",
   },
   faq: {
-    eyebrow: "Essential questions",
-    title: "Scope, fees and creative control",
+    eyebrow: "Questions",
+    title: "What to know before working with us",
     items: [
       {
         q: "Does this include running my account?",
@@ -156,7 +155,7 @@ export default {
   },
   cta: {
     title: "Apply for agency support",
-    text: "Tell us what you create and what you would like to organise more clearly. A specific starting point helps frame a conversation about useful support and an appropriate scope.",
+    text: "Tell us about your content and the work you need help with.",
     button: "Start your application",
   },
 } satisfies AgencyLocaleContent;
