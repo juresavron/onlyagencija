@@ -28,7 +28,7 @@ const metaValue = (head: ReturnType<typeof buildAgencyHead>, key: string) =>
   head.meta.find((tag) => tag.name === key || tag.property === key)?.content;
 
 describe("agency locale metadata and release registry", () => {
-  it("releases only the six verified countries and twelve registered native pages", () => {
+  it("releases only the six verified countries and seventeen registered native pages", () => {
     expect(INDEXABLE_AGENCY_MARKETS).toEqual([
       "argentina",
       "spain",
@@ -39,8 +39,8 @@ describe("agency locale metadata and release registry", () => {
     ]);
     for (const market of agencyMarkets) {
       const paths = agencyCountryPaths(market.id);
-      expect(paths).toHaveLength(12);
-      expect(new Set(paths).size).toBe(12);
+      expect(paths).toHaveLength(17);
+      expect(new Set(paths).size).toBe(17);
       expect(paths[0]).toBe("/");
       for (const path of paths.slice(1))
         expect(resolveEditorialPath(market.id, path)).toBeDefined();
@@ -286,26 +286,30 @@ describe("native guide and service SEO", () => {
     "keeps $locale editorial previews on the central Worker private and self-canonical",
     (market) => {
       const catalog = editorialCatalogs.getAgencyEditorial(market.id);
-      const pathname = agencyEditorialHref(
-        market.id,
-        "article",
-        "fees",
-        false,
-      )!;
-      const head = buildAgencyHead({
-        host: resolveAgencyHost("localhost"),
-        pathname,
-        marketId: market.id,
-      });
-      expect(head.meta.find((tag) => tag.title)?.title).toBe(
-        `${catalog.guides.find((guide) => guide.id === "fees")!.title} | Onlytop Agency`,
-      );
-      expect(head.links.find((link) => link.rel === "canonical")?.href).toBe(
-        `${AGENCY_ORIGIN}${pathname}`,
-      );
-      expect(head.links.filter((link) => link.rel === "alternate")).toEqual([]);
-      expect(metaValue(head, "robots")).toBe("noindex, nofollow");
-      expect(head.scripts).toEqual([]);
+      for (const guide of catalog.guides) {
+        const pathname = agencyEditorialHref(
+          market.id,
+          "article",
+          guide.id,
+          false,
+        )!;
+        const head = buildAgencyHead({
+          host: resolveAgencyHost("localhost"),
+          pathname,
+          marketId: market.id,
+        });
+        expect(head.meta.find((tag) => tag.title)?.title).toBe(
+          `${guide.title} | Onlytop Agency`,
+        );
+        expect(head.links.find((link) => link.rel === "canonical")?.href).toBe(
+          `${AGENCY_ORIGIN}${pathname}`,
+        );
+        expect(head.links.filter((link) => link.rel === "alternate")).toEqual(
+          [],
+        );
+        expect(metaValue(head, "robots")).toBe("noindex, nofollow");
+        expect(head.scripts).toEqual([]);
+      }
     },
   );
 
@@ -378,7 +382,7 @@ describe("native guide and service SEO", () => {
   });
 
   it.each(countries)(
-    "lists exactly twelve canonical URLs for active $label and no URLs while staged",
+    "lists exactly seventeen canonical URLs for active $label and no URLs while staged",
     (market) => {
       const xml = countryAgencySitemap(market);
       const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(

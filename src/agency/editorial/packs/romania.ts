@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/romania.ts";
 
 export default {
   marketId: "romania",
   blog: {
-    title: "Ghiduri pentru creatoare și creatori OnlyFans",
+    title: "Ghiduri OnlyFans pentru creatoare: creștere, prețuri și contracte",
     description:
-      "Explicații practice pentru creatorii din România: alegerea unei agenții, costuri, contracte, controlul contului și pregătirea primului plan.",
+      "Pentru femei adulte și alți creatori din România: abonați plătitori, prețuri, modele gratuite sau plătite și întrebări juridice înainte de alegerea unei agenții.",
   },
   services: {
     title: "Servicii de planificare pentru creatori OnlyFans",
@@ -16,6 +17,7 @@ export default {
     home: "Acasă",
     contents: "Cuprins",
     checklist: "Ce să verifici",
+    sources: "Resurse oficiale de consultat",
     relatedGuides: "Ghiduri conexe",
     relatedServices: "Servicii relevante",
     readGuide: "Citește ghidul",
@@ -34,6 +36,7 @@ export default {
     byline: "Onlytop Agency",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "Cum alegi o agenție OnlyFans în România",

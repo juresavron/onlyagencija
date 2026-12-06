@@ -1,4 +1,9 @@
 export const GUIDE_IDS = [
+  "paid-subscribers",
+  "content-pricing",
+  "paid-vs-free",
+  "top-percentile",
+  "legal-basics",
   "choose-agency",
   "fees",
   "contracts",
@@ -27,6 +32,7 @@ export type AgencyGuide = {
   lead: string;
   sections: EditorialSection[];
   checklist: string[];
+  sources?: { label: string; url: string }[];
   relatedServices: EditorialServiceId[];
   relatedGuides: GuideId[];
 };
@@ -51,6 +57,7 @@ export type AgencyEditorial = {
     home: string;
     contents: string;
     checklist: string;
+    sources: string;
     relatedGuides: string;
     relatedServices: string;
     readGuide: string;

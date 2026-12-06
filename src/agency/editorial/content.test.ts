@@ -7,6 +7,7 @@ import {
 } from "./index";
 import { agencyEditorialHref } from "./paths";
 import { GUIDE_IDS, EDITORIAL_SERVICE_IDS } from "./types";
+import { getVisualHomepageCopy } from "../visual/copy";
 
 describe("market-local editorial catalogs", () => {
   it.each(agencyMarkets)(
@@ -36,7 +37,21 @@ describe("market-local editorial catalogs", () => {
           expect(id).not.toBe(guide.id);
           expect(content.guides.some((peer) => peer.id === id)).toBe(true);
         }
+        for (const source of guide.sources ?? []) {
+          expect(source.label.trim()).not.toBe("");
+          expect(new URL(source.url).protocol).toBe("https:");
+        }
       }
+      const featured = getVisualHomepageCopy(market.id).blog.guides;
+      expect(featured.map((guide) => guide.id)).toEqual([
+        "paid-subscribers",
+        "content-pricing",
+        "choose-agency",
+      ]);
+      for (const guide of featured)
+        expect(content.guides.some((article) => article.id === guide.id)).toBe(
+          true,
+        );
       for (const service of content.servicePages) {
         expect(service.outputs.length).toBeGreaterThan(0);
         expect(service.creatorRole.length).toBeGreaterThan(0);

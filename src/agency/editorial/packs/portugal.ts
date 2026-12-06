@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/portugal.ts";
 
 export default {
   marketId: "portugal",
   blog: {
-    title: "Guias para criadores de OnlyFans",
+    title: "Guias OnlyFans para criadoras: crescimento, preços e decisões",
     description:
-      "Leitura prática para quem procura uma agência de OnlyFans em Portugal: comparar serviços, perceber honorários e preparar uma colaboração com limites claros.",
+      "Para mulheres adultas e outros criadores em Portugal: subscritores pagos, preços, modelos gratuitos ou pagos e questões legais ao escolher uma agência.",
   },
   services: {
     title: "Planeamento para o teu negócio de criação de conteúdos",
@@ -16,6 +17,7 @@ export default {
     home: "Início",
     contents: "Nesta página",
     checklist: "Lista de verificação prática",
+    sources: "Recursos oficiais para consultar",
     relatedGuides: "Guias relacionados",
     relatedServices: "Serviços de planeamento relacionados",
     readGuide: "Ler o guia",
@@ -34,6 +36,7 @@ export default {
     byline: "Onlytop Agency",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "Como escolher uma agência de OnlyFans",

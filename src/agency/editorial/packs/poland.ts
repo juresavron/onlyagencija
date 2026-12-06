@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/poland.ts";
 
 export default {
   marketId: "poland",
   blog: {
-    title: "Poradnik dla twórczyń i twórców OnlyFans",
+    title: "Rozwój OnlyFans: poradniki dla pełnoletnich twórczyń i twórców",
     description:
-      "Jak porównywać agencje OnlyFans, pytać o opłaty i umowy oraz planować pracę z zachowaniem kontroli nad kontem. Praktyczne materiały dla twórców w Polsce.",
+      "Jak zdobywać płatnych subskrybentów, ustalać ceny i wybrać agencję OnlyFans. Praktyczne testy rozwoju, darmowy i płatny model, umowy oraz pytania prawne i podatkowe w Polsce.",
   },
   services: {
     title: "Wsparcie w planowaniu działalności twórczej",
@@ -18,6 +19,7 @@ export default {
     checklist: "Lista kontrolna",
     relatedGuides: "Powiązane poradniki",
     relatedServices: "Powiązane obszary wsparcia",
+    sources: "Oficjalne źródła do sprawdzenia",
     readGuide: "Czytaj poradnik",
     viewService: "Zobacz zakres wsparcia",
     allGuides: "Wszystkie poradniki",
@@ -34,6 +36,7 @@ export default {
     byline: "Onlytop Agency",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "Jak wybrać agencję OnlyFans",

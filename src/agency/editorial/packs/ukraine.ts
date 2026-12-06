@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/ukraine.ts";
 
 export default {
   marketId: "ukraine",
   blog: {
-    title: "Порадник для авторок і авторів OnlyFans",
+    title: "Зростання OnlyFans: поради повнолітнім авторкам і авторам",
     description:
-      "Практичні матеріали для авторів в Україні: як оцінити агенцію, обговорити оплату, перевірити договір і зберегти контроль над акаунтом.",
+      "Як залучати платних підписників, визначати ціни й обирати агенцію OnlyFans: тести зростання, платна та безкоштовна моделі, договори й правові питання для авторок і авторів в Україні.",
   },
   services: {
     title: "Послуги планування для авторів OnlyFans",
@@ -18,6 +19,7 @@ export default {
     checklist: "Що перевірити",
     relatedGuides: "Пов’язані матеріали",
     relatedServices: "Відповідні послуги",
+    sources: "Офіційні джерела для перевірки",
     readGuide: "Читати матеріал",
     viewService: "Переглянути послугу",
     allGuides: "Усі матеріали",
@@ -34,6 +36,7 @@ export default {
     byline: "Onlytop Agency",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "Як обрати агенцію OnlyFans в Україні",

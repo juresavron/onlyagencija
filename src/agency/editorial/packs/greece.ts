@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/greece.ts";
 
 export default {
   marketId: "greece",
   blog: {
-    title: "Οδηγοί για δημιουργούς OnlyFans",
+    title: "Οδηγοί ανάπτυξης, τιμολόγησης και συνεργασίας στο OnlyFans",
     description:
-      "Πρακτικές ερωτήσεις για την επιλογή agency OnlyFans, τις αμοιβές, τις συμφωνίες και τον έλεγχο του λογαριασμού. Ενημέρωση για γυναίκες και άλλους δημιουργούς στην Ελλάδα.",
+      "Πρακτικοί οδηγοί για ενήλικες γυναίκες και άλλους δημιουργούς στην Ελλάδα: συνδρομητές επί πληρωμή, τιμές περιεχομένου, δωρεάν ή πληρωμένο μοντέλο και νομικά ερωτήματα πριν από συνεργασία με agency.",
   },
   services: {
     title: "Υποστήριξη στον σχεδιασμό της δημιουργικής σου δουλειάς",
@@ -16,6 +17,7 @@ export default {
     home: "Αρχική",
     contents: "Σε αυτή τη σελίδα",
     checklist: "Πρακτική λίστα ελέγχου",
+    sources: "Επίσημες πηγές για έλεγχο",
     relatedGuides: "Σχετικοί οδηγοί",
     relatedServices: "Σχετικές υπηρεσίες",
     readGuide: "Διάβασε τον οδηγό",
@@ -34,6 +36,7 @@ export default {
     byline: "Onlytop Agency",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "Πώς να επιλέξεις agency OnlyFans",

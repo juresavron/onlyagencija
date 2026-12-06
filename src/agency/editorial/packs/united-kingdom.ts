@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/united-kingdom.ts";
 
 export default {
   marketId: "united-kingdom",
   blog: {
-    title: "OnlyFans creator guides",
+    title: "OnlyFans growth, pricing and agency guides",
     description:
-      "Practical reading for creators considering an OnlyFans agency: compare the work, understand fees and protect your decisions before agreeing a scope.",
+      "Practical guides for adult women and other creators: attract paid subscribers, price content, compare free and paid models, and prepare legal and agency questions.",
   },
   services: {
     title: "Planning services for OnlyFans creators",
@@ -16,6 +17,7 @@ export default {
     home: "Home",
     contents: "On this page",
     checklist: "Your practical checklist",
+    sources: "Official resources to check",
     relatedGuides: "Related guides",
     relatedServices: "Related planning services",
     readGuide: "Read the guide",
@@ -34,6 +36,7 @@ export default {
     byline: "Onlytop Agency",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "How to choose an OnlyFans agency",

@@ -1,11 +1,12 @@
 import type { AgencyEditorial } from "../types";
+import acquisitionGuides from "../acquisition/argentina.ts";
 
 export default {
   marketId: "argentina",
   blog: {
-    title: "Guías para elegir una agencia de OnlyFans",
+    title: "Guías para creadoras de OnlyFans: crecer, cobrar y elegir agencia",
     description:
-      "Preguntas prácticas sobre servicios, honorarios, acuerdos y control de cuentas para creadoras y creadores en Argentina.",
+      "Guías para creadoras adultas en Argentina: suscriptores de pago, precios, cuenta gratuita o de pago y un plan de crecimiento, con preguntas sobre agencias, contratos e impuestos.",
   },
   services: {
     title: "Servicios de planificación para tu proyecto",
@@ -32,8 +33,10 @@ export default {
       "Orientación general para comparar servicios y preparar preguntas. Los ejemplos no son casos de clientes ni sustituyen el asesoramiento profesional que puedas necesitar.",
     breadcrumb: "Ruta de navegación",
     byline: "Onlytop Agency",
+    sources: "Fuentes y recursos para consultar",
   },
   guides: [
+    ...acquisitionGuides,
     {
       id: "choose-agency",
       title: "Cómo elegir una agencia de OnlyFans en Argentina",
