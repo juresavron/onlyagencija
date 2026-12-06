@@ -300,7 +300,7 @@ describe("country agency deployment boundary", () => {
     expect(render).not.toHaveBeenCalled();
   });
 
-  it("serves country-specific noindex machine identity without tenant metadata", async () => {
+  it("serves country-specific machine identity without tenant metadata", async () => {
     const render = vi.fn();
     const manifest = await serveAgencyRequest(
       new Request("https://onlytoppoland.eu/site.webmanifest"),
@@ -335,6 +335,64 @@ describe("country indexing release policy", () => {
     new Response("<h1>Agencia OnlyFans en España</h1>", {
       headers: { "content-type": "text/html; charset=utf-8" },
     });
+
+  it.each(agencyMarkets.filter((market) => isIndexableAgencyMarket(market)))(
+    "allows crawlers to read $label robots and sitemap without indexing restrictions",
+    async (market) => {
+      const render = vi.fn();
+      for (const path of ["/robots.txt", "/sitemap.xml"])
+        for (const method of ["GET", "HEAD"]) {
+          const response = await serveAgencyRequest(
+            new Request(`https://${market.directoryDomain}${path}`, { method }),
+            render,
+          );
+          expect(response.status).toBe(200);
+          expect(
+            response.headers.has("x-robots-tag"),
+            `${method} ${path}`,
+          ).toBe(false);
+          expect(response.headers.get("content-type")).toContain(
+            path === "/sitemap.xml" ? "application/xml" : "text/plain",
+          );
+          expect(response.headers.get("cache-control")).toBe("no-store");
+          expect(response.headers.get("x-content-type-options")).toBe(
+            "nosniff",
+          );
+        }
+      expect(render).not.toHaveBeenCalled();
+    },
+  );
+
+  it("keeps central and staged crawler files noindexed and honours the explicit release gate", async () => {
+    const render = vi.fn();
+    for (const host of [origin, "https://onlytopukraine.eu"])
+      for (const path of ["/robots.txt", "/sitemap.xml"])
+        for (const method of ["GET", "HEAD"]) {
+          const response = await serveAgencyRequest(
+            new Request(host + path, { method }),
+            render,
+          );
+          expect(response.status).toBe(200);
+          expect(response.headers.get("x-robots-tag")).toBe(
+            "noindex, nofollow",
+          );
+        }
+    for (const path of ["/robots.txt", "/sitemap.xml"]) {
+      const unreleased = await serveAgencyRequest(
+        new Request(`https://onlytopspain.eu${path}`),
+        render,
+        [],
+      );
+      expect(unreleased.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      const redirect = await serveAgencyRequest(
+        new Request(`http://www.onlytopspain.eu${path}`),
+        render,
+      );
+      expect(redirect.status).toBe(301);
+      expect(redirect.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    }
+    expect(render).not.toHaveBeenCalled();
+  });
 
   it("keeps every staged country noindexed, including Ukraine", async () => {
     for (const market of agencyMarkets.filter((item) => item.directoryDomain)) {
@@ -396,8 +454,6 @@ describe("country indexing release policy", () => {
       "/privacy",
       "/terms",
       "/does-not-exist",
-      "/robots.txt",
-      "/sitemap.xml",
       "/llms.txt",
       "/site.webmanifest",
       "/favicon.ico",

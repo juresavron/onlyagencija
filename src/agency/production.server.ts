@@ -304,7 +304,17 @@ export async function serveAgencyRequest(
         headers: { location: "/agency/mark.svg" },
       });
   }
-  if (machine) return shield(machine);
+  if (machine) {
+    const response = shield(machine);
+    if (
+      host.kind === "country" &&
+      isIndexableAgencyMarket(host.market, indexableMarkets) &&
+      ["/robots.txt", "/sitemap.xml"].includes(url.pathname) &&
+      response.status === 200
+    )
+      response.headers.delete("x-robots-tag");
+    return response;
+  }
   if (host.kind === "country") {
     const isAsset = /^\/(?:assets|fonts|agency)\//.test(url.pathname);
     if (
