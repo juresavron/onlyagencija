@@ -832,11 +832,12 @@ try {
     const routes = agencyEditorialRoutes(market.id);
     const expectedPaths = [
       "/",
+      "/insights",
       ...routes.map((page) =>
         agencyEditorialHref(market.id, page.kind, page.id),
       ),
     ];
-    assert.equal(new Set(expectedPaths).size, 17);
+    assert.equal(new Set(expectedPaths).size, 18);
     assert.deepEqual(
       locations,
       active ? expectedPaths.map((path) => origin + path) : [],
@@ -876,7 +877,7 @@ try {
     assert.equal(missing.status, 404);
     assert.ok(missing.headers.get("x-robots-tag")?.includes("noindex"));
     console.log(
-      `PASS ${market.id}: all 17 compiled native pages, page canonicals/entities, reciprocal alternates, release policy, crawlers and redirects.`,
+      `PASS ${market.id}: ${1 + routes.length} compiled native source pages, ${expectedPaths.length} sitemap entries, page canonicals/entities, reciprocal alternates, release policy, crawlers and redirects.`,
     );
   }
   // The UK has content but no country domain. Its central preview must stay
@@ -914,7 +915,7 @@ try {
     const globalPaths = [];
     for (const page of globalGuidePages)
       globalPaths.push(await checkGlobalGuidePage(ukCatalog, page));
-    assert.equal(globalPaths.length, 11);
+    assert.equal(globalPaths.length, GUIDE_IDS.length + 1);
     const application = await dispatch(`${centralOrigin}/apply`);
     assert.equal(application.status, 200);
     const applicationHtml = await application.text();

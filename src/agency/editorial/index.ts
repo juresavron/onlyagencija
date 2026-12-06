@@ -2,6 +2,7 @@ import type { AgencyEditorial } from "./types";
 import { editorialPaths, resolveEditorialPath } from "./paths";
 import { resolveAgencyHost } from "../hosts";
 import { resolveGlobalGuidePath } from "./global-paths";
+import { resolveBlogPath } from "../blog/paths";
 
 const loaders = import.meta.glob<{ default: AgencyEditorial }>("./packs/*.ts");
 const catalogs = new Map<string, AgencyEditorial>();
@@ -39,7 +40,11 @@ export function getAgencyEditorial(marketId: string): AgencyEditorial {
 export async function preloadAgencyEditorialForUrl(url: URL) {
   const host = resolveAgencyHost(url.hostname);
   if (!host) return;
-  if (host.kind === "agency" && resolveGlobalGuidePath(url.pathname)) {
+  if (
+    host.kind === "agency" &&
+    (resolveGlobalGuidePath(url.pathname) ||
+      resolveBlogPath("global", url.pathname))
+  ) {
     await loadAgencyEditorial("united-kingdom");
     return;
   }
@@ -47,6 +52,10 @@ export async function preloadAgencyEditorialForUrl(url: URL) {
     host.kind === "country"
       ? host.market.id
       : url.pathname.match(/^\/markets\/([^/]+)\//)?.[1];
-  if (marketId && resolveEditorialPath(marketId, url.pathname))
+  if (
+    marketId &&
+    (resolveEditorialPath(marketId, url.pathname) ||
+      resolveBlogPath(marketId, url.pathname))
+  )
     await loadAgencyEditorial(marketId);
 }

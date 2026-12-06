@@ -71,9 +71,15 @@ export function parseActivationLink(href: string): ActivationLink {
     !queryCredential &&
     tokenHash !== null &&
     /^[A-Za-z0-9_-]{20,256}$/.test(tokenHash);
-  const cleanHref =
+  let cleanHref =
     adminViewHref(readAdminView(url.search)) +
     (!invitation && url.hash === "#agency-admin-main" ? url.hash : "");
+  const section = url.searchParams.get("section");
+  if (!invitation && (section === "analytics" || section === "content")) {
+    const clean = new URL(cleanHref, url.origin);
+    clean.searchParams.set("section", section);
+    cleanHref = clean.pathname + clean.search + clean.hash;
+  }
   return {
     kind: invitation ? (valid ? "invite" : "invalid") : "none",
     tokenHash: valid ? tokenHash : null,

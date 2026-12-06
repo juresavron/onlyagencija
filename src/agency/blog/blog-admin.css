@@ -1,0 +1,115 @@
+.agency-blog-admin {
+  display: grid;
+  gap: 1.5rem;
+}
+.agency-blog-admin-top,
+.agency-blog-editor-actions,
+.agency-blog-section-editor > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.agency-blog-admin-top p {
+  margin-top: 0.5rem;
+  max-width: 46rem;
+}
+.agency-blog-editor,
+.agency-blog-source-library,
+.agency-blog-admin-message {
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.agency-blog-editor {
+  display: grid;
+  gap: 1.5rem;
+}
+.agency-blog-admin .agency-blog-editor fieldset {
+  display: grid;
+  gap: 1.25rem;
+}
+.agency-blog-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.agency-blog-editor textarea {
+  resize: vertical;
+  line-height: 1.65;
+}
+.agency-blog-section-editor {
+  display: grid;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+.agency-blog-admin-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.agency-blog-admin-row {
+  width: 100%;
+  padding: 1.25rem;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: var(--foreground);
+}
+.agency-blog-admin-row span span {
+  display: block;
+  margin-top: 0.4rem;
+}
+.agency-blog-editor-actions {
+  justify-content: flex-start;
+}
+.agency-blog-admin-row + nav,
+.agency-blog-admin-list + nav {
+  margin-top: 1rem;
+}
+.agency-blog-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.agency-blog-check input {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  accent-color: #00aff0;
+}
+.agency-blog-source-library summary {
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 600;
+}
+.agency-blog-source-library > p,
+.agency-blog-source-library > div,
+.agency-blog-source-library ul {
+  margin-top: 1rem;
+}
+.agency-blog-source-library li + li {
+  margin-top: 0.75rem;
+}
+.agency-blog-source-library a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.agency-blog-draft-preview {
+  padding-block: 1rem;
+  overflow-wrap: anywhere;
+}
+.agency-blog-draft-preview .lead {
+  margin-top: 1rem;
+}
+@media (max-width: 640px) {
+  .agency-blog-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agency-blog-admin-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

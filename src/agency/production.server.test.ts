@@ -480,7 +480,7 @@ describe("country indexing release policy", () => {
     }
   });
 
-  it("advertises seventeen active host-local pages without rendering or database reads", async () => {
+  it("keeps seventeen source pages and the blog index discoverable when CMS configuration is unavailable", async () => {
     const render = vi.fn(() => {
       throw new Error("Machine routes must not render");
     });
@@ -499,7 +499,8 @@ describe("country indexing release policy", () => {
     );
     const xml = await sitemap.text();
     expect(sitemap.headers.get("content-type")).toContain("application/xml");
-    expect(xml.match(/<loc>/g)).toHaveLength(17);
+    expect(xml.match(/<loc>/g)).toHaveLength(18);
+    expect(xml).toContain("<loc>https://onlytopspain.eu/insights</loc>");
     expect(xml).toContain("<loc>https://onlytopspain.eu/</loc>");
     expect(xml).not.toMatch(
       /directory|creator|city|privacy|apply|lastmod|greecefans|workers\.dev/,

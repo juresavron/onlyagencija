@@ -6,6 +6,7 @@ export const Route = createFileRoute("/api/agency-admin/$")({
     handlers: {
       GET: ({ request }) => handleAgencyAdminRequest(request),
       POST: ({ request }) => handleAgencyAdminRequest(request),
+      PUT: ({ request }) => handleAgencyAdminRequest(request),
       PATCH: ({ request }) => handleAgencyAdminRequest(request),
     },
   },

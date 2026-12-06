@@ -1,6 +1,7 @@
 import { agencyMarkets, getMarket, type Market } from "./markets";
 import { creatorStages, selectedSupport } from "./support-plan";
 import { agencyEditorialHref, resolveEditorialPath } from "./editorial/paths";
+import { blogHref, resolveBlogPath } from "./blog/paths";
 
 export const AGENCY_ORIGIN = "https://onlytop-agency.worldfans.workers.dev";
 
@@ -41,6 +42,16 @@ export function rewriteAgencyUrl(
 ): URL | undefined {
   const host = resolveAgencyHost(url.hostname);
   if (host?.kind !== "country") return undefined;
+  const blog = resolveBlogPath(host.market.id, url.pathname);
+  if (blog) {
+    const target = blogHref(host.market.id, blog.slug, direction === "output");
+    if (target && target !== url.pathname) {
+      const rewritten = new URL(url.href);
+      rewritten.pathname = target;
+      return rewritten;
+    }
+    return undefined;
+  }
   const editorial = resolveEditorialPath(host.market.id, url.pathname);
   if (editorial) {
     const target = agencyEditorialHref(

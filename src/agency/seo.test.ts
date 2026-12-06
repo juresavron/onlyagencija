@@ -28,7 +28,7 @@ const metaValue = (head: ReturnType<typeof buildAgencyHead>, key: string) =>
   head.meta.find((tag) => tag.name === key || tag.property === key)?.content;
 
 describe("agency locale metadata and release registry", () => {
-  it("releases only the six verified countries and seventeen registered native pages", () => {
+  it("releases only the six verified countries with seventeen native source pages and the blog index", () => {
     expect(INDEXABLE_AGENCY_MARKETS).toEqual([
       "argentina",
       "spain",
@@ -39,11 +39,14 @@ describe("agency locale metadata and release registry", () => {
     ]);
     for (const market of agencyMarkets) {
       const paths = agencyCountryPaths(market.id);
-      expect(paths).toHaveLength(17);
-      expect(new Set(paths).size).toBe(17);
+      expect(paths).toHaveLength(18);
+      expect(new Set(paths).size).toBe(18);
       expect(paths[0]).toBe("/");
-      for (const path of paths.slice(1))
+      for (const path of paths.slice(1)) {
+        if (path === "/insights") continue;
         expect(resolveEditorialPath(market.id, path)).toBeDefined();
+      }
+      expect(paths).toContain("/insights");
     }
     expect(agencyCountryPaths("unknown")).toEqual([]);
     for (const market of agencyMarkets)
@@ -382,7 +385,7 @@ describe("native guide and service SEO", () => {
   });
 
   it.each(countries)(
-    "lists exactly seventeen canonical URLs for active $label and no URLs while staged",
+    "lists exactly eighteen source canonical URLs for active $label and no URLs while staged",
     (market) => {
       const xml = countryAgencySitemap(market);
       const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(

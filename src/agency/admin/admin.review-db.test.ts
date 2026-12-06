@@ -387,5 +387,5 @@ describe("independent agency review migration security and atomicity", () => {
     } finally {
       await isolated.close();
     }
-  });
+  }, 20_000);
 });

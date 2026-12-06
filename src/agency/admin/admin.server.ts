@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { handleAgencyAnalytics } from "../analytics/server";
+import { handleAgencyContent } from "../blog/content.server";
 import { MARKET_IDS } from "../markets";
 import { resolveAgencyHost } from "../hosts";
 import {
@@ -585,6 +587,13 @@ export async function handleAgencyAdminRequest(
     );
     const user = await store.verifiedUser(token);
     if (path === "/session" && request.method === "GET") return json({ user });
+    // Module handlers receive a verified admin and the pinned server transport.
+    // No browser credential or template database client crosses this boundary.
+    const moduleContext = { send: store.send, userId: user.id };
+    const moduleResponse =
+      (await handleAgencyAnalytics(request, moduleContext)) ??
+      (await handleAgencyContent(request, moduleContext));
+    if (moduleResponse) return moduleResponse;
     if (path === "/applications" && request.method === "GET") {
       if (
         [...url.searchParams.keys()].some(

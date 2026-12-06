@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { retention } = vi.hoisted(() => ({ retention: vi.fn() }));
+const { retention, pruneAnalytics } = vi.hoisted(() => ({
+  retention: vi.fn(),
+  pruneAnalytics: vi.fn(),
+}));
+vi.mock("./agency/analytics/collector.server", () => ({
+  pruneAgencyAnalytics: pruneAnalytics,
+}));
 vi.mock("@tanstack/react-start/server-entry", () => ({
   default: { fetch: vi.fn() },
 }));
@@ -19,6 +25,8 @@ const controller = {
 beforeEach(() => {
   retention.mockReset();
   retention.mockResolvedValue({ selected: 0, deleted: 0, failed: 0 });
+  pruneAnalytics.mockReset();
+  pruneAnalytics.mockResolvedValue(undefined);
 });
 
 describe("native agency retention scheduling", () => {
@@ -28,6 +36,7 @@ describe("native agency retention scheduling", () => {
     expect(retention).toHaveBeenCalledExactlyOnceWith(bindings, {
       now: new Date(controller.scheduledTime),
     });
+    expect(pruneAnalytics).toHaveBeenCalledOnce();
   });
 
   it("does not run cleanup for inherited deployments or another cron", async () => {
@@ -38,6 +47,7 @@ describe("native agency retention scheduling", () => {
       { ONLYAGENCIJA_DEPLOYMENT: "agency" },
     );
     expect(retention).not.toHaveBeenCalled();
+    expect(pruneAnalytics).not.toHaveBeenCalled();
   });
 
   it("awaits cleanup and exposes a failed invocation for the next scheduled retry", async () => {
@@ -45,5 +55,15 @@ describe("native agency retention scheduling", () => {
     await expect(
       worker.scheduled(controller, { ONLYAGENCIJA_DEPLOYMENT: "agency" }),
     ).rejects.toThrow("Cleanup needs another attempt.");
+    expect(pruneAnalytics).toHaveBeenCalledOnce();
+  });
+  it("attempts private application retention when analytics cleanup fails", async () => {
+    pruneAnalytics.mockRejectedValue(
+      new Error("Analytics cleanup unavailable."),
+    );
+    await expect(
+      worker.scheduled(controller, { ONLYAGENCIJA_DEPLOYMENT: "agency" }),
+    ).rejects.toThrow("Analytics cleanup unavailable.");
+    expect(retention).toHaveBeenCalledOnce();
   });
 });

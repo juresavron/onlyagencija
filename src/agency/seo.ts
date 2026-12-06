@@ -6,6 +6,8 @@ import { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
 import { getAgencyEditorial } from "./editorial";
 import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import { getVisualHomepageCopy } from "./visual/copy";
+import { blogHref, resolveBlogPath } from "./blog/paths";
+import type { PublicBlogSummary } from "./blog/contracts";
 import { resolveGlobalGuidePath } from "./editorial/global-paths";
 import {
   agencyEditorialHref,
@@ -44,6 +46,7 @@ export function agencyCountryPaths(marketId: string): string[] {
   if (!getMarket(marketId)) return [];
   return [
     "/",
+    "/insights",
     ...agencyEditorialRoutes(marketId)
       .map((page) => agencyEditorialHref(marketId, page.kind, page.id))
       .filter((path): path is string => !!path),
@@ -57,7 +60,8 @@ export function isCountryAgencyPage(
   return (
     host?.kind === "country" &&
     (isCountryAgencyHome(host, pathname) ||
-      !!resolveEditorialPath(host.market.id, pathname))
+      !!resolveEditorialPath(host.market.id, pathname) ||
+      !!resolveBlogPath(host.market.id, pathname))
   );
 }
 
@@ -79,6 +83,9 @@ export function agencyCanonical(
   const pathOnly = pathname.split(/[?#]/)[0];
   if (host?.kind === "country") {
     if (isCountryAgencyHome(host, pathOnly)) return countryPageUrl(host.market);
+    const blog = resolveBlogPath(host.market.id, pathOnly);
+    if (blog)
+      return `https://${host.canonicalHostname}${blogHref(host.market.id, blog.slug, true)}`;
     const page = resolveEditorialPath(host.market.id, pathOnly);
     return page ? countryPageUrl(host.market, page) : undefined;
   }
@@ -287,6 +294,22 @@ export function buildAgencyHead(
   const market =
     host?.kind === "country" ? host.market : getMarket(marketId ?? "");
   const locale = market ? getAgencyLocale(market.id) : undefined;
+  const blog = resolveBlogPath(market?.id ?? "global", pathname);
+  // Published blog loader data owns its complete head. Keep this root head
+  // data-free so it cannot inject homepage metadata over an article.
+  if (blog)
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#ffffff" },
+      ],
+      links: [
+        { rel: "icon", type: "image/svg+xml", href: "/agency/mark.svg" },
+        ...agencyFontLinks(locale?.locale ?? "en-GB"),
+      ],
+      scripts: [],
+    };
   const globalGuide =
     host?.kind === "agency" ? resolveGlobalGuidePath(pathname) : undefined;
   const editorialPage = market
@@ -432,12 +455,25 @@ export function countryAgencyRobots(
 export function countryAgencySitemap(
   market: Market,
   indexableMarkets: readonly string[] = INDEXABLE_AGENCY_MARKETS,
+  blogPosts: readonly PublicBlogSummary[] = [],
 ) {
   const entries = isIndexableAgencyMarket(market, indexableMarkets)
     ? agencyCountryPaths(market.id)
         .map(
           (path) =>
             `<url><loc>https://${market.directoryDomain}${path}</loc></url>`,
+        )
+        .join("") +
+      blogPosts
+        .filter((post) => post.market === market.id)
+        .filter(
+          (post) =>
+            !!blogHref(post.market, post.slug, true) &&
+            Number.isFinite(Date.parse(post.updatedAt)),
+        )
+        .map(
+          (post) =>
+            `<url><loc>https://${market.directoryDomain}${blogHref(post.market, post.slug, true)}</loc><lastmod>${new Date(post.updatedAt).toISOString()}</lastmod></url>`,
         )
         .join("")
     : "";
