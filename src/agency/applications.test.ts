@@ -81,11 +81,21 @@ describe("application validation", () => {
     "poland",
     "greece",
     "united-kingdom",
-  ])("accepts the selected market %s", (market) => {
+    "global",
+  ])("accepts the application origin context %s", (market) => {
     expect(applicationSchema.safeParse({ ...validInput, market }).success).toBe(
       true,
     );
   });
+
+  it.each([undefined, ""])(
+    "accepts international applications without a country choice (%s)",
+    (market) => {
+      expect(applicationSchema.parse({ ...validInput, market }).market).toBe(
+        "global",
+      );
+    },
+  );
 
   it.each([
     { name: "A" },
@@ -118,6 +128,27 @@ describe("application validation", () => {
 });
 
 describe("server-side application endpoint", () => {
+  it("saves an international application with its private photo without assigning a country", async () => {
+    const store = {
+      save: vi.fn(),
+      saveWithPhotos: vi.fn().mockResolvedValue(undefined),
+    };
+    const input = { ...validInput, market: undefined };
+    const response = await handleApplicationRequest(multipartRequest(input), {
+      store,
+    });
+    expect(response.status).toBe(201);
+    expect(store.save).not.toHaveBeenCalled();
+    expect(store.saveWithPhotos).toHaveBeenCalledOnce();
+    expect(store.saveWithPhotos.mock.calls[0][0]).toMatchObject({
+      name: input.name,
+      email: input.email,
+      consent: true,
+      market: "global",
+    });
+    expect(store.saveWithPhotos.mock.calls[0][1]).toHaveLength(1);
+  });
+
   it("returns a reference only after the application has been saved", async () => {
     let release!: () => void;
     const saved: ApplicationRecord[] = [];

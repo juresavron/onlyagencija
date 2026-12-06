@@ -18,6 +18,13 @@ const reviewMigration = readFileSync(
   ),
   "utf8",
 );
+const globalContextMigration = readFileSync(
+  new URL(
+    "../../../supabase/migrations/20261206223400_onlyagencija_global_application_context.sql",
+    import.meta.url,
+  ),
+  "utf8",
+);
 const db = new PGlite();
 const applicationId = "11111111-1111-4111-8111-111111111111";
 const actor = "22222222-2222-4222-8222-222222222222";
@@ -95,6 +102,7 @@ beforeAll(async () => {
   await existingSupabaseSurface(db);
   await seed(); // A genuinely pre-existing row, before additive review DDL.
   await db.exec(reviewMigration);
+  await db.exec(globalContextMigration);
   existingRecord = await record();
 });
 beforeEach(async () => {
@@ -103,6 +111,7 @@ beforeEach(async () => {
   );
   await db.exec(baseMigration);
   await db.exec(reviewMigration);
+  await db.exec(globalContextMigration);
   await seed();
   await db.exec("set role service_role");
 });
@@ -111,6 +120,58 @@ afterAll(async () => {
 });
 
 describe("independent agency review migration security and atomicity", () => {
+  it("audits international applications with both private review triggers preserved", async () => {
+    const internationalId = "44444444-4444-4444-8444-444444444444";
+    await db.query(
+      `insert into public.onlyagencija_applications
+        (id, reference, name, email, market, consent)
+       values ($1, $2, 'Synthetic international applicant', 'global@example.invalid', 'global', true)`,
+      [internationalId, `OA-${internationalId}`],
+    );
+    const updated = await db.query(
+      `update public.onlyagencija_applications set status = 'reviewing', status_updated_by = $1
+       where id = $2 and status = 'new' and revision = 0
+       returning market, status, revision::int as revision, status_updated_by`,
+      [actor, internationalId],
+    );
+    expect(updated.rows).toEqual([
+      {
+        market: "global",
+        status: "reviewing",
+        revision: 1,
+        status_updated_by: actor,
+      },
+    ]);
+    expect(
+      (
+        await db.query(
+          `select revision::int as revision, previous_status, status, actor_user_id
+           from public.onlyagencija_application_status_audit where application_id = $1`,
+          [internationalId],
+        )
+      ).rows,
+    ).toEqual([
+      {
+        revision: 1,
+        previous_status: "new",
+        status: "reviewing",
+        actor_user_id: actor,
+      },
+    ]);
+    expect(
+      (
+        await db.query(
+          `select tgname from pg_trigger
+           where tgrelid = 'public.onlyagencija_applications'::regclass and not tgisinternal
+           order by tgname`,
+        )
+      ).rows,
+    ).toEqual([
+      { tgname: "onlyagencija_status_audit" },
+      { tgname: "onlyagencija_status_revision" },
+    ]);
+  });
+
   it("preserves existing intake without inventing a historical reviewer or timestamp", () => {
     expect(existingRecord).toEqual({
       status: "new",

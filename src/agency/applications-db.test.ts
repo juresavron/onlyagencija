@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { MARKET_IDS } from "./markets";
+import { APPLICATION_MARKETS } from "./application-context";
 
 const db = new PGlite();
 const migration = readFileSync(
@@ -12,6 +12,13 @@ const migration = readFileSync(
   "utf8",
 );
 const bucket = "onlyagencija-application-photos";
+const globalContextMigration = readFileSync(
+  new URL(
+    "../../supabase/migrations/20261206223400_onlyagencija_global_application_context.sql",
+    import.meta.url,
+  ),
+  "utf8",
+);
 const reference = (index = 1) =>
   `OA-11111111-1111-4111-8111-${String(index).padStart(12, "0")}`;
 
@@ -60,6 +67,7 @@ beforeAll(async () => {
     insert into storage.buckets (id, name) values ('unrelated', 'unrelated');
   `);
   await db.exec(migration);
+  await db.exec(globalContextMigration);
 });
 
 beforeEach(async () => {
@@ -67,6 +75,7 @@ beforeEach(async () => {
     "reset role; truncate public.onlyagencija_applications, storage.objects",
   );
   await db.exec(migration);
+  await db.exec(globalContextMigration);
 });
 
 afterAll(async () => {
@@ -178,8 +187,8 @@ describe("isolated Onlyagencija application migration", () => {
     ]);
   });
 
-  it("accepts exactly the shared eight markets", async () => {
-    for (const [index, market] of MARKET_IDS.entries()) {
+  it("accepts the shared country contexts and international applications", async () => {
+    for (const [index, market] of APPLICATION_MARKETS.entries()) {
       await expect(insert({ market }, index + 1)).resolves.toBeTruthy();
     }
     await expect(insert({ market: "germany" }, 20)).rejects.toThrow(
@@ -188,6 +197,21 @@ describe("isolated Onlyagencija application migration", () => {
     await expect(insert({ market: "unknown" }, 21)).rejects.toThrow(
       /onlyagencija_applications_market_allowed/,
     );
+    await expect(insert({ market: null }, 22)).rejects.toThrow(
+      /not-null constraint/,
+    );
+  });
+
+  it("preserves existing country records when expanding the context constraint", async () => {
+    const before = (await insert()).rows[0];
+    await db.exec(globalContextMigration);
+    const after = await db.query(
+      "select * from public.onlyagencija_applications where reference = $1",
+      [reference()],
+    );
+    expect(after.rows).toEqual([before]);
+    const international = await insert({ market: "global" }, 2);
+    expect(international.rows[0].market).toBe("global");
   });
 
   it("enforces unique OA UUID receipts, consent, and allowed review statuses", async () => {
@@ -239,7 +263,7 @@ describe("isolated Onlyagencija application migration", () => {
   });
 
   it("grants only service_role CRUD and denies clients even with a later read grant", async () => {
-    await insert();
+    await insert({ market: "global" });
     for (const role of ["anon", "authenticated"]) {
       await db.exec(`set role ${role}`);
       await expect(

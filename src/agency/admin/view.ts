@@ -1,5 +1,5 @@
 import { APPLICATION_STATUSES, type AdminApplicationStatus } from "./contracts";
-import { getMarket } from "../markets";
+import { isApplicationMarket } from "../application-context";
 
 export type AdminView = {
   application?: string;
@@ -12,7 +12,11 @@ export function readAdminView(search: string): AdminView {
   const params = new URLSearchParams(search);
   const application = params.get("application") ?? "";
   const status = params.get("status");
-  const market = params.get("market") ?? "";
+  const section = params.get("section");
+  const market = adminMarketForSection(
+    section === "analytics" || section === "content" ? section : "applications",
+    params.get("market") ?? undefined,
+  );
   const rawPage = params.get("page") ?? "1";
   const page = /^\d+$/.test(rawPage) ? Number(rawPage) : 1;
   return {
@@ -20,9 +24,20 @@ export function readAdminView(search: string): AdminView {
     ...(APPLICATION_STATUSES.some((value) => value === status)
       ? { status: status as AdminApplicationStatus }
       : {}),
-    ...(getMarket(market) ? { market } : {}),
+    ...(market ? { market } : {}),
     page: Number.isSafeInteger(page) && page >= 1 && page <= 100_000 ? page : 1,
   };
+}
+
+/** International is an intake filter; analytics and blogs use localized filters. */
+export function adminMarketForSection(
+  section: "applications" | "analytics" | "content",
+  market?: string,
+) {
+  return isApplicationMarket(market) &&
+    !(section !== "applications" && market === "global")
+    ? market
+    : undefined;
 }
 export function adminViewHref(view: AdminView) {
   const params = new URLSearchParams();

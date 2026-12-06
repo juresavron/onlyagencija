@@ -1,5 +1,11 @@
 # Onlyagencija application storage
 
+## International application context — verified 6 December 2026
+
+The new selector-free application flow needs only the additive migration `supabase/migrations/20261206223400_onlyagencija_global_application_context.sql`, generated with the Supabase CLI. It expands the existing `onlyagencija_applications_market_allowed` CHECK constraint to accept `global` alongside the eight existing origin IDs. Direct applications default to `global` in the server schema; localized applications retain validated origin metadata automatically. The private admin labels `global` as **International**. This field describes the enquiry's origin, not a limitation on agency support.
+
+The release operator applied only this new migration through the Fans Supabase connection to project `twdsyvypmqyjsrxjrzih` and verified the expanded CHECK, retained NOT NULL, enabled RLS, denied anon/authenticated SELECT/INSERT and both review/audit triggers. No production test rows, credentials, storage or Auth settings were changed. Do not rerun this or the previously verified private-storage, review-audit or retention migrations as a deployment step. Deploy the matching application build separately.
+
 The agency project is **`https://twdsyvypmqyjsrxjrzih.supabase.co`**. Its application table and private photo bucket are separate from the Onlyworld reference project. A project URL alone does not provide authenticated access or establish that the migration has been applied.
 
 ## Apply only the agency migration
@@ -36,7 +42,7 @@ In this managed Cloud environment, run Node24 server processes with `NODE_USE_EN
 - `id`: UUID primary key, default `gen_random_uuid()`.
 - `reference`: unique `OA-<UUID>` receipt; `created_at`: timestamp with time zone, default now.
 - `status`: `new`, `reviewing`, `contacted`, or `closed`, default `new`.
-- `name`, `email`, and `market`: required text; the market is one of Argentina, Spain, Ukraine, Romania, Portugal, Poland, Greece, or the United Kingdom's existing URL IDs.
+- `name`, `email`, and `market`: required text; origin context is `global` for direct international applications or an existing Argentina, Spain, Ukraine, Romania, Portugal, Poland, Greece or United Kingdom URL ID. Applicants do not choose a market.
 - `profile_url` and `message`: nullable text.
 - `consent`: required and true.
 - `photos`: JSONB array, default `[]`, limited to three attachment metadata records. Photo bytes are stored in the private bucket, never in this field.

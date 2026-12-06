@@ -5,7 +5,7 @@ import { getAgencyReachCopy } from "./agency-reach-copy";
 import type { VisualMarketId } from "./copy";
 import "./agency-reach.css";
 
-/** Market information, not country audience totals or claims of local offices. */
+/** Company-provided network reach, with separate localized reading links. */
 export default function AgencyReach({
   marketId,
   global = false,
@@ -26,7 +26,13 @@ export default function AgencyReach({
           </h2>
           <p className="copy">{copy.description}</p>
         </header>
-        <nav aria-label={copy.navLabel}>
+        <nav aria-labelledby="agency-reach-browse-title">
+          <h3
+            className="caption agency-reach-browse-title"
+            id="agency-reach-browse-title"
+          >
+            {copy.navLabel}
+          </h3>
           <ul className="agency-reach-grid">
             {agencyMarkets.map((market) => (
               <li key={market.id}>

@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { MARKET_IDS } from "./markets";
+import { APPLICATION_MARKETS } from "./application-context";
 
-export const APPLICATION_MARKETS = MARKET_IDS;
+export { APPLICATION_MARKETS } from "./application-context";
 
 const optionalText = <Schema extends z.ZodTypeAny>(schema: Schema) =>
   z.preprocess(
@@ -23,9 +23,14 @@ export const applicationSchema = z
       .max(254, "Enter an email address under 254 characters.")
       .email("Enter a valid email address.")
       .transform((value) => value.toLowerCase()),
-    market: z.enum(APPLICATION_MARKETS, {
-      errorMap: () => ({ message: "Choose one of the listed countries." }),
-    }),
+    market: z.preprocess(
+      (value) => (value === "" ? undefined : value),
+      z
+        .enum(APPLICATION_MARKETS, {
+          errorMap: () => ({ message: "Invalid application context." }),
+        })
+        .default("global"),
+    ),
     profileUrl: optionalText(
       z
         .string()

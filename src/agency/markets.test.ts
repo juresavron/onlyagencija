@@ -13,10 +13,11 @@ describe("final launch markets", () => {
     "greece",
     "united-kingdom",
   ];
-  it("uses the exact final selection across agency, directory and applications", () => {
+  it("keeps localized sites separate from international application context", () => {
     expect(agencyMarkets.map((market) => market.id)).toEqual(selected);
     expect(directoryMarkets.map((market) => market.id)).toEqual(selected);
-    expect([...APPLICATION_MARKETS]).toEqual(selected);
+    expect([...APPLICATION_MARKETS]).toEqual([...selected, "global"]);
+    expect(getMarket("global")).toBeUndefined();
   });
   it("does not silently fall back to another country for an unsupported market", () => {
     expect(getMarket("germany")).toBeUndefined();

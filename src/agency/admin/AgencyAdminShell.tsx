@@ -35,7 +35,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { agencyMarkets, getMarket } from "../markets";
+import { agencyMarkets } from "../markets";
+import { adminMarketForSection } from "./view";
+import { applicationMarketLabel } from "../application-context";
 import type { AgencyAdminUser } from "./contracts";
 import "./shell.css";
 
@@ -244,10 +246,13 @@ function AgencyTopbar({
       <label className="agency-admin-shell-market">
         <span className="sr-only">Market</span>
         <select
-          value={market && getMarket(market) ? market : ""}
+          value={adminMarketForSection(section, market) ?? ""}
           onChange={(event) => onMarketChange(event.target.value || undefined)}
         >
           <option value="">All markets</option>
+          {section === "applications" && (
+            <option value="global">{applicationMarketLabel("global")}</option>
+          )}
           {agencyMarkets.map((item) => (
             <option key={item.id} value={item.id}>
               {item.label}

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { handleAgencyAnalytics } from "../analytics/server";
 import { handleAgencyContent } from "../blog/content.server";
-import { MARKET_IDS } from "../markets";
+import { APPLICATION_MARKETS } from "../application-context";
 import { resolveAgencyHost } from "../hosts";
 import {
   APPLICATIONS_TABLE,
@@ -37,7 +37,7 @@ const applicationRow = z.object({
   status,
   name: z.string().max(100),
   email: z.string().max(254),
-  market: z.enum(MARKET_IDS),
+  market: z.enum(APPLICATION_MARKETS),
   profile_url: z.string().max(2048).nullable(),
   message: z.string().max(2000).nullable(),
   consent: z.boolean(),
@@ -50,7 +50,7 @@ const filters = z
   .object({
     page: z.coerce.number().int().min(1).max(100_000).default(1),
     status: status.optional(),
-    market: z.enum(MARKET_IDS).optional(),
+    market: z.enum(APPLICATION_MARKETS).optional(),
     q: z.string().trim().max(100).default(""),
   })
   .strict();
