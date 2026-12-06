@@ -25,6 +25,10 @@ import { getAgencyProofCopy } from "../src/agency/visual/agency-proof-copy.ts";
 import { getAgencyReachCopy } from "../src/agency/visual/agency-reach-copy.ts";
 import { getRecruitmentCopy } from "../src/agency/visual/recruitment-copy.ts";
 import {
+  getTestimonialsCopy,
+  TESTIMONIALS,
+} from "../src/agency/visual/testimonials.ts";
+import {
   getResultsCopy,
   resultStatements,
   statementAmount,
@@ -465,6 +469,37 @@ function checkNeutralGlobalLinks(html, path) {
   return links;
 }
 
+function checkTestimonials(html, market) {
+  const section = html.match(
+    /<section\b[^>]*class="agency-testimonials"[^>]*>([\s\S]*?)<\/section>/,
+  )?.[1];
+  assert.ok(section, `${market.id}: supplied testimonials render server-side`);
+  const copy = getTestimonialsCopy(market.id);
+  const quotes = [
+    ...section.matchAll(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/g),
+  ];
+  const attributions = [
+    ...section.matchAll(/<cite\b[^>]*>([\s\S]*?)<\/cite>/g),
+  ];
+  assert.equal(quotes.length, 5, `${market.id}: all five supplied statements`);
+  assert.deepEqual(
+    attributions.map((match) => visibleText(match[1])),
+    TESTIMONIALS.map((item) => item.initials),
+    `${market.id}: public attribution contains initials only`,
+  );
+  TESTIMONIALS.forEach((item, index) => {
+    assert.equal(visibleText(quotes[index][1]), copy.quotes[item.id]);
+  });
+  assert.ok(visibleText(section).includes(copy.photoNote));
+  if (copy.translationNote) {
+    assert.ok(visibleText(section).includes(copy.translationNote));
+  }
+  assert.ok(
+    !/"(?:Review|AggregateRating)"/.test(JSON.stringify(entities(html))),
+    `${market.id}: no invented review ratings or structured endorsements`,
+  );
+}
+
 function checkCompanyMetrics(html, market) {
   const copy = getAgencyProofCopy(market.id);
   const section = html.match(
@@ -714,6 +749,7 @@ try {
       `${market.id}: native H1 content`,
     );
     checkCompanyMetrics(html, market);
+    checkTestimonials(html, market);
     checkMarketFootprint(html, market);
     checkRecruitment(html, market);
     await checkSelectedResults(html, market, origin);
@@ -959,6 +995,7 @@ try {
       assert.equal(homepage.status, 200);
       const homepageHtml = await homepage.text();
       checkRecruitment(homepageHtml, market);
+      checkTestimonials(homepageHtml, market);
       await checkSelectedResults(homepageHtml, market, centralOrigin);
     }
     const readAttempt = await dispatch(`${centralOrigin}/api/applications`);
