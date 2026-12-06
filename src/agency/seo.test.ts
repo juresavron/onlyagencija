@@ -28,15 +28,8 @@ const metaValue = (head: ReturnType<typeof buildAgencyHead>, key: string) =>
   head.meta.find((tag) => tag.name === key || tag.property === key)?.content;
 
 describe("agency locale metadata and release registry", () => {
-  it("releases only the six verified countries with seventeen native source pages and the blog index", () => {
-    expect(INDEXABLE_AGENCY_MARKETS).toEqual([
-      "argentina",
-      "spain",
-      "romania",
-      "portugal",
-      "poland",
-      "greece",
-    ]);
+  it("keeps disconnected domains out of the release while preserving native source pages", () => {
+    expect(INDEXABLE_AGENCY_MARKETS).toEqual([]);
     for (const market of agencyMarkets) {
       const paths = agencyCountryPaths(market.id);
       expect(paths).toHaveLength(18);
@@ -50,9 +43,7 @@ describe("agency locale metadata and release registry", () => {
     }
     expect(agencyCountryPaths("unknown")).toEqual([]);
     for (const market of agencyMarkets)
-      expect(isIndexableAgencyMarket(market)).toBe(
-        !["ukraine", "united-kingdom"].includes(market.id),
-      );
+      expect(isIndexableAgencyMarket(market)).toBe(false);
   });
 
   it.each(countries)(
@@ -341,14 +332,18 @@ describe("native guide and service SEO", () => {
   });
 
   it("links reciprocal equivalents by topic/service ID across only the six active countries", () => {
+    const releasedFixture = [
+      "argentina",
+      "spain",
+      "romania",
+      "portugal",
+      "poland",
+      "greece",
+    ];
     const spain = getMarket("spain")!;
     for (const page of agencyEditorialRoutes("spain")) {
       const path = agencyEditorialHref("spain", page.kind, page.id)!;
-      const alternates = agencyHreflangLinks(
-        spain,
-        INDEXABLE_AGENCY_MARKETS,
-        path,
-      );
+      const alternates = agencyHreflangLinks(spain, releasedFixture, path);
       expect(alternates).toHaveLength(6);
       expect(
         alternates.some(
@@ -364,13 +359,13 @@ describe("native guide and service SEO", () => {
         expect(peer.id).not.toMatch(/ukraine|united-kingdom/);
         expect(resolveEditorialPath(peer.id, url.pathname)).toEqual(page);
         expect(
-          agencyHreflangLinks(peer, INDEXABLE_AGENCY_MARKETS, url.pathname),
+          agencyHreflangLinks(peer, releasedFixture, url.pathname),
         ).toEqual(alternates);
       }
     }
     const fees = agencyHreflangLinks(
       spain,
-      INDEXABLE_AGENCY_MARKETS,
+      releasedFixture,
       "/guias/precios-agencia-onlyfans",
     );
     expect(fees.find((link) => link.hrefLang === "es-AR")?.href).toBe(
@@ -380,7 +375,7 @@ describe("native guide and service SEO", () => {
       true,
     );
     expect(
-      agencyHreflangLinks(spain, INDEXABLE_AGENCY_MARKETS, "/guias/unknown"),
+      agencyHreflangLinks(spain, releasedFixture, "/guias/unknown"),
     ).toEqual([]);
   });
 

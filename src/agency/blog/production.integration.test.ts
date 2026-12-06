@@ -1,3 +1,15 @@
+// Keep released-host coverage independent of the current production attachments.
+vi.mock("../seo-release", () => ({
+  INDEXABLE_AGENCY_MARKETS: [
+    "argentina",
+    "spain",
+    "romania",
+    "portugal",
+    "poland",
+    "greece",
+  ],
+}));
+
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { agencyMarkets } from "../markets";

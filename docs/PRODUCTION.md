@@ -1,5 +1,23 @@
 # Onlytop Agency production deployment
 
+## Current domain state — 6 December 2026
+
+At the user's request, all eight Onlytop domains are disconnected from websites:
+`onlytop.eu`, `onlytopargentina.eu`, `onlytopspain.eu`, `onlytopukraine.eu`,
+`onlytopromania.eu`, `onlytopportugal.eu`, `onlytoppoland.eu` and
+`onlytopgreece.eu`. The twelve attached country apex/www Worker custom domains
+were detached through the authenticated Cloudflare API. The base domain and
+Ukraine were already unattached. All eight zones remain present, and existing
+verification TXT records were preserved. No zone or registration was deleted.
+
+Verified afterward: no matching Worker custom domains, no zone Worker routes,
+and no apex/www/wildcard website A/AAAA/CNAME records remain. The saved deployment
+now has `routes: []`, and the source indexing release allowlist is empty. Tests
+for released-domain behavior use explicit fixtures rather than assuming the live
+deployment still has attached country hosts. The central Worker and its content,
+applications, private admin, secrets and retention schedule were not redeployed
+or changed by this connection removal. Older release records below are historical.
+
 The dedicated Cloudflare Worker is **`onlytop-agency`**, with `workers_dev: true`.
 The user has authorized launching the global agency and all seven purchased
 country **agency websites**. These hosts serve local agency homepages, not
