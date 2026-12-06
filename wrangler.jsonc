@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "onlytop-agency",
   "compatibility_date": "2025-09-24",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],
   "main": "src/server.ts",
   "observability": { "enabled": true },
   "workers_dev": true,
