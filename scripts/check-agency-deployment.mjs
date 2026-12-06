@@ -84,6 +84,11 @@ export function assertAgencyDeployment(
   assert.equal(config.name, workerName, "Unexpected Worker target");
   assert.equal(config.workers_dev, true, "workers.dev must remain enabled");
   assert.equal(config.route, undefined, "Unexpected singular route");
+  assert.deepEqual(
+    config.triggers?.crons,
+    ["15 * * * *"],
+    "The hourly application retention schedule is required",
+  );
   assert.equal(
     config.vars?.ONLYAGENCIJA_DEPLOYMENT,
     "agency",

@@ -41,8 +41,12 @@ const pairedRoutes = (domain: string) =>
     pattern,
     custom_domain: true,
   }));
-const emptyConfig = { ...wrangler, routes: [] };
-const oneCountryConfig = { ...wrangler, routes: pairedRoutes(domains[0]) };
+const validConfig = {
+  ...wrangler,
+  triggers: { crons: ["15 * * * *"] },
+};
+const emptyConfig = { ...validConfig, routes: [] };
+const oneCountryConfig = { ...validConfig, routes: pairedRoutes(domains[0]) };
 const zoneId = (index: number) => (index + 1).toString(16).padStart(32, "0");
 const defaultZones = Object.fromEntries(
   domains.map((name, index) => [
@@ -192,6 +196,7 @@ describe("dedicated Onlytop Agency deployment", () => {
   it("keeps the dedicated Worker identity, bindings and explicit account selection", () => {
     expect(wrangler.name).toBe("onlytop-agency");
     expect(wrangler.workers_dev).toBe(true);
+    expect(wrangler.triggers?.crons).toEqual(["15 * * * *"]);
     expect(wrangler.route).toBeUndefined();
     expect(wrangler.account_id).toBeUndefined();
     expect(wrangler.vars).toMatchObject({
@@ -287,6 +292,14 @@ describe("dedicated Onlytop Agency deployment", () => {
     ["a missing routes array", { routes: undefined }],
     ["a singular route", { route: "example.com/*" }],
     ["disabled workers.dev", { workers_dev: false }],
+    ["missing retention trigger", { triggers: undefined }],
+    ["missing retention cron", { triggers: {} }],
+    ["disabled retention cleanup", { triggers: { crons: [] } }],
+    ["a different retention schedule", { triggers: { crons: ["15 0 * * *"] } }],
+    [
+      "additional retention schedules",
+      { triggers: { crons: ["15 * * * *", "30 * * * *"] } },
+    ],
     [
       "missing agency isolation",
       { vars: { ONLYAGENCIJA_SUPABASE_URL: projectUrl } },

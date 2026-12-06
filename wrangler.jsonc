@@ -6,6 +6,7 @@
   "main": "src/server.ts",
   "observability": { "enabled": true },
   "workers_dev": true,
+  "triggers": { "crons": ["15 * * * *"] },
   "routes": [
     { "pattern": "onlytopargentina.eu", "custom_domain": true },
     { "pattern": "www.onlytopargentina.eu", "custom_domain": true },
