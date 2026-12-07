@@ -34,7 +34,6 @@ describe("dedicated agency deployment boundary", () => {
   it("blocks inherited routes and server-function calls before rendering", async () => {
     const render = vi.fn();
     for (const path of [
-      "/admin",
       "/admin/orders",
       "/creators",
       "/blog",
@@ -61,6 +60,42 @@ describe("dedicated agency deployment boundary", () => {
     expect(response.headers.get("referrer-policy")).toBe("no-referrer");
   });
 
+  it("serves the agency admin at /admin and redirects old bookmarks with private headers", async () => {
+    const render = vi.fn(
+      () =>
+        new Response("Agency admin", {
+          headers: { "content-type": "text/html" },
+        }),
+    );
+    for (const method of ["GET", "HEAD"]) {
+      const response = await serveAgencyRequest(
+        new Request(AGENCY_ORIGIN + "/admin", { method }),
+        render,
+      );
+      expect(response.status).toBe(200);
+      expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+      expect(response.headers.get("cache-control")).toBe("no-store");
+      expect(response.headers.get("referrer-policy")).toBe("no-referrer");
+    }
+    for (const path of ["/agency-admin", "/agency-admin/", "/admin/"]) {
+      const response = await serveAgencyRequest(
+        new Request(AGENCY_ORIGIN + path + "?section=content"),
+        render,
+      );
+      expect(response.status).toBe(301);
+      expect(response.headers.get("location")).toBe(
+        AGENCY_ORIGIN + "/admin?section=content",
+      );
+      expect(response.headers.get("referrer-policy")).toBe("no-referrer");
+    }
+    const denied = await serveAgencyRequest(
+      new Request(AGENCY_ORIGIN + "/admin", { method: "POST" }),
+      render,
+    );
+    expect(denied.status).toBe(405);
+    expect(render).toHaveBeenCalledTimes(2);
+  });
+
   it("redirects plaintext central admin pages but rejects plaintext API credentials", async () => {
     const render = vi.fn();
     const page = await serveAgencyRequest(
@@ -85,6 +120,7 @@ describe("dedicated agency deployment boundary", () => {
     async (market) => {
       const render = vi.fn();
       for (const path of [
+        "/admin",
         "/agency-admin",
         "/api/agency-admin/login",
         "/api/agency-admin/session",
@@ -694,7 +730,12 @@ describe("native country guide and service request boundary", () => {
 
   it("does not expose the inherited blog or relax error/private API controls", async () => {
     const render = vi.fn(html);
-    for (const path of ["/blog", "/blog/fees", "/admin", "/api/legacy"]) {
+    for (const path of [
+      "/blog",
+      "/blog/fees",
+      "/admin/orders",
+      "/api/legacy",
+    ]) {
       expect(
         (await serveAgencyRequest(new Request(origin + path), render)).status,
       ).toBe(404);

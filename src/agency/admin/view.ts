@@ -51,7 +51,7 @@ export function adminViewHref(view: AdminView) {
   if (safe.status) result.set("status", safe.status);
   if (safe.market) result.set("market", safe.market);
   if (safe.page > 1) result.set("page", String(safe.page));
-  return result.size ? `/agency-admin?${result}` : "/agency-admin";
+  return result.size ? `/admin?${result}` : "/admin";
 }
 export type ActivationLink = {
   kind: "none" | "invite" | "invalid";

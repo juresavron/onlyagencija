@@ -1,5 +1,13 @@
 # Onlytop Agency design work
 
+Latest direction (7 December 2026): the user moved the central agency workspace
+to `/admin`. Keep `/agency-admin` as a private redirect that preserves existing
+bookmarks. This supersedes older instructions excluding the exact `/admin` page;
+inherited `/admin/*` subroutes remain blocked, country hosts expose neither admin
+entry, and existing server-verified agency authorization stays unchanged.
+The agency icon uses white OA initials on the exact #00AFF0 blue, with no pink
+dot. Keep SVG and raster favicon/Apple/manifest assets aligned.
+
 Latest follow-up direction (7 December 2026): the user says “do all fixes” after
 the whole-site audit. Complete the documented performance measurement/fixes,
 18+ application clarity, anonymous aggregate Onlyworld referral category,

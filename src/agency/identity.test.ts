@@ -8,6 +8,8 @@ describe("agency identity", () => {
       "/apply",
       "/privacy",
       "/terms",
+      "/admin",
+      "/admin/",
       "/no-such-page",
       "/services/unknown",
       "/directory/germany",
@@ -16,7 +18,6 @@ describe("agency identity", () => {
   });
   it("keeps retained template tools and machine routes separate", () => {
     for (const path of [
-      "/admin",
       "/admin/orders",
       "/api/applications",
       "/faq",

@@ -293,7 +293,7 @@ describe("host integration and inherited-admin isolation", () => {
       expect(direct.fetchRequest).not.toHaveBeenCalled();
     }
     for (const path of [
-      "/admin",
+      "/admin/login",
       "/admin/orders",
       "/_serverFn/private",
       "/api/legacy",
@@ -638,12 +638,12 @@ describe("activation and status mutation failure paths", () => {
 describe("fragment-only invitation contract", () => {
   it("keeps a valid fragment invite only in memory and strips credentials from the navigation URL", () => {
     const parsed = parseActivationLink(
-      `${origin}/agency-admin?page=2#token_hash=${invite}`,
+      `${origin}/admin?page=2#token_hash=${invite}`,
     );
     expect(parsed).toEqual({
       kind: "invite",
       tokenHash: invite,
-      cleanHref: "/agency-admin?page=2",
+      cleanHref: "/admin?page=2",
     });
   });
   it.each([
@@ -659,6 +659,6 @@ describe("fragment-only invitation contract", () => {
     const parsed = parseActivationLink(`${origin}/agency-admin${suffix}`);
     expect(parsed.kind).toBe("invalid");
     expect(parsed.tokenHash).toBeNull();
-    expect(parsed.cleanHref).toBe("/agency-admin");
+    expect(parsed.cleanHref).toBe("/admin");
   });
 });

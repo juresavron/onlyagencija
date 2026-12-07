@@ -410,7 +410,7 @@ function Workspace({
     window.history.pushState(
       window.history.state,
       "",
-      "/agency-admin" + (query.size ? `?${query}` : ""),
+      "/admin" + (query.size ? `?${query}` : ""),
     );
     lastHref.current = window.location.pathname + window.location.search;
     setSection(next);
@@ -425,7 +425,7 @@ function Workspace({
     window.history.pushState(
       window.history.state,
       "",
-      "/agency-admin" + (query.size ? `?${query}` : ""),
+      "/admin" + (query.size ? `?${query}` : ""),
     );
     lastHref.current = window.location.pathname + window.location.search;
     setMarket(valid);

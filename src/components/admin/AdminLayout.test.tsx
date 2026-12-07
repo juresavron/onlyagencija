@@ -1,4 +1,4 @@
-import { createElement, type ComponentType, type ReactNode } from "react";
+import { createElement, type ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -64,8 +64,7 @@ vi.mock("@/components/analytics", () => ({ FullScreenSpinner: () => null }));
 vi.mock("@/components/BrandMark", () => ({ BrandMark: () => null }));
 vi.mock("@/tenants", () => ({ TENANTS: {} }));
 
-import { Route } from "../../routes/admin";
-const Layout = Route.options.component as ComponentType;
+import { LegacyAdminLayout as Layout } from "./LegacyAdminLayout";
 
 describe("admin provider lifetime during login navigation", () => {
   beforeEach(() => {

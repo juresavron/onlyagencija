@@ -24,5 +24,6 @@ const legacyRoots = new Set([
 /** Agency pages and unknown URLs use the agency identity. Retained template
  * tools/routes are explicit, so a mistyped link cannot become a Greek page. */
 export function isAgencyPath(pathname: string): boolean {
+  if (pathname === "/admin" || pathname === "/admin/") return true;
   return !legacyRoots.has(pathname.split("/")[1] ?? "");
 }

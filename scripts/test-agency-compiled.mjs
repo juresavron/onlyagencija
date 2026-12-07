@@ -1055,7 +1055,15 @@ try {
       `PASS global: all ${globalPaths.length} compiled English guide pages, neutral links/status context, self-canonicals/indexable main domain, no country hreflang, and ${isolationChecks} country-host isolation checks.`,
     );
 
-    const adminPage = await dispatch(`${centralOrigin}/agency-admin`);
+    const adminPage = await dispatch(`${centralOrigin}/admin`);
+    const oldAdmin = await dispatch(
+      `${centralOrigin}/agency-admin?section=content`,
+    );
+    assert.equal(oldAdmin.status, 301);
+    assert.equal(
+      oldAdmin.headers.get("location"),
+      `${centralOrigin}/admin?section=content`,
+    );
     assert.equal(adminPage.status, 200, "Dedicated admin page is registered");
     const adminHtml = await adminPage.text();
     assert.equal(title(adminHtml), "Agency admin | Onlytop Agency");
@@ -1098,7 +1106,7 @@ try {
     assert.equal(crossSite.headers.has("set-cookie"), false);
 
     for (const path of [
-      "/admin",
+      "/admin/orders",
       "/%61dmin",
       "/%5fserverFn/private",
       "/%61pi/creators",
@@ -1109,7 +1117,11 @@ try {
         `Inherited/encoded route stays unavailable: ${path}`,
       );
     for (const market of countries)
-      for (const path of ["/agency-admin", "/api/agency-admin/session"])
+      for (const path of [
+        "/admin",
+        "/agency-admin",
+        "/api/agency-admin/session",
+      ])
         assert.equal(
           (await dispatch(`https://${market.directoryDomain}${path}`)).status,
           404,
