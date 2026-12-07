@@ -19,6 +19,13 @@ const expandedGuidesMigration = readFileSync(
   ),
   "utf8",
 );
+const onlyworldSourcesMigration = readFileSync(
+  new URL(
+    "../../../supabase/migrations/20261207120000_onlyagencija_onlyworld_referrals.sql",
+    import.meta.url,
+  ),
+  "utf8",
+);
 async function asRole<T>(
   role: string,
   sql: string,
@@ -62,6 +69,7 @@ beforeAll(async () => {
     grant select on public.onlyagencija_applications to service_role;`);
   await db.exec(migration);
   await db.exec(expandedGuidesMigration);
+  await db.exec(onlyworldSourcesMigration);
 }, 20_000);
 beforeEach(async () => {
   await db.exec(
@@ -73,6 +81,74 @@ afterAll(async () => {
 });
 
 describe("private daily analytics migration", () => {
+  it("upgrades referral counters without reclassifying history or widening access", async () => {
+    const existing = new PGlite();
+    try {
+      await existing.exec(`create role anon;create role authenticated;create role service_role bypassrls;
+        create table public.onlyagencija_applications(created_at timestamptz,market text);`);
+      await existing.exec(migration);
+      await existing.exec(
+        "select public.onlyagencija_record_pageview('global','global','home','other')",
+      );
+      await expect(
+        existing.exec(
+          "select public.onlyagencija_record_pageview('global','global','home','onlyworld')",
+        ),
+      ).rejects.toThrow(/constraint/);
+      await existing.exec(onlyworldSourcesMigration);
+      await existing.exec(
+        "select public.onlyagencija_record_pageview('global','global','home','onlyworld')",
+      );
+      await existing.exec(onlyworldSourcesMigration);
+      expect(
+        (
+          await existing.query(
+            "select source,views::int from public.onlyagencija_analytics_daily order by source",
+          )
+        ).rows,
+      ).toEqual([
+        { source: "onlyworld", views: 1 },
+        { source: "other", views: 1 },
+      ]);
+      expect(
+        (
+          await existing.query(
+            "select relrowsecurity from pg_class where oid='public.onlyagencija_analytics_daily'::regclass",
+          )
+        ).rows[0],
+      ).toEqual({ relrowsecurity: true });
+      for (const role of ["anon", "authenticated"]) {
+        expect(
+          (
+            await existing.query<{ permitted: boolean }>(
+              "select has_function_privilege($1,'public.onlyagencija_record_pageview(text,text,text,text)','execute') as permitted",
+              [role],
+            )
+          ).rows[0].permitted,
+        ).toBe(false);
+        expect(
+          (
+            await existing.query<{ permitted: boolean }>(
+              "select has_table_privilege($1,'public.onlyagencija_analytics_daily','select,insert,update,delete') as permitted",
+              [role],
+            )
+          ).rows[0].permitted,
+        ).toBe(false);
+      }
+    } finally {
+      await existing.close();
+    }
+  }, 20_000);
+  it("returns the Onlyworld aggregate through the existing private summary", async () => {
+    await record("global", "global", "home", "onlyworld");
+    await record("global", "global", "home", "onlyworld");
+    expect((await summary()).sources).toEqual([
+      { source: "onlyworld", views: 2 },
+    ]);
+    await expect(
+      record("global", "global", "home", "https://greecefans.com/profile"),
+    ).rejects.toThrow(/constraint/);
+  });
   it("counts every registered guide and still denies arbitrary guide keys", async () => {
     for (const id of GUIDE_IDS) await record("spain", "spain", `guide:${id}`);
     const data = await summary();

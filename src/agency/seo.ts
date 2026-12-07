@@ -1,6 +1,7 @@
 import { jsonLd } from "@/lib/seo";
 import { AGENCY_ORIGIN, type AgencyHost } from "./hosts";
 import { AGENCY_HOSTNAME } from "./domains";
+import { agencyPublicPageMetadata } from "./public-page-meta";
 import { getAgencyLocale } from "./locales";
 import { agencyMarkets, getMarket, type Market } from "./markets";
 import { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
@@ -381,6 +382,10 @@ export function buildAgencyHead(
       : globalGuide
         ? editorialPageContent("united-kingdom", globalGuide)
         : undefined;
+  const publicPage =
+    host?.kind === "agency" && !market
+      ? agencyPublicPageMetadata(pathname)
+      : undefined;
   const countryPage = isCountryAgencyPage(host, pathname);
   const indexable =
     (countryPage && isIndexableAgencyMarket(market, indexableMarkets)) ||
@@ -403,11 +408,13 @@ export function buildAgencyHead(
       ? `${editorialContent.title} | Onlytop Agency`
       : privatePageLabel
         ? `${privatePageLabel} | Onlytop Agency`
-        : (locale?.title ??
+        : (publicPage?.title ??
+          locale?.title ??
           "OnlyFans management for creators | Onlytop Agency");
   const description = designLanguage
     ? "The Onlytop Agency design language: creator-first identity, foundations and reusable interface components."
     : (editorialContent?.description ??
+      publicPage?.description ??
       locale?.description ??
       "OnlyFans management and content planning for independent creators. Explore our services, application process and practical guides.");
   return {
@@ -464,7 +471,7 @@ export function buildAgencyHead(
     scripts:
       countryPage && market
         ? countryAgencySchemas(market, pathname).map(jsonLd)
-        : globalGuide && editorialContent && canonical
+        : publicPage && canonical
           ? [
               agencyOrganizationSchema(),
               {
@@ -478,24 +485,48 @@ export function buildAgencyHead(
               },
               {
                 "@context": "https://schema.org",
-                "@type": globalGuide.kind === "article" ? "Article" : "Blog",
-                "@id": `${canonical}#${globalGuide.kind}`,
-                name: editorialContent.title,
-                description: editorialContent.description,
-                ...(globalGuide.kind === "article"
-                  ? {
-                      headline: editorialContent.title,
-                      author: { "@id": AGENCY_ORGANIZATION_ID },
-                      mainEntityOfPage: canonical,
-                    }
-                  : {}),
+                "@type": "WebPage",
+                "@id": `${canonical}#webpage`,
+                name: publicPage.name,
+                description: publicPage.description,
                 url: canonical,
                 inLanguage: "en-GB",
                 isPartOf: { "@id": `${AGENCY_ORIGIN}/#website` },
                 publisher: { "@id": AGENCY_ORGANIZATION_ID },
               },
             ].map(jsonLd)
-          : [],
+          : globalGuide && editorialContent && canonical
+            ? [
+                agencyOrganizationSchema(),
+                {
+                  "@context": "https://schema.org",
+                  "@type": "WebSite",
+                  "@id": `${AGENCY_ORIGIN}/#website`,
+                  name: "Onlytop Agency",
+                  url: `${AGENCY_ORIGIN}/`,
+                  inLanguage: "en-GB",
+                  publisher: { "@id": AGENCY_ORGANIZATION_ID },
+                },
+                {
+                  "@context": "https://schema.org",
+                  "@type": globalGuide.kind === "article" ? "Article" : "Blog",
+                  "@id": `${canonical}#${globalGuide.kind}`,
+                  name: editorialContent.title,
+                  description: editorialContent.description,
+                  ...(globalGuide.kind === "article"
+                    ? {
+                        headline: editorialContent.title,
+                        author: { "@id": AGENCY_ORGANIZATION_ID },
+                        mainEntityOfPage: canonical,
+                      }
+                    : {}),
+                  url: canonical,
+                  inLanguage: "en-GB",
+                  isPartOf: { "@id": `${AGENCY_ORIGIN}/#website` },
+                  publisher: { "@id": AGENCY_ORGANIZATION_ID },
+                },
+              ].map(jsonLd)
+            : [],
   };
 }
 
@@ -518,20 +549,23 @@ export function countryAgencySitemap(
   indexableMarkets: readonly string[] = INDEXABLE_AGENCY_MARKETS,
   blogPosts: readonly PublicBlogSummary[] = [],
 ) {
+  const published = blogPosts.filter(
+    (post) =>
+      post.market === market.id &&
+      !!blogHref(post.market, post.slug, true) &&
+      Number.isFinite(Date.parse(post.updatedAt)),
+  );
   const entries = isIndexableAgencyMarket(market, indexableMarkets)
     ? agencyCountryPaths(market.id)
+        // Keep the collection routable, but do not advertise a noindexed empty
+        // index (or a CMS-unavailable index) as a canonical search destination.
+        .filter((path) => path !== "/insights" || published.length > 0)
         .map(
           (path) =>
             `<url><loc>https://${market.directoryDomain}${path}</loc></url>`,
         )
         .join("") +
-      blogPosts
-        .filter((post) => post.market === market.id)
-        .filter(
-          (post) =>
-            !!blogHref(post.market, post.slug, true) &&
-            Number.isFinite(Date.parse(post.updatedAt)),
-        )
+      published
         .map(
           (post) =>
             `<url><loc>https://${market.directoryDomain}${blogHref(post.market, post.slug, true)}</loc><lastmod>${new Date(post.updatedAt).toISOString()}</lastmod></url>`,

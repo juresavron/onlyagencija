@@ -35,9 +35,9 @@ export default {
   photoStepDescription:
     "Dodaj co najmniej jedno zdjęcie portfolio do prywatnej oceny zgłoszenia. Możesz przesłać maksymalnie trzy.",
   detailsHelp:
-    "Imię, email i kraj są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
+    "Musisz mieć co najmniej 18 lat, aby wysłać zgłoszenie. Imię i email są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
   detailsHelpKnownMarket:
-    "Imię i email są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
+    "Musisz mieć co najmniej 18 lat, aby wysłać zgłoszenie. Imię i email są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
   reviewHelp: "Przed wysłaniem sprawdź dane i zdjęcia.",
   nameLabel: "Imię lub nazwa twórcy",
   emailLabel: "Adres e-mail",
@@ -166,14 +166,14 @@ export default {
     "To potwierdzenie pozostaje w tej karcie przez maksymalnie 2 godziny. Możesz też zapisać kopię.",
   receiptSaveBeforeLeave: "Zapisz potwierdzenie przed opuszczeniem strony.",
   receiptDisclaimer:
-    "Wysłanie zgłoszenia nie potwierdza przyjęcia, nie tworzy wpisu w katalogu ani nie rozpoczyna umowy.",
+    "Zgłoszenie jest prywatną prośbą o wsparcie agencji. Nie oznacza publikacji profilu, przyjęcia do agencji ani zawarcia umowy o zarządzanie.",
   receiptFileDisclaimer:
     "To potwierdzenie zapisania zgłoszenia, a nie przyjęcia ani zawarcia umowy.",
   receiptBack: "Wróć do agencji",
   receiptNew: "Rozpocznij nowe zgłoszenie",
   photoLabel: "Zdjęcia portfolio",
   photoHelp:
-    "Zdjęcia służą do prywatnej oceny zgłoszenia i nie są publikowane w katalogu.",
+    "Zdjęcia służą wyłącznie do prywatnej oceny zgłoszenia. Nie są publikowane jako profil, opinia ani materiały marketingowe.",
   photoLimits:
     "Od 1 do 3 zdjęć JPG, PNG lub WebP, do 5 MiB każde. Nie przesyłaj zdjęć o charakterze seksualnym ani dokumentów tożsamości.",
   photoChoose: "Wybierz zdjęcia",
@@ -224,7 +224,7 @@ export default {
     "Zamknij tę kartę, aby wrócić do karty, z której otwarto tę informację. Otwarcie tutaj kolejnego zgłoszenia rozpocznie pracę w osobnej karcie, bez szkicu i wybranych zdjęć z pierwotnej karty.",
   privacyShareTitle: "Co decydujesz się udostępnić",
   privacyShare:
-    "Zgłoszenie wymaga imienia, adresu email, kraju i co najmniej jednego zdjęcia portfolio. Cele i link do profilu społecznościowego lub subskrypcyjnego są opcjonalne. Zapisane zgłoszenie zawiera również zgodę, czas wysłania i numer referencyjny.",
+    "Zgłoszenie wymaga imienia, adresu email i od jednego do trzech zdjęć portfolio do wewnętrznej oceny. Cele i link do profilu społecznościowego lub subskrypcyjnego są opcjonalne. Jeśli strona zgłoszenia dotyczy konkretnego kraju, ten kontekst zapisuje się automatycznie; nie trzeba wybierać kraju. Zapisane zgłoszenie zawiera również zgodę, czas wysłania i numer referencyjny.",
   privacyAvoid:
     "Nie wysyłaj haseł, dokumentów tożsamości ani danych płatniczych. Dołączaj tylko zdjęcia, które masz prawo udostępnić i które chcesz przekazać do oceny zgłoszenia.",
   privacyUseTitle: "Ocena zgłoszenia i ewentualny kontakt",

@@ -124,6 +124,10 @@
 .onlyworld-agency .application-optional-work > summary::-webkit-details-marker {
   display: none;
 }
+.onlyworld-agency .application-optional-work > summary > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .onlyworld-agency .application-optional-work > summary .caption {
   display: block;
   margin-top: 0.25rem;
@@ -334,6 +338,7 @@
 @media (max-width: 400px) {
   .onlyworld-agency .agency-apply-panel {
     padding: 1rem;
+    padding-inline: min(1rem, 4vw);
   }
   .onlyworld-agency .application-form {
     gap: 1rem;
@@ -356,6 +361,13 @@
 
 /* At enlarged text sizes, a row per step preserves complete native words. */
 @container (max-width: 14rem) {
+  .onlyworld-agency .application-optional-work > summary {
+    gap: min(0.75rem, 2vw);
+  }
+  .onlyworld-agency .application-optional-work > summary > svg {
+    width: min(1rem, 5vw);
+    height: min(1rem, 5vw);
+  }
   .onlyworld-agency .application-progress {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;

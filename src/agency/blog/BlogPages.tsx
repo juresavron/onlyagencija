@@ -26,7 +26,11 @@ export function BlogArticleBody({
   return (
     <div className="agency-blog-body">
       {document.sections.map((section, index) => (
-        <section key={index} id={`article-section-${index + 1}`}>
+        <section
+          key={index}
+          id={`article-section-${index + 1}`}
+          tabIndex={preview ? undefined : -1}
+        >
           <Heading className={preview ? "h3" : "h2"}>{section.heading}</Heading>
           {section.paragraphs.map((paragraph, item) => (
             <p className="copy" key={item}>
@@ -106,6 +110,25 @@ export function BlogPage({
                 ).format(new Date(post.publishedAt))}
               </time>
             </p>
+            {post.sections.length > 1 && (
+              <nav
+                className="agency-blog-contents card-base"
+                aria-label={editorial.labels.contents}
+              >
+                <p className="text-sm font-semibold">
+                  {editorial.labels.contents}
+                </p>
+                <ol>
+                  {post.sections.map((section, index) => (
+                    <li key={index}>
+                      <a href={`#article-section-${index + 1}`}>
+                        {section.heading}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
             <BlogArticleBody document={post} />
             {!!post.relatedServices.length && (
               <section className="agency-blog-related">

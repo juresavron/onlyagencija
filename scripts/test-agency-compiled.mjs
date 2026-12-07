@@ -864,14 +864,15 @@ try {
       ...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g),
     ].map((match) => match[1]);
     const routes = agencyEditorialRoutes(market.id);
+    // External networking is blocked: the CMS has no published fixture here,
+    // so the noindexed collection must stay out of this source-only sitemap.
     const expectedPaths = [
       "/",
-      "/insights",
       ...routes.map((page) =>
         agencyEditorialHref(market.id, page.kind, page.id),
       ),
     ];
-    assert.equal(new Set(expectedPaths).size, 18);
+    assert.equal(new Set(expectedPaths).size, 17);
     assert.deepEqual(
       locations,
       active ? expectedPaths.map((path) => origin + path) : [],

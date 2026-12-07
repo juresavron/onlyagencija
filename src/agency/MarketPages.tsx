@@ -53,27 +53,27 @@ function MarketSwitcher({
   );
 }
 
-/** Country choice opens native information and preserves the selected market. */
+/** Local reading contexts do not limit the agency's wider network reach. */
 export function MarketsPage() {
   return (
     <AgencyFrame>
       <div className="agency-markets-page section-sm mx-auto max-w-6xl px-4 sm:px-6">
         <PageHeader
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Markets" }]}
-          eyebrow="Onlytop Agency / Markets"
-          title="Choose your country"
-          lead={
-            PUBLIC_APPLICATIONS_OPEN
-              ? "Creator support across eight markets. Select your country to explore the services and carry your market into your application."
-              : "Explore services, guides and working principles for each of our eight markets. Choose your country to read in its language."
-          }
+          eyebrow="Onlytop Agency / Local pages"
+          title="Find your local agency page"
+          lead="Read about services and guides on your local agency page. Our wider reach spans all 25 markets in the Onlyworld network."
         />
-        <nav aria-label="Agency countries">
+        <nav aria-label="Local agency pages">
           <ul className="agency-market-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {agencyMarkets.map((market) => (
               <li key={market.id} className="min-w-0">
                 <a
-                  href={`/markets/${market.id}`}
+                  href={
+                    market.directoryDomain
+                      ? `https://${market.directoryDomain}/`
+                      : `/markets/${market.id}`
+                  }
                   className="agency-market-card card-base card-hover flex h-full items-center gap-3 p-5"
                 >
                   <span className="flex-1 font-semibold">{market.label}</span>
@@ -82,10 +82,20 @@ export function MarketsPage() {
             ))}
           </ul>
         </nav>
-        <p className="copy mx-auto mt-8 max-w-2xl text-center">
-          You keep your accounts and creative boundaries. The work, permissions
-          and fees are agreed before collaboration begins.
-        </p>
+        <div className="mx-auto mt-8 max-w-2xl text-center">
+          <p className="copy">
+            If your country is not listed, you can still apply internationally.
+          </p>
+          <a className="btn btn-primary mt-5" href="/apply">
+            {PUBLIC_APPLICATIONS_OPEN
+              ? "Apply to Onlytop"
+              : "Check application availability"}
+          </a>
+          <p className="caption mt-4">
+            You keep your accounts and creative boundaries. The work,
+            permissions and fees are agreed before collaboration begins.
+          </p>
+        </div>
       </div>
     </AgencyFrame>
   );

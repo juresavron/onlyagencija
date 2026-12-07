@@ -132,7 +132,7 @@
 }
 @media (max-width: 650px) {
   .agency-testimonials-panel {
-    padding: 1.5rem min(1.25rem, 4vw);
+    padding: 1.5rem min(1.25rem, 4vw, max(0px, 10vw - 1rem));
     border-radius: 1.25rem;
   }
   .agency-testimonials-heading {
@@ -148,5 +148,10 @@
   .agency-testimonials-photo {
     border-width: 0.25rem;
     border-radius: 0.75rem;
+  }
+  /* When text grows, return nested padding to the reading measure rather
+     than shrinking the supplied quotes. Ordinary 390px spacing is retained. */
+  .agency-testimonial-card {
+    padding-inline: clamp(0.25rem, 10vw - 1rem, 1.1rem);
   }
 }

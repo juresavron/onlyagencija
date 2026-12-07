@@ -7,6 +7,7 @@ import { resolveGlobalGuidePath } from "../editorial/global-paths";
 import { EDITORIAL_SERVICE_IDS } from "../editorial/types";
 import { INDEXABLE_AGENCY_MARKETS } from "../seo-release";
 import { resolveBlogPath } from "../blog/paths";
+import { isOnlyworldReferrerHost } from "./onlyworld-sources";
 import type {
   AnalyticsPage,
   AnalyticsSource,
@@ -78,11 +79,12 @@ export function analyticsSourceFor(referrer: string): AnalyticsSource {
   try {
     const parsed = new URL(referrer);
     if (!["http:", "https:"].includes(parsed.protocol)) return "other";
-    hostname = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    hostname = parsed.hostname.toLowerCase();
   } catch {
     return "other";
   }
   if (resolveAgencyHost(hostname)) return "internal";
+  if (isOnlyworldReferrerHost(hostname)) return "onlyworld";
   const matches = (domains: string[]) =>
     domains.some(
       (domain) => hostname === domain || hostname.endsWith(`.${domain}`),

@@ -1,5 +1,34 @@
 # Agency blog and basic analytics
 
+## Onlyworld referral follow-up — 7 December 2026
+
+The reviewed follow-up adds `onlyworld` as one broad referral category, labelled
+**Onlyworld network** in the existing private Analytics section. Only exact apex
+and www hosts from the 25-market network are recognized. A referrer that the
+browser withholds remains Direct / unknown; this does not measure unique people,
+cross-site journeys or attribution to individual applications. Analytics payloads
+and counter storage contain no paths, queries, fragments or raw hostnames. Normal
+navigation can still send an origin-only Referer under the source site's
+`strict-origin-when-cross-origin` policy; analytics POSTs use `no-referrer`.
+
+Apply only
+`supabase/migrations/20261207120000_onlyagencija_onlyworld_referrals.sql` to the
+dedicated agency project **before** deploying this collector version. It expands
+one existing CHECK constraint, preserving counters, grants, RLS and 12-month
+retention. Existing Other totals are not reclassified or reconstructed. The
+migration has been tested locally, including repeat application and denied
+browser access; it has not been applied to production by this follow-up task.
+
+Refresh any already-open admin tabs after deployment so their strict response
+schema recognizes the new category. An old-build rollback after Onlyworld
+counters have been collected cannot display those summaries until the current
+build is restored; stored totals remain intact. Do not delete/relabel the new
+rows or narrow the database constraint as a rollback shortcut.
+
+Search Console account work and permissioned operator evidence are documented in
+[SEARCH_CONSOLE_RELEASE.md](SEARCH_CONSOLE_RELEASE.md) and
+[TRUST_INPUTS.md](TRUST_INPUTS.md).
+
 ## Product scope
 
 The user asked for Onlyworld's design and analytics, then clarified that the priorities are simple analytics, blogs and stronger agency SEO. The private workspace has three sections: Applications, Analytics and Blog. It reuses Onlyworld's sidebar, topbar, cards and controls around the agency's existing server-verified session. Directory listings, promotion orders, creator imports and other directory business tools are excluded from this release.
