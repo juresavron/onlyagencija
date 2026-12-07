@@ -9,9 +9,9 @@ export default {
       "Jak zdobywać płatnych subskrybentów, ustalać ceny i wybrać agencję OnlyFans. Praktyczne testy rozwoju, darmowy i płatny model, umowy oraz pytania prawne i podatkowe w Polsce.",
   },
   services: {
-    title: "Wsparcie w planowaniu działalności twórczej",
+    title: "Usługi planowania dla twórczyń i twórców OnlyFans",
     description:
-      "Poznaj możliwe materiały, zadania i granice wsparcia: strategia marki, plan treści, komunikacja z odbiorcami i organizacja pracy.",
+      "Planowanie OnlyFans: strategia marki, kalendarz treści, komunikacja z odbiorcami i organizacja pracy. Porównaj materiały, zadania i granice wsparcia.",
   },
   labels: {
     home: "Strona główna",

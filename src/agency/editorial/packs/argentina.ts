@@ -9,9 +9,9 @@ export default {
       "Guías para creadoras adultas en Argentina: suscriptores de pago, precios, cuenta gratuita o de pago y un plan de crecimiento, con preguntas sobre agencias, contratos e impuestos.",
   },
   services: {
-    title: "Servicios de planificación para tu proyecto",
+    title: "Servicios de planificación para creadores de OnlyFans",
     description:
-      "Conocé los entregables, tu participación y las tareas de ejecución que necesitan un acuerdo específico.",
+      "Planificá tu marca, contenido, experiencia de suscripción y organización en OnlyFans. Conocé los entregables, tu participación y los límites de cada servicio.",
   },
   labels: {
     home: "Inicio",
@@ -405,7 +405,7 @@ export default {
     },
     {
       id: "community",
-      title: "Audiencia y experiencia de suscripción",
+      title: "Planificación de audiencia y suscriptores de OnlyFans",
       description:
         "Planificación de canales, bienvenida, contenido recurrente y criterios de conversación para tu proyecto de OnlyFans.",
       lead: "Este trabajo relaciona cómo te descubre una persona con la experiencia que encuentra después de suscribirse. Se centra en prioridades y criterios de comunicación, sin implicar atención diaria de mensajes ni prometer crecimiento.",
@@ -446,7 +446,7 @@ export default {
     },
     {
       id: "operations",
-      title: "Organización del trabajo y responsabilidades",
+      title: "Organización del trabajo y responsabilidades en OnlyFans",
       description:
         "Mapa de tareas, permisos y revisiones para ordenar el trabajo de tu proyecto de contenido por suscripción.",
       lead: "La planificación operativa hace visible quién prepara, aprueba y publica, y qué información necesita cada tarea. Su resultado es una estructura de trabajo que puedas revisar, no una transferencia de la propiedad de tus cuentas.",
