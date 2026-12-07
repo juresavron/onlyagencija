@@ -123,7 +123,7 @@ export async function serveAgencyRequest(
     (boundaryPath !== url.pathname &&
       (!isAgencyPath(boundaryPath.toLowerCase()) ||
         boundaryPath.startsWith("/_") ||
-        /^\/agency-admin(?:\/|$)/i.test(boundaryPath)))
+        /^\/(?:agency-admin|admin)(?:\/|$)/i.test(boundaryPath)))
   )
     return shield(notFound());
   // The only country-host APIs are public, bounded analytics writes and
@@ -143,7 +143,7 @@ export async function serveAgencyRequest(
   if (host.kind === "country") {
     if (
       url.pathname.startsWith("/api/") ||
-      /^\/agency-admin(?:\/|$)/i.test(url.pathname)
+      /^\/(?:agency-admin|admin)(?:\/|$)/i.test(url.pathname)
     )
       return shield(notFound());
     if (!["GET", "HEAD"].includes(request.method))
@@ -182,7 +182,7 @@ export async function serveAgencyRequest(
   }
 
   const privateAdminPath =
-    /^\/agency-admin(?:\/|$)/.test(url.pathname) ||
+    /^\/(?:agency-admin|admin)(?:\/|$)/.test(url.pathname) ||
     url.pathname.startsWith("/api/agency-admin/");
   if (
     isPublicAgencyHost(host) &&
@@ -205,7 +205,7 @@ export async function serveAgencyRequest(
     !["localhost", "127.0.0.1"].includes(url.hostname)
   ) {
     if (
-      /^\/agency-admin(?:\/|$)/.test(url.pathname) &&
+      /^\/(?:agency-admin|admin)(?:\/|$)/.test(url.pathname) &&
       ["GET", "HEAD"].includes(request.method)
     ) {
       url.protocol = "https:";
@@ -226,10 +226,37 @@ export async function serveAgencyRequest(
   }
 
   // Only the central agency exposes its dedicated authenticated API. Country
-  // hosts already reject every API above; inherited /admin and server functions
+  // hosts already reject every API above; inherited /admin subroutes and server functions
   // stay blocked. The handler itself verifies its host and each private request.
   if (host.kind === "agency" && url.pathname.startsWith("/api/agency-admin/")) {
     const response = await renderShielded(request, render);
+    response.headers.set("referrer-policy", "no-referrer");
+    return response;
+  }
+
+  if (
+    host.kind === "agency" &&
+    /^\/(?:agency-admin\/?|admin\/)$/.test(url.pathname)
+  ) {
+    url.pathname = "/admin";
+    const response = shield(
+      new Response(null, {
+        status: 301,
+        headers: { location: url.href },
+      }),
+    );
+    response.headers.set("referrer-policy", "no-referrer");
+    return response;
+  }
+  if (/^\/agency-admin\//.test(url.pathname)) return shield(notFound());
+  if (
+    host.kind === "agency" &&
+    /^\/admin\/?$/.test(url.pathname) &&
+    !["GET", "HEAD"].includes(request.method)
+  ) {
+    const response = shield(
+      new Response(null, { status: 405, headers: { allow: "GET, HEAD" } }),
+    );
     response.headers.set("referrer-policy", "no-referrer");
     return response;
   }
@@ -321,10 +348,17 @@ export async function serveAgencyRequest(
         display: "browser",
         icons: [
           { src: "/agency/mark.svg", sizes: "any", type: "image/svg+xml" },
+          { src: "/agency/mark-192.png", sizes: "192x192", type: "image/png" },
+          { src: "/agency/mark-512.png", sizes: "512x512", type: "image/png" },
         ],
       });
       break;
     case "/favicon.ico":
+      machine = new Response(null, {
+        status: 302,
+        headers: { location: "/agency/mark-192.png" },
+      });
+      break;
     case "/icon.svg":
       machine = new Response(null, {
         status: 302,
@@ -408,7 +442,7 @@ export async function serveAgencyRequest(
       }),
     );
   }
-  if (/^\/agency-admin(?:\/|$)/.test(url.pathname))
+  if (/^\/(?:agency-admin|admin)(?:\/|$)/.test(url.pathname))
     response.headers.set("referrer-policy", "no-referrer");
   return response;
 }

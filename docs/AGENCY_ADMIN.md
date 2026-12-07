@@ -1,12 +1,12 @@
 # Onlytop Agency applications admin
 
-This is a dedicated agency workspace at `/agency-admin` on the central Onlytop Worker. Its layout follows Onlyworld's sidebar, page headers, cards and inbox patterns. It does not expose the inherited Fans Network `/admin`, its tenant providers, database, users or directory operations. Country domains reject both the admin page and admin API.
+This is a dedicated agency workspace at `/admin` on the central Onlytop site. `/agency-admin` redirects to the new address, preserving bookmark queries and browser fragments. Its layout follows Onlyworld's sidebar, page headers, cards and inbox patterns. It does not expose the inherited Fans Network admin subroutes, tenant providers, database, users or directory operations. Country domains reject both admin entry paths and the admin API.
 
 ## Release status and verification boundary
 
 The selected owner Auth account has been provisioned in the agency project with the explicit trusted admin flag. An invitation was generated without sending an email, and its activation details are stored privately outside the repository. The activation has not been consumed. No password, owner address, invite token or server key is committed.
 
-PR #10 has been merged and the project handoff records the review/audit migration as applied. The production sign-in page is available at **https://onlytop-agency.worldfans.workers.dev/agency-admin**. A public GET of its session API returns 401 without a session, and all six country hosts reject the admin page/API. Do not rerun the migration as a UI setup step.
+PR #10 has been merged and the project handoff records the review/audit migration as applied. The production sign-in page is **https://onlytopagency.com/admin**. A public GET of its session API returns 401 without a session, and all five country hosts reject the admin page/API. Do not rerun the migration as a UI setup step.
 
 Authenticated inbox, detail, photo and status workflows are tested with isolated/mock data. This UI review does not consume the private owner invitation, sign in to a production account, inspect real applications or confirm current Worker credentials. A live sign-in and private application review remain separate operator checks. Public intake is now open; admin empty-state copy follows `PUBLIC_APPLICATIONS_OPEN` rather than the old closed-intake assumption. The admin manages applications and private photos; blog articles are maintained in the localized source catalogs.
 
@@ -23,7 +23,7 @@ The operator must provision the chosen owner through the agency project's secure
 1. Verify the project is `twdsyvypmqyjsrxjrzih` and the selected account is the intended person.
 2. Generate an **invite link without sending an email**, using the project's trusted Auth administration (`generateLink` with type `invite`). Do not use a public signup or a first-user bootstrap.
 3. Give only that resulting user the explicit trusted application-metadata flag. Preserve any unrelated application metadata. No other user receives a role.
-4. Construct the private activation URL from the trusted central agency origin and the returned hashed invite token: `/agency-admin#token_hash=…`. Use a fragment, never a query parameter or an arbitrary provider redirect URL. Deliver it privately; do not commit or log it.
+4. Construct the private activation URL from the trusted central agency origin and the returned hashed invite token: `/admin#token_hash=…`. Use a fragment, never a query parameter or an arbitrary provider redirect URL. Deliver it privately; do not commit or log it.
 5. The recipient opens the link and sets their password. The UI scrubs the fragment from browser history. The server validates the password before consuming the one-use invite, verifies the invited user's trusted admin flag, and only then updates their password and issues a session cookie.
 
 The activation endpoint does not create an account or grant a role. Passwords require 12–128 characters, cannot consist entirely of whitespace and cannot contain ASCII control characters. The exact user-entered password is not trimmed. Invalid/expired invites return a distinct `invalid_invite` result; temporary Auth errors are not presented as expiry. If a password update may have completed before a network failure, the recipient can try ordinary sign-in; an administrator can issue an appropriate replacement through secure Auth administration when necessary. There is no public reset-email or signup action in this release.
@@ -36,7 +36,7 @@ The native Worker needs the real agency project's server-only `ONLYAGENCIJA_SUPA
 
 Authentication tokens stay in a host-only `__Host-` cookie with `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/` and a lifetime capped at one hour. No access/refresh token is returned in browser JSON. There is no persistent browser draft/session containing application records or photos. Sessions expire rather than silently persisting indefinitely; the operator signs in again when required. Non-loopback HTTP admin pages redirect to HTTPS, and plaintext admin API requests are rejected. Local development retains the Secure cookie and uses mocked browser workflows for verification.
 
-The panel and all API responses are noindexed, not stored by HTTP caches, and use a no-referrer policy. Writes require the exact same-origin `Origin`; cross-site/fetch-site rejections do not set or clear a session cookie. The old `/admin`, inherited server functions, public intake and country-release gates remain unchanged.
+The panel and all API responses are noindexed, not stored by HTTP caches, and use a no-referrer policy. Writes require the exact same-origin `Origin`; cross-site/fetch-site rejections do not set or clear a session cookie. Inherited `/admin/*` subroutes and server functions remain unavailable. Public intake and country-release gates remain unchanged.
 
 ## Application workflow
 

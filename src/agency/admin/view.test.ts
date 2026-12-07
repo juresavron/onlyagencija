@@ -32,19 +32,19 @@ describe("private admin application context", () => {
     });
     expect(
       parseActivationLink(
-        "https://example.invalid/agency-admin?section=content&market=global",
+        "https://example.invalid/admin?section=content&market=global",
       ),
     ).toMatchObject({
       kind: "none",
-      cleanHref: "/agency-admin?section=content",
+      cleanHref: "/admin?section=content",
     });
     expect(
       parseActivationLink(
-        "https://example.invalid/agency-admin?section=analytics&market=global",
+        "https://example.invalid/admin?section=analytics&market=global",
       ),
     ).toMatchObject({
       kind: "none",
-      cleanHref: "/agency-admin?section=analytics",
+      cleanHref: "/admin?section=analytics",
     });
   });
 });

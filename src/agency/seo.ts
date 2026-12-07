@@ -59,7 +59,7 @@ export function isPublicAgencyPage(
 }
 
 export function agencyPublicRobots() {
-  return `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /agency-admin\n\nSitemap: ${AGENCY_ORIGIN}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nDisallow: /agency-admin\n\nSitemap: ${AGENCY_ORIGIN}/sitemap.xml\n`;
 }
 
 export function agencyPublicSitemap(
@@ -367,6 +367,17 @@ export function buildAgencyHead(
       ],
       links: [
         { rel: "icon", type: "image/svg+xml", href: "/agency/mark.svg" },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "192x192",
+          href: "/agency/mark-192.png",
+        },
+        {
+          rel: "apple-touch-icon",
+          sizes: "180x180",
+          href: "/agency/mark-180.png",
+        },
         ...agencyFontLinks(locale?.locale ?? "en-GB"),
       ],
       scripts: [],
@@ -453,6 +464,17 @@ export function buildAgencyHead(
         ? agencyHreflangLinks(market, indexableMarkets, pathname)
         : []),
       { rel: "icon", type: "image/svg+xml", href: "/agency/mark.svg" },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "192x192",
+        href: "/agency/mark-192.png",
+      },
+      {
+        rel: "apple-touch-icon",
+        sizes: "180x180",
+        href: "/agency/mark-180.png",
+      },
       ...agencyFontLinks(locale?.locale),
       // Only the global English homepage uses the condensed display face.
       // Native headings retain their script-specific Space Grotesk/Inter stack.

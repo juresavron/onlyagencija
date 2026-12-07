@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#00aff0"/><circle cx="52" cy="12" r="5" fill="oklch(0.77 0.14 354)"/><text x="32" y="41" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#17202c">OA</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Onlytop Agency</title>
+  <rect width="64" height="64" rx="14" fill="#00AFF0"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round">
+    <rect x="10" y="19" width="20" height="26" rx="10"/>
+    <path d="M36 45 45 19 54 45M39 36h12"/>
+  </g>
+</svg>
