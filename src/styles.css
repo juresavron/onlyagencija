@@ -1,5 +1,25 @@
 @import "tailwindcss" source(none);
-@source "../src";
+/* This worker serves the agency public/demo/admin interface, not the retained
+   directory or network-admin component trees. Keep route-local markup and the
+   complete shared UI primitives visible to Tailwind; scan shared agency
+   dependencies explicitly so unused template utilities do not inflate every
+   server-rendered page. Update this list when adding a shared dependency. */
+@source "./agency";
+@source "./routes";
+@source "./client.tsx";
+@source "./components/ui";
+@source "./components/FormField.tsx";
+@source "./components/PageHeader.tsx";
+@source "./components/Section.tsx";
+@source "./components/admin/PageHeader.tsx";
+@source "./components/admin/form-primitives.tsx";
+@source "./components/analytics/primitives.tsx";
+/* Retain root fallback/deferred presentation without enabling legacy routes. */
+@source "./components/SiteHeader.tsx";
+@source "./components/SiteFooter.tsx";
+@source "./components/DeferredToasters.tsx";
+@source "./components/LiveActivityToaster.tsx";
+@source "./components/AgeGate.tsx";
 @import "tw-animate-css";
 
 /* Self-hosted VARIABLE fonts, one file per script subset — kills the

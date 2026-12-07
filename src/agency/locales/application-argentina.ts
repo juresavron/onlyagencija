@@ -36,9 +36,9 @@ export default {
   photoStepDescription:
     "Agregá al menos una foto de portfolio para la revisión privada de la solicitud. Podés subir hasta tres.",
   detailsHelp:
-    "El nombre y el correo son obligatorios. Los objetivos y el enlace al perfil son opcionales. Se requiere al menos una foto antes de enviar.",
+    "Tenés que tener 18 años o más para postularte. El nombre y el correo son obligatorios. Los objetivos y el enlace al perfil son opcionales. Se requiere al menos una foto antes de enviar.",
   detailsHelpKnownMarket:
-    "El nombre y el correo son obligatorios. Los objetivos y el enlace al perfil son opcionales. Se requiere al menos una foto antes de enviar.",
+    "Tenés que tener 18 años o más para postularte. El nombre y el correo son obligatorios. Los objetivos y el enlace al perfil son opcionales. Se requiere al menos una foto antes de enviar.",
   reviewHelp: "Revisá tus datos y las fotos antes de enviar.",
   nameLabel: "Nombre o nombre de creador",
   emailLabel: "Correo electrónico",

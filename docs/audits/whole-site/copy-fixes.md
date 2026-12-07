@@ -1,7 +1,5 @@
 # Confirmed copy fixes
 
-Baseline findings and individual review evidence. See [the combined audit and final implementation status](../../WHOLE_SITE_AUDIT.md) for what changed and which checks passed.
-
 Status: implemented and frozen on `codex/agency-whole-site-audit`, based on `b20c0d5d9dda39123d7ca32bba928546bb4f7406`. No production changes, submissions, private-data reads or deployments were performed.
 
 ## Editorial availability
@@ -35,3 +33,11 @@ Both keys are updated in the same eight physical catalogs and inherited by the U
 - The comparison also resolves UK inheritance and confirms its effective helper/privacy/photo/receipt messages match the corrected English source.
 
 Evidence: `copy-structural-verification.json`, `copy-lint.log`, `copy-format.log`. The verification script runs local TypeScript data modules only; it performs no network or private-record operation. Root owns the final build and rendered-page verification.
+
+## Adults-only eligibility follow-up
+
+After the initial audit fixes were committed as `985332a`, the user requested all remaining fixes. The real first-step application instructions now state that applicants must be 18 or over, in all eight physical catalogs and all nine effective locale contexts. Both `detailsHelp` and `detailsHelpKnownMarket` carry the concise native notice because direct and localized enquiries render different helper branches. UK continues to inherit the English source.
+
+This is eligibility clarity in the existing application intro, not a new verification workflow. No age/DOB input, checkbox, identity-document request, country selector, validation rule or backend field was added. Existing instructions, photo requirements, intake availability, consent and retention remain unchanged.
+
+Targeted verification passes all 27 application-i18n tests, including nine new cases checking adult-only wording in both intro branches. Scoped ESLint, Prettier and diff checks pass. The follow-up structural comparison against `985332a` confirms exactly 16 prepended intro values, all original instruction suffixes and all other catalog values preserved, with UK inheritance intact. See `adult-eligibility-structural.json`, `adult-eligibility-tests.log`, `adult-eligibility-lint.log` and `adult-eligibility-format.log`. Root owns the final build and rendered route checks.

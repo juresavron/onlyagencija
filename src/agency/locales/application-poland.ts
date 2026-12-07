@@ -35,9 +35,9 @@ export default {
   photoStepDescription:
     "Dodaj co najmniej jedno zdjęcie portfolio do prywatnej oceny zgłoszenia. Możesz przesłać maksymalnie trzy.",
   detailsHelp:
-    "Imię i email są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
+    "Musisz mieć co najmniej 18 lat, aby wysłać zgłoszenie. Imię i email są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
   detailsHelpKnownMarket:
-    "Imię i email są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
+    "Musisz mieć co najmniej 18 lat, aby wysłać zgłoszenie. Imię i email są wymagane. Cele i link do profilu są opcjonalne. Przed wysłaniem trzeba dodać co najmniej jedno zdjęcie.",
   reviewHelp: "Przed wysłaniem sprawdź dane i zdjęcia.",
   nameLabel: "Imię lub nazwa twórcy",
   emailLabel: "Adres e-mail",

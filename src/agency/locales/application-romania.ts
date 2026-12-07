@@ -37,9 +37,9 @@ export default {
   photoStepDescription:
     "Adaugă cel puțin o fotografie de portofoliu pentru evaluarea privată a cererii. Poți încărca până la trei.",
   detailsHelp:
-    "Numele și adresa de email sunt obligatorii. Obiectivele și linkul profilului sunt opționale. Este necesară cel puțin o fotografie înainte de trimitere.",
+    "Trebuie să ai cel puțin 18 ani pentru a trimite cererea. Numele și adresa de email sunt obligatorii. Obiectivele și linkul profilului sunt opționale. Este necesară cel puțin o fotografie înainte de trimitere.",
   detailsHelpKnownMarket:
-    "Numele și adresa de email sunt obligatorii. Obiectivele și linkul profilului sunt opționale. Este necesară cel puțin o fotografie înainte de trimitere.",
+    "Trebuie să ai cel puțin 18 ani pentru a trimite cererea. Numele și adresa de email sunt obligatorii. Obiectivele și linkul profilului sunt opționale. Este necesară cel puțin o fotografie înainte de trimitere.",
   reviewHelp: "Verifică datele și fotografiile înainte de trimitere.",
   nameLabel: "Nume sau nume de creator",
   emailLabel: "Adresă de e-mail",

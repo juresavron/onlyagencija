@@ -38,6 +38,7 @@ export const analyticsPage = z.union([
 export const ANALYTICS_SOURCES = [
   "direct",
   "internal",
+  "onlyworld",
   "google",
   "bing",
   "duckduckgo",
@@ -152,6 +153,7 @@ export function analyticsPageLabel(page: string) {
 export const ANALYTICS_SOURCE_LABELS: Record<AnalyticsSource, string> = {
   direct: "Direct / unknown",
   internal: "Agency website",
+  onlyworld: "Onlyworld network",
   google: "Google",
   bing: "Bing",
   duckduckgo: "DuckDuckGo",

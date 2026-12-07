@@ -37,9 +37,9 @@ export default {
   photoStepDescription:
     "Adiciona pelo menos uma fotografia de portefólio para a análise privada da candidatura. Podes carregar até três.",
   detailsHelp:
-    "O nome e o email são obrigatórios. Os objetivos e o link do perfil são opcionais. É necessária pelo menos uma fotografia antes do envio.",
+    "Tens de ter pelo menos 18 anos para te candidatares. O nome e o email são obrigatórios. Os objetivos e o link do perfil são opcionais. É necessária pelo menos uma fotografia antes do envio.",
   detailsHelpKnownMarket:
-    "O nome e o email são obrigatórios. Os objetivos e o link do perfil são opcionais. É necessária pelo menos uma fotografia antes do envio.",
+    "Tens de ter pelo menos 18 anos para te candidatares. O nome e o email são obrigatórios. Os objetivos e o link do perfil são opcionais. É necessária pelo menos uma fotografia antes do envio.",
   reviewHelp: "Revê os teus dados e as fotografias antes de enviar.",
   nameLabel: "Nome ou nome de criador",
   emailLabel: "Endereço de correio eletrónico",

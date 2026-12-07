@@ -49,6 +49,9 @@ jobs:
       - name: Test
         run: npm test -- --maxWorkers=1
 
+      - name: Test public monitoring contracts
+        run: node --test scripts/check-agency-health.test.mjs
+
       - name: Build
         run: npm run build
 
@@ -60,3 +63,8 @@ jobs:
 
       - name: Deploy dedicated Worker
         run: npx wrangler deploy --config dist/server/wrangler.json
+
+      - name: Verify published public sites
+        env:
+          NODE_USE_ENV_PROXY: "1"
+        run: node scripts/check-agency-health.mjs

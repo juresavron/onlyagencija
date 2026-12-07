@@ -85,3 +85,39 @@ The candidate's focused metadata/sitemap suite passes **154 tests across four fi
 Implemented files: `src/agency/seo.ts`, `src/agency/public-page-meta.ts`, `src/agency/public-page-meta.test.ts`, `src/agency/seo.test.ts`, `src/agency/production.server.test.ts`, `src/agency/blog/production.integration.test.ts`, `src/routes/markets.index.tsx`, `scripts/test-agency-compiled.mjs`.
 
 No branch push, merge, production publication, DNS/domain change, credential read, migration, private record or actual application submission was performed by this audit agent.
+
+## T4 measured follow-up — 7 December 2026
+
+The requested performance investigation is now implemented locally as a bounded **styling payload reduction**, preserving the original inline delivery and approved design. `src/styles.css` no longer asks Tailwind to scan every inherited source tree. It retains all agency, demo, private-admin and route-local source, the complete shared UI folder, required public/admin/analytics primitives, and root fallback/deferred presentation. All authored styles remain intact. `vite.config.ts` still uses `inlineCss:true` and `cssCodeSplit:false`; the progressive client entry is unchanged.
+
+A read-only import inventory found 259 agency-reachable source files with no omitted class-bearing dependency. The focused `src/agency/style-sources.test.ts` regression follows real local imports and checks the resolved Tailwind source files so a future shared-component import cannot silently lose its utility styles. Conditional utilities use full literal tokens; generated admin status names refer to explicit authored CSS rather than a Tailwind safelist.
+
+### Controlled compressed transfer evidence
+
+Baseline was the built audit commit `985332a`, copied before performance edits. The candidate contains the frozen current application/analytics work plus the source-scan reduction. Both artifacts were served through the same local Worker/static-asset preview with actual gzip level 6 HTTP encoding. No API/private call or real form write was permitted; the preview rejects `/api/` and non-GET traffic and blocks runtime outbound requests. These are local lab results, not production Cloudflare or Core Web Vitals measurements.
+
+| Resource                            | Original inline CSS | Retained narrower scan | Change |
+| ----------------------------------- | ------------------: | ---------------------: | -----: |
+| CSS in each document, decoded bytes |             267,418 |                229,220 | −14.3% |
+| Homepage HTML, gzip bytes           |              52,993 |                 48,049 |  −9.3% |
+| Services HTML, gzip bytes           |              48,294 |                 43,349 | −10.2% |
+| Homepage HTML, decoded bytes        |             306,765 |                268,567 | −12.5% |
+| Services HTML, decoded bytes        |             286,832 |                248,634 | −13.3% |
+
+The document remains no-store and repeats inline CSS on navigation; the reduction therefore applies on both first and later page requests. The accepted change introduces no extra stylesheet request. Main and services snapshots retained one inline sheet, identical measured headline geometry and first-paint font/blue values, no horizontal overflow, no failed images and no browser runtime errors. The final broader no-JS/hydrated locale/article/demo/admin fixture checks belong to the combined release validation.
+
+### Cold/warm timing trade-off and rejected experiment
+
+Three fresh-browser trials used Chromium at 390 × 1000, mobile/touch, 80 ms simulated latency, 200,000 B/s download, 75,000 B/s upload and 4× CPU slowdown. Each context loaded a cold homepage, a warm services page and a warm homepage. Browser caching was enabled and there was no route interception. First-contentful-paint medians were:
+
+| Navigation    | Original inline | Rejected blocking external CSS | Retained narrower inline |
+| ------------- | --------------: | -----------------------------: | -----------------------: |
+| Cold homepage |        1,204 ms |                       2,108 ms |                 1,300 ms |
+| Warm services |          576 ms |                         352 ms |                   556 ms |
+| Warm homepage |          660 ms |                         520 ms |                   452 ms |
+
+The external-CSS experiment preserved the exact original CSS SHA-256 and styled first paint, reduced document transfer to roughly 9.3 KB/4.6 KB and reused the stylesheet from cache on warm requests. However, the extra blocking cold request materially worsened this lab's cold paint. That experiment was discarded; no external-delivery config or entry change remains.
+
+The retained candidate's cold timings varied from 936 to 2,648 ms, with a 1,300 ms median, while the baseline ranged from 1,168 to 1,436 ms. The small sample, local Worker startup, process scheduling and browser variation do **not** establish a reliable cold-paint improvement. The defensible result is the measured payload reduction with unchanged delivery semantics; warm medians improved in this sample, but no universal speedup, production ranking benefit or field-vitals pass is claimed. Monitor real production CWV/field data before attempting a more complex critical-style split.
+
+Build, the focused source-coverage regression, scoped ESLint and formatting checks passed for this change. The final combined exact-source build/TypeScript/compiled suites are recorded by the parent release review. Reproducible local artifacts, raw ResourceTiming/paint records, screenshots, compression server and benchmark scripts are outside git at `/workspace/design-references/agency-whole-site-audit/performance/`; `final-comparison.json` and `source-coverage.md` summarize them.

@@ -13,6 +13,8 @@ import { globalEditorialHref } from "../editorial/global-paths";
 import { agencyMarkets } from "../markets";
 import { INDEXABLE_AGENCY_MARKETS } from "../seo-release";
 import { analyticsInput, analyticsPageLabel } from "./contracts";
+import { TENANTS } from "../../tenants";
+import { ONLYWORLD_REFERRAL_DOMAINS } from "./onlyworld-sources";
 
 const origin = "https://onlytop-agency.worldfans.workers.dev";
 const configuration = {
@@ -324,6 +326,34 @@ describe("privacy-preserving public instrumentation", () => {
     expect(
       analyticsPageFor(new URL(`${origin}/agency-admin/insights/private-slug`)),
     ).toBeUndefined();
+  });
+  it("recognizes every exact Onlyworld apex and www host without sharing referrer details", () => {
+    expect([...ONLYWORLD_REFERRAL_DOMAINS].sort()).toEqual(
+      Object.values(TENANTS)
+        .map((tenant) => tenant.domain)
+        .sort(),
+    );
+    for (const domain of ONLYWORLD_REFERRAL_DOMAINS) {
+      for (const hostname of [domain, `www.${domain}`, domain.toUpperCase()]) {
+        const referrer = `https://${hostname}/profile/private?email=private#secret`;
+        expect(analyticsSourceFor(referrer)).toBe("onlyworld");
+        expect(
+          agencyAnalyticsPayload(new URL(`${origin}/apply`), referrer),
+        ).toEqual({
+          page: "apply",
+          source: "onlyworld",
+        });
+      }
+      for (const hostname of [
+        `${domain}.evil.invalid`,
+        `not-${domain}`,
+        `private.${domain}`,
+        `www.www.${domain}`,
+      ])
+        expect(analyticsSourceFor(`https://${hostname}/`)).toBe("other");
+    }
+    expect(analyticsSourceFor("javascript://greecefans.com/")).toBe("other");
+    expect(analyticsSourceFor("")).toBe("direct");
   });
   it("never stores arbitrary referrers, subdomains or social/search query strings", () => {
     expect(

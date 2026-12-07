@@ -1,5 +1,16 @@
 # Onlytop Agency design work
 
+Latest follow-up direction (7 December 2026): the user says “do all fixes” after
+the whole-site audit. Complete the documented performance measurement/fixes,
+18+ application clarity, anonymous aggregate Onlyworld referral category,
+public operational monitoring and inherited Onlyworld directory reflow findings.
+This explicitly expands the authorized Onlyworld work beyond the recruitment
+header to its documented narrow/enlarged body/footer defects. Preserve all prior
+brand, proof, privacy and market boundaries. Google Search Console account actions
+and missing permissioned business/case evidence cannot be invented. The new
+Onlyworld analytics source requires its dedicated additive constraint migration
+before deployment; do not rerun historical migrations.
+
 Latest whole-site direction (7 December 2026): the user wants a full audit and a country-local Onlyworld recruitment path. They explicitly authorize the Onlyworld header integration, superseding older read-only-reference restrictions for that scoped change. Onlyworld’s top strip links to the matching existing local agency site/page and direct application; unsupported markets use neutral English without guessing a country. Keep fan Add profile separate and application/photo data solely on the agency. Within the agency, services/workflow should precede the long historical statement gallery; keep approved figures after the hero and all real proof intact. Local-page navigation describes reading contexts, not an eight-country eligibility limit. Keep active application/help/privacy wording consistent with the selector-free required-photo flow.
 
 Latest application/reach direction (6 December 2026): applicants do not select a market. Carry a validated localized page/host context automatically as private origin metadata; direct main-site applications use `global`, shown as **International** only in the private admin. Never substitute the UK for missing context or restrict a creator to one market. Keep the required-photo three-step flow, three agency-wide places, current intake availability, consent and 30-day retention. The additive global-context migration only expands the existing application CHECK constraint; it was applied and verified in the dedicated Onlyagency project on 6 December 2026. Do not rerun it or historical audit migrations as a deployment step. See `docs/APPLICATION_REACH_RELEASE.md`.

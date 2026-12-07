@@ -65,6 +65,28 @@ describe("complete native application journeys", () => {
     },
   );
 
+  it.each([
+    ["global", undefined, /18 or over/],
+    ["argentina", "argentina", /18 años o más/],
+    ["spain", "spain", /18 años o más/],
+    ["ukraine", "ukraine", /від 18 років/],
+    ["romania", "romania", /cel puțin 18 ani/],
+    ["portugal", "portugal", /pelo menos 18 anos/],
+    ["poland", "poland", /co najmniej 18 lat/],
+    ["greece", "greece", /18 ετών και άνω/],
+    ["united-kingdom", "united-kingdom", /18 or over/],
+  ] as const)(
+    "states adult-only eligibility in both visible application intros for %s",
+    (_context, marketId, adultRequirement) => {
+      const messages = applicationMessages(marketId);
+      for (const key of ["detailsHelp", "detailsHelpKnownMarket"] as const) {
+        expect(formatApplicationMessage(messages, key)).toMatch(
+          adultRequirement,
+        );
+      }
+    },
+  );
+
   it("renders private-file feedback in the selected language without losing the filename", () => {
     const messages = applicationMessages("ukraine");
     const t: ApplicationTranslator = (key, values) =>

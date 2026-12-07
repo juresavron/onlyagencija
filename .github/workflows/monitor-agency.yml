@@ -1,0 +1,29 @@
+name: Check Onlytop Agency public sites
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: onlytop-agency-public-health
+  cancel-in-progress: true
+
+jobs:
+  public-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      NODE_USE_ENV_PROXY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test bounded public monitoring contracts
+        run: node --test scripts/check-agency-health.test.mjs
+      - name: Check approved HTTPS sites
+        run: node scripts/check-agency-health.mjs

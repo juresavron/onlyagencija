@@ -35,9 +35,9 @@ export const applicationEn = {
   photoStepDescription:
     "Add at least one portfolio photo for private application review. You can upload up to three.",
   detailsHelp:
-    "Name and email are required. Goals and a profile link are optional. At least one photo is required before sending.",
+    "Applicants must be 18 or over. Name and email are required. Goals and a profile link are optional. At least one photo is required before sending.",
   detailsHelpKnownMarket:
-    "Name and email are required. Goals and a profile link are optional. At least one photo is required before sending.",
+    "Applicants must be 18 or over. Name and email are required. Goals and a profile link are optional. At least one photo is required before sending.",
   reviewHelp: "Check your details and photos before sending.",
   nameLabel: "Name or creator name",
   emailLabel: "Email address",
