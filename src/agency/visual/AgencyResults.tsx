@@ -35,7 +35,7 @@ export default function AgencyResults({ marketId }: { marketId: string }) {
     <section className="agency-results" aria-labelledby="agency-results-title">
       <div className="visual-container">
         <header className="agency-results-heading">
-          <h2 className="h2" id="agency-results-title">
+          <h2 className="h2 localized-market-anchor" id="agency-results-title">
             {copy.title}
           </h2>
           <p className="copy">{copy.description}</p>

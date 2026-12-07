@@ -13,6 +13,7 @@ import AgencyResults from "./visual/AgencyResults";
 import AgencyReach from "./visual/AgencyReach";
 import AgencyTestimonials from "./visual/AgencyTestimonials";
 import { getVisualHomepageCopy } from "./visual/copy";
+import { getResultsCopy } from "./visual/results-copy";
 import { getRecruitmentCopy } from "./visual/recruitment-copy";
 import { mediaMentions } from "./visual/media";
 import type { Market } from "./markets";
@@ -196,6 +197,9 @@ export default function LocalizedMarketPage({
                   {PUBLIC_APPLICATIONS_OPEN
                     ? content.nav.services
                     : editorialPaths[market.id].blogLabel}
+                </a>
+                <a href="#agency-results-title" className="visual-text-link">
+                  {getResultsCopy(market.id).title}
                 </a>
               </div>
               <p className="visual-hero-note">
