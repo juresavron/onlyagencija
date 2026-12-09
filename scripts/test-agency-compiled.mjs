@@ -145,14 +145,20 @@ const alternates = (html) =>
     }));
 
 function expectedAlternates(active, page) {
-  return active
-    ? countries
-        .filter((peer) => INDEXABLE_AGENCY_MARKETS.includes(peer.id))
-        .map((peer) => ({
-          locale: peer.locale,
-          href: `https://${peer.directoryDomain}${page ? agencyEditorialHref(peer.id, page.kind, page.id) : "/"}`,
-        }))
-    : [];
+  if (!active) return [];
+  const peers = countries
+    .filter((peer) => INDEXABLE_AGENCY_MARKETS.includes(peer.id))
+    .map((peer) => ({
+      locale: peer.locale,
+      href: `https://${peer.directoryDomain}${page ? agencyEditorialHref(peer.id, page.kind, page.id) : "/"}`,
+    }));
+  if (!page) {
+    peers.push(
+      { locale: "en", href: `${centralOrigin}/` },
+      { locale: "x-default", href: `${centralOrigin}/` },
+    );
+  }
+  return peers;
 }
 
 async function checkEditorialPage(market, locale, catalog, page, active) {
@@ -1002,6 +1008,7 @@ try {
       const homepage = await dispatch(centralOrigin + path);
       assert.equal(homepage.status, 200);
       const homepageHtml = await homepage.text();
+      assert.deepEqual(alternates(homepageHtml), expectedAlternates(path === "/"));
       checkRecruitment(homepageHtml, market);
       checkTestimonials(homepageHtml, market);
       await checkSelectedResults(homepageHtml, market, centralOrigin);

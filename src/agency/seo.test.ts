@@ -562,7 +562,7 @@ describe("real translated homepage equivalents", () => {
     "unknown",
   ];
 
-  it("builds reciprocal, self-included alternates only for purchased country domains", () => {
+  it("builds reciprocal homepage alternates for the released countries and global English", () => {
     const argentina = agencyHreflangLinks(getMarket("argentina")!, active);
     const romania = agencyHreflangLinks(getMarket("romania")!, active);
     expect(argentina).toEqual(romania);
@@ -577,18 +577,30 @@ describe("real translated homepage equivalents", () => {
         hrefLang: "ro-RO",
         href: "https://onlytopagencyromania.com/",
       },
+      { rel: "alternate", hrefLang: "en", href: "https://onlytopagency.com/" },
+      {
+        rel: "alternate",
+        hrefLang: "x-default",
+        href: "https://onlytopagency.com/",
+      },
     ]);
     expect(agencyHreflangLinks(getMarket("poland")!, active)).toEqual([]);
     for (const id of ["spain", "portugal", "united-kingdom"])
       expect(agencyHreflangLinks(getMarket(id)!, active)).toEqual([]);
   });
 
-  it("retains a self alternate when only one purchased country is active", () => {
+  it("retains the country self alternate when only one country is active", () => {
     expect(agencyHreflangLinks(getMarket("romania")!, ["romania"])).toEqual([
       {
         rel: "alternate",
         hrefLang: "ro-RO",
         href: "https://onlytopagencyromania.com/",
+      },
+      { rel: "alternate", hrefLang: "en", href: "https://onlytopagency.com/" },
+      {
+        rel: "alternate",
+        hrefLang: "x-default",
+        href: "https://onlytopagency.com/",
       },
     ]);
   });
@@ -694,7 +706,9 @@ describe("purchased English website release", () => {
       expect(head.links.find((link) => link.rel === "canonical")?.href).toBe(
         `https://onlytopagency.com${pathname}`,
       );
-      expect(head.links.filter((link) => link.rel === "alternate")).toEqual([]);
+      expect(head.links.filter((link) => link.rel === "alternate")).toEqual(
+        pathname === "/" ? agencyHreflangLinks(getMarket("argentina")!) : [],
+      );
       expect(JSON.stringify(head)).not.toMatch(/onlytop[a-z-]*\.eu/);
     }
   });

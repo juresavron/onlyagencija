@@ -8,7 +8,7 @@ const value = (head: ReturnType<typeof buildAgencyHead>, key: string) =>
   head.meta.find((tag) => tag.name === key || tag.property === key)?.content;
 
 const marketingPages = [
-  ["/", "OnlyFans management for creators | Onlytop Agency"],
+  ["/", "OnlyFans Management Agency for Creators | Onlytop Agency"],
   ["/services", "Creator management services — Onlytop Agency"],
   ["/approach", "Our approach to creator management — Onlytop Agency"],
   ["/markets", "Creator management markets — Onlytop Agency"],

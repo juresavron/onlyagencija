@@ -137,6 +137,20 @@ function countryPageUrl(market: Market, page?: EditorialRoute) {
     : undefined;
 }
 
+function agencyHomeAlternates(indexableMarkets: readonly string[]) {
+  return [
+    ...agencyMarkets
+      .filter((market) => isIndexableAgencyMarket(market, indexableMarkets))
+      .map((market) => ({
+        rel: "alternate",
+        hrefLang: getAgencyLocale(market.id).locale,
+        href: countryPageUrl(market)!,
+      })),
+    { rel: "alternate", hrefLang: "en", href: `${AGENCY_ORIGIN}/` },
+    { rel: "alternate", hrefLang: "x-default", href: `${AGENCY_ORIGIN}/` },
+  ];
+}
+
 export function agencyCanonical(
   host: AgencyHost | undefined,
   pathname: string,
@@ -168,9 +182,10 @@ export function agencyHreflangLinks(
   pathname = "/",
 ) {
   if (!isIndexableAgencyMarket(market, indexableMarkets)) return [];
-  const home = pathname === "/" || pathname === `/markets/${market.id}`;
-  const page = home ? undefined : resolveEditorialPath(market.id, pathname);
-  if (!home && !page) return [];
+  if (pathname === "/" || pathname === `/markets/${market.id}`)
+    return agencyHomeAlternates(indexableMarkets);
+  const page = resolveEditorialPath(market.id, pathname);
+  if (!page) return [];
   return agencyMarkets
     .filter((peer) => isIndexableAgencyMarket(peer, indexableMarkets))
     .map((peer) => ({
@@ -402,6 +417,12 @@ export function buildAgencyHead(
     (countryPage && isIndexableAgencyMarket(market, indexableMarkets)) ||
     (!designLanguage && isPublicAgencyPage(host, pathname));
   const canonical = agencyCanonical(host, pathname);
+  const alternateLinks =
+    !designLanguage && pathname === "/" && isPublicAgencyHost(host)
+      ? agencyHomeAlternates(indexableMarkets)
+      : countryPage && market
+        ? agencyHreflangLinks(market, indexableMarkets, pathname)
+        : [];
   const privatePageLabel = (
     {
       "/apply": PUBLIC_APPLICATIONS_OPEN
@@ -460,9 +481,7 @@ export function buildAgencyHead(
     ],
     links: [
       ...(canonical ? [{ rel: "canonical", href: canonical }] : []),
-      ...(countryPage && market
-        ? agencyHreflangLinks(market, indexableMarkets, pathname)
-        : []),
+      ...alternateLinks,
       { rel: "icon", type: "image/svg+xml", href: "/agency/mark.svg" },
       {
         rel: "icon",
