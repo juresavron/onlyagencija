@@ -111,6 +111,11 @@ export default {
     ],
   },
   process: {
+    guideLabels: {
+      accountOwnership: "Cómo conservar el control de tu cuenta",
+      fees: "Cómo comparar las tarifas de una agencia",
+      contracts: "Qué revisar en el contrato con la agencia",
+    },
     eyebrow: "Cómo trabajamos",
     title: "Antes de empezar a trabajar juntos",
     steps: [

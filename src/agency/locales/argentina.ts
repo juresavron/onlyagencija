@@ -6,7 +6,7 @@ export default {
   countryName: "Argentina",
   title: "Agencia OnlyFans en Argentina | Onlytop Agency",
   description:
-    "Estrategia de marca, planificación de contenido y organización para creadores de OnlyFans en Argentina. Conocé los servicios y cómo trabajamos.",
+    "Agencia OnlyFans en Argentina. Armá tu estrategia y plan de contenido. Revisá los honorarios y los permisos de tu cuenta antes de decidir.",
   nav: {
     skip: "Ir al contenido",
     homeLabel: "Onlytop Agency — Inicio en Argentina",
@@ -106,6 +106,11 @@ export default {
     ],
   },
   process: {
+    guideLabels: {
+      accountOwnership: "Cómo mantener el control de tu cuenta",
+      fees: "Cómo comparar los costos de una agencia",
+      contracts: "Qué revisar en el contrato con la agencia",
+    },
     eyebrow: "Cómo trabajamos",
     title: "Antes de empezar a trabajar juntos",
     steps: [

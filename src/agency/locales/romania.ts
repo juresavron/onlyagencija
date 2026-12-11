@@ -6,7 +6,7 @@ export default {
   countryName: "România",
   title: "Agenție OnlyFans România | Onlytop Agency",
   description:
-    "Planificare de conținut OnlyFans, strategie și organizarea activității pentru creatoare și creatori din România. Discută responsabilitățile și costurile înainte de colaborare.",
+    "Agenție OnlyFans pentru creatori din România. Planifică strategia și conținutul. Află cum stabilim serviciile, costurile și accesul la cont.",
   nav: {
     skip: "Sari la conținutul principal",
     homeLabel: "Onlytop Agency — pagina principală",
@@ -111,6 +111,11 @@ export default {
     ],
   },
   process: {
+    guideLabels: {
+      accountOwnership: "Cum păstrezi controlul contului",
+      fees: "Cum compari costurile unei agenții",
+      contracts: "Ce verifici în contractul cu agenția",
+    },
     eyebrow: "Cum lucrăm",
     title: "Înainte de începerea colaborării",
     steps: [

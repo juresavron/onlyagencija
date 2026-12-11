@@ -6,7 +6,7 @@ export default {
   countryName: "Polska",
   title: "Agencja OnlyFans dla twórców w Polsce | Onlytop Agency",
   description:
-    "Wsparcie dla twórczyń i twórców OnlyFans w Polsce: kierunek marki, plan treści, doświadczenie subskrybentów i organizacja pracy. Poznaj zakres wsparcia.",
+    "Agencja OnlyFans dla twórczyń i twórców w Polsce. Zaplanuj treści i rozwój profilu. Sprawdź zakres wsparcia, opłaty i zasady dostępu do konta.",
   nav: {
     skip: "Przejdź do treści",
     homeLabel: "Onlytop Agency — strona główna",
@@ -102,6 +102,11 @@ export default {
     ],
   },
   process: {
+    guideLabels: {
+      accountOwnership: "Jak zachować kontrolę nad kontem",
+      fees: "Jak porównać opłaty agencji",
+      contracts: "Co sprawdzić w umowie z agencją",
+    },
     eyebrow: "Przejrzyste zasady",
     title: "Zakres pracy, dostęp do konta i opłaty",
     steps: [

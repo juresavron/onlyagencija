@@ -44,6 +44,7 @@ export type AgencyLocaleContent = {
   process: {
     eyebrow: string;
     title: string;
+    guideLabels: { accountOwnership: string; fees: string; contracts: string };
     steps: { title: string; text: string }[];
     feesTitle: string;
     fees: string;

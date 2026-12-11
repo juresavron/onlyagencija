@@ -13,6 +13,7 @@ import type { PublicBlogSummary } from "./blog/contracts";
 import {
   globalEditorialHref,
   resolveGlobalGuidePath,
+  resolveGlobalServicePath,
 } from "./editorial/global-paths";
 import { EDITORIAL_SERVICE_IDS, GUIDE_IDS } from "./editorial/types";
 import {
@@ -137,18 +138,40 @@ function countryPageUrl(market: Market, page?: EditorialRoute) {
     : undefined;
 }
 
+function localizedAgencyAlternates(
+  indexableMarkets: readonly string[],
+  page?: EditorialRoute,
+) {
+  return agencyMarkets
+    .filter((market) => isIndexableAgencyMarket(market, indexableMarkets))
+    .map((market) => ({
+      rel: "alternate",
+      hrefLang: getAgencyLocale(market.id).locale,
+      href: countryPageUrl(market, page)!,
+    }));
+}
+
 function agencyHomeAlternates(indexableMarkets: readonly string[]) {
   return [
-    ...agencyMarkets
-      .filter((market) => isIndexableAgencyMarket(market, indexableMarkets))
-      .map((market) => ({
-        rel: "alternate",
-        hrefLang: getAgencyLocale(market.id).locale,
-        href: countryPageUrl(market)!,
-      })),
+    ...localizedAgencyAlternates(indexableMarkets),
     { rel: "alternate", hrefLang: "en", href: `${AGENCY_ORIGIN}/` },
     { rel: "alternate", hrefLang: "x-default", href: `${AGENCY_ORIGIN}/` },
   ];
+}
+
+function agencyEditorialAlternates(
+  page: EditorialRoute,
+  indexableMarkets: readonly string[],
+) {
+  const alternates = localizedAgencyAlternates(indexableMarkets, page);
+  const englishPath = globalEditorialHref(page.kind, page.id);
+  if (englishPath)
+    alternates.push({
+      rel: "alternate",
+      hrefLang: "en",
+      href: `${AGENCY_ORIGIN}${englishPath}`,
+    });
+  return alternates;
 }
 
 export function agencyCanonical(
@@ -185,14 +208,7 @@ export function agencyHreflangLinks(
   if (pathname === "/" || pathname === `/markets/${market.id}`)
     return agencyHomeAlternates(indexableMarkets);
   const page = resolveEditorialPath(market.id, pathname);
-  if (!page) return [];
-  return agencyMarkets
-    .filter((peer) => isIndexableAgencyMarket(peer, indexableMarkets))
-    .map((peer) => ({
-      rel: "alternate",
-      hrefLang: getAgencyLocale(peer.id).locale,
-      href: countryPageUrl(peer, page)!,
-    }));
+  return page ? agencyEditorialAlternates(page, indexableMarkets) : [];
 }
 
 export function agencyOrganizationSchema() {
@@ -417,12 +433,18 @@ export function buildAgencyHead(
     (countryPage && isIndexableAgencyMarket(market, indexableMarkets)) ||
     (!designLanguage && isPublicAgencyPage(host, pathname));
   const canonical = agencyCanonical(host, pathname);
+  const publicEnglishPage = !designLanguage && isPublicAgencyHost(host);
+  const globalEditorialPage = publicEnglishPage
+    ? (globalGuide ?? resolveGlobalServicePath(pathname))
+    : undefined;
   const alternateLinks =
-    !designLanguage && pathname === "/" && isPublicAgencyHost(host)
+    publicEnglishPage && pathname === "/"
       ? agencyHomeAlternates(indexableMarkets)
-      : countryPage && market
-        ? agencyHreflangLinks(market, indexableMarkets, pathname)
-        : [];
+      : globalEditorialPage
+        ? agencyEditorialAlternates(globalEditorialPage, indexableMarkets)
+        : countryPage && market
+          ? agencyHreflangLinks(market, indexableMarkets, pathname)
+          : [];
   const privatePageLabel = (
     {
       "/apply": PUBLIC_APPLICATIONS_OPEN
