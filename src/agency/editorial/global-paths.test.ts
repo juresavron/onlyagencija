@@ -71,7 +71,15 @@ describe("global guides preserve an unknown visitor market", () => {
       expect(head.links.find((link) => link.rel === "canonical")?.href).toBe(
         `${AGENCY_ORIGIN}${path}`,
       );
-      expect(head.links.some((link) => link.rel === "alternate")).toBe(false);
+      const alternates = head.links.filter((link) => link.rel === "alternate");
+      expect(alternates).toContainEqual({
+        rel: "alternate",
+        hrefLang: "en",
+        href: `${AGENCY_ORIGIN}${path}`,
+      });
+      expect(alternates).not.toContainEqual(
+        expect.objectContaining({ hrefLang: "en-GB" }),
+      );
       expect(
         head.meta.find((meta) => "name" in meta && meta.name === "robots")
           ?.content,

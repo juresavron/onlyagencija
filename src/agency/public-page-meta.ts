@@ -12,7 +12,7 @@ const publicPages: Record<string, AgencyPublicPageMetadata> = {
     title: "OnlyFans Management Agency for Creators | Onlytop Agency",
     name: "OnlyFans management for creators",
     description:
-      "OnlyFans management and content planning for independent creators. Explore our services, application process and practical guides.",
+      "OnlyFans management for independent creators. Plan your content and audience strategy, and review fees and account access before you start.",
   },
   "/services": {
     title: "Creator management services — Onlytop Agency",

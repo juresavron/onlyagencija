@@ -36,3 +36,12 @@ export function resolveGlobalGuidePath(pathname: string) {
   );
   return id ? { kind: "article" as const, id } : undefined;
 }
+
+export function resolveGlobalServicePath(pathname: string) {
+  if (pathname === globalEditorialHref("services"))
+    return { kind: "services" as const };
+  const id = EDITORIAL_SERVICE_IDS.find(
+    (service) => pathname === globalEditorialHref("service", service),
+  );
+  return id ? { kind: "service" as const, id } : undefined;
+}

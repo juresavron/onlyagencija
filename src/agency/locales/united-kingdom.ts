@@ -102,6 +102,11 @@ export default {
     ],
   },
   process: {
+    guideLabels: {
+      accountOwnership: "How to keep control of your account",
+      fees: "How to compare agency fees",
+      contracts: "What to check in an agency agreement",
+    },
     eyebrow: "Our approach",
     title: "How we work together",
     steps: [

@@ -6,6 +6,7 @@ import { getAgencyLocale } from "./locales";
 import { resolveCurrentAgencyHost } from "./host.functions";
 import { agencyEditorialHref, editorialPaths } from "./editorial/paths";
 import { globalEditorialHref } from "./editorial/global-paths";
+import type { GuideId } from "./editorial/types";
 import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import CreatorCollage from "./visual/CreatorCollage";
 import AgencyMetrics from "./visual/AgencyMetrics";
@@ -108,6 +109,10 @@ export default function LocalizedMarketPage({
   const guideHref = global
     ? globalEditorialHref("blog")
     : agencyEditorialHref(market.id, "blog", undefined, countryHost)!;
+  const articleHref = (id: GuideId) =>
+    global
+      ? globalEditorialHref("article", id)
+      : agencyEditorialHref(market.id, "article", id, countryHost);
   const servicesHref = global
     ? "/services"
     : agencyEditorialHref(market.id, "services", undefined, countryHost)!;
@@ -126,16 +131,22 @@ export default function LocalizedMarketPage({
     {
       title: content.process.accessTitle,
       text: content.process.access,
+      guideId: "account-ownership",
+      guideLabel: content.process.guideLabels.accountOwnership,
     },
     {
       title: content.process.feesTitle,
       text: content.process.fees,
+      guideId: "fees",
+      guideLabel: content.process.guideLabels.fees,
     },
     {
       title: content.process.exitTitle,
       text: content.process.exit,
+      guideId: "contracts",
+      guideLabel: content.process.guideLabels.contracts,
     },
-  ];
+  ] as const;
   const processSteps = PUBLIC_APPLICATIONS_OPEN
     ? content.process.steps
     : visual.closedProcessSteps;
@@ -288,10 +299,13 @@ export default function LocalizedMarketPage({
               <span className="eyebrow">{visual.workingPrinciples}</span>
             </div>
             <div className="visual-principles">
-              {principles.map(({ title, text }) => (
-                <article key={title}>
+              {principles.map(({ title, text, guideId, guideLabel }) => (
+                <article key={guideId}>
                   <h3 className="h3">{title}</h3>
                   <p className="copy">{text}</p>
+                  <a className="visual-text-link" href={articleHref(guideId)}>
+                    {guideLabel}
+                  </a>
                 </article>
               ))}
             </div>
@@ -319,16 +333,7 @@ export default function LocalizedMarketPage({
               <a
                 className="visual-guide-card"
                 key={guide.id}
-                href={
-                  global
-                    ? globalEditorialHref("article", guide.id)
-                    : agencyEditorialHref(
-                        market.id,
-                        "article",
-                        guide.id,
-                        countryHost,
-                      )
-                }
+                href={articleHref(guide.id)}
               >
                 <div className="visual-guide-copy">
                   <h3 className="h3">{guide.title}</h3>

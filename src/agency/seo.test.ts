@@ -17,6 +17,7 @@ import {
   isIndexableAgencyMarket,
 } from "./seo";
 import * as editorialCatalogs from "./editorial";
+import { globalEditorialHref } from "./editorial/global-paths";
 import {
   agencyEditorialHref,
   agencyEditorialRoutes,
@@ -346,7 +347,7 @@ describe("native guide and service SEO", () => {
     }
   });
 
-  it("links reciprocal equivalents by topic/service ID across only the released purchased countries", () => {
+  it("links reciprocal guide and service equivalents across the released local and English domains", () => {
     const source = getMarket("argentina")!;
     for (const page of agencyEditorialRoutes("argentina")) {
       const path = agencyEditorialHref("argentina", page.kind, page.id)!;
@@ -355,13 +356,24 @@ describe("native guide and service SEO", () => {
         INDEXABLE_AGENCY_MARKETS,
         path,
       );
-      expect(alternates).toHaveLength(INDEXABLE_AGENCY_MARKETS.length);
+      expect(alternates).toHaveLength(INDEXABLE_AGENCY_MARKETS.length + 1);
       expect(
         alternates.some(
           (link) => link.href === `https://onlytopagencyargentina.com${path}`,
         ),
       ).toBe(true);
-      for (const link of alternates) {
+      const englishPath = globalEditorialHref(page.kind, page.id)!;
+      expect(alternates.find((link) => link.hrefLang === "en")?.href).toBe(
+        `${AGENCY_ORIGIN}${englishPath}`,
+      );
+      const englishHead = buildAgencyHead({
+        host: resolveAgencyHost("onlytopagency.com"),
+        pathname: englishPath,
+      });
+      expect(
+        englishHead.links.filter((link) => link.rel === "alternate"),
+      ).toEqual(alternates);
+      for (const link of alternates.filter((item) => item.hrefLang !== "en")) {
         const url = new URL(link.href);
         const peer = countries.find(
           (market) => market.directoryDomain === url.hostname,
@@ -706,9 +718,13 @@ describe("purchased English website release", () => {
       expect(head.links.find((link) => link.rel === "canonical")?.href).toBe(
         `https://onlytopagency.com${pathname}`,
       );
-      expect(head.links.filter((link) => link.rel === "alternate")).toEqual(
-        pathname === "/" ? agencyHreflangLinks(getMarket("argentina")!) : [],
-      );
+      const alternates = head.links.filter((link) => link.rel === "alternate");
+      if (pathname === "/")
+        expect(alternates).toEqual(
+          agencyHreflangLinks(getMarket("argentina")!),
+        );
+      if (pathname === "/approach" || pathname === "/markets")
+        expect(alternates).toEqual([]);
       expect(JSON.stringify(head)).not.toMatch(/onlytop[a-z-]*\.eu/);
     }
   });

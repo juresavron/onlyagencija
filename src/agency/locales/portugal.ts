@@ -106,6 +106,11 @@ export default {
     ],
   },
   process: {
+    guideLabels: {
+      accountOwnership: "Como manter o controlo da tua conta",
+      fees: "Como comparar os custos de uma agência",
+      contracts: "O que rever no contrato com a agência",
+    },
     eyebrow: "Antes de começar",
     title: "Responsabilidades, acessos e condições",
     steps: [

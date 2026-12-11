@@ -87,7 +87,7 @@ export default {
       id: "fees",
       title: "Costurile unei agenții OnlyFans: ce să clarifici",
       description:
-        "Cum compari serviciile, baza de calcul, cheltuielile suplimentare și plata, fără să presupui un tarif sau comision.",
+        "Cum compari costurile unei agenții OnlyFans. Vezi un exemplu de calcul al comisionului și află ce să verifici la cheltuielile suplimentare.",
       lead: "Prețul are sens numai alături de serviciile și responsabilitățile propuse. Două pachete cu nume asemănătoare pot acoperi lucruri diferite. Acest ghid nu publică tarife Onlytop Agency sau valori de piață; oferă întrebări pentru verificarea unei propuneri înainte să îți asumi costuri.",
       sections: [
         {
@@ -95,6 +95,12 @@ export default {
           paragraphs: [
             "Cere explicarea modelului de plată în cuvinte simple și identifică serviciile acoperite. Pentru o sumă fixă, clarifică perioada sau etapa de lucru. Dacă propunerea menționează un comision, trebuie să înțelegi baza, momentul calculului și datele folosite. Nu completa definițiile lipsă cu presupuneri despre ceea ce ar fi obișnuit.",
             "Leagă plata de rezultate concrete, precum un brief, un calendar sau o revizuire a proceselor. Întreabă dacă discuțiile, corecturile și verificările repetate sunt incluse. Notează și activitățile rămase la tine. Un preț mic nu arată, singur, timpul de care vei avea nevoie sau cheltuielile pe care le vei suporta separat.",
+          ],
+        },
+        {
+          heading: "Compară două oferte pe aceeași lună",
+          paragraphs: [
+            "Într-un exemplu ipotetic, ambele oferte prevăd un comision de 10%. Prima îl calculează la 1.000 lei încasări, iar a doua la 800 lei după deducerile convenite. Comisioanele sunt de 100 lei, respectiv 80 lei. Cere calculul în scris pentru aceeași lună și verifică separat cheltuielile aprobate și munca pe care o faci tu în fiecare variantă.",
           ],
         },
         {
