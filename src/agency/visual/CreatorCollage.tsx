@@ -1,24 +1,13 @@
+import type { VisualHomepageCopy } from "./copy";
 import { collagePhotoSources } from "./responsive-photos";
 import "./collage.css";
 
-export type CreatorCollageText = {
-  label: string;
-  caption: string;
-  sourceLabel: string;
-  phoneLabel: string;
-  planningLabel: string;
-  approvalLabel: string;
-  contentLabel: string;
-};
-
-const gallery = [
-  { file: "course-poolside.jpg", width: 564, height: 834 },
-  { file: "creator-studio.webp", width: 1200, height: 864 },
-  { file: "course-creator-room.jpg", width: 1480, height: 1514 },
-] as const;
-
 /** Decorative creative direction, with a visible illustrative-photo disclosure. */
-export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
+export default function CreatorCollage({
+  text,
+}: {
+  text: VisualHomepageCopy["collage"];
+}) {
   return (
     <figure className="creator-collage" aria-label={text.label}>
       <div className="creator-collage-stage" aria-hidden="true">
@@ -54,11 +43,7 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
         </div>
 
         <div className="creator-collage-phone">
-          <div className="creator-collage-phone-top">
-            <span />
-            <i />
-            <span className="creator-collage-signal">•••</span>
-          </div>
+          <div className="creator-collage-phone-camera" />
           <div className="creator-collage-brand">
             Only<span>top</span>
           </div>
@@ -71,21 +56,6 @@ export default function CreatorCollage({ text }: { text: CreatorCollageText }) {
               fetchPriority="high"
               decoding="async"
             />
-            <div className="creator-collage-cover-label">
-              <span>{text.contentLabel}</span>
-            </div>
-          </div>
-          <div className="creator-collage-gallery">
-            {gallery.map((photo, index) => (
-              <img
-                {...collagePhotoSources(photo.file, "thumbnail")}
-                alt=""
-                width={photo.width}
-                height={photo.height}
-                decoding="async"
-                key={`${photo.file}-${index}`}
-              />
-            ))}
           </div>
           <div className="creator-collage-home-indicator" />
         </div>

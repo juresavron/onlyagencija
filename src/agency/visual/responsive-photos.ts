@@ -1,15 +1,11 @@
 import { COLLAGE_PHOTOS } from "./photo-assets";
 
-export function collagePhotoSources(
-  file: string,
-  role: "main" | "frame" | "thumbnail",
-) {
+export function collagePhotoSources(file: string, role: "main" | "frame") {
   const photo = COLLAGE_PHOTOS.find((item) => item.file === file);
   if (!photo) throw new Error("Unregistered agency photograph.");
   const { stem } = photo;
   const path = (width: number) =>
     `/agency/photos/optimized/${stem}-${width}.webp`;
-  if (role === "thumbnail") return { src: path(Math.min(160, photo.width)) };
   return {
     src: path(Math.min(role === "main" ? 640 : 320, photo.width)),
     srcSet: [
