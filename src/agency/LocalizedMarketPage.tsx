@@ -27,14 +27,15 @@ const serviceIds = {
   audience: "community",
   operations: "operations",
 } as const;
-const planningSampleId = "planning-sample";
 
 function PlanningSample({
   content,
   visual,
+  id,
 }: {
   content: AgencyLocaleContent;
   visual: VisualHomepageCopy;
+  id?: string;
 }) {
   const [view, setView] = useState(0);
   const items =
@@ -44,10 +45,7 @@ function PlanningSample({
         ? visual.sample.directionItems
         : visual.sample.approvalItems;
   return (
-    <div
-      className="visual-work-layout localized-market-anchor"
-      id={content.hero.showPlanningLinks ? planningSampleId : undefined}
-    >
+    <div className="visual-work-layout localized-market-anchor" id={id}>
       <div className="visual-work-copy">
         <h2 className="h2">{content.sample.title}</h2>
         <p className="copy">{content.sample.disclosure}</p>
@@ -124,6 +122,8 @@ export default function LocalizedMarketPage({
     ? content.nav.apply
     : visual.applicationStatusLabel;
   const hero = content.hero;
+  const sampleId =
+    global || hero.showPlanningLinks ? "planning-sample" : undefined;
   const principles = [
     {
       title: content.process.accessTitle,
@@ -172,7 +172,7 @@ export default function LocalizedMarketPage({
                 {global ? (
                   <>
                     <span className="visual-hero-line">OnlyFans</span>{" "}
-                    <span className="visual-hero-line">management</span>{" "}
+                    <span className="visual-hero-line">agency</span>{" "}
                     <span className="visual-hero-line visual-hero-emphasis">
                       for creators
                     </span>
@@ -191,7 +191,7 @@ export default function LocalizedMarketPage({
               </h1>
               <p className="lead">
                 {global
-                  ? "We help plan your content and subscriber strategy. You keep control of your account."
+                  ? "We help you build a content calendar and prepare recording briefs. You approve the content, and we agree the scope and fees before work starts."
                   : hero.lead}
               </p>
               <div className="visual-actions">
@@ -212,9 +212,9 @@ export default function LocalizedMarketPage({
                     : editorialPaths[market.id].blogLabel}
                 </a>
               </div>
-              {hero.showPlanningLinks && (
+              {sampleId && (
                 <div className="flex flex-wrap gap-x-5 pt-1 max-[900px]:justify-center">
-                  <a className="visual-text-link" href={`#${planningSampleId}`}>
+                  <a className="visual-text-link" href={`#${sampleId}`}>
                     {content.sample.title}
                   </a>
                   <a className="visual-text-link" href={articleHref("fees")}>
@@ -286,7 +286,7 @@ export default function LocalizedMarketPage({
         </Section>
 
         <Section className="localized-market-section visual-work">
-          <PlanningSample content={content} visual={visual} />
+          <PlanningSample content={content} visual={visual} id={sampleId} />
         </Section>
 
         <Section className="localized-market-section visual-approach">

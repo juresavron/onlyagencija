@@ -28,9 +28,10 @@ export default {
   },
   hero: {
     eyebrow: "Onlytop Agency · Argentina",
-    title: "Agencia para creadores de OnlyFans en Argentina",
-    lead: "Dale un rumbo claro a tu contenido, tu audiencia y el trabajo diario. Armamos el plan con vos, y vos tenés la última palabra.",
+    title: "Agencia de OnlyFans para creadores en Argentina",
+    lead: "Te ayudamos a elegir temas, preparar una guía para grabar y armar un calendario. Vos aprobás el contenido y acordamos por escrito tareas y honorarios antes de empezar.",
     note: "El servicio se centra en planificación. La producción, la publicación y la gestión de mensajes requieren un acuerdo específico.",
+    showPlanningLinks: true,
   },
   services: {
     eyebrow: "Servicios",

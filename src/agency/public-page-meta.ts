@@ -9,10 +9,10 @@ export type AgencyPublicPageMetadata = {
 /** Match the real English public pages, without assigning a market to them. */
 const publicPages: Record<string, AgencyPublicPageMetadata> = {
   "/": {
-    title: "OnlyFans Management Agency for Creators | Onlytop Agency",
-    name: "OnlyFans management for creators",
+    title: "OnlyFans Agency for Creators | Onlytop Agency",
+    name: "OnlyFans agency for creators",
     description:
-      "OnlyFans management for independent creators. Plan your content and audience strategy, and review fees and account access before you start.",
+      "OnlyFans agency for independent creators. See a sample content plan, compare agency fees and learn what you approve before work starts.",
   },
   "/services": {
     title: "Creator management services — Onlytop Agency",
