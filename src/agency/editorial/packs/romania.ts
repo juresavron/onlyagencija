@@ -411,7 +411,7 @@ export default {
       ],
       executionBoundary:
         "Planificarea nu include automat răspunsuri, conversații private, moderare sau campanii publicitare. Execuția necesită o înțelegere separată despre sarcini, permisiuni și responsabili. Nu sunt garantate venituri sau rezultate de audiență.",
-      relatedGuides: ["account-ownership", "contracts"],
+      relatedGuides: ["paid-subscribers", "account-ownership", "contracts"],
     },
     {
       id: "operations",
