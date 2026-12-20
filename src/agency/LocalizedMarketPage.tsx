@@ -27,6 +27,7 @@ const serviceIds = {
   audience: "community",
   operations: "operations",
 } as const;
+const planningSampleId = "planning-sample";
 
 function PlanningSample({
   content,
@@ -43,7 +44,10 @@ function PlanningSample({
         ? visual.sample.directionItems
         : visual.sample.approvalItems;
   return (
-    <div className="visual-work-layout">
+    <div
+      className="visual-work-layout localized-market-anchor"
+      id={content.hero.showPlanningLinks ? planningSampleId : undefined}
+    >
       <div className="visual-work-copy">
         <h2 className="h2">{content.sample.title}</h2>
         <p className="copy">{content.sample.disclosure}</p>
@@ -208,6 +212,16 @@ export default function LocalizedMarketPage({
                     : editorialPaths[market.id].blogLabel}
                 </a>
               </div>
+              {hero.showPlanningLinks && (
+                <div className="flex flex-wrap gap-x-5 pt-1 max-[900px]:justify-center">
+                  <a className="visual-text-link" href={`#${planningSampleId}`}>
+                    {content.sample.title}
+                  </a>
+                  <a className="visual-text-link" href={articleHref("fees")}>
+                    {content.process.guideLabels.fees}
+                  </a>
+                </div>
+              )}
               <p className="visual-hero-note">
                 {PUBLIC_APPLICATIONS_OPEN
                   ? `${recruitment.title}. ${recruitment.statusLabel}.`
