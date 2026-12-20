@@ -23,7 +23,13 @@ export type AgencyLocaleContent = {
     newTab: string;
     tagline: string;
   };
-  hero: { eyebrow: string; title: string; lead: string; note: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    note: string;
+    showPlanningLinks?: boolean;
+  };
   services: {
     eyebrow: string;
     title: string;

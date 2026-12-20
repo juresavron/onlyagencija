@@ -28,9 +28,10 @@ export default {
   },
   hero: {
     eyebrow: "Onlytop Agency · Polska",
-    title: "Agencja dla twórców OnlyFans w Polsce",
-    lead: "Zamieńmy twoje pomysły w jasny plan treści, kontaktu z subskrybentami i codziennej pracy. Układamy go razem z tobą, a ostatnie słowo należy do ciebie.",
+    title: "Agencja OnlyFans dla twórców w Polsce",
+    lead: "Pomagamy wybrać tematy, przygotować brief nagrania i ułożyć kalendarz publikacji. Treści zatwierdzasz ty, a zakres prac i opłaty ustalamy przed rozpoczęciem współpracy.",
     note: "Zgłoszenie pozwala przedstawić potrzeby do rozpatrzenia. Nie oznacza przyjęcia do współpracy ani obietnicy zarobków.",
+    showPlanningLinks: true,
   },
   services: {
     eyebrow: "Usługi",
