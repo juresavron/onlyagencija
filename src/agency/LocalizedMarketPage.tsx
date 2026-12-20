@@ -213,7 +213,7 @@ export default function LocalizedMarketPage({
                 </a>
               </div>
               {hero.showPlanningLinks && (
-                <div className="flex flex-wrap gap-x-5 pt-1">
+                <div className="flex flex-wrap gap-x-5 pt-1 max-[900px]:justify-center">
                   <a className="visual-text-link" href={`#${planningSampleId}`}>
                     {content.sample.title}
                   </a>
