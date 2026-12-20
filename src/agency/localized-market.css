@@ -66,7 +66,7 @@
   outline-offset: 4px;
 }
 .visual-hero {
-  padding-block: clamp(1.25rem, 2.2vw, 2.25rem) 1.25rem;
+  padding-block: clamp(1rem, 2vw, 2rem) 1.25rem;
   background: #fff;
 }
 .visual-hero-grid {
@@ -114,15 +114,20 @@
   font-weight: 400;
   text-transform: uppercase;
   font-size: clamp(2.5rem, 14.5cqw, 6.35rem);
-  line-height: 1.01;
+  line-height: 0.99;
   letter-spacing: -0.025em;
+  padding-bottom: 0;
 }
 .visual-hero .lead {
-  margin-top: 1.3rem;
-  max-width: 33rem;
+  margin-top: 1.25rem;
+  max-width: 30rem;
   font-size: clamp(1rem, 1.35vw, 1.125rem);
-  line-height: 1.65;
+  line-height: 1.6;
+  text-wrap: pretty;
   color: #5b6770;
+}
+.visual-home-global .visual-hero .lead {
+  text-wrap: balance;
 }
 .visual-actions {
   display: flex;
@@ -154,37 +159,30 @@
 .visual-hero .visual-text-link {
   justify-content: center;
   min-height: 3rem;
-  padding-inline: 1.25rem;
-  border: 1px solid #dfe7ec;
-  border-radius: 999px;
-  background: #fff;
+  padding-inline: 0.35rem;
+  text-underline-offset: 0.3em;
+  text-decoration: underline;
+  text-decoration-color: #a7b3bd;
 }
 .visual-hero .visual-text-link:hover {
-  border-color: #9edcf2;
-  background: #f5fbfe;
-  text-decoration: none;
+  text-decoration-color: #14242d;
+}
+.visual-hero .visual-actions {
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.4rem;
 }
 .visual-hero-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
   color: #5b6770;
   font-size: 0.8125rem;
-  line-height: 1.65;
-  margin-top: 1rem;
+  line-height: 1.55;
+  margin-top: 0.85rem;
   max-width: 34rem;
-}
-.visual-hero-note svg {
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-  color: #14242d;
 }
 .visual-status-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  margin-left: 1.6rem;
   font-size: 0.8125rem;
   font-weight: 600;
   color: #14242d;
@@ -757,34 +755,25 @@
   .visual-hero-copy {
     max-width: 44rem;
     margin-inline: auto;
-    padding-block: 1.75rem 0;
+    padding-block: 1rem 0;
     text-align: center;
   }
   .visual-kicker,
-  .visual-actions,
-  .visual-hero-note {
+  .visual-actions {
     justify-content: center;
   }
-  .visual-hero-note {
-    margin-inline: auto;
-  }
+  .visual-hero-note,
   .visual-hero .lead {
     margin-inline: auto;
   }
-  .visual-status-link {
-    margin-left: 0;
-  }
   .visual-hero h1 {
     font-size: clamp(2.6rem, 7.7cqw, 4.1rem);
-  }
-  .visual-hero h1::after {
-    margin-inline: auto;
   }
   .visual-home-global .visual-hero h1 {
     font-size: clamp(3rem, 11cqw, 5.7rem);
   }
   .visual-hero-grid > .creator-collage {
-    margin-block: 1rem 1.5rem;
+    margin-top: 1rem;
     max-width: 32rem;
   }
   .visual-work-layout,
@@ -882,67 +871,6 @@
   .visual-media-logos a {
     padding: 0.5rem;
   }
-  .visual-hero-copy {
-    display: contents;
-  }
-  .visual-hero-grid {
-    grid-template-areas:
-      "kicker"
-      "title"
-      "lead"
-      "actions"
-      "note"
-      "collage"
-      "disclosure"
-      "credits"
-      "status";
-  }
-  .visual-hero-copy > .visual-kicker {
-    grid-area: kicker;
-    margin-top: 1.25rem;
-  }
-  .visual-hero-copy > :is(h1, .lead) {
-    text-align: center;
-  }
-  .visual-hero-copy > .visual-actions {
-    grid-area: actions;
-    justify-content: center;
-    margin-block: 1.15rem 0.75rem;
-  }
-  .visual-hero-copy > h1 {
-    grid-area: title;
-  }
-  .visual-hero-copy > .lead {
-    grid-area: lead;
-  }
-  .visual-hero-copy > .visual-hero-note {
-    grid-area: note;
-  }
-  .visual-hero-copy > .visual-status-link {
-    grid-area: status;
-    justify-self: center;
-  }
-  .visual-hero-grid > .creator-collage {
-    display: contents;
-  }
-  .visual-hero-grid .creator-collage-stage {
-    grid-area: collage;
-    margin-top: 0.75rem;
-  }
-  .visual-hero-grid .creator-collage-caption {
-    display: contents;
-  }
-  .visual-hero-grid .creator-collage-disclosure {
-    grid-area: disclosure;
-    margin: 0.65rem auto 0;
-    max-width: 35rem;
-    text-align: center;
-  }
-  .visual-hero-grid .creator-collage-credits {
-    grid-area: credits;
-    margin: 0.1rem auto 1rem;
-    width: 100%;
-  }
   .visual-hero h1 {
     font-size: clamp(1.5rem, 9.5cqw, 3.5rem);
   }
@@ -958,7 +886,7 @@
   }
   .visual-hero .lead {
     font-size: 1rem;
-    margin-top: 1rem;
+    margin-top: 0.9rem;
   }
   .visual-kicker {
     font-size: 0.6875rem;
@@ -967,6 +895,9 @@
   .visual-actions {
     gap: 0.5rem 1rem;
     margin-top: 1.4rem;
+  }
+  .visual-hero .visual-actions {
+    margin-top: 1rem;
   }
   .visual-hero-note {
     font-size: 0.75rem;

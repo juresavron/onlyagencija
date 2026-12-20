@@ -8,10 +8,9 @@ describe("responsive agency photographs", () => {
   it.each(COLLAGE_PHOTOS)(
     "serves existing bounded candidates for $file",
     (photo) => {
-      for (const role of ["main", "frame", "thumbnail"] as const) {
+      for (const role of ["main", "frame"] as const) {
         const sources = collagePhotoSources(photo.file, role);
         expect(existsSync(resolve("public", sources.src.slice(1)))).toBe(true);
-        if (!sources.srcSet) continue;
         const candidates = sources.srcSet.split(", ").map((candidate) => {
           const [url, descriptor] = candidate.split(" ");
           const width = Number(descriptor.slice(0, -1));

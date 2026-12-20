@@ -119,14 +119,7 @@ export default function LocalizedMarketPage({
   const applyLabel = PUBLIC_APPLICATIONS_OPEN
     ? content.nav.apply
     : visual.applicationStatusLabel;
-  const hero = global
-    ? {
-        eyebrow: "Your talent. Our full focus.",
-        title: "OnlyFans management for creators",
-        lead: "A clearer plan for your content, audience and everyday work. We set the direction together. You keep control.",
-        note: "You keep control of your content and accounts.",
-      }
-    : content.hero;
+  const hero = content.hero;
   const principles = [
     {
       title: content.process.accessTitle,
@@ -168,7 +161,9 @@ export default function LocalizedMarketPage({
         >
           <div className="visual-container visual-hero-grid">
             <div className="visual-hero-copy">
-              <p className="eyebrow visual-kicker">{hero.eyebrow}</p>
+              {!global && (
+                <p className="eyebrow visual-kicker">{hero.eyebrow}</p>
+              )}
               <h1 id="localized-market-title">
                 {global ? (
                   <>
@@ -190,7 +185,11 @@ export default function LocalizedMarketPage({
                   )
                 )}
               </h1>
-              <p className="lead">{hero.lead}</p>
+              <p className="lead">
+                {global
+                  ? "We help plan your content and subscriber strategy. You keep control of your account."
+                  : hero.lead}
+              </p>
               <div className="visual-actions">
                 <a
                   href={PUBLIC_APPLICATIONS_OPEN ? applyHref : "#services"}
@@ -210,11 +209,9 @@ export default function LocalizedMarketPage({
                 </a>
               </div>
               <p className="visual-hero-note">
-                <span>
-                  {PUBLIC_APPLICATIONS_OPEN
-                    ? `${recruitment.title}. ${recruitment.statusLabel}.`
-                    : visual.applicationsClosedNote}
-                </span>
+                {PUBLIC_APPLICATIONS_OPEN
+                  ? `${recruitment.title}. ${recruitment.statusLabel}.`
+                  : visual.applicationsClosedNote}
               </p>
               {!PUBLIC_APPLICATIONS_OPEN && (
                 <a className="visual-status-link" href={applyHref}>

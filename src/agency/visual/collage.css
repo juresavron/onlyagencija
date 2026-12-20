@@ -13,7 +13,7 @@
   isolation: isolate;
   container-type: inline-size;
   width: 100%;
-  aspect-ratio: 1.08;
+  aspect-ratio: 1.16;
   overflow: clip;
 }
 
@@ -21,10 +21,10 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 9% 12% 9% 13%;
+  inset: 9% 10% 10% 12%;
   border-radius: 2rem;
   background: var(--collage-blue);
-  transform: rotate(-6deg);
+  transform: rotate(-4deg);
 }
 
 .creator-collage-photo {
@@ -91,10 +91,10 @@
   position: absolute;
   z-index: 3;
   top: 3%;
-  left: 28%;
+  left: 27%;
   display: flex;
   flex-direction: column;
-  width: 47%;
+  width: 48%;
   height: 92%;
   overflow: hidden;
   padding: 1.4cqw 1.05cqw 1.2cqw;
@@ -108,40 +108,23 @@
   transform: rotate(3deg);
 }
 
-.creator-collage-phone-top {
-  position: relative;
-  display: flex;
+.creator-collage-phone-camera {
   flex-shrink: 0;
-  align-items: center;
-  justify-content: space-between;
-  height: 4.5cqw;
-  padding-inline: 1cqw;
-  color: var(--collage-ink);
-}
-
-.creator-collage-phone-top i {
-  position: absolute;
-  left: 50%;
-  width: 12cqw;
-  height: 2.4cqw;
+  width: 10cqw;
+  height: 1.75cqw;
+  margin: 0.35cqw auto 0.65cqw;
   border-radius: 2rem;
   background: var(--collage-ink);
-  transform: translateX(-50%);
-}
-
-.creator-collage-signal {
-  font-size: 1.4cqw;
-  line-height: 1;
 }
 
 .creator-collage-brand {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  padding-top: 1.1cqw;
+  padding: 0.45cqw 0.65cqw 0.65cqw;
   color: var(--collage-ink);
   font-family: var(--font-display);
-  font-size: 4cqw;
+  font-size: 3.6cqw;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.05em;
@@ -152,11 +135,10 @@
 }
 
 .creator-collage-cover {
-  position: relative;
-  height: 62%;
-  flex-shrink: 0;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
-  border-radius: 1cqw;
+  border-radius: 2cqw;
 }
 
 .creator-collage-cover > img {
@@ -164,48 +146,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 38%;
-}
-
-.creator-collage-cover-label {
-  position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1cqw;
-  padding: 8cqw 1.8cqw 1.8cqw;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 2.2cqw;
-  font-weight: 600;
-  line-height: 1.3;
-  background: linear-gradient(transparent, #111b22cc);
-}
-
-.creator-collage-cover-label > span {
-  max-width: 85%;
-  overflow-wrap: anywhere;
-}
-
-.creator-collage-gallery {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr);
-  min-height: 0;
-  gap: 0.6cqw;
-  overflow: hidden;
-  margin-top: 0.6cqw;
-}
-
-.creator-collage-gallery > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  object-position: 50% 40%;
+  object-position: 55% 40%;
 }
 
 .creator-collage-home-indicator {
@@ -311,23 +252,6 @@
   border-radius: 0.15rem;
   outline: 2px solid var(--collage-blue);
   outline-offset: 3px;
-}
-
-@media (max-width: 767px) {
-  .creator-collage {
-    max-width: 31rem;
-  }
-
-  .creator-collage-stage {
-    aspect-ratio: 1.14;
-  }
-}
-
-@media (max-width: 479px) {
-  .creator-collage-phone {
-    left: 28%;
-    width: 47%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

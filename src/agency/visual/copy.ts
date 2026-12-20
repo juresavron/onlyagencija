@@ -15,10 +15,6 @@ export type VisualHomepageCopy = {
     label: string;
     caption: string;
     sourceLabel: string;
-    phoneLabel: string;
-    planningLabel: string;
-    approvalLabel: string;
-    contentLabel: string;
   };
   applicationStatusLabel: string;
   applicationStatusShortLabel: string;
@@ -65,10 +61,6 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       label: "Composición fotográfica ilustrativa del proceso creativo",
       caption: "Fotografías ilustrativas; no muestran clientes ni al equipo.",
       sourceLabel: "Fuentes y créditos",
-      phoneLabel: "Planificación de contenido",
-      planningLabel: "Calendario de contenido",
-      approvalLabel: "Vos aprobás el contenido",
-      contentLabel: "Contenido y estilo",
     },
     applicationStatusLabel: "Estado de las solicitudes",
     applicationStatusShortLabel: "Solicitudes",
@@ -143,10 +135,6 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       label: "Composición fotográfica ilustrativa del proceso creativo",
       caption: "Fotografías ilustrativas; no muestran clientes ni al equipo.",
       sourceLabel: "Fuentes y créditos",
-      phoneLabel: "Planificación de contenido",
-      planningLabel: "Calendario de contenido",
-      approvalLabel: "Tú apruebas el contenido",
-      contentLabel: "Contenido y estilo",
     },
     applicationStatusLabel: "Estado de las solicitudes",
     applicationStatusShortLabel: "Solicitudes",
@@ -221,10 +209,6 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       label: "Ілюстративна фотокомпозиція творчого процесу",
       caption: "Ілюстративні фотографії, а не зображення клієнтів чи команди.",
       sourceLabel: "Джерела та авторство",
-      phoneLabel: "Планування контенту",
-      planningLabel: "Календар контенту",
-      approvalLabel: "Ви погоджуєте контент",
-      contentLabel: "Контент і стиль",
     },
     applicationStatusLabel: "Статус заявок",
     applicationStatusShortLabel: "Заявки",
@@ -299,10 +283,6 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       label: "Colaj fotografic ilustrativ al procesului creativ",
       caption: "Fotografii ilustrative, nu imagini ale clienților sau echipei.",
       sourceLabel: "Surse și credite",
-      phoneLabel: "Planificarea conținutului",
-      planningLabel: "Calendar de conținut",
-      approvalLabel: "Tu aprobi conținutul",
-      contentLabel: "Conținut și stil",
     },
     applicationStatusLabel: "Starea cererilor",
     applicationStatusShortLabel: "Cereri",
@@ -377,10 +357,6 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       label: "Composição fotográfica ilustrativa do processo criativo",
       caption: "Fotografias ilustrativas; não retratam clientes nem a equipa.",
       sourceLabel: "Fontes e créditos",
-      phoneLabel: "Planeamento de conteúdos",
-      planningLabel: "Calendário de conteúdos",
-      approvalLabel: "Tu aprovas os conteúdos",
-      contentLabel: "Conteúdos e estilo",
     },
     applicationStatusLabel: "Estado das candidaturas",
     applicationStatusShortLabel: "Candidaturas",
@@ -455,10 +431,6 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       label: "Poglądowy kolaż fotograficzny procesu twórczego",
       caption: "Zdjęcia poglądowe; nie przedstawiają klientów ani zespołu.",
       sourceLabel: "Źródła i autorstwo",
-      phoneLabel: "Planowanie treści",
-      planningLabel: "Kalendarz treści",
-      approvalLabel: "Ty zatwierdzasz treści",
-      contentLabel: "Treści i styl",
     },
     applicationStatusLabel: "Status zgłoszeń",
     applicationStatusShortLabel: "Zgłoszenia",
@@ -534,10 +506,6 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       caption:
         "Ενδεικτικές φωτογραφίες· δεν απεικονίζουν πελάτες ή μέλη της ομάδας.",
       sourceLabel: "Πηγές και συντελεστές",
-      phoneLabel: "Σχεδιασμός περιεχομένου",
-      planningLabel: "Ημερολόγιο περιεχομένου",
-      approvalLabel: "Εσύ εγκρίνεις το περιεχόμενο",
-      contentLabel: "Περιεχόμενο και ύφος",
     },
     applicationStatusLabel: "Κατάσταση αιτήσεων",
     applicationStatusShortLabel: "Αιτήσεις",
@@ -613,10 +581,6 @@ export const visualHomepageCopy: Record<VisualMarketId, VisualHomepageCopy> = {
       label: "Illustrative photographic composition of the creative process",
       caption: "Illustrative photography, not clients or team members.",
       sourceLabel: "Sources and credits",
-      phoneLabel: "Content planning",
-      planningLabel: "Content calendar",
-      approvalLabel: "You approve the content",
-      contentLabel: "Content and style",
     },
     applicationStatusLabel: "Application status",
     applicationStatusShortLabel: "Applications",
