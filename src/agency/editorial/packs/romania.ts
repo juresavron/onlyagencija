@@ -85,10 +85,10 @@ export default {
     },
     {
       id: "fees",
-      title: "Costurile unei agenții OnlyFans: ce să clarifici",
+      title: "Comisionul și costurile unei agenții OnlyFans",
       description:
-        "Cum compari costurile unei agenții OnlyFans. Vezi un exemplu de calcul al comisionului și află ce să verifici la cheltuielile suplimentare.",
-      lead: "Prețul are sens numai alături de serviciile și responsabilitățile propuse. Două pachete cu nume asemănătoare pot acoperi lucruri diferite. Acest ghid nu publică tarife Onlytop Agency sau valori de piață; oferă întrebări pentru verificarea unei propuneri înainte să îți asumi costuri.",
+        "Compară costurile unei agenții OnlyFans în lei. Vezi cum se calculează comisionul pe brut sau după deduceri și cât rămâne dintr-o lună ipotetică.",
+      lead: "Când compari oferte de la agenții OnlyFans, pune alături serviciile incluse, costul total și suma care îți rămâne. Folosește aceeași lună și aceleași servicii. Calculele în lei din acest ghid sunt ipotetice și le poți adapta la cifrele din ofertele tale.",
       sections: [
         {
           heading: "Înțelege pentru ce se calculează plata",
@@ -98,10 +98,26 @@ export default {
           ],
         },
         {
-          heading: "Compară două oferte pe aceeași lună",
+          heading: "Calculează comisionul pe brut sau după deduceri",
           paragraphs: [
-            "Într-un exemplu ipotetic, ambele oferte prevăd un comision de 10%. Prima îl calculează la 1.000 lei încasări, iar a doua la 800 lei după deducerile convenite. Comisioanele sunt de 100 lei, respectiv 80 lei. Cere calculul în scris pentru aceeași lună și verifică separat cheltuielile aprobate și munca pe care o faci tu în fiecare variantă.",
+            "Într-o lună ipotetică, abonații plătesc 1.000 lei. După deduceri și rambursări de 200 lei rămân 800 lei. Ambele oferte folosesc un comision de 10% și presupun același cost de 40 lei pentru un instrument extern pe care l-ai aprobat.",
+            "Prima ofertă aplică procentul la plățile brute, iar a doua la suma rămasă după deduceri. În ambele cazuri, scazi comisionul și costul aprobat din cei 800 lei rămași. Cere ca oferta să precizeze dacă baza include abonamentele, reînnoirile și cumpărăturile individuale, precum și modul în care sunt tratate rambursările.",
           ],
+          table: {
+            caption: "Două calcule ipotetice pentru aceeași lună",
+            columns: ["Calcul", "Pe brut", "După deduceri"],
+            rows: [
+              ["Bază de calcul", "1.000 lei", "800 lei"],
+              ["Comision de 10%", "100 lei", "80 lei"],
+              ["Cheltuială aprobată", "40 lei", "40 lei"],
+              ["Cost total", "140 lei", "120 lei"],
+              [
+                "Sumă rămasă înainte de taxe și alte costuri",
+                "660 lei",
+                "680 lei",
+              ],
+            ],
+          },
         },
         {
           heading: "Separă serviciile incluse de costurile suplimentare",
@@ -114,6 +130,7 @@ export default {
           heading: "Verifică facturile și calculul plăților",
           paragraphs: [
             "Clarifică termenele, moneda, documentele și modalitatea de plată propuse de părți. Întreabă cine primește banii și ce legătură are plata cu etapa convenită. Dacă suma depinde de date variabile, cere modul de verificare și corectare a diferențelor. Această explicație privește transparența, nu confirmă un anumit model comercial.",
+            "Dacă oferta e în valută și vei plăti în lei, cere să fie menționate cursul folosit, data lui și cine suportă costul transferului. Pe factură sau în decont, caută perioada, baza de calcul și cheltuielile aprobate. Pentru o rambursare apărută după închiderea lunii, întreabă în ce decont vei vedea corecția comisionului.",
             "Păstrează propunerea, modificările acceptate și propriile evidențe de plată. Verifică cum sunt consemnate rezultatele livrate și eventualele observații. Aspectele fiscale și documentele necesare pot depinde de situația ta; discută cu un contabil local sau alt specialist potrivit. Nu trata o afirmație generală dintr-o prezentare comercială drept răspuns fiscal personalizat.",
           ],
         },
@@ -123,6 +140,41 @@ export default {
             "Înainte să începi, află ce se plătește la încheiere: rezultate convenite, sarcini neterminate sau alte obligații menționate explicit. Cere explicarea legăturii dintre notificare și calculul final. Nu presupune anulare gratuită ori o durată minimă fără să citești condițiile. O promisiune verbală nu clarifică singură formularea unei obligații scrise.",
             "Întreabă cum semnalezi că un rezultat nu corespunde sarcinii agreate și cum se consemnează soluția. Plata nu înlocuiește claritatea despre materiale, acces și predarea rezultatelor. Dacă suma sau condițiile rămân neclare, cere o explicație aplicată propunerii tale ori consultanță independentă înainte să decizi. Nu baza decizia pe un venit viitor presupus.",
           ],
+        },
+        {
+          heading: "Compară suma fixă, comisionul și plata mixtă",
+          paragraphs: [
+            "Păstrează cei 800 lei rămași după deduceri, aceleași servicii și cheltuiala aprobată de 40 lei. În oferta mixtă, comisionul de 5% din 800 lei este de 40 lei și se adaugă la suma fixă de 50 lei. Costul total include și instrumentul extern, iar ultima coloană arată ce rămâne înainte de taxe și alte costuri.",
+            "Dacă într-o altă lună ipotetică rămân 400 lei după deduceri, păstrează aceleași servicii, condiții și cheltuiala de 40 lei. Îți rămân 240 lei cu suma fixă, 320 lei cu comisionul de 10% și 290 lei cu plata mixtă. Într-o ofertă reală, verifică dacă partea fixă rămâne aceeași și dacă există un prag de la care se aplică procentul. Onlytop Agency stabilește serviciile și condițiile de plată în propunerea scrisă.",
+          ],
+          table: {
+            caption: "Trei modele ipotetice pentru aceleași servicii",
+            columns: ["Model de plată", "Cost total", "Sumă rămasă"],
+            rows: [
+              ["Sumă fixă de 120 lei", "160 lei", "640 lei"],
+              ["10% din 800 lei", "120 lei", "680 lei"],
+              ["50 lei plus 5% din 800 lei", "130 lei", "670 lei"],
+            ],
+          },
+        },
+        {
+          heading: "Fișă de comparare a două oferte",
+          paragraphs: [
+            "Copiază tabelul și completează-l pentru aceleași servicii, aceeași perioadă și aceeași monedă. Notează separat o rambursare dintr-o lună anterioară și corecția comisionului, dacă apar în decontul curent. Scade costul total din suma creditată și verifică dacă vreo cheltuială a fost deja dedusă.",
+          ],
+          table: {
+            caption: "Fișă pentru două oferte de agenție",
+            columns: ["Ce notezi", "Oferta A", "Oferta B"],
+            rows: [
+              ["Perioadă, monedă și curs folosit", "", ""],
+              ["Sumă creditată înainte de costurile agenției", "", ""],
+              ["Sumă fixă, bază și comision calculat", "", ""],
+              ["Cheltuieli aprobate", "", ""],
+              ["Rambursări reportate și corecții", "", ""],
+              ["Cost total", "", ""],
+              ["Sumă rămasă înainte de taxe și alte costuri", "", ""],
+            ],
+          },
         },
       ],
       checklist: [
