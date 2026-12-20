@@ -94,7 +94,7 @@ export default {
       id: "fees",
       title: "Honorarios de una agencia de OnlyFans: qué comparar",
       description:
-        "Qué preguntar sobre modelos de cobro, comisiones, gastos y finalización sin asumir una tarifa estándar.",
+        "Compará cuánto cobra una agencia de OnlyFans en Argentina con un ejemplo de comisiones sobre bruto y neto. Revisá gastos, moneda y condiciones de salida.",
       lead: "Comparar honorarios requiere más que mirar un número. Primero necesitás saber qué trabajo incluye, cómo se calcula el cobro y qué pasa cuando cambian las tareas. Esta guía no fija tarifas ni porcentajes: te ayuda a pedir una propuesta que puedas evaluar.",
       sections: [
         {
@@ -105,11 +105,23 @@ export default {
           ],
         },
         {
-          heading: "Preguntá cómo se calcula la comisión",
+          heading: "Cuánto cobra una agencia de OnlyFans en Argentina",
           paragraphs: [
-            "Si hay comisión, preguntá sobre qué importe se calcula y durante qué período. Pedí que se explique el tratamiento de descuentos, devoluciones, cargos de plataforma y otros conceptos que puedan afectar esa base. No des por hecho que dos propuestas usan la misma definición de ingreso.",
-            "También necesitás saber qué información permite comprobar el cálculo y cómo se corrige una diferencia. Un ejemplo de liquidación puede facilitar la conversación si está marcado como ilustrativo. Revisá las implicancias contables o fiscales con una persona capacitada cuando tu situación lo requiera.",
+            "Para comparar dos propuestas, pedí una liquidación de muestra por el mismo trabajo y período. Confirmá qué ventas se incluyen y cómo se aplican los descuentos, las devoluciones y los cargos de plataforma antes de calcular la comisión.",
+            "En un mes hipotético, tu cuenta genera USD 1.000 brutos. Después de USD 200 en devoluciones y cargos de plataforma, quedan USD 800. Las dos propuestas del ejemplo aplican una comisión del 25 %. En ambas pagás, por separado, USD 30 por una herramienta externa que aprobaste. La primera calcula la comisión sobre los USD 1.000 brutos y la segunda sobre los USD 800 netos definidos en el ejemplo.",
+            "La base de cálculo explica la diferencia de USD 50 entre ambas liquidaciones. Si vas a pagar en pesos argentinos, pedí que la propuesta indique la referencia y la fecha del tipo de cambio, además de quién asume los costos de transferencia. Revisá el preaviso, el tratamiento de las tareas pendientes y cualquier cobro posterior al cierre en esa misma propuesta.",
           ],
+          table: {
+            caption: "Dos propuestas hipotéticas para el mismo mes",
+            columns: ["Concepto", "Sobre bruto", "Sobre neto"],
+            rows: [
+              ["Base de cálculo", "USD 1.000", "USD 800"],
+              ["Comisión del 25 %", "USD 250", "USD 200"],
+              ["Gasto aprobado", "USD 30", "USD 30"],
+              ["Total a pagar", "USD 280", "USD 230"],
+              ["Saldo antes de otros gastos e impuestos", "USD 520", "USD 570"],
+            ],
+          },
         },
         {
           heading: "Mirá los entregables y los gastos por separado",

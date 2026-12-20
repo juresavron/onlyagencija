@@ -136,7 +136,7 @@ export default {
       id: "contracts",
       title: "Umowa z agencją OnlyFans: co sprawdzić",
       description:
-        "Praktyczne obszary do wyjaśnienia: strony, zakres, akceptacja, materiały, opłaty, dostęp i zakończenie. Poradnik nie zastępuje oceny konkretnej umowy.",
+        "Sprawdź zakres pracy, opłaty i dostęp do konta w umowie z agencją OnlyFans. Skorzystaj z listy kontrolnej, jeśli planujesz zmianę agencji.",
       lead: "Umowa ma przełożyć rozmowę o wsparciu na zrozumiałe obowiązki. Nie wystarczy, że dokument nazywa usługę zarządzaniem. Jako twórczyni lub twórca potrzebujesz wiedzieć, co oddajesz do realizacji, co zatwierdzasz i jakie decyzje nadal należą do ciebie.",
       sections: [
         {
@@ -167,6 +167,19 @@ export default {
           heading: "Ustal zasady zakończenia współpracy",
           paragraphs: [
             "Poproś o jasny opis zawiadomienia o zakończeniu, rozliczenia prac w toku, przekazania materiałów i odebrania dostępu. Wyjaśnij, co stanie się z kopiami plików i otwartymi zadaniami oraz kto potwierdzi wykonanie tych czynności. Nie przyjmuj, że określony okres wypowiedzenia, zwrot lub procedura usunięcia danych istnieją, jeśli nie zostały ustalone. Przy wątpliwościach dotyczących odpowiedzialności, prawa właściwego lub skutków podpisu skorzystaj z niezależnego doradcy znającego sytuację. Gotowa lista pytań wspiera rozmowę, ale nie jest wzorem umowy ani poradą prawną.",
+          ],
+        },
+        {
+          heading: "Zmiana agencji OnlyFans krok po kroku",
+          paragraphs: [
+            "Przy zmianie agencji przypisz każdemu krokowi termin i osobę odpowiedzialną. Zapisuj potwierdzenia na bieżąco, żeby wiedzieć, które sprawy są jeszcze otwarte.",
+          ],
+          bullets: [
+            "Sprawdź w umowie termin, formę i adresata zawiadomienia. Zachowaj kopię pisemnego zawiadomienia i dowód doręczenia. Potwierdź datę zakończenia współpracy.",
+            "Ustal, które pliki, briefy i kalendarze możesz zachować lub udostępnić nowej agencji. Sprawdź, czy przekazane pliki się otwierają i czy z kalendarza wynika, co już opublikowano lub zaplanowano.",
+            "Poproś o potwierdzenie odebrania uprawnień poprzedniej agencji i sprawdź aktualny dostęp na koncie oraz w powiązanych narzędziach. Upewnij się, że logujesz się samodzielnie i kontrolujesz metody odzyskiwania dostępu. Jeśli masz z tym problem, skorzystaj z oficjalnej pomocy platformy.",
+            "Poproś o końcowe rozliczenie z okresem, podstawą naliczenia opłat, zatwierdzonymi wydatkami i terminem płatności. Porównaj je z umową i sprawdź, które prace w toku uwzględniono.",
+            "Przed wznowieniem pracy przejrzyj zaplanowane publikacje, by uniknąć dublowania treści. Ustal z nową agencją pierwsze zadania, osoby odpowiedzialne i moment, w którym potrzebna będzie twoja akceptacja.",
           ],
         },
       ],
