@@ -87,10 +87,10 @@ export default {
     },
     {
       id: "fees",
-      title: "OnlyFans agency fees: what to compare",
+      title: "OnlyFans agency fees and commission",
       description:
-        "Compare fixed, commission and hybrid OnlyFans agency fees. See a worked gross-versus-net commission example and learn what to check in a proposal.",
-      lead: "A fee is difficult to compare when the underlying work is unclear. Before judging an OnlyFans agency proposal by a headline percentage or monthly amount, ask what it buys, how it is calculated and when it becomes payable. No single fee structure tells you whether an arrangement suits your business.",
+        "Compare fixed, commission and hybrid OnlyFans agency fees with worked examples. See what you keep and use the worksheet to compare two written quotes.",
+      lead: "An OnlyFans agency may charge a fixed fee, a commission or a combination of the two. To see which offer costs less, use the same payout and approved expenses for each quote, then compare what you keep and which services you get.",
       sections: [
         {
           heading: "Start with what the payment covers",
@@ -101,9 +101,10 @@ export default {
         {
           heading: "Compare gross and net commission",
           paragraphs: [
-            "Ask what the percentage is applied to. A gross-based proposal may start with the amount customers paid. A net-based proposal may start with the amount left after specified deductions. Ask which refunds, discounts, platform deductions and transactions the agreement counts.",
+            "Ask the agency to name the amount it uses to calculate commission. It could be gross customer payments, the platform payout after agreed deductions, or the amount that reaches your bank after transfer charges and currency conversion. Ask which sales count, whether refunds and chargebacks reduce the base, and which statement the agency uses to verify it.",
             "In a hypothetical month, customers pay USD 1,000. Platform deductions and refunds total USD 200, leaving USD 800 before agency fees, taxes and other costs. Both example proposals use a 25% commission.",
             "On gross revenue, 25% of USD 1,000 is USD 250, leaving you USD 550 from the USD 800 payout. On net revenue as defined in this example, 25% of USD 800 is USD 200, leaving you USD 600. The same rate produces a USD 50 difference. Ask each agency to calculate its fee using the same sample month so you can compare proposals on consistent assumptions.",
+            "If a refund comes through after invoicing, ask when the commission is corrected and how the credit appears on the next statement.",
           ],
           table: {
             caption: "Fixed, commission and hybrid agency fees",
@@ -144,6 +145,57 @@ export default {
           paragraphs: [
             "Check notice periods, final invoices, access removal and any proposed charges after the relationship ends. Ask how prepaid work, unfinished tasks and files would be handled. If a commission is claimed on later activity, its basis and duration need careful review rather than a verbal assurance. Compare proposals on the same written assumptions. If the financial or contractual exposure is unclear, take independent advice and ask for clarification before accepting the arrangement.",
           ],
+        },
+        {
+          heading: "Compare all three fee models on the same payout",
+          paragraphs: [
+            "Use the same hypothetical USD 800 payout and add a USD 40 approved expense to each offer. The amounts below are before taxes and any other creator costs. The commission in both percentage-based examples is calculated on the USD 800 payout.",
+            "Try a slower month too. At a USD 400 payout with the same USD 40 expense, you would keep USD 200 with the fixed fee, USD 260 with commission and USD 240 with the hybrid fee. Your better deal can change as sales change.",
+          ],
+          table: {
+            caption: "Worked fee comparison on a USD 800 payout",
+            columns: [
+              "Fee model",
+              "Agency fee",
+              "Total with expense",
+              "You keep",
+            ],
+            rows: [
+              ["Fixed fee", "USD\u00a0160", "USD\u00a0200", "USD\u00a0600"],
+              [
+                "25% commission",
+                "USD\u00a0200",
+                "USD\u00a0240",
+                "USD\u00a0560",
+              ],
+              [
+                "USD\u00a060 plus 15%",
+                "USD\u00a0180",
+                "USD\u00a0220",
+                "USD\u00a0580",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Worksheet for comparing two written offers",
+          paragraphs: [
+            "Use the same period, payout and currency for both columns. For a foreign-currency quote, write down the exchange rate, the conversion date and any transfer charges. Count each cost once if it already appears in the statement you use.",
+          ],
+          table: {
+            caption: "Two-offer comparison worksheet",
+            columns: ["What to record", "Offer A", "Offer B"],
+            rows: [
+              ["Included work, exclusions and the billing period", "", ""],
+              ["Fixed fee and when it is due", "", ""],
+              ["Commission rate, base and eligible sales", "", ""],
+              ["Refund credits and approved extra expenses", "", ""],
+              ["Currency, dated exchange rate and transfer charges", "", ""],
+              ["Total charges for the sample period", "", ""],
+              ["Payout minus total charges", "", ""],
+              ["Cancellation terms and final invoice", "", ""],
+            ],
+          },
         },
       ],
       checklist: [

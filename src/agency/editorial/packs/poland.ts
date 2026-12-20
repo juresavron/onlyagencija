@@ -86,10 +86,10 @@ export default {
     },
     {
       id: "fees",
-      title: "Opłaty agencji OnlyFans: co porównać",
+      title: "Prowizja agencji OnlyFans i porównanie opłat",
       description:
-        "Jak ustalić podstawę rozliczenia, koszty dodatkowe, zakres i sposób weryfikacji rachunku. Bez wymyślonych stawek, prowizji i obietnic zwrotu.",
-      lead: "Sama kwota lub procent nie wystarczą do porównania ofert agencji OnlyFans. Znaczenie ma to, za jaką pracę płacisz, jak oblicza się należność i które koszty pozostają poza propozycją. Przygotuj wspólną listę pytań zamiast zakładać jeden standardowy model rynku.",
+        "Porównaj prowizję agencji OnlyFans od kwoty brutto i po potrąceniach. Zobacz przykłady w złotych i uzupełnij tabelę dla dwóch ofert.",
+      lead: "Agencja OnlyFans może rozliczać się prowizją, stałą opłatą lub połączeniem obu. Porównaj pełny koszt za ten sam miesiąc i taki sam zakres pracy. Policz, ile zapłacisz agencji i ile zostanie po tych kosztach przed podatkami i własnymi wydatkami.",
       sections: [
         {
           heading: "Zacznij od tego, co obejmuje cena",
@@ -98,10 +98,31 @@ export default {
           ],
         },
         {
-          heading: "Poproś o jednoznaczny sposób obliczenia",
+          heading: "Od jakiej kwoty liczy się prowizja agencji OnlyFans",
           paragraphs: [
-            "Jeśli pojawia się opłata zależna od przychodów, zapytaj, od jakiej podstawy jest liczona i jakie pozycje są z niej wyłączone. Wyjaśnij sposób traktowania zwrotów, korekt, opłat zewnętrznych oraz waluty rozliczenia, jeżeli mogą mieć znaczenie. Przy opłacie stałej ustal moment jej naliczania i zakres objętego okresu. Poproś o przykład obliczenia z wyraźnie hipotetycznymi danymi. Przykład ma pomóc odtworzyć rachunek; nie powinien sugerować spodziewanego poziomu twoich zarobków ani wyniku innych osób.",
+            "Pomnóż podstawę określoną w ofercie przez stawkę prowizji. Zapytaj, czy podstawą są wpłaty przed potrąceniami, kwota po opłatach platformy i zwrotach, czy wpływ na konto po kosztach przelewu lub wymiany walut. Sprawdź, czy umowa uwzględnia odnowienia, płatne wiadomości i napiwki oraz które wpływy należą do danego miesiąca.",
+            "W hipotetycznym miesiącu wpłaty wynoszą 5 000 zł. Zwroty i uzgodnione potrącenia wynoszą razem 1 000 zł, więc przed rozliczeniem z agencją wpływa 4 000 zł. Obie oferty zakładają 12% prowizji i osobną opłatę 80 zł za zaakceptowane narzędzie.",
+            "Liczenie prowizji od kwoty przed potrąceniami daje 600 zł, a od kwoty po potrąceniach 480 zł. Po doliczeniu narzędzia do obu ofert różnica w całkowitym koszcie wciąż wynosi 120 zł. Wszystkie kwoty zapisano w złotych, żeby porównać je w jednej walucie.",
           ],
+          table: {
+            caption: "Jedna stawka i dwie podstawy w przykładowym miesiącu",
+            columns: [
+              "Co porównujesz",
+              "Wpłaty brutto",
+              "Kwota po potrąceniach",
+            ],
+            rows: [
+              ["Podstawa prowizji", "5 000 zł", "4 000 zł"],
+              ["Prowizja 12%", "600 zł", "480 zł"],
+              ["Uzgodniony wydatek", "80 zł", "80 zł"],
+              ["Całkowity koszt", "680 zł", "560 zł"],
+              [
+                "Zostaje przed podatkami i własnymi kosztami",
+                "3 320 zł",
+                "3 440 zł",
+              ],
+            ],
+          },
         },
         {
           heading: "Sprawdź koszty poza podstawowym zakresem",
@@ -113,6 +134,7 @@ export default {
           heading: "Uzgodnij dokumenty i sposób sprawdzenia rozliczenia",
           paragraphs: [
             "Wyjaśnij, jakie zestawienie otrzymasz, kiedy będzie dostępne i jak zgłaszać pytania do wyliczenia. Potwierdź terminy płatności i sposób poprawiania pomyłek. Nie przekazuj szerokiego dostępu do konta tylko dlatego, że ktoś chce przygotować wstępną wycenę; zapytaj, jakie dane rzeczywiście są potrzebne i czy wystarczy ograniczone zestawienie. Kwestie podatkowe, walutowe i wymagane dokumenty rozliczeniowe warto omówić z niezależnym doradcą znającym twoją sytuację. Ogólny poradnik nie rozstrzyga twoich obowiązków ani właściwego sposobu prowadzenia rozliczeń.",
+            "Jeśli faktura i wypłata są w różnych walutach, zachowaj kwotę wyjściową, sposób przeliczenia, datę kursu i informację o kosztach przelewu. Przy zwrocie zaksięgowanym po zamknięciu miesiąca ustal, w którym rozliczeniu pojawi się korekta prowizji. Sprawdź, czy kwota została skorygowana tylko raz.",
           ],
         },
         {
@@ -120,6 +142,46 @@ export default {
           paragraphs: [
             "Koszt współpracy obejmuje nie tylko bieżący rachunek, ale też warunki zmiany planu. Zapytaj o niewykonane zadania, materiały w przygotowaniu i sposób rozliczenia na zakończenie. Nie zakładaj automatycznego zwrotu ani konkretnego okresu wypowiedzenia, jeśli nie wynika to z uzgodnień. Onlytop Agency nie publikuje tutaj stawek ani prowizji; warunki finansowe wymagają ustalenia przed pracą. Oszacuj osobno własny czas i wydatki. Nawet przejrzysta umowa nie gwarantuje, że przychody pokryją koszty wsparcia.",
           ],
+        },
+        {
+          heading: "Porównaj stałą opłatę, prowizję i model mieszany",
+          paragraphs: [
+            "Skorzystaj z tych samych hipotetycznych liczb. Przed rozliczeniem wpływa 4 000 zł, uzgodniony wydatek to 80 zł, a zakres prac jest taki sam w każdej ofercie. Tak wyglądałby rachunek w trzech różnych modelach.",
+            "W modelu mieszanym 6% od 4 000 zł to 240 zł, więc sama opłata dla agencji wynosi 490 zł po dodaniu części stałej. Przy kolejnym miesiącu sprawdź, czy zmieniła się podstawa i który składnik przelicza się ponownie. Poproś o wyodrębnienie opłaty wdrożeniowej, jeśli występuje.",
+          ],
+          table: {
+            caption: "Trzy hipotetyczne modele przy tej samej wypłacie",
+            columns: [
+              "Model rozliczenia",
+              "Koszt z wydatkiem",
+              "Zostaje dla ciebie",
+            ],
+            rows: [
+              ["Stała opłata 450 zł", "530 zł", "3 470 zł"],
+              ["Prowizja 12% od 4 000 zł", "560 zł", "3 440 zł"],
+              ["250 zł i 6% od 4 000 zł", "570 zł", "3 430 zł"],
+            ],
+          },
+        },
+        {
+          heading: "Wypełnij zestawienie dla dwóch ofert",
+          paragraphs: [
+            "Skopiuj tabelę i wpisz warunki z pisemnych ofert. Wybierz ten sam okres i walutę. Przy przeliczaniu zanotuj kurs, jego datę i opłaty związane z wymianą lub przelewem.",
+            "Dodaj stałą opłatę, prowizję i zatwierdzone wydatki, które wciąż trzeba zapłacić. Odejmij sumę od wpływu przed opłatami agencji. Otrzymane saldo porównaj przed podatkami i pozostałymi wydatkami.",
+          ],
+          table: {
+            caption: "Arkusz do porównania dwóch ofert agencji",
+            columns: ["Warunek do sprawdzenia", "Oferta A", "Oferta B"],
+            rows: [
+              ["Okres, waluta i zakres usług", "", ""],
+              ["Wpływ przed opłatami agencji", "", ""],
+              ["Podstawa, stawka i kwota prowizji", "", ""],
+              ["Stała opłata i wydatki zatwierdzone z góry", "", ""],
+              ["Termin rozliczenia i zasady korekt", "", ""],
+              ["Całkowity koszt i pozostałe saldo", "", ""],
+              ["Koszt zakończenia i rozliczenie końcowe", "", ""],
+            ],
+          },
         },
       ],
       checklist: [

@@ -92,10 +92,10 @@ export default {
     },
     {
       id: "fees",
-      title: "Honorarios de una agencia de OnlyFans: qué comparar",
+      title: "Honorarios y comisiones de una agencia de OnlyFans",
       description:
-        "Compará cuánto cobra una agencia de OnlyFans en Argentina con un ejemplo de comisiones sobre bruto y neto. Revisá gastos, moneda y condiciones de salida.",
-      lead: "Comparar honorarios requiere más que mirar un número. Primero necesitás saber qué trabajo incluye, cómo se calcula el cobro y qué pasa cuando cambian las tareas. Esta guía no fija tarifas ni porcentajes: te ayuda a pedir una propuesta que puedas evaluar.",
+        "Compará cuánto cobra una agencia de OnlyFans en Argentina. Usá ejemplos en dólares y una hoja para revisar honorarios, comisiones y gastos de dos propuestas.",
+      lead: "Una agencia de OnlyFans puede cobrar un honorario fijo, un porcentaje o una combinación de los dos. Pedí el costo total para el mismo mes y las mismas tareas. Así podés comparar cuánto vas a pagar y cuánto te quedaría antes de impuestos y gastos propios.",
       sections: [
         {
           heading: "Separá el modelo de cobro del servicio",
@@ -133,8 +133,9 @@ export default {
         {
           heading: "Confirmá moneda, comprobantes y cambios",
           paragraphs: [
-            "Si el pago involucra monedas o proveedores de distintos países, pedí que se indique la moneda de la obligación y el mecanismo de pago. Aclarar quién asume los costos de transferencia o cómo se resuelve una conversión evita dejar esa decisión para el vencimiento.",
+            "Si la propuesta está en dólares y pagás en pesos argentinos, pedí que la liquidación muestre el importe de origen, los pesos a pagar, la referencia y fecha del tipo de cambio y quién cubre las comisiones de transferencia. Compará los importes en una misma moneda y registrá por separado el monto acreditado y los costos que todavía tenés que pagar.",
             "Revisá los plazos, los comprobantes y el procedimiento para agregar o quitar tareas. Si cambia el alcance, necesitás conocer el nuevo precio antes de aprobar el trabajo adicional. Guardá la versión aceptada y cualquier modificación junto con los entregables relacionados.",
+            "Si una devolución entra después del cierre, preguntá en qué período se ajusta la comisión y cómo vas a reconocer ese ajuste en el comprobante siguiente. Chequeá que el mismo importe figure una sola vez.",
           ],
         },
         {
@@ -143,6 +144,46 @@ export default {
             "Preguntá qué ocurre con trabajos pendientes, importes ya pagados y posibles comisiones cuando termina la colaboración. No supongas que dejar de usar un servicio cierra por sí solo todas las obligaciones. La propuesta debe permitirte identificar las condiciones que seguirían aplicándose.",
             "Onlytop Agency no publica una tarifa ni un modelo de comisión cerrado. Antes de decidir, el trabajo y las condiciones económicas deben quedar por escrito. Si no podés explicar con tus palabras cómo se calcula un cobro, pedí una aclaración.",
           ],
+        },
+        {
+          heading: "Compará un fijo, una comisión y un modelo mixto",
+          paragraphs: [
+            "Usá el mismo mes hipotético del ejemplo anterior. Partís de USD 800 después de los cargos de plataforma y las devoluciones. Las tres propuestas cubren las mismas tareas y suman el mismo gasto aprobado de USD 30. Para el porcentaje, las dos propuestas que lo usan toman como base esos USD 800.",
+            "El modelo mixto suma USD 90 de fijo y USD 80 de comisión antes del gasto. Si cambia la base de las ventas, volvé a hacer la cuenta con el nuevo importe. Revisá también si el primer mes incluye algún cargo de puesta en marcha que no se repite.",
+          ],
+          table: {
+            caption: "Tres propuestas hipotéticas con el mismo gasto aprobado",
+            columns: [
+              "Modelo de cobro",
+              "Total con el gasto",
+              "Saldo disponible",
+            ],
+            rows: [
+              ["Fijo de USD 180", "USD 210", "USD 590"],
+              ["Comisión del 25 % sobre el neto", "USD 230", "USD 570"],
+              ["Mixto de USD 90 más 10 % sobre el neto", "USD 200", "USD 600"],
+            ],
+          },
+        },
+        {
+          heading: "Hoja para comparar dos propuestas de agencia",
+          paragraphs: [
+            "Copiá esta tabla y completala con las propuestas por escrito. Anotá el mes, el alcance y la moneda que vas a usar para comparar. Si convertís importes, registrá también la cotización y la fecha.",
+            "Sumá el fijo, la comisión y los gastos aprobados que te quedan por pagar. Restá el resultado de lo acreditado antes de los cobros de agencia. El saldo sirve para comparar las propuestas antes de impuestos y gastos propios.",
+          ],
+          table: {
+            caption: "Plantilla para comparar dos liquidaciones",
+            columns: ["Dato para revisar", "Propuesta A", "Propuesta B"],
+            rows: [
+              ["Mes, moneda y tareas incluidas", "", ""],
+              ["Importe acreditado antes de los cobros de agencia", "", ""],
+              ["Base, porcentaje e importe de la comisión", "", ""],
+              ["Fijo y cargos aprobados", "", ""],
+              ["Comprobante y ajuste de devoluciones", "", ""],
+              ["Total a pagar y saldo disponible", "", ""],
+              ["Preaviso y liquidación final", "", ""],
+            ],
+          },
         },
       ],
       checklist: [
