@@ -192,8 +192,8 @@ function BodySections({ sections }: { sections: EditorialSection[] }) {
               {section.table.rows.map(([label, ...cells]) => (
                 <tr key={label}>
                   <th scope="row">{label}</th>
-                  {cells.map((cell) => (
-                    <td key={cell}>{cell}</td>
+                  {cells.map((cell, columnIndex) => (
+                    <td key={columnIndex}>{cell}</td>
                   ))}
                 </tr>
               ))}
