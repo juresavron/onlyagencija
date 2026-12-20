@@ -89,7 +89,7 @@ export default {
       id: "fees",
       title: "OnlyFans agency fees: what to compare",
       description:
-        "Questions to ask about retainers, commissions, additional costs and invoices before comparing an agency proposal.",
+        "Compare fixed, commission and hybrid OnlyFans agency fees. See a worked gross-versus-net commission example and learn what to check in a proposal.",
       lead: "A fee is difficult to compare when the underlying work is unclear. Before judging an OnlyFans agency proposal by a headline percentage or monthly amount, ask what it buys, how it is calculated and when it becomes payable. No single fee structure tells you whether an arrangement suits your business.",
       sections: [
         {
@@ -99,10 +99,33 @@ export default {
           ],
         },
         {
-          heading: "Ask how the fee is calculated",
+          heading: "Compare gross and net commission",
           paragraphs: [
-            "Where a proposal uses commission, ask for a written definition of the amount to which it applies. Clarify how adjustments, refunds, discounts, platform deductions and transactions outside the agreed activity would be treated. If a fixed fee is proposed, establish the billing period, payment timing and treatment of paused work. Ask for a worked calculation using clearly labelled hypothetical figures; the purpose is to understand the method, not to forecast what you will earn.",
+            "Ask what the percentage is applied to. A gross-based proposal may start with the amount customers paid. A net-based proposal may start with the amount left after specified deductions. Ask which refunds, discounts, platform deductions and transactions the agreement counts.",
+            "In a hypothetical month, customers pay USD 1,000. Platform deductions and refunds total USD 200, leaving USD 800 before agency fees, taxes and other costs. Both example proposals use a 25% commission.",
+            "On gross revenue, 25% of USD 1,000 is USD 250, leaving you USD 550 from the USD 800 payout. On net revenue as defined in this example, 25% of USD 800 is USD 200, leaving you USD 600. The same rate produces a USD 50 difference. Ask each agency to calculate its fee using the same sample month so you can compare proposals on consistent assumptions.",
           ],
+          table: {
+            caption: "Fixed, commission and hybrid agency fees",
+            columns: ["Fee model", "How you pay", "What to check"],
+            rows: [
+              [
+                "Fixed fee",
+                "A set amount per project or billing period.",
+                "Which work is included, when payment is due and what happens if work pauses.",
+              ],
+              [
+                "Commission",
+                "A percentage of an amount defined in the agreement.",
+                "Which sales count and which deductions are applied before calculating the fee.",
+              ],
+              [
+                "Hybrid fee",
+                "A fixed fee plus a percentage of an agreed amount.",
+                "When the commission starts, whether a threshold applies and what both charges total for the same month.",
+              ],
+            ],
+          },
         },
         {
           heading: "Identify costs outside the main fee",

@@ -168,6 +168,39 @@ function BodySections({ sections }: { sections: EditorialSection[] }) {
           <NativeList items={section.bullets} />
         </div>
       )}
+      {section.table && (
+        <div
+          className="agency-editorial-table-scroll mt-5"
+          role="region"
+          aria-labelledby={`section-${index + 1}-table`}
+          tabIndex={0}
+        >
+          <table className="agency-editorial-table">
+            <caption id={`section-${index + 1}-table`}>
+              {section.table.caption}
+            </caption>
+            <thead>
+              <tr>
+                {section.table.columns.map((column) => (
+                  <th key={column} scope="col">
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map(([label, ...cells]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  {cells.map((cell) => (
+                    <td key={cell}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </section>
   ));
 }
