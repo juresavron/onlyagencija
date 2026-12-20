@@ -32,6 +32,40 @@
   font-size: 1rem;
   line-height: 1.75;
 }
+.onlyworld-agency .agency-editorial-table-scroll {
+  overflow-x: auto;
+}
+.onlyworld-agency .agency-editorial-table-scroll:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+.onlyworld-agency .agency-editorial-table {
+  inline-size: 100%;
+  min-inline-size: 21rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.onlyworld-agency .agency-editorial-table caption {
+  padding-block-end: 0.65rem;
+  text-align: start;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.onlyworld-agency .agency-editorial-table :is(th, td) {
+  padding: 0.65rem clamp(0.5rem, 1.5vw, 0.9rem);
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+.onlyworld-agency .agency-editorial-table thead {
+  background: var(--primary-soft);
+  color: var(--foreground);
+}
+.onlyworld-agency .agency-editorial-table th {
+  font-weight: 600;
+}
 .onlyworld-agency .agency-editorial .btn {
   max-width: 100%;
   white-space: normal;

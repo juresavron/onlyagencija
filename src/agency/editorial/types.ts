@@ -23,6 +23,11 @@ export type EditorialSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: {
+    caption: string;
+    columns: string[];
+    rows: string[][];
+  };
 };
 
 export type AgencyGuide = {
