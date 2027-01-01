@@ -1,3 +1,4 @@
+import { marketHome } from "./market-links";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AgencyFrame } from "./AgencyFrame";
 import { PageHeader } from "@/components/PageHeader";
@@ -20,7 +21,7 @@ export default function ApplicationWithdrawal() {
   const marketId = agencyCatalog?.marketId;
   const copy = getPrivacyPolicyCopy(marketId);
   const query = marketId ? `?market=${encodeURIComponent(marketId)}` : "";
-  const homeHref = marketId ? `/markets/${marketId}` : "/";
+  const homeHref = marketId ? marketHome(marketId) : "/";
   const [reference, setReference] = useState("");
   const [email, setEmail] = useState("");
   const [confirm, setConfirm] = useState(false);

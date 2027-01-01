@@ -1,3 +1,4 @@
+import { marketHome } from "./market-links";
 import {
   useApplicationI18n,
   localizeApplicationError,
@@ -696,7 +697,7 @@ export default function InquiryForm() {
         <div className="application-receipt-actions">
           <a
             className="btn btn-secondary"
-            href={knownMarketId ? `/markets/${knownMarketId}` : "/"}
+            href={knownMarketId ? marketHome(knownMarketId) : "/"}
           >
             {t("receiptBack")}
           </a>

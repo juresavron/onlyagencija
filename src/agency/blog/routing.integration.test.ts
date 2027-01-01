@@ -1,3 +1,4 @@
+import { promotedMarkets } from "../seo-release";
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { agencyMarkets } from "../markets";
@@ -236,7 +237,7 @@ describe("blog loader metadata ownership and publication boundaries", () => {
       translationKey: "different-topic",
     };
     const allPeers = [...peers, ...staged, unrelated];
-    const publishedMarkets = INDEXABLE_AGENCY_MARKETS.filter((market) =>
+    const publishedMarkets = promotedMarkets.filter((market) =>
       posts.some((post) => post.market === market),
     );
     const alternates = publishedMarkets.map((market) => {
@@ -260,9 +261,9 @@ describe("blog loader metadata ownership and publication boundaries", () => {
       alternates[0]?.map((item) =>
         "hrefLang" in item ? item.hrefLang : undefined,
       ),
-    ).toEqual(["en-GB", "es-AR", "ro-RO", "pl-PL", "el-GR"]);
+    ).toEqual(["en-GB", "es-AR", "pl-PL", "el-GR"]);
     expect(JSON.stringify(alternates)).not.toMatch(
-      /workers\.dev|ukraine|different-topic|onlytopuk/,
+      /workers\.dev|romania|ukraine|different-topic|onlytopuk/,
     );
     const selfOnly = blogPageHead(
       { ...dataFor(posts[1]), peers: [posts[1]] },

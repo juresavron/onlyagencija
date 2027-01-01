@@ -5,7 +5,10 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Miniflare, Log, LogLevel } from "miniflare";
 import { agencyMarkets } from "../src/agency/markets.ts";
-import { INDEXABLE_AGENCY_MARKETS } from "../src/agency/seo-release.ts";
+import {
+  INDEXABLE_AGENCY_MARKETS,
+  promotedMarkets,
+} from "../src/agency/seo-release.ts";
 import {
   agencyEditorialHref,
   agencyEditorialRoutes,
@@ -147,12 +150,17 @@ const alternates = (html) =>
 function expectedAlternates(active, page) {
   if (!active) return [];
   const peers = countries
-    .filter((peer) => INDEXABLE_AGENCY_MARKETS.includes(peer.id))
+    .filter((peer) => promotedMarkets.includes(peer.id))
     .map((peer) => ({
       locale: peer.locale,
       href: `https://${peer.directoryDomain}${page ? agencyEditorialHref(peer.id, page.kind, page.id) : "/"}`,
     }));
-  if (!page) {
+  if (page) {
+    peers.push({
+      locale: "en",
+      href: centralOrigin + globalEditorialHref(page.kind, page.id),
+    });
+  } else {
     peers.push(
       { locale: "en", href: `${centralOrigin}/` },
       { locale: "x-default", href: `${centralOrigin}/` },
@@ -212,7 +220,10 @@ async function checkEditorialPage(market, locale, catalog, page, active) {
       ? meta(html, "robots").startsWith("index, follow")
       : meta(html, "robots").includes("noindex"),
   );
-  assert.deepEqual(alternates(html), expectedAlternates(active, page));
+  assert.deepEqual(
+    alternates(html),
+    expectedAlternates(active && promotedMarkets.includes(market.id), page),
+  );
   const schemas = entities(html);
   assert.ok(
     schemas.some(
@@ -281,9 +292,9 @@ const recruitmentScopePatterns = {
   argentina: /tres incorporaciones para toda Onlytop Agency/i,
   spain: /tres incorporaciones para toda Onlytop Agency/i,
   ukraine: /три місця для всієї Onlytop Agency/i,
-  romania: /trei locuri sunt pentru întreaga Onlytop Agency/i,
+  romania: /trei locuri pentru întreaga Onlytop Agency/i,
   portugal: /três lugares para toda a Onlytop Agency/i,
-  poland: /w całej Onlytop Agency wybieramy trzy nowe osoby/i,
+  poland: /trzy miejsca w całej Onlytop Agency/i,
   greece: /τρία νέα μοντέλα συνολικά για το πρακτορείο/i,
   "united-kingdom": /three new models across Onlytop Agency/i,
 };
@@ -311,6 +322,11 @@ function checkRecruitment(html, market) {
   );
   assert.ok(visibleText(section).includes(copy.title));
   assert.ok(visibleText(section).includes(copy.description));
+  assert.match(
+    visibleText(section),
+    /2026/,
+    "A dated notice must not imply live availability",
+  );
   assert.match(
     visibleText(section),
     recruitmentScopePatterns[market.id],
@@ -557,9 +573,12 @@ function checkMarketFootprint(html, market) {
     assert.ok(
       links.some(
         (link) =>
-          attribute(link, "href") === `${centralOrigin}/markets/${target.id}`,
+          attribute(link, "href") ===
+          (promotedMarkets.includes(target.id)
+            ? `https://${target.directoryDomain}/`
+            : `${centralOrigin}/markets/${target.id}`),
       ),
-      `${market.id}: ${target.id} uses the working central market context`,
+      `${market.id}: ${target.id} uses the confirmed market destination`,
     );
   }
   const current = links.filter(
@@ -568,7 +587,9 @@ function checkMarketFootprint(html, market) {
   assert.equal(current.length, 1);
   assert.equal(
     attribute(current[0], "href"),
-    `${centralOrigin}/markets/${market.id}`,
+    promotedMarkets.includes(market.id)
+      ? `https://${market.directoryDomain}/`
+      : `${centralOrigin}/markets/${market.id}`,
   );
   assert.ok(!section.includes("germany"));
 }
@@ -625,8 +646,8 @@ async function checkGlobalGuidePage(catalog, page) {
   );
   assert.deepEqual(
     alternates(html),
-    [],
-    `${path}: neutral English reading must not claim country equivalents`,
+    expectedAlternates(true, page),
+    `${path}: English resources only link to equivalent available destinations`,
   );
   const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
   assert.equal(headings.length, 1, `${path}: one primary heading`);
@@ -831,7 +852,10 @@ try {
         : meta(html, "robots").includes("noindex"),
     );
 
-    assert.deepEqual(alternates(html), expectedAlternates(active));
+    assert.deepEqual(
+      alternates(html),
+      expectedAlternates(active && promotedMarkets.includes(market.id)),
+    );
     const schemas = entities(html);
     assert.ok(
       schemas.some(
@@ -1008,7 +1032,10 @@ try {
       const homepage = await dispatch(centralOrigin + path);
       assert.equal(homepage.status, 200);
       const homepageHtml = await homepage.text();
-      assert.deepEqual(alternates(homepageHtml), expectedAlternates(path === "/"));
+      assert.deepEqual(
+        alternates(homepageHtml),
+        expectedAlternates(path === "/"),
+      );
       checkRecruitment(homepageHtml, market);
       checkTestimonials(homepageHtml, market);
       await checkSelectedResults(homepageHtml, market, centralOrigin);
@@ -1059,7 +1086,7 @@ try {
       }
     }
     console.log(
-      `PASS global: all ${globalPaths.length} compiled English guide pages, neutral links/status context, self-canonicals/indexable main domain, no country hreflang, and ${isolationChecks} country-host isolation checks.`,
+      `PASS global: all ${globalPaths.length} compiled English guide pages, neutral links/status context, self-canonicals/indexable main domain, reciprocal released hreflang, and ${isolationChecks} country-host isolation checks.`,
     );
 
     const adminPage = await dispatch(`${centralOrigin}/admin`);

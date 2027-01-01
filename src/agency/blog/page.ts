@@ -3,7 +3,7 @@ import { loadAgencyEditorial } from "../editorial";
 import { agencyMarkets } from "../markets";
 import type { AgencyHost } from "../hosts";
 import { AGENCY_HOSTNAME, AGENCY_ORIGIN } from "../domains";
-import { INDEXABLE_AGENCY_MARKETS } from "../seo-release";
+import { INDEXABLE_AGENCY_MARKETS, promotedMarkets } from "../seo-release";
 import { jsonLd } from "@/lib/seo";
 import { loadPublicBlog } from "./functions";
 import {
@@ -63,11 +63,12 @@ export function blogPageHead(
     "@id": `${AGENCY_ORIGIN}/#organization`,
   };
   const hreflang =
-    (countryHost || centralHost) && post?.translationKey
+    ((countryHost && promotedMarkets.includes(market)) || centralHost) &&
+    post?.translationKey
       ? peers.filter(
           (peer) =>
             (peer.market === "global" ||
-              INDEXABLE_AGENCY_MARKETS.includes(peer.market)) &&
+              promotedMarkets.includes(peer.market)) &&
             peer.translationKey === post.translationKey,
         )
       : [];

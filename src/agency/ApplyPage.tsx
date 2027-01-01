@@ -1,3 +1,4 @@
+import Conversation from "./Conversation";
 import { useApplicationI18n } from "./application-i18n";
 import { useRouterState } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Layers3 } from "lucide-react";
@@ -53,6 +54,7 @@ export default function ApplyPage() {
                 isDirectory ? t("pageDirectoryLead") : recruitment.description
               }
             />
+            {!isDirectory && <Conversation />}
             <section
               className="agency-apply-panel card-base"
               aria-labelledby="application-form-title"

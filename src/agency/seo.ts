@@ -4,7 +4,11 @@ import { AGENCY_HOSTNAME } from "./domains";
 import { agencyPublicPageMetadata } from "./public-page-meta";
 import { getAgencyLocale } from "./locales";
 import { agencyMarkets, getMarket, type Market } from "./markets";
-import { INDEXABLE_AGENCY_MARKETS } from "./seo-release";
+import {
+  INDEXABLE_AGENCY_MARKETS,
+  promotedMarkets,
+  pausedDestinations,
+} from "./seo-release";
 import { getAgencyEditorial } from "./editorial";
 import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
 import { getVisualHomepageCopy } from "./visual/copy";
@@ -201,7 +205,7 @@ export function agencyCanonical(
 
 export function agencyHreflangLinks(
   market: Market,
-  indexableMarkets: readonly string[] = INDEXABLE_AGENCY_MARKETS,
+  indexableMarkets: readonly string[] = promotedMarkets,
   pathname = "/",
 ) {
   if (!isIndexableAgencyMarket(market, indexableMarkets)) return [];
@@ -383,6 +387,9 @@ export function buildAgencyHead(
   },
   indexableMarkets: readonly string[] = INDEXABLE_AGENCY_MARKETS,
 ) {
+  const destinations = indexableMarkets.filter(
+    (id) => !pausedDestinations.includes(id),
+  );
   const market =
     host?.kind === "country" ? host.market : getMarket(marketId ?? "");
   const locale = market ? getAgencyLocale(market.id) : undefined;
@@ -439,11 +446,11 @@ export function buildAgencyHead(
     : undefined;
   const alternateLinks =
     publicEnglishPage && pathname === "/"
-      ? agencyHomeAlternates(indexableMarkets)
+      ? agencyHomeAlternates(destinations)
       : globalEditorialPage
-        ? agencyEditorialAlternates(globalEditorialPage, indexableMarkets)
+        ? agencyEditorialAlternates(globalEditorialPage, destinations)
         : countryPage && market
-          ? agencyHreflangLinks(market, indexableMarkets, pathname)
+          ? agencyHreflangLinks(market, destinations, pathname)
           : [];
   const privatePageLabel = (
     {

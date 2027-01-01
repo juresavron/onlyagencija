@@ -1,5 +1,6 @@
 import {
   applicationSchema,
+  conversationSchema,
   type ApplicationInput,
   type ApplicationPhotoMetadata,
   type ApplicationRecord,
@@ -377,6 +378,49 @@ export async function handleApplicationRequest(
       { error: "The application could not be read as JSON." },
       400,
     );
+  }
+
+  if (
+    !multipart &&
+    body &&
+    typeof body === "object" &&
+    "intent" in body &&
+    body.intent === "conversation"
+  ) {
+    if (
+      !origin ||
+      new URL(request.url).search ||
+      (request.headers.get("sec-fetch-site") &&
+        request.headers.get("sec-fetch-site") !== "same-origin")
+    )
+      return jsonResponse(
+        { error: "Please use the private contact form." },
+        403,
+      );
+    const parsed = conversationSchema.safeParse(body);
+    if (!parsed.success)
+      return jsonResponse(
+        { error: "Check the contact details and both confirmations." },
+        400,
+      );
+    const { email, market, consent } = parsed.data;
+    const record = createApplicationRecord({
+      name: "Conversation request",
+      email,
+      market,
+      consent,
+      message:
+        "Email enquiry only. Adult status self-declared. Permission to reply by email. No application or portfolio submitted.",
+    });
+    try {
+      const store =
+        options.store === undefined ? await runtimeStore() : options.store;
+      if (!store) throw new StorageUnavailableError();
+      await store.save(record);
+      return jsonResponse({ reference: record.reference }, 201);
+    } catch {
+      return jsonResponse({ error: "Could not confirm receipt." }, 503);
+    }
   }
 
   const result = applicationSchema.safeParse(body);

@@ -1,6 +1,5 @@
 import { agencyMarkets } from "../markets";
-import { AGENCY_ORIGIN } from "../hosts";
-import { resolveCurrentAgencyHost } from "../host.functions";
+import { marketHome } from "../market-links";
 import { getAgencyReachCopy } from "./agency-reach-copy";
 import type { VisualMarketId } from "./copy";
 import "./agency-reach.css";
@@ -14,7 +13,6 @@ export default function AgencyReach({
   global?: boolean;
 }) {
   const copy = getAgencyReachCopy(marketId);
-  const countryHost = resolveCurrentAgencyHost()?.kind === "country";
 
   return (
     <section className="agency-reach" aria-labelledby="agency-reach-title">
@@ -38,7 +36,7 @@ export default function AgencyReach({
               <li key={market.id}>
                 <a
                   className="agency-reach-link"
-                  href={`${countryHost ? AGENCY_ORIGIN : ""}/markets/${market.id}`}
+                  href={marketHome(market.id)}
                   aria-current={
                     !global && marketId === market.id ? "page" : undefined
                   }

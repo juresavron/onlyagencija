@@ -1,3 +1,5 @@
+import { conversationCopy } from "./conversation-copy";
+import { marketHome } from "./market-links";
 import { useApplicationI18n } from "./application-i18n";
 import { useRouterState } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
@@ -63,7 +65,7 @@ export default function ApplicationPrivacy() {
     url.searchParams.set("market", marketId);
     returnTo = `${url.pathname}${url.search}`;
   }
-  const homeHref = marketId ? `/markets/${marketId}` : "/";
+  const homeHref = marketId ? marketHome(marketId) : "/";
   const countryHost = resolveCurrentAgencyHost()?.kind === "country";
   const paths = editorialPaths[marketId ?? "united-kingdom"];
   const servicesHref = marketId
@@ -148,6 +150,7 @@ export default function ApplicationPrivacy() {
                 {policy.operatorTitle}
               </h2>
               <p className="copy mt-3">{policy.operator}</p>
+              <p className="copy mt-3">{conversationCopy(marketId).terms}</p>
             </section>
           )}
           <section aria-labelledby="privacy-details">

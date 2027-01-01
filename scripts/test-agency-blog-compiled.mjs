@@ -4,7 +4,10 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { GUIDE_IDS } from "../src/agency/editorial/types.ts";
 import { agencyMarkets } from "../src/agency/markets.ts";
-import { INDEXABLE_AGENCY_MARKETS } from "../src/agency/seo-release.ts";
+import {
+  INDEXABLE_AGENCY_MARKETS,
+  promotedMarkets,
+} from "../src/agency/seo-release.ts";
 import { Miniflare, Log, LogLevel } from "miniflare";
 
 // Every upstream response is an isolated fixture. No env files, native
@@ -253,7 +256,7 @@ async function check(label, run) {
 try {
   const expectedAlternates = [
     ["global", new URL(central).hostname, "en-GB"],
-    ...countries,
+    ...countries.filter(([id]) => promotedMarkets.includes(id)),
   ].map(([market, domain, locale]) => ({
     locale,
     href: `https://${domain}/insights/${docs.find((doc) => doc.market === market).slug}`,
@@ -304,7 +307,12 @@ try {
             locale: attr(tag, "hreflang"),
             href: attr(tag, "href"),
           }));
-        assert.deepEqual(alternates, expectedAlternates);
+        assert.deepEqual(
+          alternates,
+          market === "global" || promotedMarkets.includes(market)
+            ? expectedAlternates
+            : [],
+        );
         assert.ok(meta(html, "robots").startsWith("index, follow"));
         assert.equal(response.headers.has("x-robots-tag"), false);
         assert.ok(
