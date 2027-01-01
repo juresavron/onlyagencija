@@ -53,6 +53,16 @@ export const applicationSchema = z
   })
   .strict();
 
+// This request is for an email conversation only. No free text, name,
+// profile or photo is collected. Only the server supplies a routing label.
+export const conversationSchema = applicationSchema
+  .pick({ email: true, market: true, consent: true })
+  .extend({
+    intent: z.literal("conversation"),
+    adult: z.literal(true),
+  })
+  .strict();
+
 export type ApplicationInput = z.infer<typeof applicationSchema>;
 
 /** Server-created metadata. Upload paths and image bytes are never caller fields. */

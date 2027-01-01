@@ -13,73 +13,77 @@ export type RecruitmentCopy = {
 export const recruitmentCopy: Record<VisualMarketId, RecruitmentCopy> = {
   argentina: {
     eyebrow: "Solicitudes abiertas",
-    title: "Seleccionamos a tres modelos",
+    title: "Hablemos de tu proyecto",
     description:
-      "Son tres incorporaciones para toda Onlytop Agency y la selección está en marcha. Contanos qué contenido hacés y qué apoyo buscás.",
-    statusLabel: "Selección en marcha",
+      "En diciembre de 2026 anunciamos tres incorporaciones para toda Onlytop Agency. Consultá la disponibilidad actual antes de enviar fotos.",
+    statusLabel: "Solo para mayores de 18 años. Podés consultar sin fotos.",
     actionLabel: "Presentar solicitud",
     shortLabel: "Solicitar colaboración",
   },
   spain: {
     eyebrow: "Solicitudes abiertas",
-    title: "Seleccionamos a tres modelos",
+    title: "Hablemos de tu proyecto",
     description:
-      "Son tres incorporaciones para toda Onlytop Agency y la selección está en marcha. Cuéntanos qué contenido creas y qué apoyo buscas.",
-    statusLabel: "Selección en marcha",
+      "En diciembre de 2026 anunciamos tres incorporaciones para toda Onlytop Agency. Consulta la disponibilidad actual antes de enviar fotos.",
+    statusLabel: "Solo para mayores de 18 años. Puedes consultar sin fotos.",
     actionLabel: "Presentar solicitud",
     shortLabel: "Solicitar colaboración",
   },
   ukraine: {
     eyebrow: "Приймання заявок відкрито",
-    title: "Відбираємо трьох нових моделей",
+    title: "Обговорімо ваші плани",
     description:
-      "Це три місця для всієї Onlytop Agency, і відбір уже триває. Розкажіть про свій контент і про те, яка підтримка вам потрібна.",
-    statusLabel: "Відбір триває",
+      "У грудні 2026 року ми оголосили про три місця для всієї Onlytop Agency. Уточніть наявність вільних місць перед надсиланням фото.",
+    statusLabel: "Лише для повнолітніх (18+). Перше звернення без фото.",
     actionLabel: "Подати заявку",
     shortLabel: "Подати заявку",
   },
   romania: {
     eyebrow: "Înscrieri deschise",
-    title: "Selectăm trei modele noi",
+    title: "Hai să discutăm despre proiectul tău",
     description:
-      "Cele trei locuri sunt pentru întreaga Onlytop Agency, iar selecția este în curs. Spune-ne ce conținut creezi și de ce sprijin ai nevoie.",
-    statusLabel: "Selecție în curs",
+      "În decembrie 2026 am anunțat trei locuri pentru întreaga Onlytop Agency. Întreabă ce locuri mai sunt disponibile înainte de a trimite fotografii.",
+    statusLabel:
+      "Doar pentru adulți (18+). Prima discuție nu necesită fotografii.",
     actionLabel: "Trimite o cerere",
     shortLabel: "Aplică",
   },
   portugal: {
     eyebrow: "Candidaturas abertas",
-    title: "Selecionamos três novos modelos",
+    title: "Vamos falar do teu projeto",
     description:
-      "São três lugares para toda a Onlytop Agency e a seleção está em curso. Conta-nos que conteúdos crias e que apoio procuras.",
-    statusLabel: "Seleção em curso",
+      "Em dezembro de 2026 anunciámos três lugares para toda a Onlytop Agency. Confirma a disponibilidade atual antes de enviares fotografias.",
+    statusLabel:
+      "Apenas para maiores de 18 anos. Podes pedir informações sem fotografias.",
     actionLabel: "Apresentar candidatura",
     shortLabel: "Candidatar-me",
   },
   poland: {
     eyebrow: "Przyjmujemy zgłoszenia",
-    title: "Trzy nowe miejsca w Onlytop",
+    title: "Porozmawiajmy o Twoim projekcie",
     description:
-      "W całej Onlytop Agency wybieramy trzy nowe osoby do współpracy. Selekcja już trwa. Opowiedz nam o swoich treściach i potrzebnym wsparciu.",
-    statusLabel: "Selekcja w toku",
+      "W grudniu 2026 r. ogłosiliśmy trzy miejsca w całej Onlytop Agency. Zapytaj o aktualną dostępność przed przesłaniem zdjęć.",
+    statusLabel:
+      "Tylko dla osób pełnoletnich (18+). Pierwszy kontakt bez zdjęć.",
     actionLabel: "Wyślij zgłoszenie",
     shortLabel: "Zgłoś się",
   },
   greece: {
     eyebrow: "Οι αιτήσεις είναι ανοιχτές",
-    title: "Τρεις νέες θέσεις στην Onlytop",
+    title: "Ας συζητήσουμε το σχέδιό σου",
     description:
-      "Η Onlytop Agency επιλέγει τρία νέα μοντέλα συνολικά για το πρακτορείο. Η επιλογή βρίσκεται σε εξέλιξη. Πες μας για το περιεχόμενό σου και την υποστήριξη που χρειάζεσαι.",
-    statusLabel: "Η επιλογή βρίσκεται σε εξέλιξη",
+      "Τον Δεκέμβριο του 2026 ανακοινώσαμε θέσεις για τρία νέα μοντέλα συνολικά για το πρακτορείο. Ρώτησε για τη σημερινή διαθεσιμότητα πριν στείλεις φωτογραφίες.",
+    statusLabel:
+      "Μόνο για ενήλικες (18+). Πρώτη επικοινωνία χωρίς φωτογραφίες.",
     actionLabel: "Υποβολή αίτησης",
     shortLabel: "Κάνε αίτηση",
   },
   "united-kingdom": {
     eyebrow: "Applications open",
-    title: "Three places for new models",
+    title: "Talk to us about your plans",
     description:
-      "Selection is underway for three new models across Onlytop Agency. Tell us about your content and the support you need.",
-    statusLabel: "Selection in progress",
+      "In December 2026 we announced places for three new models across Onlytop Agency. Ask about current availability before sharing photos.",
+    statusLabel: "Adults only (18+). You can ask a question without photos.",
     actionLabel: "Apply to Onlytop",
     shortLabel: "Apply",
   },

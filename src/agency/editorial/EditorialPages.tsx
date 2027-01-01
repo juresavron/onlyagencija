@@ -1,3 +1,5 @@
+import { WorkingWeek, GuideDecision } from "./WorkingWeek";
+import { FeeCalculator } from "./FeeCalculator";
 import { Check } from "lucide-react";
 import { notFound } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
@@ -261,6 +263,13 @@ function EditorialIndex({
           />
           <PageHeader title={collection.title} lead={collection.description} />
           <div className="mx-auto max-w-5xl">
+            {kind === "services" && (
+              <WorkingWeek
+                market={marketId}
+                fees={links.href("article", "fees")}
+                exit={links.href("article", "contracts")}
+              />
+            )}
             <EditorialList
               items={
                 kind === "blog" ? editorial.guides : editorial.servicePages
@@ -348,6 +357,7 @@ export function AgencyArticlePage({
             </PageHeader>
           </div>
           <div className="agency-editorial-reading">
+            {article.id === "fees" && <FeeCalculator market={marketId} />}
             <Contents
               label={editorial.labels.contents}
               sections={article.sections}
@@ -361,6 +371,13 @@ export function AgencyArticlePage({
               ]}
             />
             <BodySections sections={article.sections} />
+            <GuideDecision
+              market={marketId}
+              id={article.id}
+              services={links.href("services")}
+              fees={links.href("article", "fees")}
+              exit={links.href("article", "contracts")}
+            />
             {!!article.checklist.length && (
               <section
                 id="checklist"

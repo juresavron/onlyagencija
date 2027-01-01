@@ -13,7 +13,7 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
     eyebrow: "Conocé la agencia",
     title: "Onlytop en números",
     reportedNote:
-      "Cifras de toda la agencia, proporcionadas por Onlytop Agency.",
+      "Cifras de toda la agencia, proporcionadas por Onlytop Agency. Datos recibidos en diciembre de 2026, sin período de referencia indicado.",
     labels: {
       creators: "Creadoras y creadores",
       subscribers: "Suscriptores",
@@ -25,7 +25,7 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
     eyebrow: "Conoce la agencia",
     title: "Onlytop en cifras",
     reportedNote:
-      "Cifras de toda la agencia, proporcionadas por Onlytop Agency.",
+      "Cifras de toda la agencia, proporcionadas por Onlytop Agency. Datos recibidos en diciembre de 2026, sin período de referencia indicado.",
     labels: {
       creators: "Creadoras y creadores",
       subscribers: "Suscriptores",
@@ -36,7 +36,8 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   ukraine: {
     eyebrow: "Про агенцію",
     title: "Onlytop у цифрах",
-    reportedNote: "Дані всієї агенції, надані Onlytop Agency.",
+    reportedNote:
+      "Дані всієї агенції, надані Onlytop Agency. Отримано у грудні 2026 року. Звітний період не зазначено.",
     labels: {
       creators: "Авторок і авторів",
       subscribers: "Підписників",
@@ -47,7 +48,8 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   romania: {
     eyebrow: "Despre agenție",
     title: "Onlytop în cifre",
-    reportedNote: "Cifre pentru întreaga agenție, furnizate de Onlytop Agency.",
+    reportedNote:
+      "Cifre pentru întreaga agenție, furnizate de Onlytop Agency. Date primite în decembrie 2026. Perioada de raportare nu a fost specificată.",
     labels: {
       creators: "Creatoare și creatori",
       subscribers: "Abonați",
@@ -58,7 +60,8 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   portugal: {
     eyebrow: "Conhece a agência",
     title: "A Onlytop em números",
-    reportedNote: "Números de toda a agência, fornecidos pela Onlytop Agency.",
+    reportedNote:
+      "Números de toda a agência, fornecidos pela Onlytop Agency. Dados recebidos em dezembro de 2026, sem indicação do período de referência.",
     labels: {
       creators: "Criadoras e criadores",
       subscribers: "Subscritores",
@@ -69,7 +72,8 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   poland: {
     eyebrow: "Poznaj agencję",
     title: "Onlytop w liczbach",
-    reportedNote: "Dane całej agencji, podane przez Onlytop Agency.",
+    reportedNote:
+      "Dane całej agencji, podane przez Onlytop Agency. Otrzymano w grudniu 2026 r. Nie określono okresu sprawozdawczego.",
     labels: {
       creators: "Twórczynie i twórcy",
       subscribers: "Subskrybenci",
@@ -81,7 +85,7 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
     eyebrow: "Γνώρισε την Onlytop",
     title: "Η Onlytop σε αριθμούς",
     reportedNote:
-      "Στοιχεία για την Onlytop Agency συνολικά, όπως τα δηλώνει η εταιρεία.",
+      "Στοιχεία για την Onlytop Agency συνολικά, όπως τα δηλώνει η εταιρεία. Λήφθηκαν τον Δεκέμβριο του 2026. Δεν αναφέρεται περίοδος αναφοράς.",
     labels: {
       creators: "Δημιουργοί",
       subscribers: "Συνδρομητές",
@@ -92,7 +96,8 @@ export const agencyProofCopy: Record<VisualMarketId, AgencyProofCopy> = {
   "united-kingdom": {
     eyebrow: "The agency",
     title: "Onlytop in numbers",
-    reportedNote: "Agency-wide figures, reported by Onlytop Agency.",
+    reportedNote:
+      "Agency-wide figures, reported by Onlytop Agency. Figures supplied in December 2026. No reporting period was specified.",
     labels: {
       creators: "Creators",
       subscribers: "Subscribers",

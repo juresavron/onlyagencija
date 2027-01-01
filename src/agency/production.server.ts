@@ -1,3 +1,4 @@
+import { publishedEquivalent } from "./market-links";
 import { isAgencyPath } from "./identity";
 import { countryAgencyRedirect, resolveAgencyHost } from "./hosts";
 import { getAgencyLocale } from "./locales";
@@ -181,6 +182,20 @@ export async function serveAgencyRequest(
     }
   }
 
+  if (
+    host.kind === "agency" &&
+    isPublicAgencyHost(host) &&
+    ["GET", "HEAD"].includes(request.method)
+  ) {
+    const target = publishedEquivalent(url.pathname);
+    if (target)
+      return shield(
+        new Response(null, {
+          status: 301,
+          headers: { location: target, "referrer-policy": "no-referrer" },
+        }),
+      );
+  }
   const privateAdminPath =
     /^\/(?:agency-admin|admin)(?:\/|$)/.test(url.pathname) ||
     url.pathname.startsWith("/api/agency-admin/");

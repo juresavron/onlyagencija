@@ -1,3 +1,4 @@
+import { marketHome } from "./market-links";
 import {
   useEffect,
   useRef,
@@ -67,7 +68,7 @@ function shellLinks(locale?: AgencyLocaleContent) {
   const homeHref = locale
     ? countryHost
       ? "/"
-      : `/markets/${locale.marketId}`
+      : marketHome(locale.marketId)
     : "/";
   return {
     homeHref,
@@ -94,10 +95,14 @@ function shellLinks(locale?: AgencyLocaleContent) {
             )!,
             label: editorialPaths[locale.marketId].blogLabel,
           },
-          {
-            href: blogHref(locale.marketId, undefined, countryHost)!,
-            label: blogLabels[locale.marketId],
-          },
+          ...(["ukraine", "united-kingdom"].includes(locale.marketId)
+            ? []
+            : [
+                {
+                  href: blogHref(locale.marketId, undefined, countryHost)!,
+                  label: blogLabels[locale.marketId],
+                },
+              ]),
         ]
       : navigation,
   };

@@ -1,3 +1,4 @@
+import { marketHome } from "./market-links";
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
@@ -41,7 +42,7 @@ function MarketSwitcher({
           <li key={item.id}>
             <a
               className={`chip ${item.id === market.id ? "chip-active" : ""}`}
-              href={`/${directory ? "directory" : "markets"}/${item.id}`}
+              href={directory ? `/directory/${item.id}` : marketHome(item.id)}
               aria-current={item.id === market.id ? "page" : undefined}
             >
               {item.label}
@@ -69,11 +70,7 @@ export function MarketsPage() {
             {agencyMarkets.map((market) => (
               <li key={market.id} className="min-w-0">
                 <a
-                  href={
-                    market.directoryDomain
-                      ? `https://${market.directoryDomain}/`
-                      : `/markets/${market.id}`
-                  }
+                  href={marketHome(market.id)}
                   className="agency-market-card card-base card-hover flex h-full items-center gap-3 p-5"
                 >
                   <span className="flex-1 font-semibold">{market.label}</span>
@@ -259,7 +256,7 @@ export function DirectoryMarketPage({ market }: { market: Market }) {
         <p className="agency-directory-support-link copy mt-7 text-center">
           Looking for creator management?{" "}
           <a
-            href={`/markets/${market.id}`}
+            href={marketHome(market.id)}
             className="inline-flex min-h-11 items-center font-semibold text-foreground underline-offset-4 hover:underline"
           >
             Explore agency support in {market.label}.

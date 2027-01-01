@@ -63,7 +63,7 @@ function exportData(data: AgencyAnalyticsData, days: number) {
   downloadCsv(
     `onlytop-analytics-${days}d-${data.to.slice(0, 10)}.csv`,
     rowsToCsv(
-      ["Section", "Label", "Page views", "Applications currently retained"],
+      ["Section", "Label", "Page views", "Applications and requests retained"],
       rows,
       ["section", "label", "pageViews", "retainedApplications"],
     ),
@@ -118,7 +118,7 @@ export default function AnalyticsPanel({
     <section className="space-y-5" aria-label="Website analytics">
       <PageHeader
         title="Analytics"
-        description="Public traffic and retained applications, by period and market."
+        description="Public traffic, full applications and conversation requests by period and market."
       />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-wrap items-end gap-3">
@@ -192,12 +192,14 @@ export default function AnalyticsPanel({
             </Card>
             <Card>
               <div className="p-5">
-                <p className="caption">Applications currently retained</p>
+                <p className="caption">Applications and requests retained</p>
                 <p className="mt-2 text-3xl font-semibold tabular-nums">
                   {number(data.applications)}
                 </p>
                 <p className="caption mt-2">
-                  Submitted in this period; deleted after 30 days or withdrawal.
+                  Includes conversation requests and full applications submitted
+                  during this period. Records expire after 30 days or earlier
+                  upon withdrawal.
                 </p>
               </div>
             </Card>
@@ -280,7 +282,7 @@ export default function AnalyticsPanel({
                       <tr>
                         <th className="py-2">Date (UTC)</th>
                         <th>Page views</th>
-                        <th>Retained applications</th>
+                        <th>Retained requests and applications</th>
                       </tr>
                     </thead>
                     <tbody>

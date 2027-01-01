@@ -1,3 +1,4 @@
+import { promotedMarkets } from "./seo-release";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { getVisualHomepageCopy } from "./visual/copy";
 import { PUBLIC_APPLICATIONS_OPEN } from "./application-release";
@@ -351,12 +352,8 @@ describe("native guide and service SEO", () => {
     const source = getMarket("argentina")!;
     for (const page of agencyEditorialRoutes("argentina")) {
       const path = agencyEditorialHref("argentina", page.kind, page.id)!;
-      const alternates = agencyHreflangLinks(
-        source,
-        INDEXABLE_AGENCY_MARKETS,
-        path,
-      );
-      expect(alternates).toHaveLength(INDEXABLE_AGENCY_MARKETS.length + 1);
+      const alternates = agencyHreflangLinks(source, promotedMarkets, path);
+      expect(alternates).toHaveLength(promotedMarkets.length + 1);
       expect(
         alternates.some(
           (link) => link.href === `https://onlytopagencyargentina.com${path}`,
@@ -382,13 +379,13 @@ describe("native guide and service SEO", () => {
         expect(peer.id).not.toMatch(/spain|portugal|united-kingdom/);
         expect(resolveEditorialPath(peer.id, url.pathname)).toEqual(page);
         expect(
-          agencyHreflangLinks(peer, INDEXABLE_AGENCY_MARKETS, url.pathname),
+          agencyHreflangLinks(peer, promotedMarkets, url.pathname),
         ).toEqual(alternates);
       }
     }
     const fees = agencyHreflangLinks(
       source,
-      INDEXABLE_AGENCY_MARKETS,
+      promotedMarkets,
       "/guias/costos-agencia-onlyfans",
     );
     expect(fees.find((link) => link.hrefLang === "es-AR")?.href).toBe(
@@ -398,7 +395,7 @@ describe("native guide and service SEO", () => {
       true,
     );
     expect(
-      agencyHreflangLinks(source, INDEXABLE_AGENCY_MARKETS, "/guias/unknown"),
+      agencyHreflangLinks(source, promotedMarkets, "/guias/unknown"),
     ).toEqual([]);
   });
 

@@ -204,7 +204,7 @@ export default function LocalizedMarketPage({
                     : content.nav.services}
                 </a>
                 <a
-                  href={PUBLIC_APPLICATIONS_OPEN ? "#services" : guideHref}
+                  href={PUBLIC_APPLICATIONS_OPEN ? servicesHref : guideHref}
                   className="visual-text-link"
                 >
                   {PUBLIC_APPLICATIONS_OPEN
@@ -224,7 +224,7 @@ export default function LocalizedMarketPage({
               )}
               <p className="visual-hero-note">
                 {PUBLIC_APPLICATIONS_OPEN
-                  ? `${recruitment.title}. ${recruitment.statusLabel}.`
+                  ? recruitment.statusLabel
                   : visual.applicationsClosedNote}
               </p>
               {!PUBLIC_APPLICATIONS_OPEN && (

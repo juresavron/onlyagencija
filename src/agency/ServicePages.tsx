@@ -1,3 +1,4 @@
+import { WorkingWeek } from "./editorial/WorkingWeek";
 import { Check, FileText } from "lucide-react";
 import { Section } from "@/components/Section";
 import { PageHeader } from "@/components/PageHeader";
@@ -234,7 +235,13 @@ export function ServicesPage() {
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Services" }]}
           eyebrow="Our services"
           title="OnlyFans management services"
-          lead="Brand direction, content planning, subscriber experience and workflows. Choose one area or combine them in a proposed scope."
+          lead="Choose a planning service and review what you receive. Publishing, editing and inbox support each need a separate written agreement."
+        />
+        <WorkingWeek
+          market="united-kingdom"
+          global
+          fees="/guides/fees"
+          exit="/guides/contracts"
         />
         <ServiceOptions />
         <div className="service-agreement-note mt-7">
